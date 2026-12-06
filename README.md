@@ -1,6 +1,6 @@
 # Entrena Certificaciones (TDAH-friendly)
 
-Web app estática de entrenamiento para certificaciones Microsoft (PL-300, AZ-900, AZ-104, AZ-305, AZ-500, AZ-800), diseñada para un usuario con TDAH: sesiones cortas, un item por pantalla, feedback inmediato, repetición espaciada (Leitner) y gamificación sana.
+Web app estática de entrenamiento para certificaciones Microsoft (PL-300, AZ-900, AZ-104, AZ-305, SC-500, AZ-802), diseñada para un usuario con TDAH: sesiones cortas, un item por pantalla, feedback inmediato, repetición espaciada (Leitner) y gamificación sana.
 
 **Demo:** https://diemainthesky.github.io/entrena-certificaciones-tdah/ *(GitHub Pages)*
 
