@@ -19,7 +19,7 @@
       "codigo": "AZ-104",
       "archivo": "az-104.json",
       "prioridad": 2,
-      "cobertura": "muestra"
+      "cobertura": "completa"
     },
     {
       "codigo": "AZ-305",
