@@ -1,0 +1,1970 @@
+{
+  "examen": "SC-500",
+  "nombre": "Implementing End-to-End Security Controls for Cloud and AI Workloads",
+  "certificacion": "Microsoft Certified: Cloud and AI Security Engineer Associate",
+  "estado": "activo",
+  "vigencia": {
+    "verificadoEl": "2026-12-06",
+    "sustituyeA": "AZ-500 (retirado el 2026-08-31)",
+    "fuente": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/sc-500"
+  },
+  "cobertura": "parcial",
+  "notaLegal": "Contenido original creado para práctica. Basado únicamente en el esqueleto temático público de la guía oficial. No contiene preguntas reales de examen ni texto de Microsoft.",
+  "dominios": [
+    {
+      "id": "sc500-d1",
+      "dominio": "Manage identity, access, and governance",
+      "ponderacion": "20-25%",
+      "subtemas": [
+        "Microsoft Entra ID: PIM, Conditional Access, MFA y passwordless, identidad de aplicaciones, consent, managed identities",
+        "Azure Key Vault: despliegue, acceso, firewall, claves, secretos y certificados, secret scanning de Defender CSPM, Defender for Key Vault",
+        "Gobernanza: Azure Policy, regulatory compliance y security standards en Defender for Cloud, resource locks",
+        "RBAC: roles built-in y custom (Azure y Entra), acceso sobreprivilegiado, seguridad de Azure Backup, controles con infrastructure as code"
+      ],
+      "flashcards": [
+        {
+          "id": "sc500-d1-f01",
+          "concepto": "Privileged Identity Management (PIM)",
+          "explicacion": "Acceso privilegiado just-in-time: los roles sensibles se activan bajo demanda, con aprobación, MFA, duración limitada y auditoría, en lugar de asignaciones permanentes."
+        },
+        {
+          "id": "sc500-d1-f02",
+          "concepto": "Service principal vs managed identity",
+          "explicacion": "El service principal es la identidad de una app registrada (con secreto/certificado que gestionas tú); la managed identity es un service principal cuyas credenciales gestiona y rota Azure automáticamente."
+        },
+        {
+          "id": "sc500-d1-f03",
+          "concepto": "Conditional Access",
+          "explicacion": "Motor de políticas del tipo si-entonces: según señales (usuario, aplicación, ubicación, dispositivo, riesgo) aplica controles (bloquear, exigir MFA, dispositivo conforme, límites de sesión). Se prueba en modo report-only antes de activarla. Las cuentas de emergencia (break-glass) se excluyen. Las condiciones de riesgo requieren Entra ID P2."
+        },
+        {
+          "id": "sc500-d1-f04",
+          "concepto": "Métodos de autenticación y passwordless",
+          "explicacion": "De menos a más resistentes: SMS y voz, notificación en Authenticator, y los resistentes a phishing: passkeys FIDO2, Windows Hello for Business y certificados. Con authentication strengths, Conditional Access exige un nivel concreto, como MFA resistente a phishing para administradores. Temporary Access Pass sirve para dar de alta el primer método sin contraseña."
+        },
+        {
+          "id": "sc500-d1-f05",
+          "concepto": "PIM: elegible frente a activo",
+          "explicacion": "Una asignación elegible no da permisos hasta que el usuario la activa; la activación puede exigir MFA, justificación, aprobación y tiene duración máxima. Una asignación activa da permisos sin más. PIM cubre roles de Entra, roles de Azure y grupos, y se complementa con access reviews."
+        },
+        {
+          "id": "sc500-d1-f06",
+          "concepto": "App registration frente a enterprise application",
+          "explicacion": "La app registration es la definición de la aplicación (objeto de aplicación) y vive en el tenant que la crea. La enterprise application es el service principal: la instancia local en cada tenant donde se usa, sobre la que se asignan usuarios, permisos y Conditional Access. Como credencial, mejor certificado o federated credential que un secreto."
+        },
+        {
+          "id": "sc500-d1-f07",
+          "concepto": "Permisos, consent y OAuth grants",
+          "explicacion": "Permisos delegados: la app actúa como el usuario conectado. Permisos de aplicación: actúa por sí misma y siempre requieren admin consent. La configuración de user consent puede limitarse a apps de publishers verificados y permisos de bajo impacto, con un admin consent workflow para el resto. Los grants ya concedidos se revisan y revocan periódicamente."
+        },
+        {
+          "id": "sc500-d1-f08",
+          "concepto": "Managed identity: system-assigned frente a user-assigned",
+          "explicacion": "La system-assigned nace y muere con el recurso y no se comparte. La user-assigned es un recurso independiente que puede asignarse a varios recursos y sobrevive a que se recreen. En ambas, Azure gestiona la credencial: no hay secreto que guardar ni rotar. Después se le concede acceso con RBAC."
+        },
+        {
+          "id": "sc500-d1-f09",
+          "concepto": "Acceso a Key Vault",
+          "explicacion": "Hay dos planos: el de gestión (crear y configurar el vault) y el de datos (leer secretos, usar claves). Para el plano de datos se recomienda Azure RBAC frente a las access policies clásicas. Roles típicos: Key Vault Secrets User (leer secretos), Key Vault Crypto User (usar claves) y Key Vault Administrator."
+        },
+        {
+          "id": "sc500-d1-f10",
+          "concepto": "Protección y red de Key Vault",
+          "explicacion": "Soft delete conserva lo borrado entre 7 y 90 días. Purge protection impide el borrado definitivo durante ese periodo, incluso a un administrador, y una vez activada no se puede desactivar. El firewall del vault restringe por red: private endpoint o redes permitidas, con la excepción opcional de servicios de confianza de Microsoft."
+        },
+        {
+          "id": "sc500-d1-f11",
+          "concepto": "Claves, secretos y certificados",
+          "explicacion": "Tres tipos de objeto. Las claves pueden estar protegidas por software o por HSM (SKU Premium o Managed HSM) y admiten política de rotación automática. Los secretos tienen versiones y fecha de expiración. Los certificados pueden renovarse solos con una entidad emisora integrada."
+        },
+        {
+          "id": "sc500-d1-f12",
+          "concepto": "Defender for Key Vault y secret scanning de Defender CSPM",
+          "explicacion": "Defender for Key Vault alerta de accesos anómalos al vault: desde ubicaciones sospechosas, volumen inusual o identidades que nunca lo habían usado. El escaneo de secretos sin agente de Defender CSPM hace otra cosa: encuentra secretos en claro en discos de VMs y en despliegues, y los relaciona con attack paths."
+        },
+        {
+          "id": "sc500-d1-f13",
+          "concepto": "Azure Policy",
+          "explicacion": "Una definición describe la regla, una initiative agrupa definiciones y una assignment las aplica a un ámbito. Efectos: Audit, Deny, Append, Modify, AuditIfNotExists y DeployIfNotExists. Los recursos que ya existían se corrigen con una remediation task, que usa una managed identity. Las exemptions documentan excepciones."
+        },
+        {
+          "id": "sc500-d1-f14",
+          "concepto": "Regulatory compliance y security standards en Defender for Cloud",
+          "explicacion": "Microsoft cloud security benchmark es el estándar por defecto y alimenta el secure score. Se pueden añadir estándares regulatorios (ISO 27001, PCI DSS, CIS, entre otros) y estándares y recomendaciones personalizados. El panel de regulatory compliance muestra el cumplimiento control por control."
+        },
+        {
+          "id": "sc500-d1-f15",
+          "concepto": "Resource locks",
+          "explicacion": "CanNotDelete permite leer y modificar pero no borrar. ReadOnly solo permite leer. Se heredan hacia abajo y afectan a cualquiera, también a un Owner: hay que quitar el lock antes. Actúan en el plano de control; ReadOnly sobre una cuenta de storage impide además listar sus claves."
+        },
+        {
+          "id": "sc500-d1-f16",
+          "concepto": "Roles de Azure y roles de Microsoft Entra",
+          "explicacion": "Los roles de Azure (Owner, Contributor, Reader, User Access Administrator) gobiernan recursos y se asignan en un ámbito: management group, suscripción, resource group o recurso. Los roles de Entra gobiernan el directorio. Un custom role de Azure define Actions, NotActions, DataActions y sus AssignableScopes."
+        },
+        {
+          "id": "sc500-d1-f17",
+          "concepto": "Detectar y corregir acceso sobreprivilegiado",
+          "explicacion": "Señales: Owner o Contributor a nivel de suscripción sin necesidad, asignaciones a usuarios en vez de a grupos, asignaciones permanentes y service principals con roles amplios. Corrección: bajar el ámbito, cambiar a un rol más ajustado o a un custom role, pasar a asignaciones elegibles en PIM y revisar con access reviews."
+        },
+        {
+          "id": "sc500-d1-f18",
+          "concepto": "Seguridad de Azure Backup",
+          "explicacion": "Soft delete conserva las copias borradas un periodo adicional. Un immutable vault impide operaciones que reduzcan la retención o eliminen puntos de recuperación, y puede bloquearse de forma irreversible. Multi-user authorization, con un Resource Guard, exige que otra persona apruebe las operaciones críticas."
+        },
+        {
+          "id": "sc500-d1-f19",
+          "concepto": "Controles de seguridad con infrastructure as code",
+          "explicacion": "Definir la seguridad en Bicep, ARM o Terraform la hace repetible y revisable: private endpoints, diagnósticos, identidades y asignaciones de Policy viajan con el despliegue. Las plantillas se analizan antes de desplegar, y Azure Policy con Deny frena lo que no cumpla aunque llegue por un pipeline."
+        }
+      ],
+      "preguntas": [
+        {
+          "id": "sc500-d1-q01",
+          "pregunta": "Los administradores tienen Owner permanente 'por si acaso'. Seguridad exige reducir el privilegio permanente sin bloquear las operaciones. ¿Qué implementas?",
+          "opciones": [
+            {
+              "texto": "PIM con roles elegibles activables just-in-time con aprobación y MFA",
+              "correcta": true,
+              "explicacion": "El privilegio existe solo cuando se necesita, con control y trazabilidad: el estándar para acceso privilegiado."
+            },
+            {
+              "texto": "Quitar Owner a todos definitivamente",
+              "correcta": false,
+              "explicacion": "Bloquea las operaciones legítimas: PIM resuelve sin ese coste."
+            },
+            {
+              "texto": "Compartir una cuenta de emergencia entre todos",
+              "correcta": false,
+              "explicacion": "Las cuentas compartidas destruyen la trazabilidad y son un anti-patrón (los break-glass son excepcionales y controlados)."
+            },
+            {
+              "texto": "Pasarlos a Contributor permanente",
+              "correcta": false,
+              "explicacion": "Sigue siendo privilegio permanente amplio; no cambia el modelo."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d1-q02",
+          "pregunta": "Una aplicación pide permisos delegados de lectura de correo para todos los usuarios del tenant. ¿Qué control gobierna si puede obtenerlos?",
+          "opciones": [
+            {
+              "texto": "La configuración de admin consent y las políticas de consentimiento del tenant",
+              "correcta": true,
+              "explicacion": "Los permission scopes que afectan a toda la organización requieren consentimiento de administrador según la política configurada."
+            },
+            {
+              "texto": "El NSG de la subnet de la app",
+              "correcta": false,
+              "explicacion": "Los NSG filtran red, no permisos de API de identidad."
+            },
+            {
+              "texto": "Azure Policy",
+              "correcta": false,
+              "explicacion": "Gobierna recursos de Azure, no el consent de aplicaciones en Entra ID."
+            },
+            {
+              "texto": "El firewall de Key Vault",
+              "correcta": false,
+              "explicacion": "Controla acceso de red a un vault; irrelevante para el consentimiento OAuth."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d1-q03",
+          "pregunta": "Los administradores globales deben iniciar sesión solo con métodos resistentes a phishing. ¿Cómo lo exiges?",
+          "opciones": [
+            {
+              "texto": "Con una política de Conditional Access que requiera una authentication strength de MFA resistente a phishing",
+              "correcta": true,
+              "explicacion": "La authentication strength limita qué métodos satisfacen el control, dejando fuera SMS y notificaciones."
+            },
+            {
+              "texto": "Con un control 'Require multifactor authentication' estándar",
+              "correcta": false,
+              "explicacion": "Lo satisface cualquier método de MFA, incluido el SMS."
+            },
+            {
+              "texto": "Con security defaults",
+              "correcta": false,
+              "explicacion": "Exigen MFA, pero no permiten elegir el nivel de los métodos."
+            },
+            {
+              "texto": "Haciendo sus roles elegibles en PIM",
+              "correcta": false,
+              "explicacion": "Reduce el privilegio permanente, pero no decide con qué método se autentican."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d1-q04",
+          "pregunta": "Vas a publicar una política de Conditional Access que bloquea el acceso desde fuera de Suiza. ¿Cómo mides su impacto antes de aplicarla?",
+          "opciones": [
+            {
+              "texto": "Activándola solo para los administradores",
+              "correcta": false,
+              "explicacion": "Arriesgas dejar fuera justo a quienes podrían deshacer el error."
+            },
+            {
+              "texto": "Activándola en modo report-only y revisando los registros de inicio de sesión",
+              "correcta": true,
+              "explicacion": "Evalúa la política en cada inicio de sesión y registra el resultado sin aplicarlo."
+            },
+            {
+              "texto": "Creándola deshabilitada",
+              "correcta": false,
+              "explicacion": "Una política deshabilitada no se evalúa, así que no aporta datos."
+            },
+            {
+              "texto": "Con un access review",
+              "correcta": false,
+              "explicacion": "Revisa asignaciones de acceso, no el efecto de una política."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d1-q05",
+          "pregunta": "Una Azure Function debe leer secretos de Key Vault sin ninguna credencial en el código ni en la configuración. ¿Qué haces?",
+          "opciones": [
+            {
+              "texto": "Guardar un client secret en los app settings",
+              "correcta": false,
+              "explicacion": "Sigue siendo una credencial almacenada que hay que proteger y rotar."
+            },
+            {
+              "texto": "Asignarle Contributor sobre el vault",
+              "correcta": false,
+              "explicacion": "Es un rol del plano de gestión: no permite leer secretos y concede de más."
+            },
+            {
+              "texto": "Habilitar su managed identity y asignarle el rol Key Vault Secrets User en el vault",
+              "correcta": true,
+              "explicacion": "Azure gestiona la credencial y el rol da el permiso mínimo: leer secretos."
+            },
+            {
+              "texto": "Generar un SAS para el vault",
+              "correcta": false,
+              "explicacion": "Key Vault no usa SAS; eso pertenece a Azure Storage."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d1-q06",
+          "pregunta": "Diez VMs que se destruyen y recrean cada semana necesitan la misma identidad y los mismos permisos sobre una cuenta de storage. ¿Qué identidad usas?",
+          "opciones": [
+            {
+              "texto": "La system-assigned de cada VM",
+              "correcta": false,
+              "explicacion": "Se borra con la VM: habría que repetir las asignaciones de rol cada semana."
+            },
+            {
+              "texto": "Un service principal con secreto",
+              "correcta": false,
+              "explicacion": "Introduce un secreto que almacenar y rotar."
+            },
+            {
+              "texto": "La account key en un archivo de configuración",
+              "correcta": false,
+              "explicacion": "Da acceso total a la cuenta y es una credencial estática."
+            },
+            {
+              "texto": "Una user-assigned managed identity compartida",
+              "correcta": true,
+              "explicacion": "Existe con independencia de las VMs: sus asignaciones de rol sobreviven cuando se recrean."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d1-q07",
+          "pregunta": "Un administrador malintencionado no debe poder eliminar de forma definitiva las claves de cifrado de un vault durante el periodo de retención. ¿Qué activas?",
+          "opciones": [
+            {
+              "texto": "Purge protection",
+              "correcta": true,
+              "explicacion": "Bloquea el borrado definitivo hasta que termina la retención, para cualquier identidad."
+            },
+            {
+              "texto": "Solo soft delete",
+              "correcta": false,
+              "explicacion": "Permite recuperar lo borrado, pero alguien con permiso de purge puede eliminarlo del todo."
+            },
+            {
+              "texto": "Un resource lock CanNotDelete",
+              "correcta": false,
+              "explicacion": "Protege el recurso vault en el plano de control, no las claves que contiene."
+            },
+            {
+              "texto": "El firewall del vault",
+              "correcta": false,
+              "explicacion": "Restringe desde dónde se accede, no qué puede hacer quien tiene permiso."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d1-q08",
+          "pregunta": "Todas las cuentas de storage, las actuales y las futuras, deben enviar sus registros de diagnóstico a un workspace, sin depender de que cada equipo lo configure. ¿Qué usas?",
+          "opciones": [
+            {
+              "texto": "Azure Policy con efecto Audit",
+              "correcta": false,
+              "explicacion": "Solo informa de las que no cumplen."
+            },
+            {
+              "texto": "Azure Policy con efecto DeployIfNotExists y una remediation task para las existentes",
+              "correcta": true,
+              "explicacion": "El efecto despliega la configuración en los recursos nuevos y la tarea corrige los que ya existían."
+            },
+            {
+              "texto": "Azure Policy con efecto Deny",
+              "correcta": false,
+              "explicacion": "Bloquea la creación, pero no configura nada ni arregla las existentes."
+            },
+            {
+              "texto": "Un resource lock ReadOnly",
+              "correcta": false,
+              "explicacion": "Impediría cambios, incluido activar el diagnóstico."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d1-q09",
+          "pregunta": "Nadie, ni siquiera un Owner, debe poder borrar por accidente el resource group de producción, pero los equipos tienen que seguir modificando sus recursos. ¿Qué aplicas?",
+          "opciones": [
+            {
+              "texto": "Un lock ReadOnly",
+              "correcta": false,
+              "explicacion": "Bloquearía también las modificaciones."
+            },
+            {
+              "texto": "Quitar el rol Owner a todos",
+              "correcta": false,
+              "explicacion": "Deja el entorno sin administración y no evita borrados de un Contributor."
+            },
+            {
+              "texto": "Un lock CanNotDelete sobre el resource group",
+              "correcta": true,
+              "explicacion": "Permite leer y modificar, e impide borrar hasta que alguien retire el lock."
+            },
+            {
+              "texto": "Una Azure Policy con efecto Audit",
+              "correcta": false,
+              "explicacion": "Auditar no impide el borrado."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d1-q10",
+          "pregunta": "Un operador debe poder reiniciar VMs y nada más. Ningún rol built-in se ajusta. ¿Qué haces?",
+          "opciones": [
+            {
+              "texto": "Asignar Virtual Machine Contributor",
+              "correcta": false,
+              "explicacion": "Permite crear, borrar y reconfigurar VMs."
+            },
+            {
+              "texto": "Asignar Reader y un lock ReadOnly",
+              "correcta": false,
+              "explicacion": "Reader no permite reiniciar, y el lock lo impediría igualmente."
+            },
+            {
+              "texto": "Asignar Owner con una asignación de denegación",
+              "correcta": false,
+              "explicacion": "Es desproporcionado, y las deny assignments no se crean a mano para esto."
+            },
+            {
+              "texto": "Crear un custom role con las acciones de lectura y reinicio de VMs y asignarlo en el ámbito necesario",
+              "correcta": true,
+              "explicacion": "Un custom role concede exactamente las operaciones requeridas."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d1-q11",
+          "pregunta": "Te preocupa que un atacante con una cuenta de administrador de copias desactive las protecciones y borre los backups. ¿Qué combinación lo evita?",
+          "opciones": [
+            {
+              "texto": "Immutable vault y multi-user authorization con Resource Guard",
+              "correcta": true,
+              "explicacion": "La inmutabilidad impide reducir la retención o eliminar copias, y la autorización de varios usuarios exige una segunda persona para operaciones críticas."
+            },
+            {
+              "texto": "Un lock CanNotDelete sobre el vault",
+              "correcta": false,
+              "explicacion": "No impide borrar puntos de recuperación ni cambiar la retención."
+            },
+            {
+              "texto": "Cifrar el vault con una clave propia",
+              "correcta": false,
+              "explicacion": "Protege la confidencialidad, no evita el borrado."
+            },
+            {
+              "texto": "Aumentar la frecuencia de las copias",
+              "correcta": false,
+              "explicacion": "Más copias no sirven si pueden eliminarse todas."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d1-q12",
+          "pregunta": "Varios usuarios han concedido permisos de lectura de correo a una aplicación desconocida. ¿Qué cambias para que no se repita?",
+          "opciones": [
+            {
+              "texto": "Exigir MFA en el inicio de sesión",
+              "correcta": false,
+              "explicacion": "El usuario supera el MFA y concede el permiso igualmente."
+            },
+            {
+              "texto": "Restringir el user consent a publishers verificados y permisos de bajo impacto, con admin consent workflow",
+              "correcta": true,
+              "explicacion": "Los usuarios ya no pueden conceder permisos sensibles por su cuenta y lo demás pasa por aprobación."
+            },
+            {
+              "texto": "Crear una Azure Policy con efecto Deny",
+              "correcta": false,
+              "explicacion": "Gobierna recursos de Azure, no el consentimiento en Entra ID."
+            },
+            {
+              "texto": "Rotar las contraseñas de los usuarios",
+              "correcta": false,
+              "explicacion": "El grant de OAuth sigue vigente tras cambiar la contraseña."
+            }
+          ]
+        }
+      ],
+      "escenarios": [
+        {
+          "id": "sc500-d1-s01",
+          "situacion": "Un pentest interno demostró que, robando el token de un desarrollador, se podía llegar a producción: mismos privilegios todo el día, sin MFA para operaciones sensibles.",
+          "pregunta": "¿Qué plan de endurecimiento de identidad propones?",
+          "respuestaEsperada": "Conditional Access exigiendo MFA (idealmente phishing-resistant) y dispositivo conforme; PIM para todos los roles privilegiados con activación JIT y aprobación; separar cuentas de administración de las de uso diario; revisar service principals y secretos (migrar a managed identities); y access reviews periódicos.",
+          "razonamiento": "La defensa de identidad se construye en capas: reducir la ventana de privilegio (PIM), subir el coste del robo de credenciales (MFA/CA) y eliminar credenciales estáticas (managed identities)."
+        },
+        {
+          "id": "sc500-d1-s02",
+          "situacion": "Una empresa tiene una aplicación con entornos de desarrollo, pruebas y producción. Hoy los tres comparten un único Key Vault, con access policies que dan a todos los desarrolladores permiso total, y los secretos de producción aparecieron en el historial de un repositorio.",
+          "pregunta": "¿Cómo rediseñas la gestión de secretos?",
+          "respuestaEsperada": "Un vault por entorno, para que el ámbito del permiso coincida con el del entorno. Cambiar a Azure RBAC en el plano de datos: las aplicaciones acceden con su managed identity y el rol Key Vault Secrets User, y los desarrolladores no tienen acceso al vault de producción. Activar purge protection, cerrar el firewall del vault con private endpoint, habilitar Defender for Key Vault y enviar los registros de diagnóstico a un workspace. Rotar ya los secretos filtrados y activar el escaneo de secretos.",
+          "razonamiento": "Separa los problemas: ámbito (un vault compartido), modelo de permisos (access policies amplias), exposición de red y respuesta a la filtración, que exige rotar y no solo borrar."
+        },
+        {
+          "id": "sc500-d1-s03",
+          "situacion": "Una startup ha crecido de 5 a 60 personas. Todos son Owner de la única suscripción, no hay políticas y el mes pasado alguien borró por error una base de datos de producción.",
+          "pregunta": "¿Qué plan de gobernanza propones para los primeros 30 días?",
+          "respuestaEsperada": "Separar producción en su propia suscripción bajo un management group. Sustituir Owner generalizado por roles ajustados asignados a grupos, y dejar Owner como elegible en PIM con aprobación. Aplicar locks CanNotDelete a los recursos críticos. Asignar una initiative de Azure Policy empezando en Audit y pasando a Deny lo más básico: regiones permitidas, sin IP públicas en bases de datos y diagnóstico obligatorio. Activar Defender for Cloud y revisar el secure score. Proteger los backups con soft delete e immutable vault.",
+          "razonamiento": "Ordena las medidas por riesgo y por reversibilidad: primero limitar quién puede hacer daño, después impedir los errores más caros y por último medir."
+        }
+      ]
+    },
+    {
+      "id": "sc500-d2",
+      "dominio": "Secure storage, databases, and networking",
+      "ponderacion": "25-30%",
+      "subtemas": [
+        "Storage accounts: configuración segura, firewall, Defender for Storage, acceso y access policies",
+        "Bases de datos: seguridad de plataforma en Azure SQL, auditoría en SQL Database y SQL Managed Instance, Defender for Databases",
+        "Red: NSGs y ASGs, Azure Virtual Network Manager, Virtual WAN, VPN, Microsoft Entra Private Access",
+        "Private endpoints, Private Link services, Azure Firewall y diagnóstico con Network Watcher"
+      ],
+      "flashcards": [
+        {
+          "id": "sc500-d2-f01",
+          "concepto": "Service endpoint vs private endpoint",
+          "explicacion": "El service endpoint optimiza y restringe la ruta hacia el servicio PaaS, pero el servicio mantiene IP pública. El private endpoint le da una IP privada de tu VNet: el tráfico y la exposición quedan en la red privada."
+        },
+        {
+          "id": "sc500-d2-f02",
+          "concepto": "TDE vs Always Encrypted",
+          "explicacion": "TDE cifra los archivos de la base en reposo (transparente para las apps). Always Encrypted cifra columnas sensibles en el cliente: ni los DBAs ni el servicio ven los datos en claro."
+        },
+        {
+          "id": "sc500-d2-f03",
+          "concepto": "Autorización en Azure Storage",
+          "explicacion": "De más a menos recomendable: Microsoft Entra ID con roles de datos (Storage Blob Data Reader, Contributor u Owner), SAS y shared key. La account key da control total y no identifica a quién la usa. Se puede deshabilitar por completo el acceso con shared key en la cuenta para forzar Entra ID."
+        },
+        {
+          "id": "sc500-d2-f04",
+          "concepto": "Tipos de SAS y stored access policies",
+          "explicacion": "User delegation SAS: se firma con credenciales de Entra ID y es la opción preferida. Service SAS y account SAS se firman con la account key. Un service SAS puede vincularse a una stored access policy del contenedor, lo que permite revocarlo cambiando o borrando la policy sin rotar las claves."
+        },
+        {
+          "id": "sc500-d2-f05",
+          "concepto": "Firewall de Azure Storage",
+          "explicacion": "Con la acción por defecto en Deny, solo entra lo que se permite: subredes concretas (con service endpoint), rangos de IP pública, instancias de recursos de Azure y servicios de confianza. Un private endpoint da a la cuenta una IP privada por subrecurso (blob, file, dfs). Para exposición cero, se deshabilita además el acceso por red pública."
+        },
+        {
+          "id": "sc500-d2-f06",
+          "concepto": "Configuración segura de una storage account",
+          "explicacion": "Lo básico: exigir secure transfer (HTTPS), TLS 1.2 como mínimo, deshabilitar el acceso anónimo a blobs y preferir Entra ID. El cifrado en reposo viene siempre activo con claves de Microsoft; se puede usar una clave propia en Key Vault (customer-managed key) y añadir infrastructure encryption como segunda capa."
+        },
+        {
+          "id": "sc500-d2-f07",
+          "concepto": "Defender for Storage",
+          "explicacion": "Detecta actividad anómala sobre la cuenta, analiza malware en los blobs al subirlos (y bajo demanda) y detecta amenazas sobre datos sensibles. Se habilita a nivel de suscripción y puede ajustarse o excluirse por cuenta. El resultado del análisis de malware se anota en el blob y puede disparar una automatización."
+        },
+        {
+          "id": "sc500-d2-f08",
+          "concepto": "Seguridad de plataforma en Azure SQL",
+          "explicacion": "Autenticación con Microsoft Entra, idealmente Entra-only para eliminar los logins SQL. Red: reglas de firewall a nivel de servidor y de base de datos, o private endpoint con el acceso público deshabilitado. Datos: TDE con clave propia opcional, Dynamic Data Masking para ocultar valores y Row-Level Security para filtrar filas."
+        },
+        {
+          "id": "sc500-d2-f09",
+          "concepto": "Auditoría de Azure SQL",
+          "explicacion": "En SQL Database se configura a nivel de servidor (cubre todas sus bases de datos) o de base de datos, con destino a una storage account, a un Log Analytics workspace o a Event Hubs. En SQL Managed Instance la auditoría se define de otro modo, creando el objeto de auditoría de servidor con T-SQL."
+        },
+        {
+          "id": "sc500-d2-f10",
+          "concepto": "Defender for Databases",
+          "explicacion": "Agrupa la protección de Azure SQL, SQL Server en máquinas, bases de datos relacionales de código abierto (PostgreSQL, MySQL, MariaDB) y Cosmos DB. Aporta detección de amenazas (inyección SQL, fuerza bruta, accesos anómalos) y, en SQL, vulnerability assessment con una línea base de hallazgos."
+        },
+        {
+          "id": "sc500-d2-f11",
+          "concepto": "NSGs y ASGs",
+          "explicacion": "Un NSG contiene reglas evaluadas por prioridad (el número más bajo gana), es stateful y se asocia a una subred, a una NIC o a ambas. Trae reglas por defecto que permiten el tráfico dentro de la VNet y deniegan el resto de la entrada. Un ASG agrupa NICs por función para escribir reglas sin direcciones IP."
+        },
+        {
+          "id": "sc500-d2-f12",
+          "concepto": "Security admin rules de Azure Virtual Network Manager",
+          "explicacion": "Reglas centrales que se evalúan ANTES que los NSG. Acciones: Allow (el tráfico sigue hacia el NSG, que puede denegarlo), Always Allow (se salta el NSG) y Deny (el tráfico termina ahí; ningún NSG puede anularlo). Se aplican a network groups de VNets para imponer mínimos de toda la organización."
+        },
+        {
+          "id": "sc500-d2-f13",
+          "concepto": "Seguridad en Azure Virtual WAN",
+          "explicacion": "Un secured virtual hub es un hub de Virtual WAN con Azure Firewall integrado, gestionado desde Firewall Manager. Con routing intent se declara que el tráfico privado, el de Internet o ambos pasen por el firewall del hub, sin mantener tablas de rutas a mano."
+        },
+        {
+          "id": "sc500-d2-f14",
+          "concepto": "Seguridad en conexiones VPN",
+          "explicacion": "Site-to-site usa IPsec con IKEv2; se pueden fijar políticas IPsec personalizadas para cumplir requisitos criptográficos. Point-to-site admite autenticación con Microsoft Entra ID (que permite MFA y Conditional Access), con certificados o con RADIUS. El forced tunneling lleva la salida a Internet a través de la oficina o de un firewall."
+        },
+        {
+          "id": "sc500-d2-f15",
+          "concepto": "Microsoft Entra Private Access",
+          "explicacion": "Acceso de confianza cero a aplicaciones privadas, parte de Global Secure Access: sustituye a la VPN tradicional. El cliente instalado en el dispositivo tuneliza solo hacia las aplicaciones definidas; unos conectores dentro de la red, con conexiones salientes, llegan a ellas. Cada aplicación puede tener su propia política de Conditional Access."
+        },
+        {
+          "id": "sc500-d2-f16",
+          "concepto": "Private endpoint frente a Private Link service",
+          "explicacion": "Un private endpoint es una interfaz de red con IP privada en tu VNet que apunta a un servicio. Un Private Link service es lo contrario: publicas TU servicio, situado tras un Standard Load Balancer, para que otros creen private endpoints hacia él. El proveedor aprueba cada conexión. La resolución de nombres usa zonas privatelink."
+        },
+        {
+          "id": "sc500-d2-f17",
+          "concepto": "SKUs de Azure Firewall",
+          "explicacion": "Basic: para entornos pequeños. Standard: filtrado por threat intelligence, DNS proxy y FQDN en reglas de red. Premium: añade inspección TLS, IDPS, filtrado por URL y categorías web. Las reglas viven en una Firewall Policy, que puede heredar de una política padre. Orden de proceso: DNAT, red y aplicación."
+        },
+        {
+          "id": "sc500-d2-f18",
+          "concepto": "Diagnóstico con Network Watcher",
+          "explicacion": "IP flow verify dice si un paquete concreto se permite o deniega y qué regla lo decide. Effective security rules muestra la suma de reglas que afectan a una NIC. NSG diagnostics, next hop y connection troubleshoot completan el análisis. Los flow logs registran el tráfico para analizarlo después."
+        }
+      ],
+      "preguntas": [
+        {
+          "id": "sc500-d2-q01",
+          "pregunta": "Compliance exige que el tráfico entre tus VMs y la cuenta de storage no sea accesible desde internet en absoluto. ¿Qué configuras?",
+          "opciones": [
+            {
+              "texto": "Private endpoint para el storage y deshabilitar el acceso público de la cuenta",
+              "correcta": true,
+              "explicacion": "El storage pasa a tener IP privada en la VNet y la puerta pública se cierra: exposición cero a internet."
+            },
+            {
+              "texto": "Solo un service endpoint",
+              "correcta": false,
+              "explicacion": "Mejora la ruta y limita orígenes, pero el endpoint público del servicio sigue existiendo."
+            },
+            {
+              "texto": "Reglas NSG en la subnet de las VMs",
+              "correcta": false,
+              "explicacion": "Filtran el tráfico de las VMs, pero no eliminan el endpoint público del storage."
+            },
+            {
+              "texto": "HTTPS obligatorio en la cuenta",
+              "correcta": false,
+              "explicacion": "Cifra el tráfico, pero sigue siendo alcanzable desde internet."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d2-q02",
+          "pregunta": "Los DBAs no deben poder ver los números de tarjeta almacenados en una tabla, ni siquiera con acceso total a la base. ¿Qué tecnología lo garantiza?",
+          "opciones": [
+            {
+              "texto": "Always Encrypted sobre las columnas sensibles",
+              "correcta": true,
+              "explicacion": "El cifrado ocurre en el cliente y las claves no residen en el servidor: el DBA solo ve ciphertext."
+            },
+            {
+              "texto": "Transparent Data Encryption (TDE)",
+              "correcta": false,
+              "explicacion": "TDE protege los archivos en reposo, pero quien consulta la base ve los datos en claro."
+            },
+            {
+              "texto": "Dynamic data masking",
+              "correcta": false,
+              "explicacion": "Enmascara en la presentación, pero usuarios privilegiados pueden ver o inferir el dato real: no es cifrado."
+            },
+            {
+              "texto": "Auditoría de base de datos",
+              "correcta": false,
+              "explicacion": "Registra accesos; no impide ver los datos."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d2-q03",
+          "pregunta": "Normativa exige que los backups en blob no puedan modificarse ni borrarse durante 5 años, ni siquiera por administradores. ¿Qué usas?",
+          "opciones": [
+            {
+              "texto": "Immutable storage con una política de retención time-based (WORM)",
+              "correcta": true,
+              "explicacion": "La inmutabilidad WORM bloquea escritura y borrado durante la retención, también para admins."
+            },
+            {
+              "texto": "Soft delete con 5 años",
+              "correcta": false,
+              "explicacion": "Soft delete permite recuperar borrados, pero no impide borrar ni modifica el modelo de permisos."
+            },
+            {
+              "texto": "Tier Archive",
+              "correcta": false,
+              "explicacion": "Es un nivel de coste; los datos siguen siendo modificables/borrables."
+            },
+            {
+              "texto": "Una access key guardada en Key Vault",
+              "correcta": false,
+              "explicacion": "Protege la credencial, no la inmutabilidad del dato."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d2-q04",
+          "pregunta": "Una app móvil debe subir archivos a un contenedor durante una hora. No quieres que la firma dependa de la account key. ¿Qué generas?",
+          "opciones": [
+            {
+              "texto": "Un user delegation SAS",
+              "correcta": true,
+              "explicacion": "Se firma con una clave obtenida con credenciales de Entra ID, tiene vida corta y no expone la account key."
+            },
+            {
+              "texto": "Un account SAS",
+              "correcta": false,
+              "explicacion": "Se firma con la account key y puede abarcar varios servicios de la cuenta."
+            },
+            {
+              "texto": "Un service SAS sin stored access policy",
+              "correcta": false,
+              "explicacion": "Se firma con la account key y no puede revocarse sin rotarla."
+            },
+            {
+              "texto": "Entregar la account key a la app",
+              "correcta": false,
+              "explicacion": "Da control total y permanente sobre la cuenta."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d2-q05",
+          "pregunta": "Un socio usa varios SAS de un contenedor. Si se rompe la relación, quieres invalidarlos todos al instante sin rotar las account keys. ¿Cómo los emites?",
+          "opciones": [
+            {
+              "texto": "Como account SAS con caducidad de un año",
+              "correcta": false,
+              "explicacion": "La única forma de revocarlos es rotar la clave, lo que afecta a todo lo demás."
+            },
+            {
+              "texto": "Como service SAS vinculados a una stored access policy",
+              "correcta": true,
+              "explicacion": "Al borrar o modificar la policy quedan invalidados todos los SAS que dependen de ella."
+            },
+            {
+              "texto": "Como user delegation SAS",
+              "correcta": false,
+              "explicacion": "Se revocan invalidando la user delegation key, no mediante una policy del contenedor, y duran como máximo unos días."
+            },
+            {
+              "texto": "Como SAS ad hoc con restricción de IP",
+              "correcta": false,
+              "explicacion": "La restricción de IP no los hace revocables."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d2-q06",
+          "pregunta": "Seguridad exige que ninguna aplicación pueda autenticarse en una cuenta de storage con account keys ni con SAS firmados con ellas. ¿Qué configuras?",
+          "opciones": [
+            {
+              "texto": "Rotar las claves cada 30 días",
+              "correcta": false,
+              "explicacion": "Las claves siguen siendo válidas entre rotaciones."
+            },
+            {
+              "texto": "Exigir secure transfer",
+              "correcta": false,
+              "explicacion": "Obliga a HTTPS, pero no cambia el método de autorización."
+            },
+            {
+              "texto": "Deshabilitar el acceso con shared key en la cuenta",
+              "correcta": true,
+              "explicacion": "Se rechazan las peticiones autorizadas con la account key, y solo queda Entra ID."
+            },
+            {
+              "texto": "Activar soft delete de blobs",
+              "correcta": false,
+              "explicacion": "Protege frente a borrados, no controla la autenticación."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d2-q07",
+          "pregunta": "Un portal permite a clientes subir documentos a Blob Storage. Hay que detectar archivos maliciosos en cuanto llegan. ¿Qué habilitas?",
+          "opciones": [
+            {
+              "texto": "Un WAF delante del portal",
+              "correcta": false,
+              "explicacion": "Filtra ataques web, no analiza el contenido de los archivos almacenados."
+            },
+            {
+              "texto": "Versionado de blobs",
+              "correcta": false,
+              "explicacion": "Conserva versiones anteriores; no detecta malware."
+            },
+            {
+              "texto": "Infrastructure encryption",
+              "correcta": false,
+              "explicacion": "Añade una capa de cifrado en reposo; no inspecciona contenido."
+            },
+            {
+              "texto": "El análisis de malware de Defender for Storage en la carga",
+              "correcta": true,
+              "explicacion": "Analiza cada blob al subirlo y deja el veredicto disponible para automatizar la cuarentena."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d2-q08",
+          "pregunta": "Hay que auditar todas las bases de datos de un servidor lógico de Azure SQL, incluidas las futuras, y consultar los registros con KQL. ¿Qué configuras?",
+          "opciones": [
+            {
+              "texto": "Auditoría a nivel de servidor con destino a un Log Analytics workspace",
+              "correcta": true,
+              "explicacion": "La auditoría de servidor cubre todas las bases de datos actuales y nuevas, y el workspace permite consultar con KQL."
+            },
+            {
+              "texto": "Auditoría en cada base de datos, una a una",
+              "correcta": false,
+              "explicacion": "Las bases de datos nuevas quedarían sin auditar hasta configurarlas."
+            },
+            {
+              "texto": "Dynamic Data Masking",
+              "correcta": false,
+              "explicacion": "Oculta valores en los resultados; no registra actividad."
+            },
+            {
+              "texto": "Vulnerability assessment",
+              "correcta": false,
+              "explicacion": "Detecta configuraciones débiles; no audita operaciones."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d2-q09",
+          "pregunta": "El equipo central de seguridad quiere bloquear la entrada por RDP y SSH desde Internet en todas las VNets, de forma que los equipos no puedan anularlo con sus NSG. ¿Qué usa?",
+          "opciones": [
+            {
+              "texto": "Una regla Deny en un NSG distribuido a cada equipo",
+              "correcta": false,
+              "explicacion": "Cualquier equipo con permisos puede editar su NSG."
+            },
+            {
+              "texto": "Una security admin rule con acción Deny en Azure Virtual Network Manager",
+              "correcta": true,
+              "explicacion": "Se evalúa antes que los NSG, y un Deny corta el tráfico sin que un NSG pueda permitirlo."
+            },
+            {
+              "texto": "Una security admin rule con acción Allow",
+              "correcta": false,
+              "explicacion": "Allow deja pasar el tráfico al NSG; no bloquea nada."
+            },
+            {
+              "texto": "Una Azure Policy con efecto Audit",
+              "correcta": false,
+              "explicacion": "Solo informa de los NSG con reglas abiertas."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d2-q10",
+          "pregunta": "El nivel web solo debe hablar con el nivel de aplicación por el puerto 8080. Las VMs escalan y sus IPs cambian. ¿Cómo escribes las reglas del NSG?",
+          "opciones": [
+            {
+              "texto": "Con las direcciones IP actuales de cada VM",
+              "correcta": false,
+              "explicacion": "Habría que reescribir las reglas en cada escalado."
+            },
+            {
+              "texto": "Con la service tag Internet",
+              "correcta": false,
+              "explicacion": "Representa direcciones públicas, no los niveles internos."
+            },
+            {
+              "texto": "Con application security groups como origen y destino",
+              "correcta": true,
+              "explicacion": "Las NICs se asignan al ASG de su función y la regla se mantiene aunque cambien las IPs."
+            },
+            {
+              "texto": "Con una ruta definida por el usuario",
+              "correcta": false,
+              "explicacion": "Las rutas dirigen el tráfico; no lo filtran."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d2-q11",
+          "pregunta": "Hay que inspeccionar el tráfico HTTPS saliente de las VMs para detectar malware y firmas de ataque. ¿Qué despliegas?",
+          "opciones": [
+            {
+              "texto": "Azure Firewall Standard",
+              "correcta": false,
+              "explicacion": "No ofrece inspección TLS ni IDPS."
+            },
+            {
+              "texto": "Un NSG con reglas de salida",
+              "correcta": false,
+              "explicacion": "Filtra por IP y puerto; no ve el contenido cifrado."
+            },
+            {
+              "texto": "Azure DDoS Protection",
+              "correcta": false,
+              "explicacion": "Mitiga ataques volumétricos entrantes; no inspecciona el tráfico saliente."
+            },
+            {
+              "texto": "Azure Firewall Premium con inspección TLS e IDPS",
+              "correcta": true,
+              "explicacion": "Premium descifra el tráfico saliente y aplica firmas de detección y prevención de intrusiones."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d2-q12",
+          "pregunta": "Una VM no recibe conexiones por el puerto 443 y tiene NSG en la subred y en la NIC. ¿Qué herramienta te dice qué regla lo bloquea?",
+          "opciones": [
+            {
+              "texto": "IP flow verify de Network Watcher",
+              "correcta": true,
+              "explicacion": "Simula el paquete y devuelve si se permite o deniega, y el nombre de la regla responsable."
+            },
+            {
+              "texto": "Next hop",
+              "correcta": false,
+              "explicacion": "Indica a dónde se enruta el tráfico, no qué regla lo filtra."
+            },
+            {
+              "texto": "VPN troubleshoot",
+              "correcta": false,
+              "explicacion": "Diagnostica gateways y conexiones VPN."
+            },
+            {
+              "texto": "Azure Advisor",
+              "correcta": false,
+              "explicacion": "Da recomendaciones generales; no analiza un flujo concreto."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d2-q13",
+          "pregunta": "Una empresa de software quiere ofrecer su servicio, alojado en VMs tras un load balancer, a clientes de otros tenants por red privada, sin peering ni IPs públicas. ¿Qué crea?",
+          "opciones": [
+            {
+              "texto": "Un private endpoint en su propia VNet",
+              "correcta": false,
+              "explicacion": "Sirve para consumir un servicio, no para publicarlo a terceros."
+            },
+            {
+              "texto": "Un Private Link service delante del Standard Load Balancer",
+              "correcta": true,
+              "explicacion": "Los clientes crean private endpoints en sus VNets hacia el servicio, y el proveedor aprueba cada conexión."
+            },
+            {
+              "texto": "Un service endpoint",
+              "correcta": false,
+              "explicacion": "Solo existe para servicios PaaS de Azure, no para servicios propios."
+            },
+            {
+              "texto": "VNet peering con cada cliente",
+              "correcta": false,
+              "explicacion": "Conecta redes enteras y exige coordinar el direccionamiento."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d2-q14",
+          "pregunta": "Quieres retirar la VPN de usuarios y dar acceso a una aplicación interna aplicando Conditional Access por aplicación. ¿Qué implementas?",
+          "opciones": [
+            {
+              "texto": "VPN point-to-site con certificados",
+              "correcta": false,
+              "explicacion": "Sigue dando acceso a nivel de red y sin Conditional Access por aplicación."
+            },
+            {
+              "texto": "Azure Bastion",
+              "correcta": false,
+              "explicacion": "Sirve para administrar VMs por RDP y SSH, no para que los usuarios usen aplicaciones."
+            },
+            {
+              "texto": "Microsoft Entra Private Access",
+              "correcta": true,
+              "explicacion": "Da acceso por aplicación y no a toda la red, y evalúa Conditional Access en cada una."
+            },
+            {
+              "texto": "Una IP pública con un NSG restringido",
+              "correcta": false,
+              "explicacion": "Expone la aplicación a Internet."
+            }
+          ]
+        }
+      ],
+      "escenarios": [
+        {
+          "id": "sc500-d2-s01",
+          "situacion": "Arquitectura actual: VMs con IPs públicas, storage y SQL accesibles por endpoints públicos con firewall de IPs, y administración por RDP abierto. Te piden un diseño de red 'cerrado por defecto'.",
+          "pregunta": "¿Qué transformación planteas?",
+          "respuestaEsperada": "Hub-and-spoke con Azure Firewall en el hub inspeccionando el egress; eliminar IPs públicas de las VMs y administrar por Bastion; private endpoints para storage/SQL con acceso público deshabilitado; NSGs deny-by-default por subnet; publicación de apps solo a través de Application Gateway/Front Door con WAF; y Network Watcher + logs del firewall para visibilidad.",
+          "razonamiento": "'Cerrado por defecto' significa que nada expone endpoints públicos salvo el punto de publicación controlado (WAF), todo el tráfico interno es privado y el egress está inspeccionado: cada pieza del diseño elimina una clase de exposición."
+        },
+        {
+          "id": "sc500-d2-s02",
+          "situacion": "Una base de datos Azure SQL con datos de pacientes es accesible por su endpoint público con reglas de firewall por IP. Los desarrolladores entran con un login SQL compartido, soporte ve los números de identificación completos y nadie sabe quién consultó qué.",
+          "pregunta": "¿Qué controles implementas?",
+          "respuestaEsperada": "Red: private endpoint y acceso público deshabilitado. Identidad: autenticación solo con Microsoft Entra, eliminando el login compartido; las aplicaciones usan managed identity y las personas, grupos con el mínimo privilegio. Datos: Dynamic Data Masking sobre los identificadores para soporte y Always Encrypted si ni los administradores deben verlos. Trazabilidad: auditoría a nivel de servidor hacia Log Analytics. Detección: Defender for Databases con vulnerability assessment.",
+          "razonamiento": "Cada síntoma del enunciado pide un control distinto: exposición de red, identidad compartida, exceso de visibilidad y falta de auditoría."
+        },
+        {
+          "id": "sc500-d2-s03",
+          "situacion": "Una empresa recibe de sus socios archivos con datos de clientes en una storage account. Hoy los socios usan la account key, la cuenta acepta conexiones desde cualquier red y la semana pasada un socio subió un archivo infectado.",
+          "pregunta": "¿Cómo rediseñas el acceso y la protección?",
+          "respuestaEsperada": "Dejar de repartir la account key: emitir SAS de vida corta limitados a un contenedor por socio, preferiblemente user delegation SAS, o service SAS con stored access policy para poder revocarlos. Deshabilitar el acceso con shared key cuando sea viable. Cerrar el firewall de la cuenta a los rangos de IP de los socios, con private endpoint para el consumo interno. Exigir TLS 1.2 y deshabilitar el acceso anónimo. Activar Defender for Storage con análisis de malware en la carga y mover lo infectado a cuarentena de forma automática.",
+          "razonamiento": "Hay que distinguir quién entra (delegación acotada y revocable en vez de la clave maestra), desde dónde (firewall) y qué entra (análisis de malware)."
+        }
+      ]
+    },
+    {
+      "id": "sc500-d3",
+      "dominio": "Secure compute",
+      "ponderacion": "20-25%",
+      "subtemas": [
+        "Seguridad para IA: sobreexposición en SharePoint, Purview DSPM, agentes de Copilot Studio, Microsoft Entra Agent ID, AI Gateway, Defender for AI, guardrails en Foundry",
+        "Servidores y VMs: cifrado de disco, Bastion, JIT, Azure Arc, Defender for Servers, agentless scanning, Trusted Launch, Machine Configuration",
+        "Plataformas de aplicación: Defender for Containers, AKS, Container Registry, Container Instances y Container Apps",
+        "Functions, Logic Apps, App Service, Web Application Firewall y protección de APIs con API Management"
+      ],
+      "flashcards": [
+        {
+          "id": "sc500-d3-f01",
+          "concepto": "Just-in-time (JIT) VM access",
+          "explicacion": "Defender for Cloud abre los puertos de administración (RDP/SSH) solo bajo petición aprobada, desde IPs concretas y por tiempo limitado; el resto del tiempo permanecen cerrados."
+        },
+        {
+          "id": "sc500-d3-f02",
+          "concepto": "WAF (Web Application Firewall)",
+          "explicacion": "Filtro de capa 7 en Application Gateway o Front Door que bloquea ataques web comunes (inyección SQL, XSS) con reglas administradas OWASP y reglas propias, en modo detección o prevención."
+        },
+        {
+          "id": "sc500-d3-f03",
+          "concepto": "Sobreexposición de datos en SharePoint",
+          "explicacion": "Copilot respeta los permisos, así que muestra todo lo que el usuario puede abrir, incluido lo compartido de más. SharePoint Advanced Management aporta informes de data access governance para localizar sitios compartidos con toda la organización o con enlaces amplios, revisiones de acceso por sitio y controles para restringir el acceso o sacar un sitio del alcance de Copilot."
+        },
+        {
+          "id": "sc500-d3-f04",
+          "concepto": "Microsoft Purview DSPM para IA",
+          "explicacion": "Data Security Posture Management da visibilidad sobre cómo se usan Copilot y otras aplicaciones de IA: qué datos sensibles aparecen en las interacciones, qué usuarios presentan riesgo y qué está sobrecompartido. Propone políticas listas para activar (DLP, Insider Risk) y evaluaciones de riesgo de datos."
+        },
+        {
+          "id": "sc500-d3-f05",
+          "concepto": "Protección en tiempo real de agentes de Copilot Studio",
+          "explicacion": "Microsoft Defender evalúa las invocaciones de herramientas del agente mientras se ejecuta y puede bloquear las sospechosas, como las provocadas por una inyección de prompt, antes de que ocurran. La regla por defecto solo audita; las reglas personalizadas bloquean. Los eventos generan alertas en Defender XDR."
+        },
+        {
+          "id": "sc500-d3-f06",
+          "concepto": "Microsoft Entra Agent ID",
+          "explicacion": "Da a los agentes de IA una identidad propia en Entra, distinta de la de usuarios y aplicaciones. Un agente puede actuar en nombre de un usuario conectado, con su propia agent identity (autónomo) o con una cuenta de usuario de agente. Un blueprint define una clase de agentes. Cada agente tiene responsables asignados para evitar identidades huérfanas."
+        },
+        {
+          "id": "sc500-d3-f07",
+          "concepto": "Conditional Access para agentes",
+          "explicacion": "Las políticas se dirigen a agent identities o a agent users; una política para 'todos los usuarios' no los incluye. Se puede bloquear a los agentes con riesgo alto usando las señales de ID Protection, apuntar a un blueprint para cubrir toda una clase de agentes, o usar custom security attributes para escalar. Admite report-only."
+        },
+        {
+          "id": "sc500-d3-f08",
+          "concepto": "Gestionar el acceso de los agentes",
+          "explicacion": "Los agentes entran en los procesos de gobierno de identidad: su acceso a recursos se concede con access packages con caducidad, se revisa periódicamente y cada agente mantiene un sponsor. El objetivo es que el acceso de un agente sea intencionado, auditable y limitado en el tiempo."
+        },
+        {
+          "id": "sc500-d3-f09",
+          "concepto": "Blast radius de un agente en Defender XDR",
+          "explicacion": "Ante un agente en riesgo, Defender XDR permite ver hasta dónde llegaría el daño: a qué datos, aplicaciones y recursos tiene acceso su identidad y por qué caminos. Sirve para priorizar la contención y para recortar permisos que el agente no necesita."
+        },
+        {
+          "id": "sc500-d3-f10",
+          "concepto": "AI Gateway en API Management para Microsoft Foundry",
+          "explicacion": "Sitúa API Management delante de los modelos para gobernarlos: límites de tokens por consumidor (llm-token-limit), métricas de consumo, comprobaciones de content safety sobre los prompts, autenticación al backend con managed identity en lugar de API keys y balanceo entre despliegues."
+        },
+        {
+          "id": "sc500-d3-f11",
+          "concepto": "Defender for AI Services",
+          "explicacion": "Plan de protección de cargas de trabajo en Defender for Cloud para aplicaciones de IA generativa. Genera alertas ante intentos de jailbreak e inyección de prompt, exposición de datos sensibles y uso de credenciales robadas, y puede incluir el prompt como evidencia. Las alertas llegan a Defender XDR."
+        },
+        {
+          "id": "sc500-d3-f12",
+          "concepto": "Guardrails en Microsoft Foundry",
+          "explicacion": "Controles que filtran entradas y salidas de modelos y agentes: categorías de contenido dañino con niveles de severidad, Prompt Shields frente a ataques directos e indirectos, detección de material protegido y comprobación de fundamentación. Se configuran y se asignan a despliegues de modelos y a agentes."
+        },
+        {
+          "id": "sc500-d3-f13",
+          "concepto": "Data and AI security dashboard",
+          "explicacion": "Panel de Defender for Cloud que reúne la postura de datos y de IA: inventario de almacenes de datos y cargas de IA, datos sensibles expuestos, recomendaciones y attack paths que los afectan. Es el punto de partida para vigilar la seguridad de IA desde Azure."
+        },
+        {
+          "id": "sc500-d3-f14",
+          "concepto": "Agentes en Microsoft 365 admin center",
+          "explicacion": "Desde el centro de administración se inventarían los agentes disponibles en la organización y se decide cuáles se permiten, se bloquean o se despliegan, y para qué usuarios o grupos. Es el control administrativo de qué agentes puede usar cada persona."
+        },
+        {
+          "id": "sc500-d3-f15",
+          "concepto": "Cifrado de discos de VM",
+          "explicacion": "Server-side encryption cifra en reposo siempre, con clave de plataforma o propia. Encryption at host extiende el cifrado al disco temporal y a las cachés, sin consumir CPU de la VM. Azure Disk Encryption cifra dentro del sistema operativo con BitLocker o dm-crypt; para cargas nuevas Microsoft recomienda encryption at host."
+        },
+        {
+          "id": "sc500-d3-f16",
+          "concepto": "Azure Bastion",
+          "explicacion": "Da acceso RDP y SSH a las VMs por TLS desde el portal o un cliente nativo, sin IP pública en la VM. Necesita una subred propia llamada AzureBastionSubnet. Los SKUs superiores añaden funciones como conexión por cliente nativo, grabación de sesiones o despliegue solo privado."
+        },
+        {
+          "id": "sc500-d3-f17",
+          "concepto": "Trusted Launch y security type",
+          "explicacion": "El security type de una VM puede ser Standard, Trusted launch o Confidential. Trusted launch, en VMs de generación 2, combina Secure Boot (solo arranca software firmado), vTPM (almacena mediciones y claves) e integrity monitoring, que atestigua el arranque y alerta si se altera."
+        },
+        {
+          "id": "sc500-d3-f18",
+          "concepto": "Defender for Servers: incorporación y ajustes",
+          "explicacion": "Se habilita por suscripción. Las máquinas locales o de otras nubes se incorporan con Azure Arc. Plan 1 integra Defender for Endpoint como EDR. Plan 2 añade, entre otros, escaneo sin agente, JIT y file integrity monitoring. La evaluación de vulnerabilidades usa Microsoft Defender Vulnerability Management."
+        },
+        {
+          "id": "sc500-d3-f19",
+          "concepto": "Agentless scanning de VMs",
+          "explicacion": "Analiza instantáneas de los discos fuera de la VM, sin instalar nada ni afectar al rendimiento. Encuentra vulnerabilidades de software, secretos expuestos y malware. Complementa al agente: da cobertura inmediata y amplia, mientras que el agente aporta detección en tiempo real."
+        },
+        {
+          "id": "sc500-d3-f20",
+          "concepto": "Azure Machine Configuration",
+          "explicacion": "Audita o impone la configuración DENTRO del sistema operativo (ajustes de seguridad, software instalado, servicios) mediante Azure Policy. Funciona en VMs de Azure y en servidores con Arc. Requiere la extensión de Machine Configuration y una managed identity en la máquina."
+        },
+        {
+          "id": "sc500-d3-f21",
+          "concepto": "Defender for Containers",
+          "explicacion": "Cubre todo el ciclo: evaluación de vulnerabilidades de las imágenes en el registro y en ejecución, postura del clúster (configuraciones débiles) y detección de amenazas en tiempo de ejecución con un sensor en los nodos. Funciona con AKS y con Kubernetes en otras nubes o local a través de Arc."
+        },
+        {
+          "id": "sc500-d3-f22",
+          "concepto": "Controles de seguridad de AKS",
+          "explicacion": "Autenticación con Microsoft Entra ID y autorización con Azure RBAC, deshabilitando las cuentas locales. Plano de control privado o con rangos de IP autorizados. Workload identity para que los pods accedan a Azure sin secretos. Network policies entre pods y Azure Policy para imponer reglas a las cargas."
+        },
+        {
+          "id": "sc500-d3-f23",
+          "concepto": "Controles de seguridad de Container Registry",
+          "explicacion": "Deshabilitar el admin user y usar identidades con roles AcrPull y AcrPush. Private endpoint y acceso público deshabilitado en el SKU Premium. Firmar las imágenes y verificar la firma al desplegar. Defender for Containers analiza las imágenes en busca de vulnerabilidades."
+        },
+        {
+          "id": "sc500-d3-f24",
+          "concepto": "Container Instances y Container Apps",
+          "explicacion": "En ambos: managed identity para acceder a otros servicios, secretos referenciados desde Key Vault e imágenes desde un registro privado. Container Apps permite ingress interno, limitado a la VNet, o externo, y autenticación integrada. Container Instances puede desplegarse en una VNet y ofrece contenedores confidenciales."
+        },
+        {
+          "id": "sc500-d3-f25",
+          "concepto": "App Service y Functions",
+          "explicacion": "Autenticación integrada con Microsoft Entra sin tocar el código, HTTPS obligatorio con TLS mínimo y managed identity con referencias a Key Vault. En red: access restrictions y private endpoint controlan la ENTRADA; VNet integration controla la SALIDA. En Functions, las function keys no sustituyen a una autenticación real."
+        },
+        {
+          "id": "sc500-d3-f26",
+          "concepto": "Seguridad de Logic Apps",
+          "explicacion": "Los triggers HTTP se protegen con firma SAS, restricción de IPs o autenticación con Entra. Secure inputs y secure outputs ocultan datos sensibles en el historial de ejecuciones. Las conexiones usan managed identity cuando el conector lo admite. El plan Standard permite private endpoints e integración con VNet."
+        },
+        {
+          "id": "sc500-d3-f27",
+          "concepto": "Proteger APIs de backend con API Management",
+          "explicacion": "Políticas clave: validar el token de Entra antes de llegar al backend, limitar llamadas por cliente (rate limit y quota) y filtrar por IP. API Management se autentica contra el backend con managed identity o certificado, y el backend solo acepta tráfico procedente de API Management."
+        }
+      ],
+      "preguntas": [
+        {
+          "id": "sc500-d3-q01",
+          "pregunta": "Tu app pública sufre intentos de inyección SQL y un ataque volumétrico el mes pasado. ¿Qué pareja de servicios ataca ambos problemas?",
+          "opciones": [
+            {
+              "texto": "WAF (en App Gateway/Front Door) + Azure DDoS Protection",
+              "correcta": true,
+              "explicacion": "El WAF bloquea ataques de aplicación (SQLi/XSS); DDoS Protection mitiga ataques volumétricos de red."
+            },
+            {
+              "texto": "NSG + resource locks",
+              "correcta": false,
+              "explicacion": "El NSG no inspecciona capa 7 y los locks no tienen relación con ataques."
+            },
+            {
+              "texto": "Azure Bastion + Key Vault",
+              "correcta": false,
+              "explicacion": "Bastion es acceso administrativo y Key Vault custodia secretos: ninguno protege la app pública."
+            },
+            {
+              "texto": "VNet peering + UDRs",
+              "correcta": false,
+              "explicacion": "Son conectividad y enrutado, no protección frente a ataques."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d3-q02",
+          "pregunta": "Antes de desplegar Microsoft 365 Copilot quieres localizar los sitios de SharePoint compartidos con toda la organización. ¿Qué usas?",
+          "opciones": [
+            {
+              "texto": "Los informes de data access governance de SharePoint Advanced Management",
+              "correcta": true,
+              "explicacion": "Identifican sitios con permisos demasiado amplios y enlaces de uso compartido extensos, que Copilot dejaría al alcance de cualquiera."
+            },
+            {
+              "texto": "Una política de Conditional Access",
+              "correcta": false,
+              "explicacion": "Controla condiciones de acceso, no informa de permisos sobrecompartidos."
+            },
+            {
+              "texto": "Defender for Storage",
+              "correcta": false,
+              "explicacion": "Protege cuentas de Azure Storage, no sitios de SharePoint."
+            },
+            {
+              "texto": "Un access review de roles de Entra",
+              "correcta": false,
+              "explicacion": "Revisa asignaciones de roles del directorio, no permisos de sitios."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d3-q03",
+          "pregunta": "Un agente de Copilot Studio con acceso a un CRM podría ser manipulado con una inyección de prompt para exportar datos. ¿Qué control lo detiene durante la ejecución?",
+          "opciones": [
+            {
+              "texto": "Solo la regla por defecto de auditoría",
+              "correcta": false,
+              "explicacion": "Registra el comportamiento, pero no detiene la acción."
+            },
+            {
+              "texto": "La protección en tiempo real de Microsoft Defender, con una regla de bloqueo",
+              "correcta": true,
+              "explicacion": "Evalúa la invocación de la herramienta antes de que se ejecute y la bloquea si es sospechosa."
+            },
+            {
+              "texto": "Una etiqueta de confidencialidad en el agente",
+              "correcta": false,
+              "explicacion": "Clasifica contenido; no intercepta acciones del agente."
+            },
+            {
+              "texto": "Una regla de NSG",
+              "correcta": false,
+              "explicacion": "El agente es un servicio SaaS; un NSG no interviene en sus acciones."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d3-q04",
+          "pregunta": "Tienes una política de Conditional Access que exige MFA a 'todos los usuarios'. Un agente autónomo accede a recursos con su propia agent identity. ¿Le aplica?",
+          "opciones": [
+            {
+              "texto": "Sí, porque los agentes se cuentan como usuarios",
+              "correcta": false,
+              "explicacion": "Las identidades de agente son un tipo distinto y no entran en 'todos los usuarios'."
+            },
+            {
+              "texto": "Sí, siempre que el agente tenga licencia",
+              "correcta": false,
+              "explicacion": "La licencia no cambia a qué identidades se dirige una política."
+            },
+            {
+              "texto": "No: hay que crear una política dirigida a agent identities",
+              "correcta": true,
+              "explicacion": "Las políticas de usuarios no cubren identidades de agente; se seleccionan de forma expresa, y un agente no puede completar un MFA."
+            },
+            {
+              "texto": "No, y no existe forma de aplicarles Conditional Access",
+              "correcta": false,
+              "explicacion": "Conditional Access admite políticas específicas para agentes."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d3-q05",
+          "pregunta": "Cuatro equipos consumen el mismo despliegue de un modelo en Foundry y uno de ellos agota la cuota de tokens de todos. ¿Qué implementas?",
+          "opciones": [
+            {
+              "texto": "Un despliegue de modelo más grande",
+              "correcta": false,
+              "explicacion": "Sube el techo, pero el mismo equipo puede volver a agotarlo."
+            },
+            {
+              "texto": "Un content filter más estricto",
+              "correcta": false,
+              "explicacion": "Filtra contenido; no reparte el consumo."
+            },
+            {
+              "texto": "Un private endpoint para el recurso",
+              "correcta": false,
+              "explicacion": "Restringe el acceso de red; no limita tokens."
+            },
+            {
+              "texto": "Un AI gateway con API Management y límites de tokens por consumidor",
+              "correcta": true,
+              "explicacion": "La política de límite de tokens asigna a cada consumidor su propio tope por minuto o por periodo."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d3-q06",
+          "pregunta": "Quieres recibir alertas de seguridad cuando alguien intente un jailbreak contra tu aplicación basada en Azure OpenAI. ¿Qué habilitas?",
+          "opciones": [
+            {
+              "texto": "El plan de protección frente a amenazas para servicios de IA de Defender for Cloud",
+              "correcta": true,
+              "explicacion": "Detecta intentos de jailbreak e inyección de prompt y los convierte en alertas investigables."
+            },
+            {
+              "texto": "Defender for App Service",
+              "correcta": false,
+              "explicacion": "Protege la plataforma web, no analiza las interacciones con el modelo."
+            },
+            {
+              "texto": "Defender for Key Vault",
+              "correcta": false,
+              "explicacion": "Vigila accesos al vault; no ve los prompts."
+            },
+            {
+              "texto": "Solo los registros de diagnóstico del recurso",
+              "correcta": false,
+              "explicacion": "Guardan datos, pero no generan detecciones de seguridad."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d3-q07",
+          "pregunta": "Compliance exige cifrar también el disco temporal y las cachés de las VMs, sin gestionar extensiones ni gastar CPU del invitado. ¿Qué opción eliges?",
+          "opciones": [
+            {
+              "texto": "Solo server-side encryption con clave propia",
+              "correcta": false,
+              "explicacion": "No cubre el disco temporal ni las cachés."
+            },
+            {
+              "texto": "Encryption at host",
+              "correcta": true,
+              "explicacion": "El host cifra temporal y cachés y los datos viajan cifrados hasta el almacenamiento, sin agente en la VM."
+            },
+            {
+              "texto": "Azure Disk Encryption",
+              "correcta": false,
+              "explicacion": "Cifra dentro del sistema operativo con una extensión y consume CPU de la VM."
+            },
+            {
+              "texto": "Trusted launch",
+              "correcta": false,
+              "explicacion": "Protege el arranque; no cifra discos."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d3-q08",
+          "pregunta": "Los administradores deben entrar por RDP a VMs sin IP pública y sin desplegar una VPN. ¿Qué usas?",
+          "opciones": [
+            {
+              "texto": "Just-in-time VM access por sí solo",
+              "correcta": false,
+              "explicacion": "Abre el puerto bajo demanda, pero sigue necesitando una ruta de acceso hasta la VM."
+            },
+            {
+              "texto": "Una IP pública con un NSG por IP de origen",
+              "correcta": false,
+              "explicacion": "La VM queda expuesta a Internet, que es lo que se quiere evitar."
+            },
+            {
+              "texto": "Azure Bastion",
+              "correcta": true,
+              "explicacion": "Hace de pasarela gestionada: la sesión llega por TLS y las VMs no se exponen."
+            },
+            {
+              "texto": "Azure Firewall con una regla DNAT",
+              "correcta": false,
+              "explicacion": "Publica el RDP hacia Internet a través del firewall."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d3-q09",
+          "pregunta": "Todas las VMs Windows, en Azure y con Arc, deben cumplir ciertos ajustes dentro del sistema operativo, y quieres ver el cumplimiento en un único lugar. ¿Qué usas?",
+          "opciones": [
+            {
+              "texto": "Azure Policy sin Machine Configuration",
+              "correcta": false,
+              "explicacion": "Por sí sola evalúa propiedades del recurso en Azure, no ajustes internos del sistema operativo."
+            },
+            {
+              "texto": "Resource locks",
+              "correcta": false,
+              "explicacion": "Impiden borrar o modificar recursos; no evalúan configuración."
+            },
+            {
+              "texto": "Update Manager",
+              "correcta": false,
+              "explicacion": "Gestiona parches, no la configuración de seguridad."
+            },
+            {
+              "texto": "Azure Machine Configuration, asignado con Azure Policy",
+              "correcta": true,
+              "explicacion": "Evalúa la configuración interna del sistema operativo y reporta el cumplimiento por máquina."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d3-q10",
+          "pregunta": "Necesitas encontrar vulnerabilidades y secretos expuestos en 300 VMs sin instalar nada en ellas ni afectar a su rendimiento. ¿Qué usas?",
+          "opciones": [
+            {
+              "texto": "El escaneo sin agente de Defender for Cloud",
+              "correcta": true,
+              "explicacion": "Analiza instantáneas de los discos fuera de la VM."
+            },
+            {
+              "texto": "Desplegar un agente en cada VM",
+              "correcta": false,
+              "explicacion": "Es lo que el requisito descarta."
+            },
+            {
+              "texto": "Network Watcher",
+              "correcta": false,
+              "explicacion": "Diagnostica red; no analiza el contenido de los discos."
+            },
+            {
+              "texto": "Trusted launch",
+              "correcta": false,
+              "explicacion": "Verifica la integridad del arranque; no busca vulnerabilidades."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d3-q11",
+          "pregunta": "Los pods de AKS deben leer secretos de Key Vault sin almacenar ninguna credencial en el clúster. ¿Qué configuras?",
+          "opciones": [
+            {
+              "texto": "Un secreto de Kubernetes con el client secret de un service principal",
+              "correcta": false,
+              "explicacion": "Es justo la credencial almacenada que se quiere evitar."
+            },
+            {
+              "texto": "Workload identity, federando la cuenta de servicio de Kubernetes con una managed identity",
+              "correcta": true,
+              "explicacion": "El pod obtiene tokens de Entra a través de la federación, sin secretos guardados."
+            },
+            {
+              "texto": "La account key de una cuenta de storage",
+              "correcta": false,
+              "explicacion": "No tiene relación con Key Vault y es una credencial estática."
+            },
+            {
+              "texto": "El admin user del registro",
+              "correcta": false,
+              "explicacion": "Es una credencial compartida del registro, no da acceso a Key Vault."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d3-q12",
+          "pregunta": "El pipeline de CI publica imágenes en Container Registry con el admin user compartido. ¿Cuál es la corrección adecuada?",
+          "opciones": [
+            {
+              "texto": "Rotar la contraseña del admin user cada mes",
+              "correcta": false,
+              "explicacion": "Sigue siendo una credencial compartida con acceso total."
+            },
+            {
+              "texto": "Hacer público el registro",
+              "correcta": false,
+              "explicacion": "Cualquiera podría descargar las imágenes."
+            },
+            {
+              "texto": "Deshabilitar el admin user y dar AcrPush a la identidad del pipeline",
+              "correcta": true,
+              "explicacion": "Cada identidad tiene solo el permiso que necesita y sus acciones quedan registradas."
+            },
+            {
+              "texto": "Dar Owner sobre el registro al pipeline",
+              "correcta": false,
+              "explicacion": "Concede mucho más de lo necesario para publicar imágenes."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d3-q13",
+          "pregunta": "Una aplicación de App Service solo debe aceptar conexiones desde la red corporativa conectada a Azure. ¿Qué configuras?",
+          "opciones": [
+            {
+              "texto": "VNet integration",
+              "correcta": false,
+              "explicacion": "Controla el tráfico SALIENTE de la aplicación, no quién puede entrar."
+            },
+            {
+              "texto": "HTTPS only",
+              "correcta": false,
+              "explicacion": "Cifra el transporte, pero la aplicación sigue siendo pública."
+            },
+            {
+              "texto": "Una managed identity",
+              "correcta": false,
+              "explicacion": "Sirve para que la aplicación se autentique ante otros servicios."
+            },
+            {
+              "texto": "Un private endpoint para la aplicación y acceso público deshabilitado",
+              "correcta": true,
+              "explicacion": "La aplicación recibe una IP privada y deja de responder por Internet."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d3-q14",
+          "pregunta": "Una API de backend solo debe aceptar llamadas con un token válido de Microsoft Entra, y cada cliente como máximo 100 por minuto. ¿Dónde lo impones?",
+          "opciones": [
+            {
+              "texto": "En API Management, con políticas de validación de token y de límite de llamadas por clave",
+              "correcta": true,
+              "explicacion": "API Management rechaza lo no autenticado y lo excesivo antes de que llegue al backend."
+            },
+            {
+              "texto": "En un NSG de la subred del backend",
+              "correcta": false,
+              "explicacion": "Filtra por IP y puerto; no valida tokens ni cuenta llamadas."
+            },
+            {
+              "texto": "En Azure DDoS Protection",
+              "correcta": false,
+              "explicacion": "Mitiga ataques volumétricos de red, no límites por cliente de API."
+            },
+            {
+              "texto": "En el firewall de Key Vault",
+              "correcta": false,
+              "explicacion": "No interviene en el tráfico de la API."
+            }
+          ]
+        }
+      ],
+      "escenarios": [
+        {
+          "id": "sc500-d3-s01",
+          "situacion": "Tras un incidente, descubres VMs con el 3389 abierto a internet, discos sin cifrar y una cuenta de storage con la access key filtrada en un repositorio.",
+          "pregunta": "¿Qué remediación priorizas y qué controles dejas permanentes?",
+          "respuestaEsperada": "Inmediato: rotar las access keys, cerrar el 3389 (NSG) y activar JIT/Bastion. Corto plazo: cifrado de discos (encryption at host/ADE), migrar el acceso al storage a Entra ID + SAS de corta vida, escaneo de secretos en repos. Permanente: Defender for Cloud con recomendaciones y JIT, policy que impida puertos de gestión expuestos y discos sin cifrar.",
+          "razonamiento": "La respuesta a incidentes ordena por explotabilidad (credencial filtrada > puerto expuesto > cifrado), y los controles permanentes (policy + Defender) evitan la reintroducción de las mismas configuraciones inseguras."
+        },
+        {
+          "id": "sc500-d3-s02",
+          "situacion": "Una empresa va a desplegar Microsoft 365 Copilot y varios agentes de Copilot Studio conectados a su ERP. Hace años que nadie revisa los permisos de SharePoint, y los agentes los crean equipos de negocio sin intervención de seguridad.",
+          "pregunta": "¿Qué plan de seguridad propones antes y después del despliegue?",
+          "respuestaEsperada": "Antes: informes de data access governance para localizar sitios sobrecompartidos y corregirlos, y Purview DSPM para ver qué datos sensibles quedarían al alcance de Copilot. Para los agentes: identidades con Entra Agent ID y un responsable por agente, Conditional Access que bloquee a los agentes en riesgo, acceso concedido con caducidad, y control desde el Microsoft 365 admin center de qué agentes se permiten. Después: protección en tiempo real de Defender con reglas de bloqueo, revisión del blast radius de los agentes con más permisos y seguimiento continuo en DSPM.",
+          "razonamiento": "La IA no crea permisos nuevos: amplifica los que ya existen. Primero se corrige la exposición de datos, después se gobierna la identidad de los agentes y por último se vigila la ejecución."
+        },
+        {
+          "id": "sc500-d3-s03",
+          "situacion": "Un equipo ejecuta sus microservicios en AKS. El clúster tiene el API server público, se administra con el kubeconfig de administrador local, las imágenes vienen de un Container Registry con admin user habilitado y los pods montan secretos de Kubernetes con claves de base de datos.",
+          "pregunta": "¿Qué endureces y en qué orden?",
+          "respuestaEsperada": "Identidad: integrar el clúster con Microsoft Entra ID y Azure RBAC, y deshabilitar las cuentas locales. Red: plano de control privado o con rangos de IP autorizados. Registro: deshabilitar el admin user, usar la identidad del clúster con AcrPull y private endpoint. Secretos: workload identity con Key Vault en lugar de secretos de Kubernetes. Cargas: Azure Policy para AKS y network policies. Detección: Defender for Containers.",
+          "razonamiento": "Se prioriza lo que da control total sobre el clúster (el kubeconfig de administrador y el API público) frente a lo que limita el impacto de un pod comprometido."
+        }
+      ]
+    },
+    {
+      "id": "sc500-d4",
+      "dominio": "Manage and monitor security posture",
+      "ponderacion": "20-25%",
+      "subtemas": [
+        "Defender for Cloud: Defender CSPM, cumplimiento frente a frameworks, planes de workload protection, conectores multicloud",
+        "Microsoft Defender Vulnerability Management para VMs y External Attack Surface Management",
+        "Microsoft Sentinel: workspaces, roles, content hub, conectores, syslog y CEF, Windows Security events, tablas custom, automatización, retención",
+        "Microsoft Purview Audit en Defender XDR y Microsoft Security Copilot: workspaces, roles, plugins y agentes"
+      ],
+      "flashcards": [
+        {
+          "id": "sc500-d4-f01",
+          "concepto": "Secure score",
+          "explicacion": "Métrica de Defender for Cloud que resume tu postura de seguridad: cada recomendación remediada suma. Sirve para priorizar y para reportar la evolución a dirección."
+        },
+        {
+          "id": "sc500-d4-f02",
+          "concepto": "Microsoft Sentinel",
+          "explicacion": "SIEM/SOAR nativo de nube: ingiere logs con data connectors, detecta con analytics rules (KQL), investiga incidentes y responde automáticamente con playbooks (Logic Apps)."
+        },
+        {
+          "id": "sc500-d4-f03",
+          "concepto": "Foundational CSPM frente a Defender CSPM",
+          "explicacion": "La postura básica es gratuita: recomendaciones, secure score y Microsoft cloud security benchmark. Defender CSPM es de pago y añade attack path analysis, cloud security explorer, escaneo sin agente, postura de datos y de IA, y governance rules para asignar responsables y plazos a las recomendaciones."
+        },
+        {
+          "id": "sc500-d4-f04",
+          "concepto": "Attack path analysis y cloud security explorer",
+          "explicacion": "Defender CSPM construye un grafo con los recursos, sus vulnerabilidades, permisos y exposición. Attack path analysis muestra caminos reales que un atacante podría seguir hasta un activo crítico, para priorizar por riesgo explotable. El explorer permite hacer consultas propias sobre ese grafo."
+        },
+        {
+          "id": "sc500-d4-f05",
+          "concepto": "Planes de workload protection",
+          "explicacion": "Defender for Cloud tiene un plan por tipo de carga: Servers, Containers, Storage, Databases, Key Vault, Resource Manager, App Service, APIs y servicios de IA. Se habilitan por suscripción, y en algunos casos por recurso. Cada uno genera alertas propias de su carga."
+        },
+        {
+          "id": "sc500-d4-f06",
+          "concepto": "Conectar AWS y GCP",
+          "explicacion": "Un conector multicloud incorpora una cuenta u organización de AWS o un proyecto u organización de GCP. La evaluación de postura no requiere agentes. Para los planes de protección de servidores, las máquinas se conectan mediante Azure Arc, que el conector puede aprovisionar de forma automática."
+        },
+        {
+          "id": "sc500-d4-f07",
+          "concepto": "Microsoft Defender Vulnerability Management para VMs",
+          "explicacion": "Es el motor de evaluación de vulnerabilidades de Defender for Cloud para máquinas. Funciona con el agente de Defender for Endpoint y también sin agente. Los hallazgos aparecen como recomendaciones con las CVE, su gravedad y las máquinas afectadas."
+        },
+        {
+          "id": "sc500-d4-f08",
+          "concepto": "Defender External Attack Surface Management",
+          "explicacion": "Descubre desde fuera lo que la organización expone a Internet: dominios, hosts, direcciones IP, certificados y páginas. Parte de unas semillas conocidas y va encontrando activos relacionados. Sirve para detectar infraestructura olvidada o no inventariada."
+        },
+        {
+          "id": "sc500-d4-f09",
+          "concepto": "Workspaces de Microsoft Sentinel",
+          "explicacion": "Sentinel se habilita sobre un Log Analytics workspace. La decisión de diseño es uno o varios: se separan por residencia de datos, por tenant o por requisitos de acceso muy distintos. Varios workspaces pueden consultarse de forma conjunta, y Sentinel se integra en el portal de Microsoft Defender."
+        },
+        {
+          "id": "sc500-d4-f10",
+          "concepto": "Roles de Microsoft Sentinel",
+          "explicacion": "Reader ve datos e incidentes. Responder además gestiona incidentes (asignar, cambiar estado, cerrar). Contributor además crea y edita reglas de análisis y workbooks. Playbook Operator ejecuta playbooks a mano. Automation Contributor es el rol que se concede a la cuenta de servicio de Sentinel para que las automation rules puedan lanzar playbooks."
+        },
+        {
+          "id": "sc500-d4-f11",
+          "concepto": "Content hub",
+          "explicacion": "Catálogo de soluciones empaquetadas por producto o escenario. Cada una trae conectores de datos, plantillas de reglas de análisis, workbooks, consultas de hunting y playbooks. Instalar la solución deja el contenido disponible; después hay que configurar el conector y activar las reglas que interesen."
+        },
+        {
+          "id": "sc500-d4-f12",
+          "concepto": "Conectores de datos de Microsoft",
+          "explicacion": "Los orígenes de Microsoft (Entra ID, actividad de Azure, Defender XDR, Defender for Cloud) se conectan servicio a servicio, sin agentes. Otros recursos de Azure envían sus registros con diagnostic settings, que pueden desplegarse a escala con Azure Policy."
+        },
+        {
+          "id": "sc500-d4-f13",
+          "concepto": "Syslog y Common Event Format",
+          "explicacion": "Los dispositivos de red envían syslog o CEF a un reenviador Linux que tiene el Azure Monitor Agent. Una data collection rule indica qué facilities y niveles recoger. CEF es syslog con un formato de campos normalizado; sus eventos van a la tabla CommonSecurityLog y los de syslog a Syslog."
+        },
+        {
+          "id": "sc500-d4-f14",
+          "concepto": "Windows Security events y WEF",
+          "explicacion": "El conector de eventos de seguridad de Windows usa el Azure Monitor Agent y una data collection rule, con conjuntos predefinidos (todos, comunes, mínimos) o filtros XPath propios para reducir volumen. Si ya existe Windows Event Forwarding, se instala el agente en el colector y se usa el conector de eventos reenviados."
+        },
+        {
+          "id": "sc500-d4-f15",
+          "concepto": "Tablas de registros personalizadas",
+          "explicacion": "Para datos sin tabla estándar se crea una tabla con sufijo _CL. La ingesta se hace con la Logs Ingestion API a través de una data collection rule, que puede aplicar una transformación KQL para filtrar o dar forma a los datos antes de guardarlos."
+        },
+        {
+          "id": "sc500-d4-f16",
+          "concepto": "Automation rules y playbooks",
+          "explicacion": "Una automation rule se dispara al crearse o actualizarse un incidente, o al crearse una alerta, y hace tareas simples: asignar responsable, cambiar la gravedad, etiquetar, cerrar o lanzar un playbook. Un playbook es una Logic App para respuestas complejas con sistemas externos."
+        },
+        {
+          "id": "sc500-d4-f17",
+          "concepto": "Retención en Microsoft Sentinel",
+          "explicacion": "En el analytics tier los datos están disponibles para reglas, hunting y workbooks; la retención interactiva puede ampliarse hasta dos años. La retención total puede llegar a 12 años en el data lake, a menor coste. El data lake tier es barato pero sin analítica en tiempo real: se consulta con trabajos KQL."
+        },
+        {
+          "id": "sc500-d4-f18",
+          "concepto": "Microsoft Purview Audit en Defender XDR",
+          "explicacion": "La actividad auditada de Microsoft 365 puede consultarse desde advanced hunting en el portal de Defender, lo que permite cruzarla con alertas e incidentes en una misma consulta KQL. Audit Standard cubre lo básico; Audit Premium añade retención más larga y eventos de mayor valor forense."
+        },
+        {
+          "id": "sc500-d4-f19",
+          "concepto": "Security Copilot: capacidad y workspaces",
+          "explicacion": "Security Copilot consume security compute units (SCU), que se aprovisionan en Azure. Los workspaces permiten separar equipos con su propia capacidad, configuración y acceso. Gestionar la capacidad requiere además permisos de Owner o Contributor sobre el recurso de capacidad en Azure."
+        },
+        {
+          "id": "sc500-d4-f20",
+          "concepto": "Security Copilot: roles",
+          "explicacion": "Hay dos roles propios, Copilot owner y Copilot contributor, que no son roles de Entra. Controlan el acceso a la plataforma, pero no dan acceso a los datos de seguridad: para ver incidentes de Sentinel desde Copilot hace falta además el rol del servicio, como Microsoft Sentinel Reader. Siempre deben quedar al menos dos owners."
+        },
+        {
+          "id": "sc500-d4-f21",
+          "concepto": "Security Copilot: plugins y agentes",
+          "explicacion": "Los plugins conectan Copilot con sus fuentes: de Microsoft (Sentinel, Defender XDR, Entra, Intune, Purview), de terceros y personalizados. Los owners deciden quién puede añadir plugins personalizados y qué plugins preinstalados están disponibles. Al configurar un agente, de Microsoft o del Security Store, se activan solo para él los plugins que necesita."
+        }
+      ],
+      "preguntas": [
+        {
+          "id": "sc500-d4-q01",
+          "pregunta": "El SOC quiere que, al detectarse un inicio de sesión imposible (dos países en minutos), se deshabilite la cuenta y se abra ticket automáticamente. ¿Qué combinación usas?",
+          "opciones": [
+            {
+              "texto": "Una analytics rule de Sentinel con una automation rule que ejecuta un playbook",
+              "correcta": true,
+              "explicacion": "La regla detecta el patrón, la automatización lanza el playbook (Logic App) que deshabilita la cuenta y crea el ticket: SOAR de libro."
+            },
+            {
+              "texto": "Un data alert de Power BI",
+              "correcta": false,
+              "explicacion": "Power BI monitoriza métricas de negocio, no incidentes de seguridad."
+            },
+            {
+              "texto": "Revisar los sign-in logs cada mañana",
+              "correcta": false,
+              "explicacion": "La respuesta manual llega horas tarde para un compromiso de cuenta."
+            },
+            {
+              "texto": "Una policy con efecto deny",
+              "correcta": false,
+              "explicacion": "Policy gobierna configuraciones de recursos, no responde a eventos de identidad."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d4-q02",
+          "pregunta": "Tu empresa tiene cargas en Azure y AWS y quiere una vista única de postura y cumplimiento CIS. ¿Qué capacidad usas?",
+          "opciones": [
+            {
+              "texto": "Conectar AWS a Defender for Cloud y evaluar ambos entornos contra el estándar",
+              "correcta": true,
+              "explicacion": "Defender for Cloud es multicloud: con los conectores de AWS/GCP evalúa postura y compliance desde un solo panel."
+            },
+            {
+              "texto": "Duplicar los recursos de AWS en Azure",
+              "correcta": false,
+              "explicacion": "Migrar no es un mecanismo de evaluación de postura."
+            },
+            {
+              "texto": "Un workbook manual en Excel",
+              "correcta": false,
+              "explicacion": "Inventario manual: obsoleto al minuto siguiente y sin evaluación continua."
+            },
+            {
+              "texto": "Azure Service Health",
+              "correcta": false,
+              "explicacion": "Informa de incidencias de la plataforma Azure, no de postura multicloud."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d4-q03",
+          "pregunta": "Tienes 900 recomendaciones abiertas en Defender for Cloud. Quieres empezar por las que forman un camino real desde Internet hasta una base de datos con datos sensibles. ¿Qué usas?",
+          "opciones": [
+            {
+              "texto": "Attack path analysis de Defender CSPM",
+              "correcta": true,
+              "explicacion": "Combina exposición, vulnerabilidades y permisos para mostrar caminos explotables hasta activos críticos."
+            },
+            {
+              "texto": "Ordenar las recomendaciones por gravedad",
+              "correcta": false,
+              "explicacion": "La gravedad aislada no indica si un recurso es alcanzable ni qué protege."
+            },
+            {
+              "texto": "El panel de regulatory compliance",
+              "correcta": false,
+              "explicacion": "Mide el cumplimiento de controles, no los caminos de ataque."
+            },
+            {
+              "texto": "Azure Advisor",
+              "correcta": false,
+              "explicacion": "Da recomendaciones generales de coste y fiabilidad, sin análisis de caminos."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d4-q04",
+          "pregunta": "Sospechas que existen subdominios y servidores antiguos de la empresa expuestos a Internet que nadie tiene inventariados. ¿Qué herramienta los descubre?",
+          "opciones": [
+            {
+              "texto": "El inventario de Defender for Cloud",
+              "correcta": false,
+              "explicacion": "Solo lista recursos de las suscripciones y cuentas ya conectadas."
+            },
+            {
+              "texto": "Defender External Attack Surface Management",
+              "correcta": true,
+              "explicacion": "Explora desde fuera a partir de activos conocidos y encuentra los relacionados que están expuestos."
+            },
+            {
+              "texto": "Network Watcher",
+              "correcta": false,
+              "explicacion": "Diagnostica redes de Azure conocidas; no descubre activos externos."
+            },
+            {
+              "texto": "Defender Vulnerability Management",
+              "correcta": false,
+              "explicacion": "Evalúa máquinas ya incorporadas, no descubre las desconocidas."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d4-q05",
+          "pregunta": "Un analista de nivel 1 debe asignar, comentar y cerrar incidentes en Sentinel, pero no crear ni modificar reglas de análisis. ¿Qué rol le das?",
+          "opciones": [
+            {
+              "texto": "Microsoft Sentinel Reader",
+              "correcta": false,
+              "explicacion": "Solo puede ver; no puede cambiar el estado de un incidente."
+            },
+            {
+              "texto": "Microsoft Sentinel Contributor",
+              "correcta": false,
+              "explicacion": "Permite además crear y editar reglas y workbooks."
+            },
+            {
+              "texto": "Microsoft Sentinel Responder",
+              "correcta": true,
+              "explicacion": "Permite gestionar incidentes sin tocar la configuración de detección."
+            },
+            {
+              "texto": "Owner del resource group",
+              "correcta": false,
+              "explicacion": "Da control total sobre todos los recursos del grupo."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d4-q06",
+          "pregunta": "Una automation rule debe lanzar un playbook, pero al configurarla el playbook aparece atenuado por falta de permisos. ¿Qué concedes?",
+          "opciones": [
+            {
+              "texto": "Microsoft Sentinel Reader al analista",
+              "correcta": false,
+              "explicacion": "No interviene: quien ejecuta el playbook es la cuenta de servicio."
+            },
+            {
+              "texto": "Logic App Contributor al analista",
+              "correcta": false,
+              "explicacion": "Sirve para editar el playbook, no para que la regla lo ejecute."
+            },
+            {
+              "texto": "Owner de la suscripción a la cuenta de servicio",
+              "correcta": false,
+              "explicacion": "Es muy superior a lo necesario."
+            },
+            {
+              "texto": "El rol Microsoft Sentinel Automation Contributor a la cuenta de servicio de Sentinel sobre el resource group del playbook",
+              "correcta": true,
+              "explicacion": "Las automation rules ejecutan los playbooks con esa cuenta de servicio, que necesita permiso explícito."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d4-q07",
+          "pregunta": "Quieres ingerir en Sentinel los registros de un firewall de terceros que emite Common Event Format. ¿Cómo lo haces?",
+          "opciones": [
+            {
+              "texto": "Con un reenviador Linux con el Azure Monitor Agent y una data collection rule para CEF",
+              "correcta": true,
+              "explicacion": "El dispositivo envía syslog al reenviador, y el agente lo sube según la DCR a la tabla CommonSecurityLog."
+            },
+            {
+              "texto": "Con diagnostic settings en el firewall",
+              "correcta": false,
+              "explicacion": "Solo existen para recursos de Azure."
+            },
+            {
+              "texto": "Con el conector de Microsoft Entra ID",
+              "correcta": false,
+              "explicacion": "Recoge registros de inicio de sesión y auditoría de Entra."
+            },
+            {
+              "texto": "Instalando el agente en el propio firewall",
+              "correcta": false,
+              "explicacion": "Los appliances de red no admiten instalar el agente."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d4-q08",
+          "pregunta": "La ingesta de eventos de seguridad de Windows cuesta demasiado. Solo necesitas los eventos 4624, 4625 y 4688. ¿Qué cambias?",
+          "opciones": [
+            {
+              "texto": "Reducir la retención del workspace",
+              "correcta": false,
+              "explicacion": "Baja el coste de retención, pero no el de ingesta."
+            },
+            {
+              "texto": "La data collection rule, con un filtro XPath que recoja solo esos eventos",
+              "correcta": true,
+              "explicacion": "El agente filtra en origen, y solo se ingiere y se paga lo seleccionado."
+            },
+            {
+              "texto": "Borrar los eventos sobrantes con una consulta programada",
+              "correcta": false,
+              "explicacion": "Los datos ya se habrían ingerido y facturado."
+            },
+            {
+              "texto": "Quitar el agente de la mitad de los servidores",
+              "correcta": false,
+              "explicacion": "Deja servidores sin visibilidad en lugar de filtrar."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d4-q09",
+          "pregunta": "Una normativa exige conservar siete años los registros de un proxy. Casi nunca se consultan y no alimentan ninguna detección. ¿Dónde los guardas al menor coste?",
+          "opciones": [
+            {
+              "texto": "En el analytics tier con retención interactiva de siete años",
+              "correcta": false,
+              "explicacion": "La retención interactiva no llega a siete años y es la opción más cara."
+            },
+            {
+              "texto": "En una tabla personalizada del analytics tier",
+              "correcta": false,
+              "explicacion": "El tipo de tabla no cambia el coste del nivel."
+            },
+            {
+              "texto": "En el data lake tier de Sentinel, con la retención total ampliada",
+              "correcta": true,
+              "explicacion": "Es el nivel de bajo coste para retención larga de datos que no necesitan analítica en tiempo real."
+            },
+            {
+              "texto": "En el historial de incidentes",
+              "correcta": false,
+              "explicacion": "Los incidentes no almacenan registros en bruto."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d4-q10",
+          "pregunta": "Los incidentes de gravedad informativa de un conector concreto deben cerrarse y etiquetarse solos al crearse, sin construir una Logic App. ¿Qué usas?",
+          "opciones": [
+            {
+              "texto": "Un playbook",
+              "correcta": false,
+              "explicacion": "Funciona, pero es justo la Logic App que se quiere evitar."
+            },
+            {
+              "texto": "Un workbook",
+              "correcta": false,
+              "explicacion": "Visualiza datos; no actúa sobre incidentes."
+            },
+            {
+              "texto": "Una regla de análisis programada",
+              "correcta": false,
+              "explicacion": "Genera alertas e incidentes; no los cierra."
+            },
+            {
+              "texto": "Una automation rule con condiciones sobre el incidente",
+              "correcta": true,
+              "explicacion": "Puede cambiar el estado, etiquetar y cerrar al crearse el incidente, sin playbook."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d4-q11",
+          "pregunta": "Una analista con el rol Copilot contributor pide a Security Copilot un resumen de un incidente de Sentinel y no obtiene datos. ¿Qué falta?",
+          "opciones": [
+            {
+              "texto": "Un rol sobre el servicio, como Microsoft Sentinel Reader",
+              "correcta": true,
+              "explicacion": "Los roles de Copilot dan acceso a la plataforma, pero Copilot solo muestra los datos a los que la persona ya tiene acceso."
+            },
+            {
+              "texto": "Pasarla a Copilot owner",
+              "correcta": false,
+              "explicacion": "Owner administra la plataforma; tampoco concede acceso a los datos de Sentinel."
+            },
+            {
+              "texto": "Comprar más security compute units",
+              "correcta": false,
+              "explicacion": "La capacidad no decide qué datos puede ver una persona."
+            },
+            {
+              "texto": "Asignarle Security Administrator",
+              "correcta": false,
+              "explicacion": "Funcionaría, pero es un rol privilegiado muy por encima de lo necesario."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d4-q12",
+          "pregunta": "Quieres desplegar de una vez el conector, las reglas de análisis, los workbooks y los playbooks para un producto concreto en Sentinel. ¿Qué usas?",
+          "opciones": [
+            {
+              "texto": "Crear cada regla a mano desde cero",
+              "correcta": false,
+              "explicacion": "Es más lento y no se beneficia de las actualizaciones."
+            },
+            {
+              "texto": "Instalar la solución de ese producto desde el content hub",
+              "correcta": true,
+              "explicacion": "Empaqueta todo el contenido relacionado y lo mantiene actualizado."
+            },
+            {
+              "texto": "Importar un único workbook",
+              "correcta": false,
+              "explicacion": "Solo aporta la visualización."
+            },
+            {
+              "texto": "Crear una tabla personalizada",
+              "correcta": false,
+              "explicacion": "Define dónde se guardan datos, no trae detecciones."
+            }
+          ]
+        },
+        {
+          "id": "sc500-d4-q13",
+          "pregunta": "En Security Copilot quieres que solo los owners puedan publicar plugins personalizados para toda la organización. ¿Dónde lo configuras?",
+          "opciones": [
+            {
+              "texto": "En una política de Conditional Access",
+              "correcta": false,
+              "explicacion": "Controla condiciones de inicio de sesión, no permisos dentro de Copilot."
+            },
+            {
+              "texto": "En las reglas de análisis de Sentinel",
+              "correcta": false,
+              "explicacion": "No guardan relación con los plugins."
+            },
+            {
+              "texto": "En Plugin settings, dentro del menú Owner",
+              "correcta": true,
+              "explicacion": "Ahí se decide quién puede añadir plugins personalizados para sí mismo y para la organización."
+            },
+            {
+              "texto": "En el recurso de capacidad en Azure",
+              "correcta": false,
+              "explicacion": "Gestiona las unidades de cómputo, no los plugins."
+            }
+          ]
+        }
+      ],
+      "escenarios": [
+        {
+          "id": "sc500-d4-s01",
+          "situacion": "Te contratan como primer security engineer: hay 3 suscripciones sin Defender, sin SIEM, secretos en app settings y nadie mira los logs.",
+          "pregunta": "¿Cuál es tu plan de los primeros 90 días?",
+          "respuestaEsperada": "Mes 1: activar Defender for Cloud (CSPM), remediar el quick-wins del secure score, mover secretos a Key Vault. Mes 2: desplegar Sentinel con los connectors clave (Entra ID, activity logs, Defender), analytics rules básicas y triage de incidentes. Mes 3: automatizar respuestas frecuentes con playbooks, definir estándares de compliance y establecer el reporte mensual de postura.",
+          "razonamiento": "El orden importa: primero visibilidad y postura (barato y de alto impacto), luego detección centralizada, y por último automatización — cada fase se apoya en la anterior."
+        },
+        {
+          "id": "sc500-d4-s02",
+          "situacion": "Una empresa de 800 empleados va a desplegar Microsoft Sentinel. Tiene Microsoft 365 E5, 200 servidores Windows, firewalls de terceros y un proxy que genera 300 GB al día. El presupuesto es ajustado y hay un requisito de conservar ciertos registros siete años.",
+          "pregunta": "¿Cómo diseñas la ingesta para tener cobertura sin disparar el coste?",
+          "respuestaEsperada": "Un único workspace salvo que la residencia de datos obligue a más. Conectar primero los orígenes de Microsoft: Entra ID, Defender XDR y actividad de Azure. Para Windows, Azure Monitor Agent con data collection rules que filtren los eventos de seguridad útiles. Los firewalls, por CEF mediante un reenviador Linux. Los registros del proxy, voluminosos y de poco valor para la detección, directamente al data lake tier, usando resúmenes si hace falta alguna señal. Retención interactiva moderada y retención total de siete años solo en las tablas que lo exijan. Contenido desde el content hub y automation rules para el triaje repetitivo.",
+          "razonamiento": "La clave es clasificar los datos por su valor para la detección: lo que alimenta reglas va al nivel analítico, y lo voluminoso que solo se guarda por cumplimiento va al nivel barato."
+        },
+        {
+          "id": "sc500-d4-s03",
+          "situacion": "El equipo de seguridad quiere adoptar Security Copilot. Hay analistas de SOC, administradores de identidad y un equipo de cumplimiento, cada uno con datos y presupuesto distintos. A dirección le preocupa que 'todo el mundo vea todo' y el gasto descontrolado.",
+          "pregunta": "¿Cómo lo configuras?",
+          "respuestaEsperada": "Aprovisionar la capacidad en SCU y vigilar el uso desde el panel de consumo. Crear workspaces separados si los equipos necesitan capacidad y configuración propias. Asignar Copilot contributor mediante grupos de seguridad a quienes ya tienen roles de seguridad, y reservar Copilot owner a muy pocas personas, sin dar roles privilegiados de Entra solo para usar Copilot. Explicar que Copilot no amplía el acceso: cada persona solo ve los datos para los que ya tiene rol en Sentinel, Defender, Entra o Purview. Limitar los plugins personalizados a owners y habilitar solo los plugins y agentes que cada equipo necesite.",
+          "razonamiento": "Responde a las dos preocupaciones con el modelo real del producto: el acceso a datos lo siguen gobernando los roles de cada servicio, y el gasto se controla con la capacidad."
+        }
+      ]
+    }
+  ]
+}

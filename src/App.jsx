@@ -51,7 +51,9 @@ export default function App() {
   }
 
   const codigoActivo = estado.examenActivo ?? obtenerIndice().examenes[0]?.codigo
-  const examenActivo = carga.examenes.find((e) => e.meta.codigo === codigoActivo)
+  // Si el examen guardado ya no existe (p. ej. se retiró y se sustituyó), se usa el primero.
+  const examenActivo =
+    carga.examenes.find((e) => e.meta.codigo === codigoActivo) ?? carga.examenes[0]
   const enItem =
     (vista === 'sesion' && estado.sesion && !estado.sesion.terminada) || vista === 'rafaga'
 

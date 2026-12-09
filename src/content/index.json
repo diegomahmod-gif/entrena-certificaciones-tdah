@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generadoEl": "2026-09-29",
+  "generadoEl": "2026-12-06",
   "idiomaContenido": "es (términos técnicos en inglés)",
   "examenes": [
     {
@@ -28,18 +28,16 @@
       "cobertura": "completa"
     },
     {
-      "codigo": "AZ-500",
-      "archivo": "az-500.json",
+      "codigo": "SC-500",
+      "archivo": "sc-500.json",
       "prioridad": 2,
-      "cobertura": "muestra",
-      "aviso": "Se retira el 2026-08-31; sucesor SC-500"
+      "cobertura": "parcial"
     },
     {
-      "codigo": "AZ-800",
-      "archivo": "az-800.json",
+      "codigo": "AZ-802",
+      "archivo": "az-802.json",
       "prioridad": 1,
-      "cobertura": "completa",
-      "aviso": "Se retira el 2026-09-30; sucesor AZ-802 (examen único que reemplaza a AZ-800 + AZ-801)"
+      "cobertura": "parcial"
     }
   ]
 }
