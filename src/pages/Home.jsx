@@ -14,9 +14,10 @@ import BannerRetiro from '../components/BannerRetiro.jsx'
 import { IcoAprender, IcoFlecha, IcoRafaga, IcoTarjetas, Pastilla } from '../components/Iconos.jsx'
 
 const DETALLE_MISION = {
-  aprender: 'Una cosa nueva, bien aprendida. Unos 15 minutos.',
-  repaso: 'Lo que toca hoy según tus cajas. Unos 5 minutos.',
-  libre: 'Nada pendiente. Mantén el nivel con un reel.',
+  // Cortos: en el móvil caben en una línea y dejan ver la pastilla azul entera.
+  aprender: 'Un tema nuevo, a fondo. 15 min.',
+  repaso: 'Lo que toca hoy. Unos 5 min.',
+  libre: 'Nada pendiente: un reel y listo.',
 }
 
 export default function Home() {
@@ -89,7 +90,7 @@ export default function Home() {
   return (
     <div className="encender">
       {/* Selector de curso */}
-      <div className="-mx-4 mb-4 overflow-x-auto px-4 pb-1">
+      <div className="-mx-4 mb-3 overflow-x-auto px-4 pb-1">
         <div className="flex w-max gap-2" role="group" aria-label="Curso activo">
           {examenes.map((e) => {
             const v = vencidosDe(e.datos, estado.examenes[e.meta.codigo]?.leitner ?? {})
@@ -119,11 +120,11 @@ export default function Home() {
 
       <BannerRetiro examen={examenActivo.datos} />
 
-      <section className="tarjeta visor mb-4 flex items-center justify-between gap-4">
+      <section className="tarjeta visor mb-3 flex items-center justify-between gap-4 !py-4">
         <div className="min-w-0">
           <p className="etiqueta mb-1">Programa activo</p>
           <h1 className="titulo cursor !text-2xl">{codigo}</h1>
-          <p className="mb-3 mt-1 text-sm leading-snug text-fosforo-300">{examenActivo.datos.nombre}</p>
+          <p className="mb-2 mt-1 text-sm leading-snug text-fosforo-300">{examenActivo.datos.nombre}</p>
           <p className="font-mono text-sm text-fosforo-100">
             NIVEL <span className="font-bold text-fosforo-500">{nivel}</span>
             <span className="text-fosforo-300">
@@ -132,7 +133,7 @@ export default function Home() {
             </span>
           </p>
         </div>
-        <AnilloExamen porcentaje={progreso} etiqueta="dominado" />
+        <AnilloExamen porcentaje={progreso} etiqueta="dominado" tamano={100} />
       </section>
 
       {/* Pastilla roja: la misión. Cero decisiones. Es el botón de la pantalla:
@@ -153,7 +154,7 @@ export default function Home() {
             </span>
           </span>
         </span>
-        <span className="btn-primario mt-4 flex items-center justify-center gap-2 !py-3 group-hover:bg-fosforo-400">
+        <span className="btn-primario mt-3 flex items-center justify-center gap-2 !py-3 group-hover:bg-fosforo-400">
           {sesionPendiente ? 'Reanudar' : 'Empezar'} <IcoFlecha className="h-5 w-5" />
         </span>
       </button>

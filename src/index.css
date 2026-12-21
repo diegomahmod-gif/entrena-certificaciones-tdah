@@ -210,6 +210,9 @@
   .veredicto-tiempo {
     @apply bg-ambar text-black;
   }
+  .veredicto-nota {
+    @apply mt-1 text-right font-mono text-xs text-fosforo-300;
+  }
   /* Los puntos ganados entran con un salto: premio visible. */
   .veredicto-xp {
     @apply ml-auto shrink-0 whitespace-nowrap rounded-sm bg-black/80 px-2 py-0.5 text-sm tabular-nums text-fosforo-50;
@@ -221,20 +224,34 @@
      el sitio de la cabecera: sale del relleno de <main> (px-4 pt-5). */
   .barra-foco {
     @apply sticky top-0 z-20 -mx-4 -mt-5 mb-3 flex min-h-[48px] items-center gap-1 border-b border-fosforo-900
-      bg-black/90 pl-1 pr-4 backdrop-blur-sm
+      bg-black/95 pl-1 pr-4
       lg:static lg:mx-0 lg:mt-0 lg:rounded-md lg:border lg:border-fosforo-800/80;
   }
   /* Acción principal siempre a la vista: se pega al borde inferior de la
      pantalla (encima de la barra de navegación, si la hay) mientras su bloque
-     se ve, y descansa en su sitio al llegar al final. El degradado tapa el
-     texto que pasa por debajo. */
+     se ve, y descansa en su sitio al llegar al final. Es una barra con su
+     raya: el texto pasa por debajo y se corta limpio (un degradado dejaba una
+     línea a medio ver, como tapada por error). */
   .accion-fija {
     position: sticky;
     bottom: var(--hueco-inferior, 0px);
     z-index: 10;
+    margin-top: 1rem;
     margin-bottom: -0.5rem;
-    padding: 1.25rem 0 max(0.75rem, env(safe-area-inset-bottom));
-    background: linear-gradient(to top, #010d05 0, #010d05 calc(100% - 1.25rem), rgba(1, 13, 5, 0) 100%);
+    padding: 0.75rem 0 max(0.75rem, env(safe-area-inset-bottom));
+    background: #010d05;
+    border-top: 1px solid theme('colors.fosforo.800');
+    box-shadow: 0 -8px 10px -6px rgba(0, 0, 0, 0.9);
+  }
+  /* Reel: "Siguiente" pegado abajo tras responder, a todo el ancho. */
+  .reel-sigue {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    margin: auto -1rem 0;
+    padding: 0.75rem 1rem max(0.5rem, env(safe-area-inset-bottom));
+    background: rgba(0, 0, 0, 0.94);
+    border-top: 1px solid theme('colors.fosforo.900');
   }
 
   /* ---------- Formularios ---------- */

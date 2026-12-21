@@ -139,7 +139,7 @@ export default function App() {
       <div className={`relative z-10 flex min-h-screen flex-col lg:pl-60 ${sinBarras ? '' : 'con-barra-inferior'}`}>
         {/* Barra superior: móvil y tableta */}
         <header
-          className={`sticky top-0 z-30 border-b border-fosforo-900 bg-black/90 backdrop-blur-sm lg:hidden ${sinBarras ? 'hidden' : ''}`}
+          className={`sticky top-0 z-30 border-b border-fosforo-900 bg-black/95 lg:hidden ${sinBarras ? 'hidden' : ''}`}
         >
           <div className="mx-auto flex max-w-2xl items-center justify-between gap-2 px-4 py-2.5">
             {marca}
@@ -213,7 +213,7 @@ export default function App() {
 
         {/* Barra inferior: móvil y tableta. El pulgar llega a todo. */}
         <nav
-          className={`fixed inset-x-0 bottom-0 z-30 border-t border-fosforo-900 bg-black/95 backdrop-blur-sm lg:hidden ${sinBarras ? 'hidden' : ''}`}
+          className={`fixed inset-x-0 bottom-0 z-30 border-t border-fosforo-900 bg-black/95 lg:hidden ${sinBarras ? 'hidden' : ''}`}
           style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
           aria-label="Navegación principal"
         >

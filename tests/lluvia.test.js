@@ -3,6 +3,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   AMBIENTES,
+  CALIDADES,
   GLIFOS_KANA,
   GLIFOS_LETRAS,
   GLIFOS_OTROS,
@@ -12,7 +13,10 @@ import {
   avanzar,
   azar,
   crearLluvia,
+  crearRegulador,
+  fpsDe,
   niveles,
+  parametros,
   prepararPalabras,
   rafaga,
 } from '../src/lib/lluvia.js'
@@ -132,5 +136,115 @@ describe('palabras que revela la lluvia', () => {
   it('todas las letras existen en el atlas', () => {
     const p = prepararPalabras(['Acceso condicional (CA) – señales/riesgo', 'B2B y B2C'], 100)
     for (const w of p) for (const i of w) expect(i).toBeGreaterThanOrEqual(100)
+  })
+})
+
+describe('ambiente y pulsos', () => {
+  it('fuera de un pulso manda el ambiente; un ambiente desconocido cae en el normal', () => {
+    expect(parametros('calma', null, 0)).toBe(AMBIENTES.calma)
+    expect(parametros('suave', null, 0)).toBe(AMBIENTES.suave)
+    expect(parametros('no-existe', null, 0)).toBe(AMBIENTES.normal)
+  })
+  it('durante un pulso de acierto la lluvia corre y se enciende aunque estés en calma', () => {
+    const p = parametros('calma', { tipo: 'exito', hasta: 1000 }, 500)
+    expect(p.velocidad).toBe(PULSOS.exito.velocidad)
+    expect(p.hueco).toBe(PULSOS.exito.hueco)
+    expect(p.opacidad).toBe(1)
+    expect(p.mutacion).toBe(AMBIENTES.calma.mutacion)
+  })
+  it('el pulso se acaba solo y uno desconocido no hace nada', () => {
+    expect(parametros('calma', { tipo: 'exito', hasta: 1000 }, 1000)).toBe(AMBIENTES.calma)
+    expect(parametros('calma', { tipo: 'no-existe', hasta: 1000 }, 500)).toBe(AMBIENTES.calma)
+  })
+  it('con el ajuste "suave" el pulso se nota menos', () => {
+    const p = parametros('suave', { tipo: 'exito', hasta: 1000 }, 500)
+    expect(p.opacidad).toBeCloseTo(0.6)
+    expect(p.opacidad).toBeGreaterThan(AMBIENTES.suave.opacidad)
+  })
+})
+
+describe('calidades y regulador', () => {
+  it('cada calidad es igual o más barata que la anterior y ninguna deja la lluvia parada', () => {
+    for (let i = 0; i < CALIDADES.length; i++) {
+      const q = CALIDADES[i]
+      expect(q.fpsCalma).toBeGreaterThan(0)
+      expect(q.fpsCalma).toBeLessThanOrEqual(q.fps / 2)
+      if (!i) continue
+      const antes = CALIDADES[i - 1]
+      expect(q.dpr).toBeLessThanOrEqual(antes.dpr)
+      expect(q.fps).toBeLessThanOrEqual(antes.fps)
+      // Coste relativo: píxeles (dpr al cuadrado) por cuadros por segundo.
+      expect(q.dpr * q.dpr * q.fps).toBeLessThan(antes.dpr * antes.dpr * antes.fps)
+    }
+  })
+  it('en calma va a la mitad de cuadros, salvo durante un pulso', () => {
+    expect(fpsDe(0)).toBe(24)
+    expect(fpsDe(0, { calma: true })).toBe(12)
+    expect(fpsDe(0, { calma: true, pulso: true })).toBe(24)
+  })
+  it('un nivel fuera de rango no rompe nada', () => {
+    expect(fpsDe(-3)).toBe(CALIDADES[0].fps)
+    expect(fpsDe(99)).toBe(CALIDADES[CALIDADES.length - 1].fps)
+    expect(fpsDe(undefined)).toBe(CALIDADES[0].fps)
+    expect(crearRegulador({ nivel: 99 }).nivel).toBe(CALIDADES.length - 1)
+    expect(crearRegulador({ nivel: -1 }).nivel).toBe(0)
+  })
+
+  const M = 12 // cuadros por ventana
+  const ventana = (r, carga) => {
+    let bajo = false
+    for (let i = 0; i < M; i++) bajo = r.medir(carga) || bajo
+    return bajo
+  }
+  it('si la lluvia cabe en su presupuesto, la calidad no se toca', () => {
+    const r = crearRegulador({ presupuesto: 0.2, muestras: M })
+    for (let i = 0; i < 10; i++) expect(ventana(r, 0.12)).toBe(false)
+    expect(r.nivel).toBe(0)
+  })
+  it('baja tras dos ventanas seguidas por encima del presupuesto', () => {
+    const r = crearRegulador({ presupuesto: 0.2, muestras: M })
+    expect(ventana(r, 0.3)).toBe(false)
+    expect(r.nivel).toBe(0)
+    expect(ventana(r, 0.3)).toBe(true)
+    expect(r.nivel).toBe(1)
+  })
+  it('si va muy pasada, salta de una vez al nivel que debería caber', () => {
+    // Carga 0,5: el nivel 1 (menos de la mitad de coste) aún no cabría; el 2 sí.
+    const r = crearRegulador({ presupuesto: 0.2, muestras: M })
+    ventana(r, 0.5)
+    expect(ventana(r, 0.5)).toBe(true)
+    expect(r.nivel).toBe(2)
+    // Carga enorme: directo al más barato.
+    const s = crearRegulador({ presupuesto: 0.2, muestras: M })
+    ventana(s, 4)
+    expect(ventana(s, 4)).toBe(true)
+    expect(s.nivel).toBe(CALIDADES.length - 1)
+  })
+  it('un tirón suelto no cuenta: decide la mediana y hacen falta ventanas seguidas', () => {
+    const r = crearRegulador({ presupuesto: 0.2, muestras: M })
+    // 5 cuadros carísimos de 12: la mediana sigue siendo buena.
+    for (let v = 0; v < 6; v++) {
+      for (let i = 0; i < 5; i++) expect(r.medir(5)).toBe(false)
+      for (let i = 0; i < 7; i++) expect(r.medir(0.05)).toBe(false)
+    }
+    // Una ventana mala entre dos buenas tampoco baja.
+    for (let v = 0; v < 4; v++) {
+      expect(ventana(r, 0.9)).toBe(false)
+      expect(ventana(r, 0.05)).toBe(false)
+    }
+    expect(r.nivel).toBe(0)
+  })
+  it('nunca baja de la calidad más barata ni sube sola', () => {
+    const r = crearRegulador({ presupuesto: 0.2, muestras: M })
+    for (let i = 0; i < 40; i++) ventana(r, 3)
+    expect(r.nivel).toBe(CALIDADES.length - 1)
+    for (let i = 0; i < 40; i++) ventana(r, 0.01)
+    expect(r.nivel).toBe(CALIDADES.length - 1)
+  })
+  it('ignora medidas sin sentido', () => {
+    const r = crearRegulador({ presupuesto: 0.2 })
+    for (let i = 0; i < 100; i++) expect(r.medir(NaN)).toBe(false)
+    for (let i = 0; i < 100; i++) expect(r.medir(-1)).toBe(false)
+    expect(r.nivel).toBe(0)
   })
 })

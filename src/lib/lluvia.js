@@ -50,6 +50,84 @@ export const PULSOS = {
   error: { dura: 0.5, velocidad: 0.25, hueco: [20, 50], opacidad: 0.9, rafaga: 0 },
 }
 
+/**
+ * Parámetros que tocan ahora: los del ambiente (`modo`) o, mientras dura, los
+ * del pulso. `pulso` = { tipo, hasta } con `hasta` en el mismo reloj que `ahora`.
+ */
+export function parametros(modo, pulso, ahora) {
+  const b = AMBIENTES[modo] ?? AMBIENTES.normal
+  if (!pulso || !(ahora < pulso.hasta)) return b
+  const p = PULSOS[pulso.tipo]
+  if (!p) return b
+  // Con el ajuste "suave" el pulso también se nota, pero menos.
+  const tope = modo === 'suave' ? 0.6 : 1
+  return { ...b, velocidad: p.velocidad, hueco: p.hueco, opacidad: Math.max(b.opacidad, p.opacidad * tope) }
+}
+
+/**
+ * Calidades, de la mejor a la más barata. `dpr` = tope de densidad del lienzo;
+ * `fps` = cuadros por segundo con la lluvia entera; `fpsCalma` = mientras lees
+ * o respondes. El coste de un cuadro crece con los píxeles del lienzo, así que
+ * bajar la densidad ahorra mucho más que bajar los cuadros.
+ */
+export const CALIDADES = [
+  { dpr: 2, fps: 24, fpsCalma: 12 }, // el cine va a 24: a saltos se ve mejor que fluida
+  { dpr: 1.5, fps: 20, fpsCalma: 10 },
+  { dpr: 1, fps: 16, fpsCalma: 8 },
+  { dpr: 1, fps: 10, fpsCalma: 5 },
+]
+
+/** Cuadros por segundo que tocan: los de calma, salvo durante un pulso. */
+export function fpsDe(nivel, { calma = false, pulso = false } = {}) {
+  const q = CALIDADES[Math.max(0, Math.min(CALIDADES.length - 1, nivel | 0))]
+  return calma && !pulso ? q.fpsCalma : q.fps
+}
+
+/** Coste relativo de una calidad: píxeles del lienzo por cuadros por segundo. */
+const pesoDe = (q) => q.dpr * q.dpr * q.fps
+
+/**
+ * Regulador de calidad: vigila cuánto del hilo se lleva la lluvia y, si se pasa
+ * del presupuesto, baja de calidad. Nunca sube solo (evita ir y venir).
+ *
+ * `medir(carga)` apunta un cuadro; `carga` = fracción del tiempo del hilo que
+ * gastaría la lluvia a este ritmo (coste del cuadro / separación entre cuadros).
+ * Decide por la MEDIANA de cada ventana de `muestras` cuadros, y solo baja
+ * tras `seguidas` ventanas malas: un tirón suelto (abrir una pantalla) no cuenta.
+ * Al bajar salta de una vez al primer nivel que, por sus píxeles y cuadros,
+ * debería caber: un aparato lento no tiene por qué sufrir cada escalón.
+ * Devuelve true cuando acaba de bajar.
+ */
+export function crearRegulador({ nivel = 0, tope = CALIDADES.length - 1, presupuesto = 0.2, muestras = 12, seguidas = 2 } = {}) {
+  let n = Math.max(0, Math.min(tope, nivel | 0))
+  let ventana = []
+  let malas = 0
+  return {
+    get nivel() {
+      return n
+    },
+    medir(carga) {
+      if (n >= tope || !(carga >= 0)) return false
+      ventana.push(carga)
+      if (ventana.length < muestras) return false
+      ventana.sort((a, b) => a - b)
+      const mediana = ventana[ventana.length >> 1]
+      ventana = []
+      if (mediana <= presupuesto) {
+        malas = 0
+        return false
+      }
+      malas += 1
+      if (malas < seguidas) return false
+      malas = 0
+      const ahora = pesoDe(CALIDADES[n])
+      n += 1
+      while (n < tope && (mediana * pesoDe(CALIDADES[n])) / ahora > presupuesto) n += 1
+      return true
+    },
+  }
+}
+
 const entre = (rnd, [a, b]) => a + rnd() * (b - a)
 
 /** Crea el estado de la lluvia para una rejilla de columnas x filas. */

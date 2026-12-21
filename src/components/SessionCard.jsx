@@ -4,7 +4,7 @@
 export default function SessionCard({ posicion, total, tipo, children }) {
   const etiquetas = { flashcard: 'Flashcard', pregunta: 'Pregunta', escenario: 'Escenario' }
   return (
-    <section className="tarjeta visor encender" aria-label={`Item ${posicion} de ${total}`}>
+    <section className="tarjeta visor encender !p-4 sm:!p-5" aria-label={`Item ${posicion} de ${total}`}>
       <div className="mb-5 flex items-center gap-3">
         <span className="etiqueta shrink-0 rounded-sm border border-fosforo-800 px-1.5 py-0.5">{etiquetas[tipo] ?? tipo}</span>
         {/* Barra de avance de la sesión */}

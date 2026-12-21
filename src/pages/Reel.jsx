@@ -13,6 +13,7 @@ import { reunirPreguntas } from '../lib/rafaga.js'
 import { ambiente, useAmbiente } from '../lib/ambiente.js'
 import { FRASES, voz } from '../lib/voz.js'
 import { sinRotulo } from '../lib/texto.js'
+import { traerALaVista } from '../lib/desplazar.js'
 import { useInfoVoz } from '../lib/usarVoz.js'
 import { Dato } from '../components/SessionSummary.jsx'
 import { Veredicto } from '../components/Question.jsx'
@@ -66,6 +67,7 @@ export default function Reel() {
   const [autoParado, setAutoParado] = useState(false)
   const [ayudaVoz, setAyudaVoz] = useState(false)
   const ultima = useRef(null)
+  const resultado = useRef(null)
 
   useAmbiente('calma')
 
@@ -180,12 +182,18 @@ export default function Reel() {
       if (!s.examenes[codigo]) s.examenes[codigo] = { xp: 0, leitner: {} }
       const ex = s.examenes[codigo]
       ex.leitner[actual.id] = calificar(ex.leitner[actual.id], actual.id, acierto ? 'bien' : 'mal')
-      ex.xp += xpPorRespuesta(acierto)
+      // Los 10 puntos son por responder: si se acaba el tiempo, no hay respuesta.
+      if (!op?.tiempo) ex.xp += xpPorRespuesta(acierto)
       s.racha = actualizarRacha(s.racha, hoyISO())
       s.reel.jugadas += 1
       s.reel.mejorRacha = Math.max(s.reel.mejorRacha, nuevaRacha)
     })
   }
+
+  // Al responder, la pregunta se encoge y el veredicto se lleva a la vista.
+  useEffect(() => {
+    if (elegida) traerALaVista(resultado.current)
+  }, [elegida])
 
   // Teclado: 1-3 o A-C responden, espacio o Intro siguen, Esc sale.
   useEffect(() => {
@@ -301,8 +309,16 @@ export default function Reel() {
           ))}
         </div>
 
-        <section className={`tarjeta visor mb-3 !p-4 text-center transition-shadow ${leyendo === 0 ? 'shadow-fosforo' : ''}`}>
-          <svg viewBox="0 0 60 60" className="mx-auto mb-2 h-12 w-12 -rotate-90" role="img" aria-label={`Quedan ${Math.ceil(t)} segundos`}>
+        {/* Tras responder, la pregunta se encoge (sin reloj) para que el porqué quepa en pantalla. */}
+        <section
+          className={`tarjeta visor mb-3 text-center transition-shadow ${respondida ? '!px-4 !py-3' : '!p-4'} ${leyendo === 0 ? 'shadow-fosforo' : ''}`}
+        >
+          <svg
+            viewBox="0 0 60 60"
+            className={`mx-auto mb-2 h-12 w-12 -rotate-90 ${respondida ? 'hidden' : ''}`}
+            role="img"
+            aria-label={`Quedan ${Math.ceil(t)} segundos`}
+          >
             <circle cx="30" cy="30" r="26" fill="none" stroke="#003b00" strokeWidth="5" />
             <circle
               cx="30"
@@ -328,7 +344,9 @@ export default function Reel() {
               {Math.ceil(t)}
             </text>
           </svg>
-          <h2 className={`font-sans font-semibold leading-snug text-fosforo-50 ${letraPregunta}`}>{actual.pregunta}</h2>
+          <h2 className={`font-sans font-semibold leading-snug text-fosforo-50 ${respondida ? 'text-[15px]' : letraPregunta}`}>
+            {actual.pregunta}
+          </h2>
         </section>
 
         <div className="grid gap-2.5">
@@ -364,7 +382,7 @@ export default function Reel() {
         </div>
 
         {respondida && (
-          <div className="encender mt-3 space-y-2.5" role="status">
+          <div ref={resultado} className="encender mt-3 scroll-mt-4 space-y-2.5" role="status">
             <Veredicto
               tipo={elegida.correcta ? 'ok' : tiempoAgotado ? 'tiempo' : elegida.noSe ? 'nose' : 'mal'}
               texto={
@@ -376,7 +394,7 @@ export default function Reel() {
                       ? 'Ahora ya lo sabes'
                       : 'No era esa'
               }
-              xp={xpPorRespuesta(!!elegida.correcta)}
+              xp={tiempoAgotado ? null : xpPorRespuesta(!!elegida.correcta)}
             />
             {!elegida.correcta && elegida.explicacion && (
               <p className="caja-no !bg-[#1a0606]">
@@ -394,29 +412,30 @@ export default function Reel() {
           </div>
         )}
 
-        <div className="mt-auto grid gap-2 pt-4">
-          {respondida && (
-            <div>
-              <button className="btn-primario" onClick={avanzar}>
-                {tanda.n >= TANDA ? 'Ver resultado' : 'Siguiente'}
+        {/* "Siguiente" siempre a la vista: pegado abajo aunque el porqué sea largo. */}
+        {respondida && (
+          <div className="reel-sigue">
+            <button className="btn-primario" onClick={avanzar}>
+              {tanda.n >= TANDA ? 'Ver resultado' : 'Siguiente'}
+            </button>
+            {autoMs != null && (
+              <button
+                className="mt-2 block w-full rounded-sm px-2 py-1.5 text-center font-mono text-xs text-fosforo-300"
+                onClick={() => setAutoParado(true)}
+              >
+                <span className="mb-1.5 block h-1 overflow-hidden rounded-sm bg-fosforo-900">
+                  <span
+                    key={actual.id}
+                    className="block h-full origin-left bg-fosforo-500"
+                    style={{ animation: `vaciar ${autoMs}ms linear forwards` }}
+                  />
+                </span>
+                Sigue sola en {Math.round(autoMs / 1000)} s · toca aquí para parar
               </button>
-              {autoMs != null && (
-                <button
-                  className="mt-2 block w-full rounded-sm bg-black/85 px-2 py-2 text-center font-mono text-xs text-fosforo-300"
-                  onClick={() => setAutoParado(true)}
-                >
-                  <span className="mb-1.5 block h-1 overflow-hidden rounded-sm bg-fosforo-900">
-                    <span
-                      key={actual.id}
-                      className="block h-full origin-left bg-fosforo-500"
-                      style={{ animation: `vaciar ${autoMs}ms linear forwards` }}
-                    />
-                  </span>
-                  Sigue sola en {Math.round(autoMs / 1000)} s · toca aquí para parar
-                </button>
-              )}
-            </div>
-          )}
+            )}
+          </div>
+        )}
+        <div className={`grid gap-2 ${respondida ? 'pt-2' : 'mt-auto pt-4'}`}>
           {/* Solo si se pide (tocando "Sin voz"): un aviso fijo distraía en plena cuenta atrás. */}
           {sinVoz && ayudaVoz && (
             <p className="rounded-sm bg-black/90 px-3 py-2 text-center text-xs leading-relaxed text-fosforo-100" role="status">

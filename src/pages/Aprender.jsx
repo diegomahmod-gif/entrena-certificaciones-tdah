@@ -204,8 +204,11 @@ export default function Aprender() {
           nota={nota}
           alSalir={() => setFase('elegir')}
           etiquetaSalir="Salir del tema y volver a la lista"
+          etapa={PASOS[actual]}
+          tramos={{ total: PASOS.length, actual }}
         />
-        <ol className="tarjeta mb-3 grid grid-cols-4 gap-1.5 !px-4 !py-3" aria-label="Pasos del tema">
+        {/* En el móvil los pasos van en la barra de arriba: aquí le quitaban sitio a la pregunta. */}
+        <ol className="tarjeta mb-3 hidden grid-cols-4 gap-1.5 !px-4 !py-2.5 lg:grid" aria-label="Pasos del tema">
           {PASOS.map((nombre, i) => (
             <li key={nombre} aria-current={i === actual ? 'step' : undefined}>
               <span className={`mb-1 block h-1 rounded-sm ${i <= actual ? 'bg-fosforo-500' : 'bg-fosforo-900'}`} />
@@ -229,15 +232,13 @@ export default function Aprender() {
     return (
       <div className="encender">
         {cabecera(`${paso + 1}/${pretest.length}`)}
-        <p className="caja-info mb-3 !bg-[#05161f] text-sm">
-          Aún no lo has estudiado: adivina o pulsa "No sé". Intentarlo antes hace que la lección se te quede mejor. No
-          cuenta para nada.
-        </p>
-        <div className="tarjeta visor">
+        <div className="tarjeta visor !p-4 sm:!p-5">
+          {/* El aviso va dentro de la tarjeta y corto: en una caja aparte empujaba "No sé" fuera de la pantalla. */}
           <Question
             key={p.id}
             data={p}
             conXp={false}
+            nota="Calentamiento: adivina o pulsa «No sé». Probar antes ayuda a recordar; no cuenta."
             textoSiguiente={paso + 1 < pretest.length ? 'Siguiente' : 'Ir a la lección'}
             onResuelto={() => {
               if (paso + 1 < pretest.length) setPaso(paso + 1)
@@ -333,7 +334,7 @@ export default function Aprender() {
     return (
       <div className="encender">
         {cabecera(bloques.length > 1 ? `${visibles}/${bloques.length}` : null)}
-        <article className="tarjeta visor text-base leading-relaxed">
+        <article className="tarjeta visor !p-4 text-base leading-relaxed sm:!p-5">
           <div className="space-y-5">
             {bloques.slice(0, visibles).map((b, i) => (
               <div key={b.id} ref={i === visibles - 1 ? ultimoBloque : undefined} className="encender scroll-mt-16">
@@ -451,7 +452,7 @@ export default function Aprender() {
     return (
       <div className="encender">
         {cabecera(`${paso + 1}/${quiz.length}`, 'meta 80 %')}
-        <div className="tarjeta visor">
+        <div className="tarjeta visor !p-4 sm:!p-5">
           <Question
             key={p.id}
             data={p}
@@ -499,25 +500,26 @@ export default function Aprender() {
           {aprobado ? 'Programa cargado' : 'Carga incompleta'}
         </p>
         <h2 className="titulo mb-1 !text-2xl">{aprobado ? 'Ya lo sabes.' : 'Todavía no.'}</h2>
-        <p className="mb-4 text-sm font-semibold text-fosforo-100">{dominio.dominio}</p>
+        <p className="mb-3 text-sm font-semibold text-fosforo-100">{dominio.dominio}</p>
         {quiz.length > 0 && (
-          <div className="mx-auto mb-5 grid max-w-xs grid-cols-2 gap-3">
+          <div className="mx-auto mb-4 grid max-w-xs grid-cols-2 gap-3">
             <Dato valor={`${aciertos}/${quiz.length}`} nombre="aciertos" />
             <Dato valor={`${Math.round(pct * 100)}%`} nombre="meta 80 %" />
           </div>
         )}
-        <p className="mb-5 text-[15px] leading-relaxed text-fosforo-300">
+        <p className="mb-4 text-[15px] leading-relaxed text-fosforo-300">
           {aprobado
             ? 'Desde ahora vuelve solo en el repaso espaciado: mañana, en 3 días, en una semana.'
             : 'Lo que fallaste vuelve mañana en el repaso, y repites el quiz otro día: ahora mismo solo medirías memoria inmediata.'}
         </p>
         {ganchoSiguiente && (
-          <div className="caja-info mb-5 text-left">
+          <div className="caja-info text-left">
             <p className="caja-rotulo mb-1 text-senal">Mañana: {sig.dominio}</p>
             <p>{ganchoSiguiente}</p>
           </div>
         )}
-        <div className="grid gap-3">
+        {/* Siempre a la vista: antes el enlace quedaba cortado por la barra de abajo. */}
+        <div className="accion-fija grid gap-2.5">
           <button className="btn-primario" onClick={() => navegar('inicio')}>
             <IcoOk className="mr-1 inline h-5 w-5 -translate-y-px" /> Hecho por hoy
           </button>

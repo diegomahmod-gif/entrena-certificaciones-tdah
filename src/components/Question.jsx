@@ -23,24 +23,30 @@ export const NO_SE = { texto: 'No sé', correcta: false, noSe: true }
 const LETRAS = 'ABCDEFGHI'
 
 /**
- * Veredicto de una respuesta: bloque relleno (verde, rojo, azul o ámbar) con
- * los puntos ganados. Es el premio visible: lo único que no es verde sobre negro.
+ * Veredicto de una respuesta: bloque relleno (verde, rojo, azul o ámbar). Es lo
+ * único que no es verde sobre negro. Los puntos solo van DENTRO del bloque al
+ * acertar (premio visible); si no, los 10 de responder se dicen debajo, en
+ * pequeño y con su porqué: un "+10 XP" sobre el rojo parecía premiar el fallo.
  */
 // Nombres de clase enteros: Tailwind solo conserva los que ve escritos.
 const CLASE_VEREDICTO = { ok: 'veredicto-ok', mal: 'veredicto-mal', nose: 'veredicto-nose', tiempo: 'veredicto-tiempo' }
 
 export function Veredicto({ tipo, texto, xp = null }) {
   const icono = { ok: '✓', mal: '✕', nose: '?', tiempo: <IcoReloj className="h-5 w-5" /> }[tipo]
+  const premio = tipo === 'ok'
   return (
-    <p className={`veredicto ${CLASE_VEREDICTO[tipo] ?? ''}`}>
-      <span aria-hidden="true">{icono}</span>
-      <span>{texto}</span>
-      {xp != null && <span className="veredicto-xp">+{xp} XP</span>}
-    </p>
+    <div>
+      <p className={`veredicto ${CLASE_VEREDICTO[tipo] ?? ''}`}>
+        <span aria-hidden="true">{icono}</span>
+        <span>{texto}</span>
+        {premio && xp != null && <span className="veredicto-xp">+{xp} XP</span>}
+      </p>
+      {!premio && xp > 0 && <p className="veredicto-nota">+{xp} XP por responder</p>}
+    </div>
   )
 }
 
-export default function Question({ data, onResuelto, textoSiguiente = 'Siguiente', conXp = true }) {
+export default function Question({ data, onResuelto, textoSiguiente = 'Siguiente', conXp = true, nota = null }) {
   // Baraja una vez por item para que la correcta no esté siempre en la misma posición.
   const opciones = useMemo(() => barajar(data.opciones), [data.id])
   const [elegida, setElegida] = useState(null)
@@ -93,7 +99,8 @@ export default function Question({ data, onResuelto, textoSiguiente = 'Siguiente
           <IcoAviso className="h-3.5 w-3.5" /> Pregunta trampa
         </p>
       )}
-      <h2 className="mb-5 font-sans text-lg font-semibold leading-snug text-fosforo-50">{data.pregunta}</h2>
+      {nota && !respondida && <p className="mb-2.5 text-[13px] leading-snug text-senal">{nota}</p>}
+      <h2 className="mb-4 font-sans text-lg font-semibold leading-snug text-fosforo-50">{data.pregunta}</h2>
 
       {!respondida ? (
         <div className="grid gap-2.5" role="group" aria-label="Opciones de respuesta">
