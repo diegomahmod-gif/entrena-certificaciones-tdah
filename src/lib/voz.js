@@ -1,6 +1,8 @@
 // VOZ de la app. Dos fuentes, por este orden:
 //   1. Clips ya grabados (public/voz/): la voz clonada de Diego, generada en su
 //      PC a partir de herramientas/voz/textos.json. Suenan igual en cualquier aparato.
+//      Si el manifiesto dice que van cifrados, cada aparato los abre con la frase
+//      de su dueño (cifradoVoz.js); sin la frase, es como si no hubiera clips.
 //   2. Una voz del aparato (speechSynthesis), SOLO si él la eligió a mano en
 //      Ajustes, y solo entre las latinas que no son de Google.
 //
@@ -13,6 +15,7 @@
 //  - Ninguna voz del aparato suena por su cuenta: o su voz grabada, o silencio.
 //    Si no hay voz que valga, la app calla y lo dice.
 import frases from './frases-voz.json'
+import { almacen, cifradoValido, derivarLlave, descifrarClip, hayCripto, llaveAbre } from './cifradoVoz.js'
 
 export const FRASES = frases
 
@@ -196,6 +199,13 @@ const interno = {
   vozEs: null,
   clips: new Set(),
   metaClips: null,
+  cifrado: null, // el bloque "cifrado" del manifiesto, si los clips van cifrados
+  llave: null, // la llave que los abre en este aparato (sale de la frase)
+  urls: new Map(), // huella -> dirección del clip ya abierto (solo los últimos)
+  trayendo: new Map(), // huella -> clip que se está bajando y abriendo
+  lentaHasta: 0, // tras una espera agotada, un rato sin esperar a la red
+  desbloqueado: false,
+  vigilando: false,
   preferida: null,
   velocidad: 1,
   turno: 0,
@@ -206,6 +216,10 @@ const interno = {
 }
 
 const ESPERA_CLIPS_MS = 3000
+const ESPERA_CLIP_CIFRADO_MS = 6000
+const PAUSA_RED_LENTA_MS = 20000
+const MAX_CLIPS_ABIERTOS = 48
+const TIPO_DE_AUDIO = { mp3: 'audio/mpeg', wav: 'audio/wav', ogg: 'audio/ogg', opus: 'audio/ogg', m4a: 'audio/mp4', webm: 'audio/webm' }
 
 const synth = () => (typeof speechSynthesis === 'undefined' ? null : speechSynthesis)
 
@@ -246,8 +260,14 @@ async function cargarClips() {
     if (!r.ok) return
     const m = await r.json()
     if (Array.isArray(m?.clips)) {
+      const cifrado = cifradoValido(m.cifrado) ? m.cifrado : null
+      // Un cifrado que esta versión no entiende: mejor callar que tocar ruido.
+      if (m.cifrado && !cifrado) return
+      if (cifrado?.sal !== interno.cifrado?.sal) soltarLlave()
+      interno.cifrado = cifrado
       interno.clips = new Set(m.clips)
-      interno.metaClips = { voz: m.voz ?? null, motor: m.motor ?? null, formato: m.formato ?? 'mp3' }
+      interno.metaClips = { voz: m.voz ?? null, motor: m.motor ?? null, formato: m.formato ?? 'mp3', ext: cifrado?.ext ?? 'bin' }
+      if (cifrado) await recuperarLlave()
       avisar()
     }
   } catch {
@@ -258,6 +278,170 @@ async function cargarClips() {
 }
 
 const esperar = (ms) => new Promise((ok) => setTimeout(ok, ms))
+
+// ------------------------------------------------------------------------
+// Clips cifrados
+// ------------------------------------------------------------------------
+
+/** ¿Hay clip para esta huella y se puede tocar ya en este aparato? */
+function clipListo(h) {
+  return interno.clips.has(h) && (!interno.cifrado || !!interno.llave)
+}
+
+function soltarLlave() {
+  interno.llave = null
+  interno.urls.forEach((url) => {
+    try {
+      URL.revokeObjectURL(url)
+    } catch {
+      /* */
+    }
+  })
+  interno.urls.clear()
+  interno.trayendo.clear()
+}
+
+/** Si este aparato ya abrió los clips otra vez, la llave sigue guardada: no se vuelve a pedir la frase. */
+async function recuperarLlave() {
+  if (interno.llave || !hayCripto()) return
+  try {
+    const guardado = await almacen.leer()
+    const cifrado = interno.cifrado
+    if (guardado?.llave && guardado.sal === cifrado?.sal && (await llaveAbre(guardado.llave, cifrado)) && cifrado === interno.cifrado) {
+      interno.llave = guardado.llave
+      vigilarPrimerToque()
+    }
+  } catch {
+    /* sin llave: la app lo dice y pide la frase */
+  }
+}
+
+const redLenta = () => Date.now() < interno.lentaHasta
+
+async function bajarYAbrir(h) {
+  const llave = interno.llave
+  if (!llave) throw new Error('sin llave')
+  const control = typeof AbortController === 'undefined' ? null : new AbortController()
+  const tope = setTimeout(() => {
+    interno.lentaHasta = Date.now() + PAUSA_RED_LENTA_MS
+    control?.abort()
+  }, ESPERA_CLIP_CIFRADO_MS)
+  try {
+    const r = await fetch(`./voz/${h}.${interno.metaClips?.ext ?? 'bin'}`, { signal: control?.signal })
+    if (!r.ok) throw new Error(`clip ${r.status}`)
+    const claro = await descifrarClip(llave, await r.arrayBuffer(), h)
+    if (llave !== interno.llave) throw new Error('la llave cambió')
+    const tipo = TIPO_DE_AUDIO[interno.metaClips?.formato] ?? 'audio/mpeg'
+    const url = URL.createObjectURL(new Blob([claro], { type: tipo }))
+    interno.urls.set(h, url)
+    // Solo se guardan abiertos los últimos: el que suena ahora es siempre de los más nuevos.
+    while (interno.urls.size > MAX_CLIPS_ABIERTOS) {
+      const [viejo, direccion] = interno.urls.entries().next().value
+      interno.urls.delete(viejo)
+      URL.revokeObjectURL(direccion)
+    }
+    return url
+  } finally {
+    clearTimeout(tope)
+  }
+}
+
+/** Dirección de un clip cifrado ya abierto (se baja y se abre una sola vez aunque se pida dos). */
+function traerClip(h) {
+  const ya = interno.urls.get(h)
+  if (ya) {
+    interno.urls.delete(h)
+    interno.urls.set(h, ya)
+    return Promise.resolve(ya)
+  }
+  let pendiente = interno.trayendo.get(h)
+  if (!pendiente) {
+    const mia = bajarYAbrir(h).finally(() => interno.trayendo.get(h) === mia && interno.trayendo.delete(h))
+    pendiente = mia
+    interno.trayendo.set(h, pendiente)
+  }
+  return pendiente
+}
+
+/** Mientras suena un clip se van abriendo los dos siguientes, para que no haya huecos. */
+function adelantar(lista, desde) {
+  if (!interno.cifrado || !interno.llave || redLenta()) return
+  for (const texto of lista.slice(desde, desde + 2)) {
+    const h = huella(texto)
+    if (interno.clips.has(h)) traerClip(h).catch(() => {})
+  }
+}
+
+// 50 ms de silencio (WAV de 16 bits a 8 kHz).
+let silencio = null
+function clipDeSilencio() {
+  if (!silencio) {
+    const muestras = 400
+    const b = new Uint8Array(44 + muestras * 2)
+    const vista = new DataView(b.buffer)
+    const texto = (en, t) => [...t].forEach((c, i) => (b[en + i] = c.charCodeAt(0)))
+    texto(0, 'RIFF')
+    vista.setUint32(4, 36 + muestras * 2, true)
+    texto(8, 'WAVEfmt ')
+    vista.setUint32(16, 16, true)
+    vista.setUint16(20, 1, true)
+    vista.setUint16(22, 1, true)
+    vista.setUint32(24, 8000, true)
+    vista.setUint32(28, 16000, true)
+    vista.setUint16(32, 2, true)
+    vista.setUint16(34, 16, true)
+    texto(36, 'data')
+    vista.setUint32(40, muestras * 2, true)
+    silencio = 'data:audio/wav;base64,' + btoa(String.fromCharCode(...b))
+  }
+  return silencio
+}
+
+/**
+ * iPhone solo deja sonar un <audio> si su primer play() sale de un toque. Un
+ * clip cifrado llega después del toque (hay que bajarlo y abrirlo), así que en
+ * el primer toque se hace sonar un instante de silencio en ese mismo <audio>.
+ */
+function desbloquearAudio() {
+  if (interno.desbloqueado || !interno.cifrado || !interno.llave || typeof Audio === 'undefined') return
+  interno.desbloqueado = true
+  dejarDeVigilar()
+  try {
+    if (!interno.audio) interno.audio = new Audio()
+    const a = interno.audio
+    a.onended = null
+    a.onerror = null
+    a.src = clipDeSilencio()
+    const p = a.play()
+    // Solo cuenta como fallo que el navegador lo prohíba; que lo corte el clip de verdad es lo normal.
+    p?.catch?.((e) => {
+      if (e?.name !== 'NotAllowedError') return
+      interno.desbloqueado = false
+      vigilarPrimerToque()
+    })
+  } catch {
+    interno.desbloqueado = false
+  }
+}
+
+function alTocar() {
+  // Si ya está sonando algo, el <audio> está en uso (y por tanto desbloqueado).
+  if (!interno.activo) desbloquearAudio()
+}
+
+function vigilarPrimerToque() {
+  if (interno.vigilando || interno.desbloqueado || typeof document === 'undefined') return
+  interno.vigilando = true
+  document.addEventListener('click', alTocar, true)
+  document.addEventListener('keydown', alTocar, true)
+}
+
+function dejarDeVigilar() {
+  if (!interno.vigilando || typeof document === 'undefined') return
+  interno.vigilando = false
+  document.removeEventListener('click', alTocar, true)
+  document.removeEventListener('keydown', alTocar, true)
+}
 
 export const voz = {
   /**
@@ -308,7 +492,48 @@ export const voz = {
       vocesEs: vocesElegibles(interno.voces).map((v) => ({ id: idDe(v), nombre: v.name, idioma: v.lang })),
       nClips: interno.clips.size,
       clipsDe: interno.metaClips?.voz ?? null,
+      /** Los clips están cifrados: hace falta la frase una vez en cada aparato. */
+      cifrado: !!interno.cifrado,
+      /** Cifrados y ya abiertos en este aparato. */
+      abierta: !!interno.cifrado && !!interno.llave,
+      /** false si este navegador no puede descifrar (página sin https). */
+      puedeAbrir: hayCripto(),
     }
+  },
+
+  /**
+   * Abre los clips cifrados con la frase de su dueño. La frase no se guarda:
+   * se guarda la llave que sale de ella, para no pedirla más en este aparato.
+   * Devuelve { ok, motivo, recordada }; motivo: 'frase' | 'cripto' | 'sin-cifrado'.
+   */
+  async abrirConFrase(frase) {
+    await this.iniciar()
+    const cifrado = interno.cifrado
+    if (!cifrado) return { ok: false, motivo: 'sin-cifrado' }
+    if (!hayCripto()) return { ok: false, motivo: 'cripto' }
+    let llave
+    try {
+      llave = await derivarLlave(frase, cifrado)
+    } catch {
+      return { ok: false, motivo: 'cripto' }
+    }
+    if (!(await llaveAbre(llave, cifrado))) return { ok: false, motivo: 'frase' }
+    if (cifrado !== interno.cifrado) return { ok: false, motivo: 'sin-cifrado' }
+    soltarLlave()
+    interno.llave = llave
+    const recordada = await almacen.guardar({ llave, sal: cifrado.sal })
+    vigilarPrimerToque()
+    avisar()
+    return { ok: true, recordada }
+  },
+
+  /** Borra la llave de este aparato: los clips vuelven a quedar cerrados hasta escribir la frase. */
+  async olvidarFrase() {
+    this.callar()
+    soltarLlave()
+    const borrada = await almacen.borrar()
+    avisar()
+    return borrada
   },
 
   suscribir(fn) {
@@ -322,7 +547,7 @@ export const voz = {
 
   /** ¿Sonará algo al decir este texto? (clip grabado o voz de reserva elegida) */
   puedeDecir(texto) {
-    return interno.clips.has(huella(texto)) || !!interno.vozEs
+    return clipListo(huella(texto)) || !!interno.vozEs
   },
 
   /**
@@ -333,6 +558,7 @@ export const voz = {
     this.callar()
     const mio = ++interno.turno
     const lista = [].concat(unidades).filter(Boolean)
+    desbloquearAudio()
     interno.activo = true
     const fin = () => {
       if (mio !== interno.turno) return
@@ -347,8 +573,10 @@ export const voz = {
       const texto = lista[i]
       const sig = () => tocar(i + 1)
       const h = huella(texto)
-      if (interno.clips.has(h)) tocarClip(h, mio, sig, () => hablar(texto, mio, sig))
-      else hablar(texto, mio, sig)
+      if (clipListo(h)) {
+        tocarClip(h, mio, sig, () => hablar(texto, mio, sig))
+        adelantar(lista, i + 1)
+      } else hablar(texto, mio, sig)
     }
     const empezar = () => {
       refrescarVoces()
@@ -374,6 +602,16 @@ export const voz = {
 }
 
 function tocarClip(h, mio, sig, respaldo) {
+  if (!interno.cifrado) return sonar(`./voz/${h}.${interno.metaClips?.formato ?? 'mp3'}`, mio, sig, respaldo)
+  // Con la red colgada no se espera clip por clip: el reel no puede quedarse parado.
+  if (redLenta() && !interno.urls.has(h) && !interno.trayendo.has(h)) return respaldo()
+  traerClip(h).then(
+    (url) => mio === interno.turno && sonar(url, mio, sig, respaldo),
+    () => mio === interno.turno && respaldo(),
+  )
+}
+
+function sonar(direccion, mio, sig, respaldo) {
   try {
     // Un solo <audio> reutilizado: iOS solo deja sonar el que se desbloqueó con un toque.
     if (!interno.audio) interno.audio = new Audio()
@@ -388,7 +626,7 @@ function tocarClip(h, mio, sig, respaldo) {
     }
     a.onended = acabar(sig)
     a.onerror = acabar(respaldo)
-    a.src = `./voz/${h}.${interno.metaClips?.formato ?? 'mp3'}`
+    a.src = direccion
     a.playbackRate = interno.velocidad
     const p = a.play()
     if (p?.catch) p.catch(acabar(respaldo))

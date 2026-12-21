@@ -10,9 +10,11 @@ import { rafagaInicial } from '../lib/rafaga.js'
 import { progresoExamen } from '../lib/progreso.js'
 import { misionDelDia, vencidosDe, siguienteDominio } from '../lib/aprendizaje.js'
 import { useAmbiente } from '../lib/ambiente.js'
+import { useInfoVoz } from '../lib/usarVoz.js'
+import { abrirEn } from '../lib/desplazar.js'
 import { AnilloExamen } from '../components/ProgressBar.jsx'
 import BannerRetiro from '../components/BannerRetiro.jsx'
-import { IcoAprender, IcoFlecha, IcoRafaga, IcoTarjetas, Pastilla } from '../components/Iconos.jsx'
+import { IcoAltavoz, IcoAprender, IcoFlecha, IcoRafaga, IcoTarjetas, Pastilla } from '../components/Iconos.jsx'
 
 const DETALLE_MISION = {
   // Cortos: en el móvil caben en una línea y dejan ver la pastilla azul entera.
@@ -24,6 +26,7 @@ const DETALLE_MISION = {
 export default function Home() {
   const { estado, actualizar, examenes, examenActivo, navegar } = useEstado()
   const [aviso, setAviso] = useState(null)
+  const infoVoz = useInfoVoz()
   useAmbiente('normal')
 
   if (!examenActivo) return <p className="tarjeta">No hay cursos cargados.</p>
@@ -121,6 +124,21 @@ export default function Home() {
       </div>
 
       <BannerRetiro examen={examenActivo.datos} />
+
+      {/* Solo en un aparato donde su voz grabada aún no se ha activado: un toque y a Ajustes. */}
+      {infoVoz.nClips > 0 && infoVoz.cifrado && !infoVoz.abierta && (
+        <button
+          className="mb-2 flex min-h-[44px] w-full items-center gap-2.5 rounded-md border border-ambar/60 bg-black/85 px-3 py-1.5 text-left text-sm text-fosforo-100 transition-colors hover:border-ambar"
+          onClick={() => {
+            abrirEn('aj-voz')
+            navegar('ajustes')
+          }}
+        >
+          <IcoAltavoz className="h-4 w-4 shrink-0 text-ambar" />
+          <span className="min-w-0 flex-1">Activa tu voz en este aparato</span>
+          <IcoFlecha className="h-4 w-4 shrink-0 text-ambar" />
+        </button>
+      )}
 
       <section className="tarjeta visor mb-3 flex items-center justify-between gap-4 !py-4">
         <div className="min-w-0">

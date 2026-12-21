@@ -13,7 +13,7 @@ import { reunirPreguntas } from '../lib/rafaga.js'
 import { ambiente, useAmbiente } from '../lib/ambiente.js'
 import { FRASES, voz } from '../lib/voz.js'
 import { sinRotulo } from '../lib/texto.js'
-import { traerALaVista } from '../lib/desplazar.js'
+import { abrirEn, traerALaVista } from '../lib/desplazar.js'
 import { useInfoVoz } from '../lib/usarVoz.js'
 import { Dato } from '../components/SessionSummary.jsx'
 import { Veredicto } from '../components/Question.jsx'
@@ -266,7 +266,9 @@ export default function Reel() {
   const offset = CIRC * (1 - t / SEGUNDOS)
   // Sin voz posible en este aparato. Mientras las voces aún se buscan no se
   // sabe, y no se avisa (antes salía un aviso falso al abrir).
-  const sinVoz = conVoz && infoVoz.cargada && infoVoz.nClips === 0 && !infoVoz.hayVozEs
+  // Los clips cifrados no cuentan hasta que se escribe la frase en este aparato.
+  const vozCerrada = infoVoz.nClips > 0 && infoVoz.cifrado && !infoVoz.abierta
+  const sinVoz = conVoz && infoVoz.cargada && (infoVoz.nClips === 0 || vozCerrada) && !infoVoz.hayVozEs
   const numero = Math.min(tanda.n + (respondida ? 0 : 1), TANDA)
   // Que pregunta y opciones quepan en una pantalla: letra según el largo.
   const largo = actual.pregunta.length
@@ -443,15 +445,18 @@ export default function Reel() {
           {/* Solo si se pide (tocando "Sin voz"): un aviso fijo distraía en plena cuenta atrás. */}
           {sinVoz && ayudaVoz && (
             <p className="rounded-sm bg-black/90 px-3 py-2 text-center text-xs leading-relaxed text-fosforo-100" role="status">
-              Tu voz aún no está grabada aquí, y no uso las de Google ni las de España: leo en silencio.{' '}
+              {vozCerrada
+                ? 'Tu voz está protegida con tu frase. Escríbela una vez y sonará en este aparato.'
+                : 'Tu voz aún no está grabada aquí, y no uso las de Google ni las de España: leo en silencio.'}{' '}
               <button
                 className="font-semibold text-fosforo-50 underline underline-offset-2"
                 onClick={() => {
                   voz.callar()
+                  abrirEn('aj-voz')
                   navegar('ajustes')
                 }}
               >
-                Opciones de voz
+                {vozCerrada ? 'Activar mi voz' : 'Opciones de voz'}
               </button>
             </p>
           )}

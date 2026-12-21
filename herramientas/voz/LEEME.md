@@ -1,9 +1,10 @@
 # Voz clonada: de los textos de la app a los clips de audio
 
 La app lee en voz alta las preguntas y las opciones del modo Reel. Si existe un
-clip grabado para un texto, lo reproduce; si no, usa una voz del navegador en
-español de Latinoamérica; si tampoco hay, calla y avisa. Aquí está lo necesario
-para grabar esos clips con el motor de voz, que corre fuera de este repositorio.
+clip grabado para un texto, lo reproduce; si no, calla (o usa la voz latina del
+aparato que se haya elegido a mano en Ajustes). Aquí está lo necesario para
+grabar esos clips con el motor de voz, que corre fuera de este repositorio, y
+para publicarlos cifrados.
 
 ## Piezas
 
@@ -16,6 +17,9 @@ para grabar esos clips con el motor de voz, que corre fuera de este repositorio.
 | `pronunciacion.json` | Cómo se dice cada sigla. Se cambia aquí y se vuelve a grabar lo afectado. |
 | `pruebas_normalizar.py` | Pruebas del normalizador: `python pruebas_normalizar.py` |
 | `vectores-huella.json` | Ejemplos de texto y huella, por si otro programa necesita calcularla. |
+| `cifrar_voz.py` | Cifra los clips con una frase para poder publicarlos. Solo biblioteca estándar. |
+| `pruebas_cifrar.py` | Pruebas del cifrador, con los vectores oficiales de AES-GCM: `python pruebas_cifrar.py` |
+| `muestra_cifrada.py` | Regenera `tests/fixtures/voz-cifrada`, la muestra con la que `tests/voz-cifrada.test.js` comprueba que la app abre lo que cifra `cifrar_voz.py`. |
 
 ## Reglas
 
@@ -36,5 +40,39 @@ La app busca `voz/manifest.json` junto a `index.html`:
 { "clips": ["55bb7aea5cc72b4e"], "formato": "mp3", "voz": "nombre de la voz", "motor": "nombre del motor" }
 ```
 
-y cada audio en `voz/<huella>.<formato>`. Los clips de una voz clonada son datos
-personales: no se suben a este repositorio público sin que su dueño lo decida.
+y cada audio en `voz/<huella>.<formato>`.
+
+## Publicar una voz clonada: siempre cifrada
+
+Los clips de una voz clonada son datos personales y este repositorio es público:
+**no se suben sin cifrar**. Se publican cifrados con una frase que solo conoce
+el dueño de la voz, y cada aparato los abre con esa frase.
+
+```
+python cifrar_voz.py <carpeta con los .mp3> <carpeta de salida>
+```
+
+- Pide la frase por teclado, sin mostrarla (dos veces la primera vez). No se
+  guarda en ningún sitio y, a propósito, no se puede pasar por parámetro.
+  Mínimo 4 palabras y 20 letras; conviene guardarla en un gestor de contraseñas.
+- Escribe un `<huella>.bin` por clip y un `manifest.json` con el bloque
+  `cifrado`. El contenido de la carpeta de salida es lo que va a `public/voz/`.
+  La carpeta con los `.mp3` no sale del computador donde se grabaron.
+- Al ejecutarlo otra vez solo cifra lo nuevo y exige la misma frase, para que
+  los aparatos que ya la tienen sigan abriendo. `--nueva-frase` empieza de cero
+  (habrá que escribir la frase nueva en cada aparato) y `--limpiar` borra de la
+  salida los clips que ya no existen.
+- Usa el paquete `cryptography` si está instalado; si no, un AES-GCM propio en
+  Python puro (unas décimas de segundo por clip). No descarga nada.
+
+En la app, la frase se escribe una vez por aparato, en Ajustes > Voz del reel.
+El aparato guarda la llave (marcada como no extraíble), no la frase; "Olvidar la
+frase en este aparato" la borra. Sin la frase, la app se comporta como si no
+hubiera clips: lee en silencio.
+
+Formato: la llave AES-256 sale de la frase con PBKDF2-SHA256 (600 000 vueltas,
+sal de 16 bytes, ambas en el manifiesto). Cada clip es `nonce de 12 bytes +
+AES-GCM`, con la huella como dato asociado: un archivo cambiado de nombre no
+abre. El manifiesto lleva una muestra cifrada (`prueba`) para comprobar la frase
+sin bajar ningún audio. Los archivos son públicos, así que quien los baje puede
+probar frases sin límite: por eso la frase tiene que ser larga.

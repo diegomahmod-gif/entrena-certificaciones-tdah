@@ -1,6 +1,6 @@
 // Ajustes: ambiente (lluvia), voz, tamaño de sesión, pomodoro, copia de
 // seguridad y reinicio con doble confirmación.
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useEstado } from '../estado.js'
 import { exportar, importar, reiniciar, estadoInicial } from '../lib/storage.js'
 import { TAMANOS_VALIDOS } from '../lib/sessionBuilder.js'
@@ -8,7 +8,9 @@ import { useAmbiente } from '../lib/ambiente.js'
 import { FRASES, voz } from '../lib/voz.js'
 import { useInfoVoz } from '../lib/usarVoz.js'
 import { AYUDA_VOZ, plataforma } from '../lib/plataforma.js'
+import { destinoPendiente, traerALaVista } from '../lib/desplazar.js'
 import { IcoAltavoz } from '../components/Iconos.jsx'
+import FraseVoz from '../components/FraseVoz.jsx'
 
 const LLUVIAS = [
   { id: 'viva', nombre: 'Viva', detalle: 'Reacciona a lo que haces' },
@@ -23,6 +25,19 @@ export default function Settings() {
   const inputArchivo = useRef(null)
   const infoVoz = useInfoVoz()
   useAmbiente('calma') // pantalla de leer y tocar: la lluvia se aparta
+
+  // Si se llegó aquí pidiendo un apartado (p. ej. "Activar mi voz" desde Inicio), se abre en él.
+  useEffect(() => {
+    const id = destinoPendiente()
+    if (!id) return undefined
+    // Después de que la app suba la pantalla al principio al cambiar de vista.
+    const espera = setTimeout(() => traerALaVista(document.getElementById(id), 'start'), 80)
+    return () => clearTimeout(espera)
+  }, [])
+
+  // Clips que pueden sonar ya en este aparato (si van cifrados, hace falta haber escrito la frase).
+  const clipsActivos = infoVoz.nClips > 0 && (!infoVoz.cifrado || infoVoz.abierta)
+  const vozCerrada = infoVoz.nClips > 0 && infoVoz.cifrado && !infoVoz.abierta
 
   const pideMenosMovimiento =
     typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -118,10 +133,12 @@ export default function Settings() {
 
       {/* ---------- Voz ---------- */}
       <section className="tarjeta mb-4" aria-labelledby="aj-voz">
-        <h2 id="aj-voz" className="etiqueta mb-3 !text-fosforo-500">
+        {/* scroll-mt: al abrir aquí desde Inicio, el título no queda debajo de la barra de arriba. */}
+        <h2 id="aj-voz" className="etiqueta mb-3 scroll-mt-20 !text-fosforo-500">
           Voz del reel
         </h2>
-        {infoVoz.nClips > 0 && (
+        <FraseVoz info={infoVoz} />
+        {infoVoz.nClips > 0 && !infoVoz.cifrado && (
           <p className="caja-ok mb-3 text-sm">
             <span className="caja-rotulo text-fosforo-500">Voz grabada:</span> {infoVoz.nClips} audios
             {infoVoz.clipsDe ? ` con la voz de ${infoVoz.clipsDe}` : ''}. Suenan igual en cualquier aparato.
@@ -132,14 +149,15 @@ export default function Settings() {
           <p className="mb-3 text-sm text-fosforo-300">Buscando las voces de este aparato...</p>
         ) : infoVoz.hayVozEs ? (
           <p className="mb-3 text-sm text-fosforo-300">
-            {infoVoz.nClips > 0 ? 'Para lo que aún no está grabado uso la voz que elegiste: ' : 'Voz de reserva que elegiste: '}
+            {clipsActivos ? 'Para lo que aún no está grabado uso la voz que elegiste: ' : 'Voz de reserva que elegiste: '}
             <span className="font-semibold text-fosforo-50">{infoVoz.nombre}</span>{' '}
             <span className="font-mono text-xs">({infoVoz.idioma})</span>
           </p>
-        ) : (
+        ) : vozCerrada ? null : (
+          // Con la voz por activar, arriba ya se dice qué hacer: aquí no se repite.
           <div className="caja-aviso mb-3 text-sm">
             <p className="mb-1 font-semibold text-fosforo-50">
-              {infoVoz.nClips > 0
+              {clipsActivos
                 ? 'Lo que aún no está grabado con tu voz lo leo en silencio.'
                 : 'Tu voz aún no está grabada aquí: leo en silencio.'}
             </p>
@@ -218,7 +236,7 @@ export default function Settings() {
         </div>
         <button
           className="btn-secundario mt-3"
-          disabled={!infoVoz.hayVozEs && infoVoz.nClips === 0}
+          disabled={!infoVoz.hayVozEs && !clipsActivos}
           onClick={() => voz.decir(FRASES.prueba)}
         >
           <IcoAltavoz className="h-4 w-4" /> Probar la voz
