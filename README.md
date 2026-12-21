@@ -9,7 +9,7 @@ Los cursos nuevos usan el campo opcional `leccion` por dominio (`gancho`, `resum
 
 Web app estática de entrenamiento para certificaciones Microsoft (PL-300, AZ-900, AZ-104, AZ-305, AZ-500, AZ-800), diseñada para un usuario con TDAH: sesiones cortas, un item por pantalla, feedback inmediato, repetición espaciada (Leitner) y gamificación sana.
 
-**Demo:** https://diemainthesky.github.io/entrena-certificaciones-tdah/ *(GitHub Pages)*
+**Demo:** https://diegomahmod-gif.github.io/entrena-certificaciones-tdah/ *(GitHub Pages)*
 
 ## Stack
 
