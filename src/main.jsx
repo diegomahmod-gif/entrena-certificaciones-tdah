@@ -19,22 +19,26 @@ ReactDOM.createRoot(document.getElementById('root')).render(
   </React.StrictMode>
 )
 
-// PWA: instalable en el móvil y usable sin conexión (solo en producción).
-// En la primera visita el service worker aún no vigilaba la carga, así que no
-// había guardado nada y sin conexión no abría hasta la segunda visita. Ahora,
-// en cuanto está listo, se le pasa la lista de lo ya cargado para que lo guarde.
+// PWA: instalable en el celular y usable sin conexión (solo en producción).
+// El service worker solo guarda lo que ve pasar, y hay dos momentos en que la
+// página ya cargó sin él: la primera visita, y la visita que trae una versión
+// nueva (el service worker nuevo arranca con la caché vacía). En los dos, en
+// cuanto hay uno al mando, se le pasa la lista de lo ya cargado para que lo
+// guarde. Sin esto, sin conexión no abría hasta la visita siguiente.
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  const avisar = (trabajador) => {
+    const origen = window.location.origin
+    const pagina = window.location.href.split('#')[0]
+    const cargado = performance.getEntriesByType('resource').map((r) => r.name)
+    const urls = [...new Set([pagina, ...cargado])].filter((u) => u.startsWith(origen))
+    trabajador?.postMessage({ tipo: 'guardar', urls })
+  }
   window.addEventListener('load', () => {
+    navigator.serviceWorker.addEventListener('controllerchange', () => avisar(navigator.serviceWorker.controller))
     navigator.serviceWorker
       .register('./sw.js')
       .then(() => navigator.serviceWorker.ready)
-      .then((registro) => {
-        const origen = window.location.origin
-        const pagina = window.location.href.split('#')[0]
-        const cargado = performance.getEntriesByType('resource').map((r) => r.name)
-        const urls = [...new Set([pagina, ...cargado])].filter((u) => u.startsWith(origen))
-        registro.active?.postMessage({ tipo: 'guardar', urls })
-      })
+      .then((registro) => avisar(registro.active))
       .catch(() => {})
   })
 }
