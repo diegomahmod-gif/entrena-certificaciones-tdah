@@ -22,7 +22,7 @@ export function BotonesAutoevaluacion({ onGrado }) {
         Más o menos
       </button>
       <button
-        className={`${boton} border-peligro bg-peligro/10 text-peligro hover:bg-peligro/20`}
+        className={`${boton} border-peligro bg-peligro/10 text-peligro-claro hover:bg-peligro/20`}
         onClick={() => onGrado('mal')}
       >
         No
@@ -36,21 +36,25 @@ export default function Flashcard({ data, onResuelto }) {
 
   return (
     <div>
-      <h2 className="mb-6 font-sans text-xl font-semibold leading-snug text-fosforo-50">{data.concepto}</h2>
+      <h2 className={`font-sans text-xl font-semibold leading-snug text-fosforo-50 ${revelado ? 'mb-6' : 'mb-2'}`}>{data.concepto}</h2>
       {!revelado ? (
-        <button className="btn-primario" onClick={() => setRevelado(true)}>
-          Mostrar respuesta
-        </button>
+        <div className="accion-fija">
+          <button className="btn-primario" onClick={() => setRevelado(true)}>
+            Mostrar respuesta
+          </button>
+        </div>
       ) : (
         <div className="encender">
-          <p className="caja-ok mb-4 !text-base">{data.explicacion}</p>
+          <p className="caja-ok !text-base">{data.explicacion}</p>
           {data.ejemplo && (
-            <p className="caja-info mb-4">
+            <p className="caja-info mt-4">
               <span className="caja-rotulo text-senal">En tu mundo:</span> {data.ejemplo}
             </p>
           )}
-          <p className="etiqueta mb-2">¿Lo sabías?</p>
-          <BotonesAutoevaluacion onGrado={onResuelto} />
+          <div className="accion-fija">
+            <p className="etiqueta mb-2">¿Lo sabías?</p>
+            <BotonesAutoevaluacion onGrado={onResuelto} />
+          </div>
         </div>
       )}
     </div>

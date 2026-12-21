@@ -1,5 +1,5 @@
 // Sesión: un item por pantalla. Persiste tras cada respuesta.
-import { useEstado } from '../estado.js'
+import { useEstado, useFoco } from '../estado.js'
 import { buscarItem } from '../lib/contenido.js'
 import { calificar, hoyISO } from '../lib/leitner.js'
 import { xpPorRespuesta, actualizarRacha } from '../lib/xp.js'
@@ -9,14 +9,17 @@ import Flashcard from '../components/Flashcard.jsx'
 import Question from '../components/Question.jsx'
 import Scenario from '../components/Scenario.jsx'
 import SessionSummary from '../components/SessionSummary.jsx'
+import BarraFoco from '../components/BarraFoco.jsx'
 import { useAmbiente } from '../lib/ambiente.js'
 
 export default function Session() {
   const { estado, actualizar, examenes, navegar } = useEstado()
   const sesion = estado.sesion
   const enCurso = sesion && !sesion.terminada && sesion.indice < sesion.items.length
-  // Mientras respondes, la lluvia se aparta.
-  useAmbiente(enCurso ? 'calma' : 'normal')
+  // Pantalla de responder: lluvia en calma y, con la sesión en marcha, sin
+  // barras de navegación (el resumen final trae su propio pulso).
+  useAmbiente('calma')
+  useFoco(enCurso)
 
   if (!sesion) {
     return (
@@ -98,17 +101,15 @@ export default function Session() {
 
   return (
     <div>
-      <p className="etiqueta mx-auto mb-3 w-fit max-w-full truncate rounded-sm bg-black/85 px-2 py-1 text-center">
-        {sesion.examen} · {item.dominio.dominio}
-      </p>
+      <BarraFoco
+        titulo={`${sesion.examen} · ${item.dominio.dominio}`}
+        contador={`${sesion.indice + 1}/${sesion.items.length}`}
+        alSalir={() => navegar('inicio')}
+        etiquetaSalir="Pausar y volver al inicio (podrás reanudar)"
+      />
       <SessionCard posicion={sesion.indice + 1} total={sesion.items.length} tipo={item.tipo}>
         <Componente key={ref.id} data={item.data} onResuelto={onResuelto} />
       </SessionCard>
-      <p className="mt-4 text-center">
-        <button className="enlace-discreto rounded-sm bg-black/85 px-2 py-1" onClick={() => navegar('inicio')}>
-          Pausar y volver al inicio (podrás reanudar)
-        </button>
-      </p>
     </div>
   )
 }

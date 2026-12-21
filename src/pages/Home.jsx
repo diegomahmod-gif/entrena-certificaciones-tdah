@@ -135,39 +135,46 @@ export default function Home() {
         <AnilloExamen porcentaje={progreso} etiqueta="dominado" />
       </section>
 
-      {/* Pastilla roja: la misión. Cero decisiones. */}
+      {/* Pastilla roja: la misión. Cero decisiones. Es el botón de la pantalla:
+          lleva dentro una barra rellena para que se vea que se pulsa. */}
       <button
-        className="tarjeta mb-3 flex w-full items-center gap-3.5 border-fosforo-500 text-left shadow-fosforo transition-all hover:shadow-fosforo-fuerte active:scale-[0.99]"
+        className="tarjeta group mb-3 block w-full border-fosforo-500 text-left shadow-fosforo transition-all hover:shadow-fosforo-fuerte active:scale-[0.99]"
         onClick={hacerMision}
       >
-        <Pastilla color="roja" className="h-10 w-10 shrink-0" />
-        <span className="min-w-0 flex-1">
-          <span className="etiqueta block !text-fosforo-500">{sesionPendiente ? 'Sesión a medias' : 'Misión de hoy'}</span>
-          <span className="block font-sans text-lg font-semibold leading-snug text-fosforo-50">
-            {sesionPendiente ? `Reanudar (quedan ${quedan})` : mision?.texto}
-          </span>
-          <span className="mt-1 block text-sm text-fosforo-300">
-            {sesionPendiente ? 'La dejaste a medias. Sigue donde estabas.' : DETALLE_MISION[mision?.tipo] ?? ''}
+        <span className="flex items-center gap-3.5">
+          <Pastilla color="roja" className="h-10 w-10 shrink-0" />
+          <span className="min-w-0 flex-1">
+            <span className="etiqueta block !text-fosforo-500">{sesionPendiente ? 'Sesión a medias' : 'Misión de hoy'}</span>
+            <span className="block font-sans text-lg font-semibold leading-snug text-fosforo-50">
+              {sesionPendiente ? `Reanudar (quedan ${quedan})` : mision?.texto}
+            </span>
+            <span className="mt-1 block text-sm text-fosforo-300">
+              {sesionPendiente ? 'La dejaste a medias. Sigue donde estabas.' : DETALLE_MISION[mision?.tipo] ?? ''}
+            </span>
           </span>
         </span>
-        <IcoFlecha className="hidden h-6 w-6 shrink-0 text-fosforo-500 sm:block" />
+        <span className="btn-primario mt-4 flex items-center justify-center gap-2 !py-3 group-hover:bg-fosforo-400">
+          {sesionPendiente ? 'Reanudar' : 'Empezar'} <IcoFlecha className="h-5 w-5" />
+        </span>
       </button>
 
-      {/* Pastilla azul: lo mínimo que mantiene la racha. */}
+      {/* Pastilla azul: lo mínimo que mantiene la racha. Botón secundario. */}
       <button
-        className="tarjeta mb-5 flex w-full items-center gap-3.5 text-left transition-all hover:border-senal active:scale-[0.99]"
+        className="tarjeta mb-5 flex w-full items-center gap-3 border-senal/60 !py-3.5 text-left transition-all hover:border-senal active:scale-[0.99]"
         onClick={() => navegar('reel')}
       >
-        <Pastilla color="azul" className="h-10 w-10 shrink-0" />
+        <Pastilla color="azul" className="h-9 w-9 shrink-0" />
         <span className="min-w-0 flex-1">
           <span className="etiqueta block !text-senal">Día flojo</span>
-          <span className="block font-sans text-lg font-semibold leading-snug text-fosforo-50">Reel de 5 preguntas</span>
-          <span className="mt-1 block text-sm text-fosforo-300">Un minuto, con voz. Cuenta para tu racha.</span>
+          <span className="block font-sans text-base font-semibold leading-snug text-fosforo-50">Reel de 5 preguntas</span>
+          <span className="mt-0.5 block text-sm text-fosforo-300">Un minuto, con voz. Cuenta para tu racha.</span>
         </span>
-        <IcoFlecha className="hidden h-6 w-6 shrink-0 text-senal sm:block" />
+        <span className="flex shrink-0 items-center gap-1 rounded-md border border-senal px-2.5 py-2 font-mono text-xs font-bold uppercase tracking-wide text-senal">
+          1 min <IcoFlecha className="h-4 w-4" />
+        </span>
       </button>
 
-      <p className="etiqueta mb-2 inline-block rounded-sm bg-black/85 px-1.5 py-0.5">Más programas</p>
+      <p className="etiqueta mb-2 inline-block rounded-sm bg-black/85 px-1.5 py-0.5">Otros modos</p>
       <div className="mb-4 grid grid-cols-3 gap-2">
         {programa(IcoAprender, 'Aprender', porAprender ? 'Elige tú el tema' : 'Curso aprendido', () => navegar('aprender'))}
         {programa(IcoRafaga, 'Ráfaga', `60 s · rating ${rafaga.rating}`, () => navegar('rafaga'))}
@@ -177,7 +184,7 @@ export default function Home() {
       </div>
 
       {aviso && (
-        <p className="caja-info mb-4" role="status">
+        <p className="caja-info mb-4 !bg-[#05161f]" role="status">
           {aviso}
         </p>
       )}

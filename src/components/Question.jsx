@@ -1,11 +1,14 @@
 // Pregunta de opción múltiple: opciones barajadas + "No sé" siempre.
-// Respuesta inmediata: por qué es correcta la buena y POR QUÉ NO la que
-// elegiste. Botón "Ver un ejemplo" con un caso del mundo de Diego.
+// Respuesta inmediata: veredicto (con los puntos), por qué es correcta la buena
+// y POR QUÉ NO la que elegiste; las demás opciones, con su porqué, a un toque.
+// Botón "Ver un ejemplo" con un caso del mundo de Diego.
 // Teclado: 1-9 eligen opción, 0 = No sé, Intro = siguiente.
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { ambiente } from '../lib/ambiente.js'
-import { IcoAviso, IcoIdea } from './Iconos.jsx'
+import { IcoAviso, IcoIdea, IcoReloj } from './Iconos.jsx'
 import { sinRotulo } from '../lib/texto.js'
+import { xpPorRespuesta } from '../lib/xp.js'
+import { traerALaVista } from '../lib/desplazar.js'
 
 function barajar(lista) {
   const copia = [...lista]
@@ -19,11 +22,30 @@ function barajar(lista) {
 export const NO_SE = { texto: 'No sé', correcta: false, noSe: true }
 const LETRAS = 'ABCDEFGHI'
 
-export default function Question({ data, onResuelto, textoSiguiente = 'Siguiente' }) {
+/**
+ * Veredicto de una respuesta: bloque relleno (verde, rojo, azul o ámbar) con
+ * los puntos ganados. Es el premio visible: lo único que no es verde sobre negro.
+ */
+// Nombres de clase enteros: Tailwind solo conserva los que ve escritos.
+const CLASE_VEREDICTO = { ok: 'veredicto-ok', mal: 'veredicto-mal', nose: 'veredicto-nose', tiempo: 'veredicto-tiempo' }
+
+export function Veredicto({ tipo, texto, xp = null }) {
+  const icono = { ok: '✓', mal: '✕', nose: '?', tiempo: <IcoReloj className="h-5 w-5" /> }[tipo]
+  return (
+    <p className={`veredicto ${CLASE_VEREDICTO[tipo] ?? ''}`}>
+      <span aria-hidden="true">{icono}</span>
+      <span>{texto}</span>
+      {xp != null && <span className="veredicto-xp">+{xp} XP</span>}
+    </p>
+  )
+}
+
+export default function Question({ data, onResuelto, textoSiguiente = 'Siguiente', conXp = true }) {
   // Baraja una vez por item para que la correcta no esté siempre en la misma posición.
   const opciones = useMemo(() => barajar(data.opciones), [data.id])
   const [elegida, setElegida] = useState(null)
   const [verEjemplo, setVerEjemplo] = useState(false)
+  const resultado = useRef(null)
 
   const correcta = opciones.find((o) => o.correcta)
   const respondida = elegida !== null
@@ -37,6 +59,12 @@ export default function Question({ data, onResuelto, textoSiguiente = 'Siguiente
     else if (!opcion.noSe) ambiente.pulso('error')
   }
   const seguir = () => onResuelto(acerto ? 'bien' : 'mal')
+
+  // Al responder, el veredicto y su explicación se llevan a la vista: que el
+  // botón "Siguiente" esté siempre a mano no debe invitar a saltarse el porqué.
+  useEffect(() => {
+    if (respondida) traerALaVista(resultado.current)
+  }, [respondida])
 
   useEffect(() => {
     const alPulsar = (e) => {
@@ -54,12 +82,9 @@ export default function Question({ data, onResuelto, textoSiguiente = 'Siguiente
     return () => window.removeEventListener('keydown', alPulsar)
   })
 
-  const claseOpcion = (opcion) => {
-    if (!respondida) return ''
-    if (opcion.correcta) return 'opcion-ok'
-    if (opcion === elegida) return 'opcion-mal'
-    return 'opcion-apagada'
-  }
+  // Tras responder quedan a la vista la correcta y la que elegiste; el resto
+  // se pliega (con su porqué) para que la explicación quepa en la pantalla.
+  const otras = respondida ? opciones.filter((o) => !o.correcta && o !== elegida) : []
 
   return (
     <div>
@@ -88,32 +113,33 @@ export default function Question({ data, onResuelto, textoSiguiente = 'Siguiente
           </button>
         </div>
       ) : (
-        <div className="encender">
-          <div className="mb-4 grid gap-2.5">
-            {opciones.map((opcion, i) => (
-              <div key={i} className={`opcion ${claseOpcion(opcion)}`}>
-                <span
-                  className={`opcion-tecla ${opcion.correcta ? '!border-fosforo-500 !text-fosforo-500' : opcion === elegida ? '!border-peligro !text-peligro' : ''}`}
-                  aria-hidden="true"
-                >
-                  {opcion.correcta ? '✓' : opcion === elegida ? '✕' : LETRAS[i]}
-                </span>
-                <span>{opcion.texto}</span>
-              </div>
-            ))}
-          </div>
-
-          <div className="mb-5 space-y-3" role="status">
-            <p className={`font-mono text-sm font-bold ${acerto ? 'text-fosforo-500' : 'text-fosforo-100'}`}>
-              {acerto
-                ? '> Correcto.'
-                : elegida.noSe
-                  ? '> Bien dicho: "No sé" enseña más que adivinar. Aquí va:'
-                  : '> Esta vez no era esa. Así se entiende:'}
-            </p>
+        <div ref={resultado} className="encender scroll-mt-14">
+          <div className="mb-1 space-y-3" role="status">
+            <Veredicto
+              tipo={acerto ? 'ok' : elegida.noSe ? 'nose' : 'mal'}
+              texto={acerto ? 'Correcto' : elegida.noSe ? 'Bien dicho' : 'No era esa'}
+              xp={conXp ? xpPorRespuesta(acerto) : null}
+            />
+            <div className="grid gap-2.5">
+              {opciones.map((opcion, i) =>
+                opcion.correcta || opcion === elegida ? (
+                  <div key={i} className={`opcion ${opcion.correcta ? 'opcion-ok' : 'opcion-mal'}`}>
+                    <span className="opcion-tecla" aria-hidden="true">
+                      {opcion.correcta ? '✓' : '✕'}
+                    </span>
+                    <span>{opcion.texto}</span>
+                  </div>
+                ) : null,
+              )}
+            </div>
+            {!acerto && (
+              <p className="font-mono text-sm text-fosforo-100">
+                {elegida.noSe ? '> "No sé" enseña más que adivinar. Aquí va:' : '> Así se entiende:'}
+              </p>
+            )}
             {!acerto && !elegida.noSe && (
               <p className="caja-no">
-                <span className="caja-rotulo text-peligro">Por qué no:</span> {sinRotulo(elegida.explicacion)}
+                <span className="caja-rotulo text-peligro-claro">Por qué no:</span> {sinRotulo(elegida.explicacion)}
               </p>
             )}
             <p className="caja-ok">
@@ -129,11 +155,28 @@ export default function Question({ data, onResuelto, textoSiguiente = 'Siguiente
                   <IcoIdea className="h-4 w-4" /> Ver un ejemplo
                 </button>
               ))}
+            {otras.length > 0 && (
+              <details className="caja-neutra">
+                <summary className="cursor-pointer font-mono text-sm text-fosforo-300">
+                  Por qué no las otras ({otras.length})
+                </summary>
+                <ul className="mt-2 space-y-2.5">
+                  {otras.map((o, i) => (
+                    <li key={i}>
+                      <span className="font-semibold text-fosforo-50">{o.texto}</span>
+                      {o.explicacion ? <span className="block text-fosforo-100">{sinRotulo(o.explicacion)}</span> : null}
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
           </div>
 
-          <button className="btn-primario" onClick={seguir}>
-            {textoSiguiente}
-          </button>
+          <div className="accion-fija">
+            <button className="btn-primario" onClick={seguir}>
+              {textoSiguiente}
+            </button>
+          </div>
         </div>
       )}
     </div>

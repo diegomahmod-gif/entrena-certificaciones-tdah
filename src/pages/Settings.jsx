@@ -7,6 +7,7 @@ import { TAMANOS_VALIDOS } from '../lib/sessionBuilder.js'
 import { useAmbiente } from '../lib/ambiente.js'
 import { FRASES, voz } from '../lib/voz.js'
 import { useInfoVoz } from '../lib/usarVoz.js'
+import { AYUDA_VOZ, plataforma } from '../lib/plataforma.js'
 import { IcoAltavoz } from '../components/Iconos.jsx'
 
 const LLUVIAS = [
@@ -21,7 +22,7 @@ export default function Settings() {
   const [confirmandoReset, setConfirmandoReset] = useState(false)
   const inputArchivo = useRef(null)
   const infoVoz = useInfoVoz()
-  useAmbiente('normal')
+  useAmbiente('calma') // pantalla de leer y tocar: la lluvia se aparta
 
   const pideMenosMovimiento =
     typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -73,7 +74,9 @@ export default function Settings() {
 
   return (
     <div className="encender">
-      <h1 className="titulo mb-4 w-fit rounded-sm bg-black/85 px-2 py-1">Ajustes</h1>
+      <header className="tarjeta visor mb-4 !py-3">
+        <h1 className="titulo">Ajustes</h1>
+      </header>
 
       {/* ---------- Ambiente ---------- */}
       <section className="tarjeta mb-4" aria-labelledby="aj-ambiente">
@@ -124,25 +127,35 @@ export default function Settings() {
             {infoVoz.clipsDe ? ` con la voz de ${infoVoz.clipsDe}` : ''}. Suenan igual en cualquier aparato.
           </p>
         )}
-        {infoVoz.hayVozEs ? (
+        {/* Cuatro casos: buscando voces, hay voz latina, solo hay de España, no hay ninguna. */}
+        {!infoVoz.cargada ? (
+          <p className="mb-3 text-sm text-fosforo-300">Buscando las voces de este aparato...</p>
+        ) : infoVoz.hayVozEs ? (
           <p className="mb-3 text-sm text-fosforo-300">
             {infoVoz.nClips > 0 ? 'Para lo que aún no está grabado uso: ' : 'Voz en uso: '}
             <span className="font-semibold text-fosforo-50">{infoVoz.nombre}</span>{' '}
             <span className="font-mono text-xs">({infoVoz.idioma})</span>
           </p>
+        ) : infoVoz.soloDeEspana ? (
+          <div className="caja-aviso mb-3 text-sm">
+            <p className="mb-1 font-semibold text-fosforo-50">Este aparato solo tiene voz de España.</p>
+            <p>
+              Esa no la uso por mi cuenta, así que {infoVoz.nClips > 0 ? 'lo que no está grabado lo leo' : 'leo'} en
+              silencio. Si aun así quieres oírla, elígela tú en la lista de abajo. {AYUDA_VOZ[plataforma()]}
+            </p>
+          </div>
         ) : (
           <div className="caja-aviso mb-3 text-sm">
             <p className="mb-1 font-semibold text-fosforo-50">Este aparato no tiene ninguna voz en español.</p>
             <p>
-              Por eso leo en silencio: una voz de otro idioma leería el español con acento raro. Para tenerla, abre la
-              app en Chrome o Edge (traen voces en español), o instálala en Windows: Configuración, Hora e idioma,
-              Idioma y región, Agregar un idioma, Español, y marca "Texto a voz".
+              Por eso {infoVoz.nClips > 0 ? 'lo que no está grabado lo leo' : 'leo'} en silencio: una voz de otro idioma
+              leería el español con acento raro. {AYUDA_VOZ[plataforma()]}
             </p>
           </div>
         )}
 
         <div className="divide-y divide-fosforo-900">
-          {infoVoz.vocesEs.length > 1 && (
+          {(infoVoz.vocesEs.length > 1 || infoVoz.soloDeEspana || estado.ajustes.vozPreferida) && (
             <div className={fila}>
               <label htmlFor="voz" className={rotulo}>
                 Voz
@@ -157,10 +170,10 @@ export default function Settings() {
                   })
                 }
               >
-                <option value="">Automática (la mejor latina)</option>
+                <option value="">{infoVoz.soloDeEspana ? 'Ninguna (leer en silencio)' : 'Automática (la mejor latina)'}</option>
                 {infoVoz.vocesEs.map((v) => (
                   <option key={v.id} value={v.id}>
-                    {v.nombre} ({v.idioma})
+                    {v.nombre} ({v.idioma}){v.latina ? '' : ' · España'}
                   </option>
                 ))}
               </select>

@@ -41,7 +41,7 @@ export default function Metodo() {
           <li><B>Las flashcards fijan, pero no enseñan desde cero.</B> Primero entender, luego explicar, luego test.</li>
           <li><B>El formato reel te engancha</B>: pregunta grande, 3 opciones, cuenta atrás.</li>
           <li><B>El ambiente importa</B>: si la app no da ganas de abrirla, no se estudia. Por eso la lluvia de código, y por eso se aparta cuando lees.</li>
-          <li><B>Tu riesgo</B>: el hiperfoco salta a lo nuevo (otro curso, otra app) y lo actual queda a medias. AZ-900 y AZ-104 aprobados con poca retención: faltó repaso espaciado después.</li>
+          <li><B>Tu riesgo</B>: el hiperfoco salta a lo nuevo (otro curso, otra app) y lo actual queda a medias. Lo estudiado sin repaso espaciado se va: por eso la app lo trae de vuelta sola.</li>
           <li>Estudias desde el móvil y te gusta tener siempre la opción <B>"No sé"</B>.</li>
         </Lista>
       </Seccion>
@@ -66,17 +66,17 @@ export default function Metodo() {
 
       <Seccion numero="04" titulo="Tus reglas">
         <Lista>
-          <li><B>Una prioridad a la vez</B>: ahora SC-300 (última clase el 26.12, examen a inicios de 2027). AI Fluency como segundo carril, con tope de unas 2 h por semana.</li>
+          <li><B>Una prioridad a la vez</B>: primero SC-300 y AZ-104, los que más pide el mercado. AI Fluency como segundo carril, con tope de unas 2 h por semana.</li>
           <li><B>No avanzas sin verificar</B> al día siguiente lo de ayer.</li>
           <li><B>Lo nuevo tiene tope</B> hasta terminar lo actual. Apúntalo en vez de empezarlo.</li>
-          <li><B>Nada de brain dumps</B> (ExamTopics): riesgo de veto y de perder AZ-900 y AZ-104. Simuladores oficiales sí.</li>
+          <li><B>Nada de brain dumps</B> (ExamTopics): riesgo de veto en los exámenes de Microsoft. Simuladores oficiales sí.</li>
           <li><B>Un mal día no borra nada</B>: el récord nunca baja, el rating tiene suelo y la racha aguanta dos días de descanso.</li>
         </Lista>
       </Seccion>
 
       <Seccion numero="05" titulo="Qué hay dentro">
         <p>SC-300 (con un tema entero de trampas sacadas de tu bitácora), AI Fluency, AB-410, Aprender a aprender, AZ-305, AZ-104, AZ-900, PL-300, AZ-800 y AZ-500. Para añadir un curso nuevo basta un archivo JSON.</p>
-        <p><B>La lluvia te habla</B>: se acelera cuando aciertas, se tiñe de rojo cuando fallas y va mostrando palabras de los temas que ya dominas.</p>
+        <p><B>La lluvia te habla</B>: se acelera cuando aciertas, se tiñe de rojo cuando fallas y va mostrando palabras de los temas que ya dominas. Solo se ve entera en Inicio; mientras estudias se queda en calma.</p>
         <p className="text-sm text-fosforo-300">Instálala en el móvil: en el navegador, menú, "Añadir a pantalla de inicio". Funciona sin conexión.</p>
       </Seccion>
 

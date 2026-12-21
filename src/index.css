@@ -55,6 +55,9 @@
      de lo que se lee (pauta W3C COGA sobre fondos que compiten con el texto). */
   .tarjeta {
     @apply relative rounded-md border border-fosforo-800/80 p-5;
+    /* Una URL o un identificador largo se parte en vez de salirse de la pantalla
+       ("break-word" y no "anywhere": este no parte palabras normales en filas estrechas). */
+    overflow-wrap: break-word;
     background: rgba(1, 13, 5, 0.92);
     box-shadow:
       inset 0 0 0 1px rgba(0, 255, 65, 0.04),
@@ -125,6 +128,11 @@
   .opcion {
     @apply flex w-full items-start gap-3 rounded-md border border-fosforo-800 bg-fosforo-950/60 p-3.5 text-left
       text-[15px] leading-snug text-fosforo-100 transition-all;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  .opcion > span:last-child {
+    min-width: 0;
   }
   button.opcion:not(:disabled):hover {
     @apply border-fosforo-500 bg-fosforo-900/50;
@@ -134,12 +142,23 @@
     @apply mt-px flex h-6 w-6 shrink-0 items-center justify-center rounded-sm border border-fosforo-700 font-mono
       text-xs font-bold text-fosforo-400;
   }
+  /* Acierto y fallo se distinguen de un vistazo en una interfaz toda verde:
+     borde doble, fondo más lleno y la casilla de la letra rellena. */
   .opcion-ok {
-    @apply border-fosforo-500 bg-fosforo-800/50 text-fosforo-50;
-    box-shadow: 0 0 20px rgba(0, 255, 65, 0.25);
+    @apply border-fosforo-500 bg-fosforo-500/20 font-semibold text-fosforo-50;
+    box-shadow:
+      0 0 0 1px theme('colors.fosforo.500'),
+      0 0 22px rgba(0, 255, 65, 0.3);
+  }
+  .opcion-ok .opcion-tecla {
+    @apply border-fosforo-500 bg-fosforo-500 text-fosforo-950;
   }
   .opcion-mal {
-    @apply border-peligro bg-peligro/15 text-fosforo-50;
+    @apply border-peligro bg-peligro/20 text-fosforo-50;
+    box-shadow: 0 0 0 1px theme('colors.peligro.DEFAULT');
+  }
+  .opcion-mal .opcion-tecla {
+    @apply border-peligro bg-peligro text-black;
   }
   .opcion-apagada {
     @apply opacity-45;
@@ -151,6 +170,8 @@
   /* ---------- Cajas de explicación ---------- */
   .caja {
     @apply rounded-md border-l-2 p-3 text-[15px] leading-relaxed text-fosforo-100;
+    min-width: 0;
+    overflow-wrap: break-word;
   }
   .caja-ok {
     @apply caja border-fosforo-500 bg-fosforo-800/30;
@@ -171,10 +192,66 @@
     @apply mr-1 font-mono text-xs font-bold uppercase tracking-wider;
   }
 
+  /* ---------- Veredicto de una respuesta ---------- */
+  /* Bloque relleno: lo único de la pantalla que no es verde sobre negro. */
+  .veredicto {
+    @apply flex items-center gap-2.5 rounded-md px-3.5 py-2.5 font-mono text-base font-bold uppercase tracking-wide;
+  }
+  .veredicto-ok {
+    @apply bg-fosforo-500 text-fosforo-950;
+    box-shadow: 0 0 26px rgba(0, 255, 65, 0.45);
+  }
+  .veredicto-mal {
+    @apply bg-peligro text-black;
+  }
+  .veredicto-nose {
+    @apply bg-senal text-black;
+  }
+  .veredicto-tiempo {
+    @apply bg-ambar text-black;
+  }
+  /* Los puntos ganados entran con un salto: premio visible. */
+  .veredicto-xp {
+    @apply ml-auto shrink-0 whitespace-nowrap rounded-sm bg-black/80 px-2 py-0.5 text-sm tabular-nums text-fosforo-50;
+    animation: saltar 0.5s ease-out both;
+  }
+
+  /* ---------- Modo concentración ---------- */
+  /* Barra fina que sustituye a la navegación mientras estudias. En móvil ocupa
+     el sitio de la cabecera: sale del relleno de <main> (px-4 pt-5). */
+  .barra-foco {
+    @apply sticky top-0 z-20 -mx-4 -mt-5 mb-3 flex min-h-[48px] items-center gap-1 border-b border-fosforo-900
+      bg-black/90 pl-1 pr-4 backdrop-blur-sm
+      lg:static lg:mx-0 lg:mt-0 lg:rounded-md lg:border lg:border-fosforo-800/80;
+  }
+  /* Acción principal siempre a la vista: se pega al borde inferior de la
+     pantalla (encima de la barra de navegación, si la hay) mientras su bloque
+     se ve, y descansa en su sitio al llegar al final. El degradado tapa el
+     texto que pasa por debajo. */
+  .accion-fija {
+    position: sticky;
+    bottom: var(--hueco-inferior, 0px);
+    z-index: 10;
+    margin-bottom: -0.5rem;
+    padding: 1.25rem 0 max(0.75rem, env(safe-area-inset-bottom));
+    background: linear-gradient(to top, #010d05 0, #010d05 calc(100% - 1.25rem), rgba(1, 13, 5, 0) 100%);
+  }
+
   /* ---------- Formularios ---------- */
   .campo {
     @apply rounded-md border border-fosforo-800 bg-black/70 px-3 py-2 font-mono text-sm text-fosforo-100
-      placeholder:text-fosforo-700 focus:border-fosforo-500 focus:outline-none;
+      placeholder:text-fosforo-600 focus:border-fosforo-500 focus:outline-none;
+  }
+}
+
+/* Alto de la barra de navegación inferior (móvil y tableta), para que nada
+   fijo quede tapado por ella. La app pone la clase cuando la barra se ve. */
+.con-barra-inferior {
+  --hueco-inferior: calc(56px + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 1024px) {
+  .con-barra-inferior {
+    --hueco-inferior: 0px;
   }
 }
 
@@ -229,6 +306,22 @@
 }
 .flotar {
   animation: flotar 0.75s ease-out forwards;
+}
+
+/* Premio: los puntos entran con un salto. */
+@keyframes saltar {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 /* Aparición de pantalla: sube 6 px y se enciende. */

@@ -12,7 +12,7 @@ const NOMBRES_CAJAS = ['Sin ver', 'Caja 1', 'Caja 2', 'Caja 3', 'Caja 4', 'Caja 
 export default function Progress() {
   const { estado, examenes, examenActivo } = useEstado()
   const [codigo, setCodigo] = useState(examenActivo?.meta.codigo)
-  useAmbiente('normal')
+  useAmbiente('calma') // pantalla de leer cifras: la lluvia se aparta
 
   const examen = examenes.find((e) => e.meta.codigo === codigo) ?? examenes[0]
   if (!examen) return <p className="tarjeta">No hay cursos cargados.</p>

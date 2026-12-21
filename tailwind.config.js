@@ -21,7 +21,8 @@ export default {
         },
         vacio: '#000500', // fondo
         panel: '#010d05', // tarjetas
-        peligro: '#ff5252',
+        // 'claro' es para rótulos pequeños sobre fondo oscuro (más contraste).
+        peligro: { DEFAULT: '#ff5252', claro: '#ff8a80' },
         ambar: '#ffb000',
         senal: '#5cc8ff',
       },

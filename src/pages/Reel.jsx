@@ -15,6 +15,7 @@ import { FRASES, voz } from '../lib/voz.js'
 import { sinRotulo } from '../lib/texto.js'
 import { useInfoVoz } from '../lib/usarVoz.js'
 import { Dato } from '../components/SessionSummary.jsx'
+import { Veredicto } from '../components/Question.jsx'
 import { IcoAltavoz, IcoAltavozNo, IcoCerrar, IcoPausa, IcoPlay, IcoRacha } from '../components/Iconos.jsx'
 
 const SEGUNDOS = 8
@@ -63,6 +64,7 @@ export default function Reel() {
   const [fin, setFin] = useState(false)
   const [autoMs, setAutoMs] = useState(null)
   const [autoParado, setAutoParado] = useState(false)
+  const [ayudaVoz, setAyudaVoz] = useState(false)
   const ultima = useRef(null)
 
   useAmbiente('calma')
@@ -250,7 +252,10 @@ export default function Reel() {
   const respondida = elegida !== null
   const tiempoAgotado = respondida && elegida.tiempo
   const offset = CIRC * (1 - t / SEGUNDOS)
-  const sinVoz = conVoz && infoVoz.nClips === 0 && !infoVoz.hayVozEs
+  // Sin voz posible en este aparato. Mientras las voces aún se buscan no se
+  // sabe, y no se avisa (antes salía un aviso falso al abrir).
+  const sinVoz = conVoz && infoVoz.cargada && infoVoz.nClips === 0 && !infoVoz.hayVozEs
+  const numero = Math.min(tanda.n + (respondida ? 0 : 1), TANDA)
   // Que pregunta y opciones quepan en una pantalla: letra según el largo.
   const largo = actual.pregunta.length
   const letraPregunta = largo > 170 ? 'text-lg lg:text-xl' : largo > 110 ? 'text-xl lg:text-2xl' : 'text-2xl lg:text-3xl'
@@ -265,6 +270,9 @@ export default function Reel() {
             {codigo} · {actual.dominio}
           </span>
           <span className="flex shrink-0 items-center gap-2">
+            <span className="rounded-sm bg-black/85 px-2 py-1 font-mono text-xs font-bold tabular-nums text-fosforo-50">
+              {numero}/{TANDA}
+            </span>
             <span
               className="inline-flex items-center gap-1 rounded-sm border border-ambar/50 bg-black/85 px-2 py-1 font-mono text-xs font-bold text-ambar"
               title={`Racha de aciertos: ${racha}. Récord: ${estado.reel?.mejorRacha ?? 0}`}
@@ -284,7 +292,7 @@ export default function Reel() {
         </div>
 
         {/* Avance de la tanda: 5 casillas */}
-        <div className="mb-3 grid grid-cols-5 gap-1.5" aria-label={`Pregunta ${Math.min(tanda.n + (respondida ? 0 : 1), TANDA)} de ${TANDA}`}>
+        <div className="mb-3 grid grid-cols-5 gap-1.5" aria-hidden="true">
           {Array.from({ length: TANDA }, (_, i) => (
             <span
               key={i}
@@ -329,7 +337,7 @@ export default function Reel() {
             if (respondida) {
               if (o.correcta) cls = 'opcion-ok'
               else if (o === elegida) cls = 'opcion-mal'
-              else cls = '!max-h-0 !border-0 !p-0 overflow-hidden opacity-0'
+              else cls = '!-mt-2.5 !max-h-0 !border-0 !p-0 overflow-hidden opacity-0' // sin hueco: se pliega del todo
             }
             return (
               <button
@@ -357,18 +365,22 @@ export default function Reel() {
 
         {respondida && (
           <div className="encender mt-3 space-y-2.5" role="status">
-            <p className={`w-fit rounded-sm bg-black/85 px-2 py-1 font-mono text-sm font-bold ${elegida.correcta ? 'text-fosforo-500' : 'text-fosforo-50'}`}>
-              {elegida.correcta
-                ? '> Correcto.'
-                : tiempoAgotado
-                  ? '> Se acabó el tiempo.'
-                  : elegida.noSe
-                    ? '> Ahora ya lo sabes:'
-                    : '> No era esa.'}
-            </p>
+            <Veredicto
+              tipo={elegida.correcta ? 'ok' : tiempoAgotado ? 'tiempo' : elegida.noSe ? 'nose' : 'mal'}
+              texto={
+                elegida.correcta
+                  ? 'Correcto'
+                  : tiempoAgotado
+                    ? 'Se acabó el tiempo'
+                    : elegida.noSe
+                      ? 'Ahora ya lo sabes'
+                      : 'No era esa'
+              }
+              xp={xpPorRespuesta(!!elegida.correcta)}
+            />
             {!elegida.correcta && elegida.explicacion && (
               <p className="caja-no !bg-[#1a0606]">
-                <span className="caja-rotulo text-peligro">Por qué no:</span> {sinRotulo(elegida.explicacion)}
+                <span className="caja-rotulo text-peligro-claro">Por qué no:</span> {sinRotulo(elegida.explicacion)}
               </p>
             )}
             <p className="caja-ok !bg-[#03200c]">
@@ -405,11 +417,20 @@ export default function Reel() {
               )}
             </div>
           )}
-          {sinVoz && (
-            <p className="rounded-sm bg-black/85 px-2 py-1.5 text-center text-xs text-ambar">
-              Este aparato no tiene voz en español, así que leo en silencio.{' '}
-              <button className="underline underline-offset-2" onClick={() => { voz.callar(); navegar('ajustes') }}>
-                Cómo activarla
+          {/* Solo si se pide (tocando "Sin voz"): un aviso fijo distraía en plena cuenta atrás. */}
+          {sinVoz && ayudaVoz && (
+            <p className="rounded-sm bg-black/90 px-3 py-2 text-center text-xs leading-relaxed text-fosforo-100" role="status">
+              {infoVoz.soloDeEspana
+                ? 'Este aparato solo tiene voz de España, y esa no la uso sola: leo en silencio.'
+                : 'Este aparato no tiene voz latina en español: leo en silencio.'}{' '}
+              <button
+                className="font-semibold text-fosforo-50 underline underline-offset-2"
+                onClick={() => {
+                  voz.callar()
+                  navegar('ajustes')
+                }}
+              >
+                Opciones de voz
               </button>
             </p>
           )}
@@ -418,19 +439,33 @@ export default function Reel() {
               {pausa ? <IcoPlay className="h-4 w-4" /> : <IcoPausa className="h-4 w-4" />}
               {pausa ? 'Seguir' : 'Pausa'}
             </button>
-            <button
-              className={control}
-              aria-pressed={conVoz}
-              onClick={() => {
-                if (conVoz) voz.callar()
-                actualizar((s) => {
-                  s.reel.voz = !conVoz
-                })
-              }}
-            >
-              {conVoz ? <IcoAltavoz className="h-4 w-4" /> : <IcoAltavozNo className="h-4 w-4" />}
-              Voz {conVoz ? 'sí' : 'no'}
-            </button>
+            {sinVoz ? (
+              <button
+                className={control}
+                aria-expanded={ayudaVoz}
+                onClick={() => {
+                  setAyudaVoz((v) => !v)
+                  setPausa(true)
+                }}
+              >
+                <IcoAltavozNo className="h-4 w-4" />
+                Sin voz
+              </button>
+            ) : (
+              <button
+                className={control}
+                aria-pressed={conVoz}
+                onClick={() => {
+                  if (conVoz) voz.callar()
+                  actualizar((s) => {
+                    s.reel.voz = !conVoz
+                  })
+                }}
+              >
+                {conVoz ? <IcoAltavoz className="h-4 w-4" /> : <IcoAltavozNo className="h-4 w-4" />}
+                Voz {conVoz ? 'sí' : 'no'}
+              </button>
+            )}
             <button
               className={control}
               aria-pressed={auto}

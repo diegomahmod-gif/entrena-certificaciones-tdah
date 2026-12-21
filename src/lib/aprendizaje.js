@@ -52,9 +52,9 @@ export function leccionDe(dominio) {
   const fc = dominio.flashcards || []
   return {
     gancho: `Vamos con: ${dominio.dominio}.`,
-    resumen: (dominio.subtemas || []).length
-      ? `Este bloque cubre: ${dominio.subtemas.join('; ')}.`
-      : '',
+    resumen: '',
+    // Los subtemas se muestran como lista ("Este tema cubre"), no en una frase larga.
+    temas: dominio.subtemas || [],
     puntos: fc.slice(0, 8).map((f) => `${f.concepto}: ${f.explicacion}`),
     analogia: '',
     ejemplo: '',
@@ -62,6 +62,33 @@ export function leccionDe(dominio) {
     explicaloTu: `Explica con tus palabras las ideas principales de "${dominio.dominio}".`,
     claves: [],
   }
+}
+
+/**
+ * Trozos en que se lee una lección, uno cada vez (un muro de texto no se lee):
+ * la idea, lo esencial (en grupos de pocos puntos), el ejemplo y las trampas.
+ * `rotulo` es lo que anuncia el botón "Sigue: ..." del bloque anterior.
+ */
+export function bloquesDeLeccion(lec, { maxPuntos = 4 } = {}) {
+  const bloques = []
+  if (lec.gancho || lec.resumen || lec.temas?.length) bloques.push({ id: 'idea', tipo: 'idea' })
+  const puntos = lec.puntos || []
+  const grupos = Math.ceil(puntos.length / maxPuntos)
+  const porGrupo = grupos ? Math.ceil(puntos.length / grupos) : 0
+  for (let i = 0; i < grupos; i++) {
+    bloques.push({
+      id: `esencial-${i}`,
+      tipo: 'puntos',
+      rotulo: i === 0 ? 'lo esencial' : 'más de lo esencial',
+      titulo: grupos > 1 ? `Lo esencial (${i + 1} de ${grupos})` : 'Lo esencial',
+      puntos: puntos.slice(i * porGrupo, (i + 1) * porGrupo),
+    })
+  }
+  if (lec.analogia || lec.ejemplo) {
+    bloques.push({ id: 'ejemplo', tipo: 'ejemplo', rotulo: lec.ejemplo ? 'un ejemplo de tu mundo' : 'una imagen para recordarlo' })
+  }
+  if (lec.trampas?.length) bloques.push({ id: 'trampas', tipo: 'trampas', rotulo: 'las trampas del examen' })
+  return bloques
 }
 
 export function datosAprendizaje(estado, codigo, dominioId) {

@@ -2,11 +2,11 @@
 // carrera. Todo el diseño está subordinado a dos cosas: coste de arranque cero
 // y urgencia constante.
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useEstado } from '../estado.js'
+import { useEstado, useFoco } from '../estado.js'
 import { sonido } from '../lib/sonido.js'
 import { ambiente, useAmbiente } from '../lib/ambiente.js'
 import { Dato } from '../components/SessionSummary.jsx'
-import { IcoRacha } from '../components/Iconos.jsx'
+import { IcoCerrar, IcoRacha } from '../components/Iconos.jsx'
 import { conPunto, sinRotulo } from '../lib/texto.js'
 import {
   DURACION_S,
@@ -54,8 +54,10 @@ export default function Rafaga() {
   const faseRef = useRef('inicio')
   faseRef.current = fase
 
-  // En carrera la lluvia se aparta; antes y después, se ve entera.
-  useAmbiente(fase === 'corriendo' ? 'calma' : 'normal')
+  // Lluvia en calma (los pulsos de acierto, fallo y récord siguen saliendo) y,
+  // en carrera, sin barras de navegación: un toque de más no te saca.
+  useAmbiente('calma')
+  useFoco(fase === 'corriendo')
 
   const preguntas = useMemo(
     () => (examenActivo ? reunirPreguntas(examenActivo.datos) : []),
@@ -216,7 +218,7 @@ export default function Rafaga() {
   if (!examenActivo) return <p className="tarjeta">Elige un curso en Inicio.</p>
 
   if (preguntas.length < 5) {
-    return <div className="caja-aviso !bg-black/90">Este curso todavía no tiene preguntas suficientes para el modo Ráfaga.</div>
+    return <div className="caja-aviso !bg-[#1c1500]">Este curso todavía no tiene preguntas suficientes para el modo Ráfaga.</div>
   }
 
   // ---------- INICIO: una sola pulsación ----------
@@ -260,23 +262,30 @@ export default function Rafaga() {
           (flash === 'bien' ? '!border-fosforo-500 !bg-[#03200c]' : flash === 'mal' ? '!border-peligro !bg-[#1a0606]' : '')
         }
       >
-        <div className="mb-4 flex items-center justify-between">
-          <div
-            className={
-              'font-mono text-4xl font-bold tabular-nums ' + (apurado ? 'animate-pulse text-peligro' : 'text-fosforo-50')
-            }
-          >
+        <div className="mb-4 flex items-center justify-between gap-3">
+          {/* Sin parpadeo: al apagarse, el número dejaba de leerse justo cuando más importa. */}
+          <div className={'font-mono text-4xl font-bold tabular-nums ' + (apurado ? 'text-peligro' : 'text-fosforo-50')}>
             {seg}
-            <span className="text-base font-medium text-fosforo-300">s</span>
+            <span className={'text-base font-medium ' + (apurado ? 'text-peligro-claro' : 'text-fosforo-300')}>s</span>
           </div>
 
-          <div className="text-right">
-            <p className="font-mono text-2xl font-bold tabular-nums text-fosforo-500">{puntuacion}</p>
-            {combo >= 2 && (
-              <p className="flex items-center justify-end gap-1 font-mono text-xs font-bold text-ambar">
-                <IcoRacha className="h-3.5 w-3.5" /> {combo} seguidas {mult > 1 ? '· x' + mult : ''}
-              </p>
-            )}
+          <div className="flex items-center gap-2">
+            <div className="text-right">
+              <p className="font-mono text-2xl font-bold tabular-nums text-fosforo-500">{puntuacion}</p>
+              {combo >= 2 && (
+                <p className="flex items-center justify-end gap-1 font-mono text-xs font-bold text-ambar">
+                  <IcoRacha className="h-3.5 w-3.5" /> {combo} seguidas {mult > 1 ? '· x' + mult : ''}
+                </p>
+              )}
+            </div>
+            <button
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-fosforo-300 transition-colors hover:text-fosforo-50"
+              onClick={terminar}
+              aria-label="Terminar la carrera ya"
+              title="Terminar la carrera ya"
+            >
+              <IcoCerrar className="h-5 w-5" />
+            </button>
           </div>
         </div>
 
@@ -291,7 +300,7 @@ export default function Rafaga() {
           <p
             key={pop.id}
             className={
-              'pointer-events-none absolute right-4 top-12 font-mono text-2xl font-bold flotar ' +
+              'pointer-events-none absolute right-16 top-12 font-mono text-2xl font-bold flotar ' +
               (pop.bueno ? 'text-fosforo-500' : 'text-peligro')
             }
           >
@@ -377,7 +386,7 @@ export default function Rafaga() {
                 <div key={i} className="space-y-2 border-t border-fosforo-900 pt-4 first:border-0 first:pt-0">
                   <p className="font-semibold leading-snug text-fosforo-50">{f.pregunta.pregunta}</p>
                   <p className="caja-no">
-                    <span className="caja-rotulo text-peligro">Elegiste:</span> {conPunto(f.elegida.texto)} {sinRotulo(f.elegida.explicacion)}
+                    <span className="caja-rotulo text-peligro-claro">Elegiste:</span> {conPunto(f.elegida.texto)} {sinRotulo(f.elegida.explicacion)}
                   </p>
                   <p className="caja-ok">
                     <span className="caja-rotulo text-fosforo-500">Era:</span> {conPunto(correcta.texto)} {sinRotulo(correcta.explicacion)}

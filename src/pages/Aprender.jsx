@@ -3,18 +3,23 @@
 // ejemplo de tu mundo, trampas) -> Explícalo tú (texto o voz, se comprueban
 // las ideas clave) -> Quiz de 5 con umbral 80 %. Lo respondido alimenta el Leitner.
 import { useEffect, useRef, useState } from 'react'
-import { useEstado } from '../estado.js'
+import { useEstado, useFoco } from '../estado.js'
 import Question from '../components/Question.jsx'
+import BarraFoco from '../components/BarraFoco.jsx'
 import { Dato } from '../components/SessionSummary.jsx'
 import { IcoAviso, IcoFlecha, IcoMicro, IcoOk } from '../components/Iconos.jsx'
 import { calificar, hoyISO } from '../lib/leitner.js'
 import { actualizarRacha, xpPorRespuesta } from '../lib/xp.js'
 import { sonido } from '../lib/sonido.js'
 import { ambiente, useAmbiente } from '../lib/ambiente.js'
+import { idiomaDictado } from '../lib/plataforma.js'
+import { parrafos } from '../lib/texto.js'
+import { traerALaVista } from '../lib/desplazar.js'
 import {
   N_PRETEST,
   N_QUIZ,
   UMBRAL_APRENDIDO,
+  bloquesDeLeccion,
   datosAprendizaje,
   elegirPreguntas,
   evaluarExplicacion,
@@ -42,7 +47,7 @@ function Dictado({ onTexto }) {
       return
     }
     const r = new SR()
-    r.lang = 'es-ES'
+    r.lang = idiomaDictado()
     r.continuous = true
     r.interimResults = false
     r.onresult = (e) => {
@@ -75,6 +80,9 @@ export default function Aprender() {
   const [aciertos, setAciertos] = useState(0)
   const [texto, setTexto] = useState('')
   const [revision, setRevision] = useState(null)
+  // La lección se lee por bloques: cuántos hay ya a la vista.
+  const [bloque, setBloque] = useState(0)
+  const ultimoBloque = useRef(null)
 
   // La misión del día puede pedir un dominio concreto.
   useEffect(() => {
@@ -89,11 +97,18 @@ export default function Aprender() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  // Leyendo o respondiendo, la lluvia se aparta. En la lista y el resultado, vuelve.
-  useAmbiente(fase === 'elegir' || fase === 'resultado' ? 'normal' : 'calma')
+  // Pantalla de leer y responder: la lluvia se queda en calma (los pulsos de
+  // acierto y de tema aprendido siguen saliendo).
+  useAmbiente('calma')
+  // Dentro de un tema, sin barras de navegación: solo salida y contador.
+  useFoco(fase !== 'elegir' && fase !== 'resultado')
   useEffect(() => {
     window.scrollTo?.(0, 0)
   }, [fase, paso])
+  // Al abrir un bloque nuevo de la lección, se lleva a la vista.
+  useEffect(() => {
+    if (fase === 'leccion' && bloque > 0) traerALaVista(ultimoBloque.current, 'start')
+  }, [fase, bloque])
 
   if (!curso) return <p className="tarjeta">No hay curso activo.</p>
 
@@ -109,6 +124,7 @@ export default function Aprender() {
     setAciertos(0)
     setTexto('')
     setRevision(null)
+    setBloque(0)
     setFase(pre.length ? 'pretest' : 'leccion')
   }
 
@@ -152,7 +168,7 @@ export default function Aprender() {
                 onClick={() => empezar(d)}
               >
                 <span className="flex min-w-0 flex-1 items-start gap-3">
-                  <span className="mt-0.5 font-mono text-xs font-bold text-fosforo-700">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="mt-0.5 font-mono text-xs font-bold text-fosforo-600">{String(i + 1).padStart(2, '0')}</span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-[15px] font-semibold leading-snug text-fosforo-50">{d.dominio}</span>
                     <span className="mt-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
@@ -176,18 +192,26 @@ export default function Aprender() {
 
   const lec = leccionDe(dominio)
 
-  // Cabecera de las fases: dónde estás del recorrido (4 pasos) y de qué tema.
-  const cabecera = (detalle) => {
+  // Cabecera de las fases: barra de concentración (salir, tema, contador) y
+  // dónde estás del recorrido (4 pasos).
+  const cabecera = (contador, nota) => {
     const actual = PASO_DE_FASE[fase] ?? 0
     return (
-      <div className="tarjeta mb-3 !px-4 !py-3">
-        <ol className="mb-2 grid grid-cols-4 gap-1.5" aria-label="Pasos de la lección">
+      <>
+        <BarraFoco
+          titulo={`${codigo} · ${dominio.dominio}`}
+          contador={contador}
+          nota={nota}
+          alSalir={() => setFase('elegir')}
+          etiquetaSalir="Salir del tema y volver a la lista"
+        />
+        <ol className="tarjeta mb-3 grid grid-cols-4 gap-1.5 !px-4 !py-3" aria-label="Pasos del tema">
           {PASOS.map((nombre, i) => (
             <li key={nombre} aria-current={i === actual ? 'step' : undefined}>
               <span className={`mb-1 block h-1 rounded-sm ${i <= actual ? 'bg-fosforo-500' : 'bg-fosforo-900'}`} />
               <span
                 className={`block font-mono text-[11px] uppercase tracking-wider ${
-                  i === actual ? 'font-bold text-fosforo-500' : i < actual ? 'text-fosforo-300' : 'text-fosforo-700'
+                  i === actual ? 'font-bold text-fosforo-500' : i < actual ? 'text-fosforo-300' : 'text-fosforo-600'
                 }`}
               >
                 {nombre}
@@ -195,11 +219,7 @@ export default function Aprender() {
             </li>
           ))}
         </ol>
-        <p className="truncate font-mono text-xs text-fosforo-300">
-          {codigo} · {dominio.dominio}
-          {detalle ? <span className="font-bold text-fosforo-100"> · {detalle}</span> : null}
-        </p>
-      </div>
+      </>
     )
   }
 
@@ -209,7 +229,7 @@ export default function Aprender() {
     return (
       <div className="encender">
         {cabecera(`${paso + 1}/${pretest.length}`)}
-        <p className="caja-info mb-3 !bg-black/90 text-sm">
+        <p className="caja-info mb-3 !bg-[#05161f] text-sm">
           Aún no lo has estudiado: adivina o pulsa "No sé". Intentarlo antes hace que la lección se te quede mejor. No
           cuenta para nada.
         </p>
@@ -217,6 +237,7 @@ export default function Aprender() {
           <Question
             key={p.id}
             data={p}
+            conXp={false}
             textoSiguiente={paso + 1 < pretest.length ? 'Siguiente' : 'Ir a la lección'}
             onResuelto={() => {
               if (paso + 1 < pretest.length) setPaso(paso + 1)
@@ -232,55 +253,106 @@ export default function Aprender() {
   }
 
   // ---------- 2. Lección ----------
+  // Por bloques cortos, uno cada vez: un muro de texto no se lee. Cada toque
+  // abre el siguiente y el botón dice qué viene.
   if (fase === 'leccion') {
+    const bloques = bloquesDeLeccion(lec)
+    const visibles = Math.min(bloque + 1, bloques.length)
+    const queda = bloques[visibles]
+    const pintar = (b) => {
+      if (b.tipo === 'idea') {
+        return (
+          <div className="space-y-3">
+            {lec.gancho && <p className="font-sans text-xl font-semibold leading-snug text-fosforo-50">{lec.gancho}</p>}
+            {parrafos(lec.resumen).map((t, i) => (
+              <p key={i}>{t}</p>
+            ))}
+            {lec.temas?.length > 0 && (
+              <div>
+                <h3 className="etiqueta mb-2">Este tema cubre</h3>
+                <ul className="space-y-1.5 text-[15px] leading-snug">
+                  {lec.temas.map((x, i) => (
+                    <li key={i} className="flex gap-2.5">
+                      <span className="mt-[0.5em] h-1.5 w-1.5 shrink-0 bg-fosforo-700" aria-hidden="true" />
+                      <span>{x}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        )
+      }
+      if (b.tipo === 'puntos') {
+        return (
+          <div>
+            <h3 className="etiqueta mb-2 !text-fosforo-500">{b.titulo}</h3>
+            <ul className="space-y-2.5">
+              {b.puntos.map((x, i) => (
+                <li key={i} className="flex gap-2.5">
+                  <span className="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-fosforo-500" aria-hidden="true" />
+                  <span>{x}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+      if (b.tipo === 'ejemplo') {
+        return (
+          <div className="space-y-3">
+            {lec.analogia && (
+              <p className="caja-neutra">
+                <span className="caja-rotulo text-fosforo-400">Imagínatelo así:</span> {lec.analogia}
+              </p>
+            )}
+            {lec.ejemplo && (
+              <p className="caja-info">
+                <span className="caja-rotulo text-senal">En tu mundo:</span> {lec.ejemplo}
+              </p>
+            )}
+          </div>
+        )
+      }
+      return (
+        <div className="caja-aviso">
+          <p className="caja-rotulo mb-1.5 flex items-center gap-1.5 text-ambar">
+            <IcoAviso className="h-4 w-4" /> Trampas típicas
+          </p>
+          <ul className="space-y-1.5">
+            {lec.trampas.map((x, i) => (
+              <li key={i} className="flex gap-2.5">
+                <span className="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-ambar" aria-hidden="true" />
+                <span>{x}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
     return (
       <div className="encender">
-        {cabecera()}
-        <article className="tarjeta visor space-y-4 text-base leading-relaxed">
-          {lec.gancho && <p className="font-sans text-xl font-semibold leading-snug text-fosforo-50">{lec.gancho}</p>}
-          {lec.resumen && <p>{lec.resumen}</p>}
-          {lec.puntos?.length > 0 && (
-            <div>
-              <h3 className="etiqueta mb-2 !text-fosforo-500">Lo esencial</h3>
-              <ul className="space-y-2">
-                {lec.puntos.map((x, i) => (
-                  <li key={i} className="flex gap-2.5">
-                    <span className="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-fosforo-500" aria-hidden="true" />
-                    <span>{x}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {lec.analogia && (
-            <p className="caja-neutra">
-              <span className="caja-rotulo text-fosforo-400">Imagínatelo así:</span> {lec.analogia}
-            </p>
-          )}
-          {lec.ejemplo && (
-            <p className="caja-info">
-              <span className="caja-rotulo text-senal">En tu mundo:</span> {lec.ejemplo}
-            </p>
-          )}
-          {lec.trampas?.length > 0 && (
-            <div className="caja-aviso">
-              <p className="caja-rotulo mb-1.5 flex items-center gap-1.5 text-ambar">
-                <IcoAviso className="h-4 w-4" /> Trampas típicas
-              </p>
-              <ul className="space-y-1.5">
-                {lec.trampas.map((x, i) => (
-                  <li key={i} className="flex gap-2.5">
-                    <span className="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-ambar" aria-hidden="true" />
-                    <span>{x}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+        {cabecera(bloques.length > 1 ? `${visibles}/${bloques.length}` : null)}
+        <article className="tarjeta visor text-base leading-relaxed">
+          <div className="space-y-5">
+            {bloques.slice(0, visibles).map((b, i) => (
+              <div key={b.id} ref={i === visibles - 1 ? ultimoBloque : undefined} className="encender scroll-mt-16">
+                {pintar(b)}
+              </div>
+            ))}
+          </div>
+          <div className="accion-fija">
+            {queda ? (
+              <button className="btn-primario !normal-case" onClick={() => setBloque(visibles)}>
+                Sigue: {queda.rotulo}
+              </button>
+            ) : (
+              <button className="btn-primario" onClick={() => setFase('explica')}>
+                Lo tengo. Ahora te lo explico yo
+              </button>
+            )}
+          </div>
         </article>
-        <button className="btn-primario mt-4" onClick={() => setFase('explica')}>
-          Lo tengo. Ahora te lo explico yo
-        </button>
       </div>
     )
   }
@@ -303,7 +375,7 @@ export default function Aprender() {
             placeholder="Con tus palabras..."
             aria-label="Tu explicación"
           />
-          <div className="mb-4 flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2">
             <Dictado onTexto={(t) => setTexto((prev) => (prev ? prev + ' ' : '') + t.trim())} />
             <button
               className="btn-secundario"
@@ -314,7 +386,7 @@ export default function Aprender() {
             </button>
           </div>
           {revision && claves.length > 0 && (
-            <div className="encender mb-4 space-y-2" role="status">
+            <div className="encender mt-4 space-y-2" role="status">
               <p className="font-mono text-sm font-bold text-fosforo-50">
                 {revision.pct >= 0.8
                   ? '> Muy completa.'
@@ -342,7 +414,7 @@ export default function Aprender() {
             </div>
           )}
           {revision && claves.length === 0 && (
-            <details className="caja-neutra mb-4" open>
+            <details className="caja-neutra mt-4" open>
               <summary className="cursor-pointer font-mono text-sm text-fosforo-300">Compárala con la lección</summary>
               <ul className="mt-2 list-disc space-y-1 pl-5">
                 {(lec.puntos || []).map((x, i) => (
@@ -351,20 +423,23 @@ export default function Aprender() {
               </ul>
             </details>
           )}
-          <button
-            className="btn-primario"
-            onClick={() => {
-              actualizar((s) => {
-                s.aprendizaje[codigo] ??= {}
-                const prev = s.aprendizaje[codigo][dominio.id] ?? { estado: 'nuevo', mejor: 0, intentos: 0 }
-                s.aprendizaje[codigo][dominio.id] = { ...prev, explicacion: texto.slice(0, 2000) }
-              })
-              setPaso(0)
-              setFase(quiz.length ? 'quiz' : 'resultado')
-            }}
-          >
-            {revision || texto.trim().length >= 15 ? 'Al quiz' : 'Lo expliqué en voz alta, al quiz'}
-          </button>
+          {/* Aquí el botón no va fijo: primero se escribe, y a la vista invitaría a saltarse el paso. */}
+          <div className="mt-5">
+            <button
+              className="btn-primario"
+              onClick={() => {
+                actualizar((s) => {
+                  s.aprendizaje[codigo] ??= {}
+                  const prev = s.aprendizaje[codigo][dominio.id] ?? { estado: 'nuevo', mejor: 0, intentos: 0 }
+                  s.aprendizaje[codigo][dominio.id] = { ...prev, explicacion: texto.slice(0, 2000) }
+                })
+                setPaso(0)
+                setFase(quiz.length ? 'quiz' : 'resultado')
+              }}
+            >
+              {revision || texto.trim().length >= 15 ? 'Al quiz' : 'Lo expliqué en voz alta, al quiz'}
+            </button>
+          </div>
         </div>
       </div>
     )
@@ -375,7 +450,7 @@ export default function Aprender() {
     const p = quiz[paso]
     return (
       <div className="encender">
-        {cabecera(`${paso + 1}/${quiz.length} · objetivo 80 %`)}
+        {cabecera(`${paso + 1}/${quiz.length}`, 'meta 80 %')}
         <div className="tarjeta visor">
           <Question
             key={p.id}

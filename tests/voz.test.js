@@ -1,11 +1,13 @@
 // La voz de la app. Lo que estas pruebas protegen, por orden de importancia:
 //  1. Nunca se lee español con una voz que no sea española (el fallo de la
 //     primera versión: en un Windows en francés la voz por defecto era Hortense).
-//  2. Entre las voces españolas se prefiere la latinoamericana.
+//  2. Nunca sale sola una voz de España (decisión de diseño): solo
+//     si él la elige a mano en Ajustes.
 //  3. Los clips grabados (voz clonada) ganan a la voz del navegador.
-//  4. La huella que da nombre a cada clip es la misma en JS y en Python.
+//  4. Pase lo que pase con el navegador, el reel no se queda colgado.
+//  5. La huella que da nombre a cada clip no cambia.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { elegirVoz, huella, puntuarVoz, trocear, vocesEspanolas } from '../src/lib/voz.js'
+import { elegirVoz, esLatina, huella, puntuarVoz, trocear, vocesEspanolas } from '../src/lib/voz.js'
 import vectores from '../herramientas/voz/vectores-huella.json'
 
 const v = (name, lang, extra = {}) => ({ name, lang, voiceURI: name, localService: true, default: false, ...extra })
@@ -60,9 +62,38 @@ describe('elección de voz', () => {
     expect(elegirVoz(CHROME_DE_DIEGO, 'Microsoft Hortense - French (France)').lang).toBe('es-US')
   })
 
-  it('acepta es_MX con guion bajo (Android) y "es" a secas', () => {
+  it('acepta es_MX con guion bajo (Android)', () => {
     expect(puntuarVoz(v('x', 'es_MX'))).toBeGreaterThan(0)
-    expect(puntuarVoz(v('x', 'es'))).toBeGreaterThan(0)
+    expect(esLatina(v('x', 'es_MX'))).toBe(true)
+  })
+
+  it('la voz de España nunca sale sola, ni siquiera si es la única o la "mejorada"', () => {
+    const soloEspana = [...SOLO_FRANCES, v('Google español', 'es-ES'), v('Microsoft Elvira Online (Natural) - Spanish (Spain)', 'es-ES')]
+    expect(elegirVoz(soloEspana)).toBeNull()
+    for (const voz of soloEspana) expect(puntuarVoz(voz), voz.name).toBe(-1)
+    // Una latina sencilla gana a una de España con todos los adornos.
+    const mezcla = [v('Microsoft Elvira Online (Natural) - Spanish (Spain)', 'es-ES'), v('Voz compacta', 'es-CR')]
+    expect(elegirVoz(mezcla).lang).toBe('es-CR')
+  })
+
+  it('una voz "es" sin región no dice de dónde es: tampoco sale sola', () => {
+    expect(puntuarVoz(v('x', 'es'))).toBe(-1)
+    expect(elegirVoz([v('eSpeak Spanish', 'es')])).toBeNull()
+  })
+
+  it('...pero si Diego la elige a mano en Ajustes, suena', () => {
+    expect(elegirVoz([v('Google español', 'es-ES')], 'Google español').lang).toBe('es-ES')
+    expect(elegirVoz([v('eSpeak Spanish', 'es')], 'eSpeak Spanish').lang).toBe('es')
+  })
+
+  it('cualquier región latina vale, esté o no en la lista de preferidas, y una voz floja también', () => {
+    for (const lang of ['es-CR', 'es-BO', 'es-PR', 'es-419']) expect(puntuarVoz(v('x', lang)), lang).toBeGreaterThan(0)
+    expect(puntuarVoz(v('eSpeak compact', 'es-419'))).toBeGreaterThan(0)
+  })
+
+  it('la lista para Ajustes trae todas las españolas, con las de España al final', () => {
+    const lista = vocesEspanolas(CHROME_DE_DIEGO)
+    expect(lista.map((x) => x.lang)).toEqual(['es-US', 'es-ES'])
   })
 })
 
@@ -78,6 +109,13 @@ describe('trocear', () => {
     expect(trocear('')).toEqual([])
     expect(trocear(null)).toEqual([])
     expect(trocear('   ')).toEqual([])
+  })
+  it('no corta en puntos que no acaban frase: versiones, dominios, direcciones', () => {
+    expect(trocear('OAuth 2.0 autentica al usuario. Bloquea gmail.com y usa 10.0.1.4: listo.')).toEqual([
+      'OAuth 2.0 autentica al usuario.',
+      'Bloquea gmail.com y usa 10.0.1.4:',
+      'listo.',
+    ])
   })
   it('una palabra más larga que el máximo se corta sin colgarse', () => {
     const t = trocear('a'.repeat(400), 100)
@@ -107,7 +145,7 @@ describe('huella (nombre de cada clip)', () => {
 // El reproductor entero, con un navegador de mentira.
 // ------------------------------------------------------------------------
 
-function navegadorFalso({ voces, tarde = 0, clips = null }) {
+function navegadorFalso({ voces, tarde = 0, clips = null, vocesFallan = false, redColgada = false, alHablar = null }) {
   const dichos = []
   const audios = []
   let lista = tarde ? [] : voces
@@ -118,9 +156,13 @@ function navegadorFalso({ voces, tarde = 0, clips = null }) {
     }
   }
   globalThis.speechSynthesis = {
-    getVoices: () => lista,
+    getVoices: () => {
+      if (vocesFallan) throw new Error('getVoices roto')
+      return lista
+    },
     speak(u) {
       dichos.push({ texto: u.text, voz: u.voice?.name ?? '(por defecto)', lang: u.lang })
+      alHablar?.(dichos.length, (nuevas) => (lista = nuevas))
       setTimeout(() => u.onend?.(), 1)
     },
     cancel() {},
@@ -133,7 +175,9 @@ function navegadorFalso({ voces, tarde = 0, clips = null }) {
       oyentes.forEach((fn) => fn())
     }, tarde)
   }
-  globalThis.fetch = async () => (clips ? { ok: true, json: async () => clips } : { ok: false })
+  globalThis.fetch = redColgada
+    ? () => new Promise(() => {})
+    : async () => (clips ? { ok: true, json: async () => clips } : { ok: false })
   globalThis.Audio = class {
     constructor() {
       audios.push(this)
@@ -212,6 +256,68 @@ describe('reproductor', () => {
     await decir(voz, [texto])
     expect(nav.audios[0].fuentes).toHaveLength(1)
     expect(nav.dichos).toEqual([])
+  })
+
+  it('aparato que solo tiene voz de España: calla y lo explica, no la usa sola', async () => {
+    const nav = navegadorFalso({ voces: [...SOLO_FRANCES, v('Google español', 'es-ES', { localService: false })] })
+    const { voz } = await import('../src/lib/voz.js')
+    await decir(voz, ['¿Qué es PIM?'])
+    expect(nav.dichos).toEqual([])
+    expect(voz.info().hayVozEs).toBe(false)
+    expect(voz.info().soloDeEspana).toBe(true)
+    expect(voz.info().vocesEs).toEqual([{ id: 'Google español', nombre: 'Google español', idioma: 'es-ES', latina: false }])
+    // Elegida a mano en Ajustes, entonces sí.
+    voz.configurar({ preferida: 'Google español' })
+    await decir(voz, ['¿Qué es PIM?'])
+    expect(nav.dichos.map((d) => d.lang)).toEqual(['es-ES'])
+    expect(voz.info().soloDeEspana).toBe(false)
+  })
+
+  it('mientras busca las voces no afirma que no hay: "cargada" avisa de cuándo ya se sabe', async () => {
+    navegadorFalso({ voces: CHROME_DE_DIEGO, tarde: 200 })
+    const { voz } = await import('../src/lib/voz.js')
+    expect(voz.info().cargada).toBe(false)
+    await voz.iniciar()
+    expect(voz.info().cargada).toBe(true)
+    expect(voz.info().hayVozEs).toBe(true)
+  })
+
+  it('si la voz desaparece a mitad de una pregunta, sigue en silencio y termina (antes se colgaba)', async () => {
+    const nav = navegadorFalso({
+      voces: CHROME_DE_DIEGO,
+      alHablar: (n, cambiar) => n === 1 && cambiar(SOLO_FRANCES),
+    })
+    const { voz } = await import('../src/lib/voz.js')
+    const orden = await decir(voz, ['Primera frase. Segunda frase. Tercera frase.', 'Otra unidad.'])
+    expect(nav.dichos.map((d) => d.texto)).toEqual(['Primera frase.'])
+    expect(nav.dichos.every((d) => d.lang === 'es-US')).toBe(true)
+    expect(orden).toEqual([0, 1, -1])
+    expect(voz.hablando).toBe(false)
+  })
+
+  it('si el navegador falla al dar las voces, los clips grabados siguen sonando', async () => {
+    const texto = '¡Correcto!'
+    const nav = navegadorFalso({ voces: [], vocesFallan: true, clips: { clips: [huella(texto)], voz: 'Diego' } })
+    const { voz } = await import('../src/lib/voz.js')
+    const orden = await decir(voz, [texto, 'Sin grabar.'])
+    expect(nav.audios[0].fuentes).toEqual([`./voz/${huella(texto)}.mp3`])
+    expect(nav.dichos).toEqual([])
+    expect(orden).toEqual([0, 1, -1])
+  })
+
+  it('si la lista de clips no llega nunca, no espera para siempre: habla con la voz del navegador', async () => {
+    vi.useFakeTimers()
+    try {
+      const nav = navegadorFalso({ voces: CHROME_DE_DIEGO, redColgada: true })
+      const { voz } = await import('../src/lib/voz.js')
+      let terminado = false
+      voz.decir(['Hola'], { alTerminar: () => (terminado = true) })
+      await vi.advanceTimersByTimeAsync(3500)
+      expect(nav.dichos.map((d) => d.texto)).toEqual(['Hola'])
+      expect(terminado).toBe(true)
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it('callar corta la cola: lo siguiente ya no suena', async () => {

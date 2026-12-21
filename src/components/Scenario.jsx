@@ -19,18 +19,20 @@ export default function Scenario({ data, onResuelto }) {
           </label>
           <textarea
             id="apunte"
-            className="campo mb-4 w-full"
+            className="campo w-full"
             rows={3}
             value={apunte}
             onChange={(e) => setApunte(e.target.value)}
           />
-          <button className="btn-primario" onClick={() => setRevelado(true)}>
-            Mostrar respuesta esperada
-          </button>
+          <div className="accion-fija">
+            <button className="btn-primario" onClick={() => setRevelado(true)}>
+              Mostrar respuesta esperada
+            </button>
+          </div>
         </div>
       ) : (
         <div className="encender">
-          <div className="mb-5 space-y-3">
+          <div className="mb-1 space-y-3">
             <p className="caja-ok">
               <span className="caja-rotulo text-fosforo-500">Respuesta esperada:</span> {data.respuestaEsperada}
             </p>
@@ -38,8 +40,10 @@ export default function Scenario({ data, onResuelto }) {
               <span className="caja-rotulo text-senal">Razonamiento:</span> {data.razonamiento}
             </p>
           </div>
-          <p className="etiqueta mb-2">¿Tu respuesta iba por ahí?</p>
-          <BotonesAutoevaluacion onGrado={onResuelto} />
+          <div className="accion-fija">
+            <p className="etiqueta mb-2">¿Tu respuesta iba por ahí?</p>
+            <BotonesAutoevaluacion onGrado={onResuelto} />
+          </div>
         </div>
       )}
     </div>

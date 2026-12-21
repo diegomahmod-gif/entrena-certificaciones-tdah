@@ -1,36 +1,62 @@
 // VOZ de la app. Dos fuentes, por este orden:
 //   1. Clips ya grabados (public/voz/): la voz clonada de Diego, generada en su
-//      PC con herramientas/voz/generar_voz.py. Suenan igual en cualquier aparato.
-//   2. La voz del navegador (speechSynthesis), SOLO si es española.
+//      PC a partir de herramientas/voz/textos.json. Suenan igual en cualquier aparato.
+//   2. La voz del navegador (speechSynthesis), SOLO si es en español de Latinoamérica.
 //
-// Por qué existe este archivo: la primera versión hablaba con la voz por defecto
-// del sistema. En un Windows en francés esa voz es francesa y leía el español
-// con acento francés. Regla nueva: si no hay voz española, la app calla y lo
-// dice; nunca lee español con una voz de otro idioma.
+// Reglas, y de dónde salen:
+//  - Nunca se lee español con una voz de otro idioma. La primera versión usaba
+//    la voz por defecto del sistema; en un Windows en francés leía con acento francés.
+//  - Nunca sale sola una voz de España: la app habla español de América. Solo suena
+//    si él la elige a mano en Ajustes.
+//  - Si no hay voz que valga, la app calla y lo dice.
 import frases from './frases-voz.json'
 
 export const FRASES = frases
 
 const ES = /^es([-_]|$)/i
 
-// Latinoamérica primero, España al final.
-const REGIONES = ['CO', 'US', 'MX', '419', 'PE', 'VE', 'EC', 'CL', 'AR', 'UY', 'ES']
+// El orden solo desempata entre voces latinas.
+const REGIONES = ['CO', 'US', 'MX', '419', 'PE', 'VE', 'EC', 'CL', 'AR', 'UY']
 
-/** Puntúa una voz del navegador. -1 = no es española (prohibida). */
+const idDe = (v) => v?.voiceURI || v?.name || ''
+
+/** Región de una voz en mayúsculas: 'CO', 'ES', '419' o '' si no la dice. */
+export function regionDe(v) {
+  return (String(v?.lang || '').split(/[-_]/)[1] || '').toUpperCase()
+}
+
+/** ¿Es una voz en español? */
+export function esEspanol(v) {
+  return !!v && ES.test(v.lang || '')
+}
+
+/**
+ * ¿Puede sonar sin que nadie la elija? Solo el español con región que no sea
+ * España. Una voz "es" a secas no dice de dónde es, y suele ser de España.
+ */
+export function esLatina(v) {
+  const region = regionDe(v)
+  return esEspanol(v) && region !== '' && region !== 'ES'
+}
+
+/**
+ * Puntúa una voz del navegador. -1 = no puede sonar: no es española, o es de
+ * España (o sin región) y el usuario no la ha elegido a mano.
+ */
 export function puntuarVoz(v, preferida = null) {
-  if (!v || !ES.test(v.lang || '')) return -1
-  let p = 0
-  if (preferida && (v.voiceURI === preferida || v.name === preferida)) p += 1000
-  const region = (String(v.lang).split(/[-_]/)[1] || '').toUpperCase()
-  const i = REGIONES.indexOf(region)
-  p += i === -1 ? 20 : 100 - i * 6
+  if (!esEspanol(v)) return -1
+  const elegida = !!preferida && (v.voiceURI === preferida || v.name === preferida)
+  if (!esLatina(v)) return elegida ? 1000 : -1
+  let p = elegida ? 1000 : 0
+  const i = REGIONES.indexOf(regionDe(v))
+  p += i === -1 ? 30 : 100 - i * 6
   if (/natural|neural|online|premium|enhanced|mejorada/i.test(v.name || '')) p += 60
   else if (/google/i.test(v.name || '')) p += 25
   if (/compact|espeak/i.test(v.name || '')) p -= 30
-  return p
+  return Math.max(1, p)
 }
 
-/** La mejor voz española de la lista, o null si no hay ninguna. */
+/** La mejor voz que puede sonar, o null si no hay ninguna. */
 export function elegirVoz(voces, preferida = null) {
   let mejor = null
   let puntos = -1
@@ -44,19 +70,28 @@ export function elegirVoz(voces, preferida = null) {
   return mejor
 }
 
-/** Solo las voces españolas, de mejor a peor. */
+/** Todas las voces en español: primero las latinas, de mejor a peor; al final las de España. */
 export function vocesEspanolas(voces) {
-  return (voces || []).filter((v) => puntuarVoz(v) >= 0).sort((a, b) => puntuarVoz(b) - puntuarVoz(a))
+  const orden = (v) => (esLatina(v) ? puntuarVoz(v) : -1)
+  return (voces || []).filter(esEspanol).sort((a, b) => orden(b) - orden(a))
+}
+
+function leerVoces(synth) {
+  try {
+    return Array.from(synth?.getVoices?.() || [])
+  } catch {
+    return []
+  }
 }
 
 /**
  * Las voces del navegador llegan tarde (getVoices() devuelve [] al principio).
- * Espera a que estén, con un tope de tiempo.
+ * Espera a que estén, con un tope de tiempo. Nunca falla: sin voces da [].
  */
 export function cargarVoces(synth = globalThis.speechSynthesis, esperaMs = 2500) {
   return new Promise((ok) => {
     if (!synth) return ok([])
-    const ya = synth.getVoices()
+    const ya = leerVoces(synth)
     if (ya.length) return ok(ya)
     let hecho = false
     let iv = 0
@@ -66,23 +101,41 @@ export function cargarVoces(synth = globalThis.speechSynthesis, esperaMs = 2500)
       hecho = true
       clearInterval(iv)
       clearTimeout(to)
-      synth.removeEventListener?.('voiceschanged', fin)
-      ok(synth.getVoices())
+      try {
+        synth.removeEventListener?.('voiceschanged', fin)
+      } catch {
+        /* */
+      }
+      ok(leerVoces(synth))
     }
-    synth.addEventListener?.('voiceschanged', fin)
-    iv = setInterval(() => synth.getVoices().length && fin(), 150)
+    try {
+      synth.addEventListener?.('voiceschanged', fin)
+    } catch {
+      /* */
+    }
+    iv = setInterval(() => leerVoces(synth).length && fin(), 150)
     to = setTimeout(fin, esperaMs)
   })
 }
 
 /**
  * Parte un texto largo en frases cortas. Las voces en red de Chrome se cortan
- * hacia los 15 segundos: con trozos cortos no pasa.
+ * hacia los 15 segundos: con trozos cortos no pasa. Solo corta donde acaba una
+ * frase (signo seguido de espacio), así "OAuth 2.0" y "gmail.com" quedan enteros.
  */
 export function trocear(texto, max = 170) {
   const limpio = String(texto ?? '').replace(/\s+/g, ' ').trim()
   if (!limpio) return []
-  const frasesTexto = limpio.match(/[^.!?;:]+[.!?;:]*\s*/g) || [limpio]
+  const frasesTexto = []
+  const finDeFrase = /[.!?;:…]+(?=\s|$)/g
+  let inicio = 0
+  let m
+  while ((m = finDeFrase.exec(limpio))) {
+    const hasta = m.index + m[0].length
+    frasesTexto.push(limpio.slice(inicio, hasta))
+    inicio = hasta
+  }
+  if (inicio < limpio.length) frasesTexto.push(limpio.slice(inicio))
   const salida = []
   for (let f of frasesTexto) {
     f = f.trim()
@@ -99,9 +152,9 @@ export function trocear(texto, max = 170) {
 }
 
 /**
- * Huella de un texto: nombre del clip de audio que le corresponde. La misma
- * función está en Python (herramientas/voz/generar_voz.py); si cambias una,
- * cambia la otra. Hay una prueba que compara las dos.
+ * Huella de un texto: nombre del clip de audio que le corresponde. El
+ * generador no la recalcula: la lee de herramientas/voz/textos.json. Si otro
+ * programa la necesita, herramientas/voz/vectores-huella.json trae ejemplos.
  */
 export function huella(texto) {
   const t = String(texto).normalize('NFC').trim().replace(/\s+/g, ' ')
@@ -121,6 +174,7 @@ export function huella(texto) {
 
 const interno = {
   iniciando: null,
+  cargada: false,
   voces: [],
   vozEs: null,
   clips: new Set(),
@@ -134,10 +188,18 @@ const interno = {
   oyentes: new Set(),
 }
 
+const ESPERA_CLIPS_MS = 3000
+
 const synth = () => (typeof speechSynthesis === 'undefined' ? null : speechSynthesis)
 
 function avisar() {
-  interno.oyentes.forEach((fn) => fn())
+  interno.oyentes.forEach((fn) => {
+    try {
+      fn()
+    } catch {
+      /* un oyente roto no deja muda a la app */
+    }
+  })
 }
 
 function reelegir() {
@@ -145,35 +207,65 @@ function reelegir() {
   avisar()
 }
 
+/** Vuelve a mirar las voces del navegador: pueden llegar tarde o desaparecer. */
+function refrescarVoces() {
+  const s = synth()
+  if (!s) return
+  const ahora = leerVoces(s)
+  // Una lista vacía de pronto suele ser un fallo pasajero: se conserva la anterior.
+  if (!ahora.length && interno.voces.length) return
+  const cambio = ahora.length !== interno.voces.length || ahora.some((v, i) => idDe(v) !== idDe(interno.voces[i]))
+  if (cambio) {
+    interno.voces = ahora
+    reelegir()
+  }
+}
+
 async function cargarClips() {
+  const control = typeof AbortController === 'undefined' ? null : new AbortController()
+  const tope = setTimeout(() => control?.abort(), ESPERA_CLIPS_MS * 4)
   try {
-    const r = await fetch('./voz/manifest.json', { cache: 'no-cache' })
+    const r = await fetch('./voz/manifest.json', { cache: 'no-cache', signal: control?.signal })
     if (!r.ok) return
     const m = await r.json()
     if (Array.isArray(m?.clips)) {
       interno.clips = new Set(m.clips)
       interno.metaClips = { voz: m.voz ?? null, motor: m.motor ?? null, formato: m.formato ?? 'mp3' }
+      avisar()
     }
   } catch {
     /* sin clips: se usa la voz del navegador */
+  } finally {
+    clearTimeout(tope)
   }
 }
 
+const esperar = (ms) => new Promise((ok) => setTimeout(ok, ms))
+
 export const voz = {
-  /** Carga las voces del navegador y la lista de clips. Se puede llamar muchas veces. */
+  /**
+   * Carga las voces del navegador y la lista de clips. Se puede llamar muchas
+   * veces y nunca falla. No espera a los clips más de unos segundos: si la red
+   * va lenta, se empieza con la voz del navegador y los clips entran al llegar.
+   */
   iniciar() {
     if (!interno.iniciando) {
-      interno.iniciando = Promise.all([
-        cargarVoces().then((v) => {
+      const voces = cargarVoces()
+        .then((v) => {
           interno.voces = v
           reelegir()
-          synth()?.addEventListener?.('voiceschanged', () => {
-            interno.voces = synth().getVoices()
-            reelegir()
-          })
-        }),
-        cargarClips(),
-      ]).then(avisar)
+          try {
+            synth()?.addEventListener?.('voiceschanged', refrescarVoces)
+          } catch {
+            /* */
+          }
+        })
+        .catch(() => {})
+      const clips = Promise.race([cargarClips(), esperar(ESPERA_CLIPS_MS)]).catch(() => {})
+      interno.iniciando = Promise.all([voces, clips]).then(() => {
+        interno.cargada = true
+        avisar()
+      })
     }
     return interno.iniciando
   },
@@ -188,11 +280,16 @@ export const voz = {
 
   /** Estado para la interfaz. */
   info() {
+    const espanolas = vocesEspanolas(interno.voces)
     return {
+      /** false mientras se buscan las voces: aún no se sabe si habrá o no. */
+      cargada: interno.cargada,
       hayVozEs: !!interno.vozEs,
       nombre: interno.vozEs?.name ?? null,
       idioma: interno.vozEs?.lang ?? null,
-      vocesEs: vocesEspanolas(interno.voces).map((v) => ({ id: v.voiceURI || v.name, nombre: v.name, idioma: v.lang })),
+      /** Hay voces en español, pero ninguna latina, y no se ha elegido una a mano. */
+      soloDeEspana: !interno.vozEs && espanolas.length > 0,
+      vocesEs: espanolas.map((v) => ({ id: idDe(v), nombre: v.name, idioma: v.lang, latina: esLatina(v) })),
       nClips: interno.clips.size,
       clipsDe: interno.metaClips?.voz ?? null,
     }
@@ -207,7 +304,7 @@ export const voz = {
     return interno.activo
   },
 
-  /** ¿Sonará algo al decir este texto? (clip grabado o voz española) */
+  /** ¿Sonará algo al decir este texto? (clip grabado o voz permitida) */
   puedeDecir(texto) {
     return interno.clips.has(huella(texto)) || !!interno.vozEs
   },
@@ -237,7 +334,11 @@ export const voz = {
       if (interno.clips.has(h)) tocarClip(h, mio, sig, () => hablar(texto, mio, sig))
       else hablar(texto, mio, sig)
     }
-    this.iniciar().then(() => tocar(0))
+    const empezar = () => {
+      refrescarVoces()
+      tocar(0)
+    }
+    this.iniciar().then(empezar, empezar)
   },
 
   callar() {
@@ -282,17 +383,18 @@ function tocarClip(h, mio, sig, respaldo) {
 
 function hablar(texto, mio, sig) {
   const s = synth()
-  // Sin voz española no se habla: nunca español con voz de otro idioma.
+  // Sin voz permitida no se habla: nunca español con voz de otro idioma ni de España.
   if (!s || !interno.vozEs) return setTimeout(sig, 0)
   const trozos = trocear(texto)
   let k = 0
   const siguienteTrozo = () => {
     if (mio !== interno.turno) return
     if (k >= trozos.length) return sig()
-    const u = new SpeechSynthesisUtterance(trozos[k++])
-    u.voice = interno.vozEs
-    u.lang = interno.vozEs.lang
-    u.rate = interno.velocidad
+    // La voz puede haber desaparecido entre un trozo y el siguiente (se desinstala,
+    // se pierde la red): se vuelve a mirar y, si ya no hay, se sigue en silencio.
+    refrescarVoces()
+    const vozActual = interno.vozEs
+    if (!vozActual) return sig()
     let hecho = false
     let perro = 0
     const fin = () => {
@@ -301,12 +403,16 @@ function hablar(texto, mio, sig) {
       clearTimeout(perro)
       siguienteTrozo()
     }
-    u.onend = fin
-    u.onerror = fin
-    // Perro guardián: si el navegador no avisa del final, seguimos igual.
-    perro = setTimeout(fin, 4000 + u.text.length * 110)
-    interno.enunciado = u
     try {
+      const u = new SpeechSynthesisUtterance(trozos[k++])
+      u.voice = vozActual
+      u.lang = vozActual.lang
+      u.rate = interno.velocidad
+      u.onend = fin
+      u.onerror = fin
+      // Perro guardián: si el navegador no avisa del final, seguimos igual.
+      perro = setTimeout(fin, 4000 + u.text.length * 110)
+      interno.enunciado = u
       s.speak(u)
     } catch {
       fin()

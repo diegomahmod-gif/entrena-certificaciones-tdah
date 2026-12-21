@@ -42,6 +42,8 @@ const CON_PIE = new Set(['inicio', 'progreso', 'metodo', 'ajustes'])
 export default function App() {
   const [estado, setEstado] = useState(() => cargar())
   const [vista, setVista] = useState('inicio')
+  // Modo concentración: lo activa la pantalla que está en mitad de un ejercicio.
+  const [foco, setFoco] = useState(false)
 
   const carga = useMemo(() => {
     try {
@@ -105,6 +107,9 @@ export default function App() {
 
   // El Reel ocupa toda la pantalla: sin barras, solo la lluvia detrás.
   const inmersivo = vista === 'reel'
+  // En mitad de un ejercicio tampoco hay barras en el móvil: la pantalla pone
+  // la suya, fina, con salida y contador.
+  const sinBarras = inmersivo || foco
 
   const contexto = {
     estado,
@@ -113,6 +118,7 @@ export default function App() {
     examenActivo,
     vista,
     navegar: setVista,
+    setFoco,
   }
 
   const marca = (
@@ -130,10 +136,10 @@ export default function App() {
     <EstadoContexto.Provider value={contexto}>
       <LluviaMatrix ajuste={estado.ajustes.lluvia ?? null} terminos={terminos} />
 
-      <div className="relative z-10 flex min-h-screen flex-col lg:pl-60">
+      <div className={`relative z-10 flex min-h-screen flex-col lg:pl-60 ${sinBarras ? '' : 'con-barra-inferior'}`}>
         {/* Barra superior: móvil y tableta */}
         <header
-          className={`sticky top-0 z-30 border-b border-fosforo-900 bg-black/90 backdrop-blur-sm lg:hidden ${inmersivo ? 'hidden' : ''}`}
+          className={`sticky top-0 z-30 border-b border-fosforo-900 bg-black/90 backdrop-blur-sm lg:hidden ${sinBarras ? 'hidden' : ''}`}
         >
           <div className="mx-auto flex max-w-2xl items-center justify-between gap-2 px-4 py-2.5">
             {marca}
@@ -187,7 +193,7 @@ export default function App() {
           </div>
         </aside>
 
-        <main className="mx-auto w-full max-w-2xl flex-1 px-4 pb-28 pt-5 lg:pb-12 lg:pt-10">
+        <main className={`mx-auto w-full max-w-2xl flex-1 px-4 pt-5 lg:pb-12 lg:pt-10 ${sinBarras ? 'pb-6' : 'pb-28'}`}>
           {vista === 'inicio' && <Home />}
           {vista === 'sesion' && <Session />}
           {vista === 'rafaga' && <Rafaga />}
@@ -207,7 +213,7 @@ export default function App() {
 
         {/* Barra inferior: móvil y tableta. El pulgar llega a todo. */}
         <nav
-          className={`fixed inset-x-0 bottom-0 z-30 border-t border-fosforo-900 bg-black/95 backdrop-blur-sm lg:hidden ${inmersivo ? 'hidden' : ''}`}
+          className={`fixed inset-x-0 bottom-0 z-30 border-t border-fosforo-900 bg-black/95 backdrop-blur-sm lg:hidden ${sinBarras ? 'hidden' : ''}`}
           style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
           aria-label="Navegación principal"
         >
