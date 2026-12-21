@@ -9,6 +9,24 @@ import { estaVencido } from './leitner.js'
 export const MAX_ITEMS_SESION = 15
 export const TAMANOS_VALIDOS = [5, 10, 15]
 
+/**
+ * ¿Hay una sesión a medias que valga la pena reanudar aquí y ahora? Solo si se
+ * empezó hoy y es del curso activo. Una sesión de otro día (o de cuando aún no
+ * se guardaba la fecha) caduca: lo respondido ya quedó guardado tarjeta a
+ * tarjeta, y lo que faltaba vuelve a salir en la siguiente sesión. Sin esto,
+ * una sesión olvidada meses atrás tapaba la misión de hoy en todos los cursos.
+ */
+export function sesionVigente(sesion, codigo, hoy) {
+  return (
+    !!sesion &&
+    !sesion.terminada &&
+    Array.isArray(sesion.items) &&
+    sesion.indice < sesion.items.length &&
+    sesion.fecha === hoy &&
+    sesion.examen === codigo
+  )
+}
+
 /** Aplana el examen a una lista de items en el orden del JSON. */
 export function aplanarItems(examen) {
   const items = []
@@ -54,7 +72,8 @@ export function mezclarTipos(items) {
  * @param {object} opts.examen - JSON del examen activo
  * @param {object} opts.leitner - mapa { itemId: entradaLeitner } del examen
  * @param {number} opts.tamano - 5/10/15 (por defecto 10)
- * @param {'dominio'|'repaso'} opts.modo - 'repaso' = repaso general entre dominios
+ * @param {'dominio'|'repaso'|'vencidas'} opts.modo - 'repaso' = repaso general entre dominios;
+ *   'vencidas' = solo lo que toca repasar hoy (la misión promete ese número, ni una más)
  * @param {Date} opts.ahora
  * @returns {{ examen, modo, dominioId, items: [{id,tipo,dominioId}] }}
  */
@@ -75,7 +94,10 @@ export function construirSesion({ examen, leitner = {}, tamano = 10, modo = 'dom
   // Se intercalan los tipos DENTRO de cada grupo de prioridad antes del corte
   // a N items: así la sesión mezcla tipos aunque el dominio tenga muchos
   // items seguidos del mismo tipo, sin romper la prioridad entre grupos.
-  if (modo === 'repaso') {
+  if (modo === 'vencidas') {
+    // Solo lo vencido, de cualquier dominio: sin relleno de tarjetas nuevas.
+    candidatos = mezclarTipos(vencidos)
+  } else if (modo === 'repaso') {
     // Repaso general: cualquier dominio.
     candidatos = [...mezclarTipos(vencidos), ...mezclarTipos(nuevos), ...mezclarTipos(refuerzo)]
   } else {

@@ -43,18 +43,17 @@ export default function Session() {
         navegar('inicio')
       })
     const otra = () => {
-      const nueva = construirSesion({
-        examen: examen.datos,
-        leitner: datosExamen.leitner,
-        tamano: estado.ajustes.tamanoSesion,
-        modo: sesion.modo,
-      })
+      const construir = (modo) =>
+        construirSesion({ examen: examen.datos, leitner: datosExamen.leitner, tamano: estado.ajustes.tamanoSesion, modo })
+      let nueva = construir(sesion.modo)
+      // Tras el repaso de lo vencido, "otra sesión" sigue con tarjetas nuevas.
+      if (nueva.items.length === 0 && sesion.modo === 'vencidas') nueva = construir('repaso')
       if (nueva.items.length === 0) {
         cerrar()
         return
       }
       actualizar((s) => {
-        s.sesion = { ...nueva, indice: 0, respondidos: 0, aciertos: 0, xpGanado: 0, terminada: false }
+        s.sesion = { ...nueva, fecha: hoyISO(), indice: 0, respondidos: 0, aciertos: 0, xpGanado: 0, terminada: false }
       })
     }
     return (

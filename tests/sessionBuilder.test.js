@@ -155,6 +155,29 @@ describe('sessionBuilder', () => {
     expect(mezcla.map((i) => i.tipo)).toEqual(['flashcard', 'pregunta', 'escenario', 'flashcard'])
   })
 
+  it("modo 'vencidas': solo lo que toca repasar hoy, de cualquier dominio, sin relleno", () => {
+    const examen = examenFalso()
+    const leitner = {
+      'd1-q0': calificar(undefined, 'd1-q0', 'mal', AHORA),
+      'd2-f3': calificar(undefined, 'd2-f3', 'mal', AHORA),
+      'd2-s1': calificar(undefined, 'd2-s1', 'mal', AHORA),
+      // Esta se acertó: toca mañana, hoy no entra.
+      'd1-f5': calificar(undefined, 'd1-f5', 'bien', AHORA),
+    }
+    const sesion = construirSesion({ examen, leitner, tamano: 10, modo: 'vencidas', ahora: AHORA })
+    expect(sesion.items.map((it) => it.id).sort()).toEqual(['d1-q0', 'd2-f3', 'd2-s1'])
+    // El repaso general, en cambio, rellena con tarjetas nuevas hasta el tamaño.
+    expect(construirSesion({ examen, leitner, tamano: 10, modo: 'repaso', ahora: AHORA }).items).toHaveLength(10)
+  })
+
+  it("modo 'vencidas': con más vencidas que el tamaño, se queda en el tamaño; sin ninguna, vacía", () => {
+    const examen = examenFalso()
+    const leitner = {}
+    for (const it of aplanarItems(examen).slice(0, 12)) leitner[it.id] = calificar(undefined, it.id, 'mal', AHORA)
+    expect(construirSesion({ examen, leitner, tamano: 5, modo: 'vencidas', ahora: AHORA }).items).toHaveLength(5)
+    expect(construirSesion({ examen, leitner: {}, tamano: 5, modo: 'vencidas', ahora: AHORA }).items).toHaveLength(0)
+  })
+
   it('examen sin items pendientes devuelve sesión vacía', () => {
     const examen = examenFalso()
     const leitner = {}

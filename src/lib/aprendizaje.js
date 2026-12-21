@@ -134,7 +134,8 @@ export function misionDelDia(estado, cursos, codigoActivo, ahora = new Date()) {
   const leitner = estado.examenes?.[codigoActivo]?.leitner ?? {}
   const vencidos = vencidosDe(activo.datos, leitner, ahora)
   if (vencidos > 0) {
-    return { tipo: 'repaso', codigo: codigoActivo, cantidad: vencidos, texto: `Repasa ${Math.min(vencidos, estado.ajustes?.tamanoSesion ?? 10)} tarjetas de ${codigoActivo} antes de que se te olviden` }
+    const k = Math.min(vencidos, estado.ajustes?.tamanoSesion ?? 10)
+    return { tipo: 'repaso', codigo: codigoActivo, cantidad: vencidos, texto: `Repasa ${k} ${k === 1 ? 'tarjeta' : 'tarjetas'} de ${codigoActivo} antes de que se te ${k === 1 ? 'olvide' : 'olviden'}` }
   }
   const dom = siguienteDominio(activo.datos, estado, codigoActivo)
   if (dom) {
@@ -142,7 +143,7 @@ export function misionDelDia(estado, cursos, codigoActivo, ahora = new Date()) {
   }
   for (const c of cursos) {
     const v = vencidosDe(c.datos, estado.examenes?.[c.meta.codigo]?.leitner ?? {}, ahora)
-    if (v > 0) return { tipo: 'repaso', codigo: c.meta.codigo, cantidad: v, texto: `Repasa ${c.meta.codigo}: ${v} tarjetas vencidas` }
+    if (v > 0) return { tipo: 'repaso', codigo: c.meta.codigo, cantidad: v, texto: `Repasa ${c.meta.codigo}: ${v} ${v === 1 ? 'tarjeta vencida' : 'tarjetas vencidas'}` }
   }
   return { tipo: 'libre', codigo: codigoActivo, texto: 'Todo al día. Una Ráfaga o un Reel para mantener el nivel' }
 }

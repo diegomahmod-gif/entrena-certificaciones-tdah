@@ -26,6 +26,17 @@ export function nivelDesdeXp(xp) {
  * Racha = días activos. Se congela automáticamente hasta 2 días sin
  * actividad (no se pierde). Nunca genera mensajes de culpa: solo cuenta.
  */
+/**
+ * Días de racha que siguen en pie hoy. Si pasaron más de 2 días sin actividad
+ * la racha ya se perdió (la próxima respuesta la reinicia en 1): vale 0 y no
+ * se enseña. Antes seguía mostrando el número del último día, aunque fuera de
+ * hace meses.
+ */
+export function rachaViva(racha, hoy) {
+  if (!racha || !racha.ultimoDia || !(racha.dias > 0)) return 0
+  return diasEntre(racha.ultimoDia, hoy) - 1 <= 2 ? racha.dias : 0
+}
+
 export function actualizarRacha(racha, hoy) {
   if (!racha || !racha.ultimoDia) return { dias: 1, ultimoDia: hoy }
   const diff = diasEntre(racha.ultimoDia, hoy)

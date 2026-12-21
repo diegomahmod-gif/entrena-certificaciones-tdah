@@ -3,7 +3,8 @@
 // la azul son dos minutos de reel para los días flojos (y cuenta para la racha).
 import { useState } from 'react'
 import { useEstado } from '../estado.js'
-import { construirSesion } from '../lib/sessionBuilder.js'
+import { construirSesion, sesionVigente } from '../lib/sessionBuilder.js'
+import { hoyISO } from '../lib/leitner.js'
 import { nivelDesdeXp } from '../lib/xp.js'
 import { rafagaInicial } from '../lib/rafaga.js'
 import { progresoExamen } from '../lib/progreso.js'
@@ -35,8 +36,8 @@ export default function Home() {
   const mision = misionDelDia(estado, examenes, codigo)
   const porAprender = siguienteDominio(examenActivo.datos, estado, codigo)
 
-  const sesionPendiente =
-    estado.sesion && !estado.sesion.terminada && estado.sesion.indice < estado.sesion.items.length
+  // Solo cuenta la sesión empezada hoy en este curso: una de otro día caduca.
+  const sesionPendiente = sesionVigente(estado.sesion, codigo, hoyISO())
   const quedan = sesionPendiente ? estado.sesion.items.length - estado.sesion.indice : 0
 
   const cambiarCurso = (c) => {
@@ -60,7 +61,7 @@ export default function Home() {
     }
     actualizar((s) => {
       s.examenActivo = codigoCurso
-      s.sesion = { ...sesion, examen: codigoCurso, indice: 0, respondidos: 0, aciertos: 0, xpGanado: 0, terminada: false }
+      s.sesion = { ...sesion, examen: codigoCurso, fecha: hoyISO(), indice: 0, respondidos: 0, aciertos: 0, xpGanado: 0, terminada: false }
     })
     navegar('sesion')
   }
@@ -68,7 +69,8 @@ export default function Home() {
   const hacerMision = () => {
     if (sesionPendiente) return navegar('sesion')
     if (!mision || mision.tipo === 'libre') return navegar('reel')
-    if (mision.tipo === 'repaso') return iniciarSesion('repaso', mision.codigo)
+    // La misión promete un número de tarjetas: la sesión trae esas y ninguna más.
+    if (mision.tipo === 'repaso') return iniciarSesion('vencidas', mision.codigo)
     actualizar((s) => {
       s.examenActivo = mision.codigo
       s.aprenderDominio = mision.dominioId
