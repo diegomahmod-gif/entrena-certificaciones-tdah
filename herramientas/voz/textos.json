@@ -4648,6 +4648,254 @@
    "nombre": "AI-FLUENCY",
    "textos": [
     {
+     "h": "15e8a2eea74d7d92",
+     "t": "En AI Fluency, ¿qué son la automatización, la aumentación y la agencia?"
+    },
+    {
+     "h": "fa59c262fc84197e",
+     "t": "Los tres modos de trabajar con la IA."
+    },
+    {
+     "h": "f1afe2043fcd65c8",
+     "t": "Tres de las 4D."
+    },
+    {
+     "h": "2232eee37acbb97f",
+     "t": "Las tres sub-competencias de la Delegación."
+    },
+    {
+     "h": "28fa3624a4ebb188",
+     "t": "Los tres tipos de Diligencia."
+    },
+    {
+     "h": "d376ef1496e06ca8",
+     "t": "Usas Claude Code en modo agencia para ordenar un repositorio. ¿Qué pasa con las 4D?"
+    },
+    {
+     "h": "d8a38dc47728b720",
+     "t": "Siguen aplicando: las 4D valen en los tres modos."
+    },
+    {
+     "h": "8949d8e5becfc6e9",
+     "t": "Ya no hacen falta: en agencia decide la IA."
+    },
+    {
+     "h": "e4af7947b37c30c3",
+     "t": "Solo aplica la Delegación."
+    },
+    {
+     "h": "4d583fde80518b4a",
+     "t": "Las sustituyen las 3 A."
+    },
+    {
+     "h": "3210375e06499822",
+     "t": "Justo antes de enviar a un cliente un informe hecho con IA, compruebas cada dato. ¿Qué Diligencia es?"
+    },
+    {
+     "h": "def79a6e902543d2",
+     "t": "La de implementación (deployment): al entregar, respondes tú."
+    },
+    {
+     "h": "0cc4728e6109d32a",
+     "t": "La de creación."
+    },
+    {
+     "h": "1ec5f00a6c729c56",
+     "t": "La de transparencia."
+    },
+    {
+     "h": "de99437df5e33451",
+     "t": "Ninguna: eso es Discernimiento."
+    },
+    {
+     "h": "5918b2f4d4bdd658",
+     "t": "Antes de empezar, decides qué IA usar y si puedes pegarle los datos de un cliente. ¿Qué Diligencia es?"
+    },
+    {
+     "h": "1fc744e2a440a73e",
+     "t": "La de creación: antes, eliges el sistema y cómo lo usas."
+    },
+    {
+     "h": "07ef2ed171d7088d",
+     "t": "La de implementación."
+    },
+    {
+     "h": "8dcf31899de033ed",
+     "t": "Ninguna: eso es Delegación de tareas."
+    },
+    {
+     "h": "cae593a14e8aa9f5",
+     "t": "Entregas una propuesta con esta nota: «Las secciones 2 y 3 las redactó una IA y yo las revisé». ¿Qué Diligencia es la nota?"
+    },
+    {
+     "h": "6e9e6601cf2f05f5",
+     "t": "La de transparencia: cuentas el papel de la IA a quien debe saberlo."
+    },
+    {
+     "h": "af99674c3e21a8a0",
+     "t": "Ninguna: eso es Descripción."
+    },
+    {
+     "h": "a39e42c9f576cf45",
+     "t": "¿Cuál de las tres Diligencias se decide ANTES de escribir el primer prompt?"
+    },
+    {
+     "h": "a16808d4ed8fe438",
+     "t": "Ninguna: la Diligencia siempre va al final."
+    },
+    {
+     "h": "39c69e8ad59112b6",
+     "t": "Claude «olvida» lo que le dijiste al principio de un chat muy largo. ¿Qué límite es?"
+    },
+    {
+     "h": "e7747f964db281fa",
+     "t": "La ventana de contexto."
+    },
+    {
+     "h": "f6b568096a4f8abd",
+     "t": "La fecha de corte."
+    },
+    {
+     "h": "3d67e4f22ea69686",
+     "t": "Una alucinación."
+    },
+    {
+     "h": "e55baa21410318f5",
+     "t": "La tokenización."
+    },
+    {
+     "h": "1810e7c014fc1654",
+     "t": "Claude no sabe que un examen cambió la semana pasada. ¿Qué límite es?"
+    },
+    {
+     "h": "173763892ffd3c85",
+     "t": "La fecha de corte del conocimiento."
+    },
+    {
+     "h": "272bff0731f88ec3",
+     "t": "El no determinismo."
+    },
+    {
+     "h": "e62f4b733b0dfdc7",
+     "t": "Claude cuenta mal las «r» de «ferrocarril» o se equivoca con números muy largos. ¿Cuál es la causa principal?"
+    },
+    {
+     "h": "3ff51fef539e9553",
+     "t": "La tokenización: ve trozos de palabra, no letras ni cifras sueltas."
+    },
+    {
+     "h": "a5c5d0646deab9c8",
+     "t": "La ventana de contexto está llena."
+    },
+    {
+     "h": "cd80211524aec331",
+     "t": "Claude te da, con total seguridad, un cmdlet de PowerShell que no existe. ¿Qué es?"
+    },
+    {
+     "h": "63483ade5c24191a",
+     "t": "Una alucinación: inventa algo creíble y lo afirma con confianza."
+    },
+    {
+     "h": "adc808ae619ff902",
+     "t": "En IA generativa, ¿qué es un token?"
+    },
+    {
+     "h": "b783cc06921ba212",
+     "t": "Un trozo de texto (una palabra o parte de ella) que el modelo procesa."
+    },
+    {
+     "h": "5b20e0557934caf9",
+     "t": "Una credencial de acceso, como un token OAuth."
+    },
+    {
+     "h": "95382f02efc82096",
+     "t": "Una criptomoneda."
+    },
+    {
+     "h": "2e74a44e135dc91a",
+     "t": "Un código de un solo uso para MFA."
+    },
+    {
+     "h": "e2694ab128b841d5",
+     "t": "En el curso, ¿qué significa «Deployment Diligence»?"
+    },
+    {
+     "h": "f9a7036869817424",
+     "t": "Responder de lo que usas o compartes hecho con IA: lo verificas y lo firmas tú."
+    },
+    {
+     "h": "b4fe9da3c37e53f7",
+     "t": "Desplegar el modelo en un servidor de producción."
+    },
+    {
+     "h": "d0b57fce823f7c42",
+     "t": "Instalar y configurar la IA en la empresa."
+    },
+    {
+     "h": "27e11c4081876244",
+     "t": "Avisar de que usaste IA."
+    },
+    {
+     "h": "e5f6c02d137d99b9",
+     "t": "«Dar contexto» en un prompt y «ventana de contexto»: ¿son lo mismo?"
+    },
+    {
+     "h": "9fbe6bdccc7c8a00",
+     "t": "No: dar contexto es información que aportas tú; la ventana es el límite de memoria de trabajo del modelo."
+    },
+    {
+     "h": "0f407c126808b136",
+     "t": "Sí, son sinónimos."
+    },
+    {
+     "h": "cee8d74b0fdb0547",
+     "t": "Dar contexto amplía la ventana."
+    },
+    {
+     "h": "7514bcda25b54bb6",
+     "t": "La ventana es el contexto que te da la IA."
+    },
+    {
+     "h": "17d26861900d4195",
+     "t": "Producto, proceso y desempeño aparecen en dos de las 4D. ¿En cuáles?"
+    },
+    {
+     "h": "f0938f036d3b09bf",
+     "t": "En Descripción (los pides) y en Discernimiento (los evalúas)."
+    },
+    {
+     "h": "4fbdb448fc838814",
+     "t": "En Delegación y Diligencia."
+    },
+    {
+     "h": "190588038fab6447",
+     "t": "Solo en Descripción."
+    },
+    {
+     "h": "07a5922fb4a070d3",
+     "t": "En Discernimiento y Diligencia."
+    },
+    {
+     "h": "919561fadee4daf6",
+     "t": "Mientras trabajas con Claude notas que su resumen se saltó un punto clave y le pides que lo corrija. ¿Qué competencia usas?"
+    },
+    {
+     "h": "a4e3cd8567b13aa1",
+     "t": "Discernimiento: evalúas el resultado y das feedback."
+    },
+    {
+     "h": "db492cd388ffbd0f",
+     "t": "Diligencia de implementación."
+    },
+    {
+     "h": "b6f856c05fbb610c",
+     "t": "Diligencia de transparencia."
+    },
+    {
+     "h": "b9f3f88fd066b0fb",
+     "t": "Delegación."
+    },
+    {
      "h": "e1c432e89f9c4e0c",
      "t": "¿Qué es la fluidez en IA?"
     },
@@ -6286,10 +6534,6 @@
     {
      "h": "5e4714b7b72d28b3",
      "t": "Un periodista verifica cada dato de un artículo redactado con IA antes de publicarlo. ¿Qué diligencia?"
-    },
-    {
-     "h": "db492cd388ffbd0f",
-     "t": "Diligencia de implementación."
     },
     {
      "h": "fe726caa9c705b86",

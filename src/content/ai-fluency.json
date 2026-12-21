@@ -8,6 +8,547 @@
  "notaLegal": "Resumen para estudio personal del curso AI Fluency de Anthropic Academy (CC BY-NC-SA 4.0, Dakan, Feller y Anthropic).",
  "dominios": [
   {
+   "id": "aif-d7",
+   "dominio": "Pares que confundo (repaso)",
+   "ponderacion": "",
+   "subtemas": [
+    "Modos (3 A) o destrezas (4 D)",
+    "Las 3 Diligencias: ¿cuándo pasa?",
+    "Ventana de contexto o fecha de corte",
+    "Tokenización o alucinación",
+    "Falsos amigos IT: token, deployment, contexto"
+   ],
+   "leccion": {
+    "gancho": "Sabes qué es cada cosa, pero la etiqueta se te cruza con la de al lado. ¿Creación o implementación? ¿Ventana o fecha de corte?",
+    "resumen": "Estos pares se confunden porque son vecinos: comparten tema, palabra o momento. No se separan memorizando definiciones, sino buscando la diferencia, y casi siempre sale con una pregunta: ¿cuándo pasa? Las 3 A (automatización, aumentación, agencia) son modos de trabajar con la IA. Las 4 D son destrezas tuyas y valen en los tres modos. Las tres Diligencias se ordenan en el tiempo: creación antes de usar la IA, transparencia al contar qué hizo, implementación al entregar. La ventana de contexto es lo que cabe en este chat; la fecha de corte es hasta cuándo aprendió del mundo. La tokenización explica por qué cuenta mal letras y cifras; la alucinación es inventar un dato creíble. Y cuidado con tres palabras que ya conoces de IT: token, deployment y contexto aquí significan otra cosa.",
+    "puntos": [
+     "3 A = modos (cómo trabajas con la IA). 4 D = destrezas tuyas. Ninguna A es una D.",
+     "Diligencia de creación: ANTES. Qué IA usas y qué datos le das.",
+     "Diligencia de transparencia: AL CONTARLO. Decir qué hizo la IA a quien deba saberlo.",
+     "Diligencia de implementación (deployment): AL ENTREGAR. Verificas y respondes tú.",
+     "Ventana de contexto: olvida lo de antes EN EL CHAT.",
+     "Fecha de corte: no sabe lo NUEVO DEL MUNDO.",
+     "Tokenización: ve trozos de palabra, no letras ni cifras. Por eso cuenta y calcula mal.",
+     "Alucinación: inventa un dato creíble y lo afirma con seguridad.",
+     "Falsos amigos de IT: token (trozo de texto), deployment (entregar tu resultado), contexto (lo que aportas tú; la ventana es el límite).",
+     "Producto, proceso y desempeño: en Descripción los pides, en Discernimiento los evalúas."
+    ],
+    "analogia": "Te pasa lo mismo con autenticación y autorización en SC-300: van juntas y suenan parecido, pero se separan con una pregunta (¿quién eres? o ¿qué puedes hacer?). Aquí la pregunta suele ser ¿cuándo pasa?",
+    "ejemplo": "Un informe para un cliente hecho con Claude. Antes de pegarle su lista de usuarios miras si el contrato lo permite: creación. Al enviarlo dices qué partes redactó la IA: transparencia. Y antes de pulsar Enviar compruebas cada dato, porque firmas tú: implementación.",
+    "trampas": [
+     "Decir que automatización, aumentación y agencia son tres de las 4D.",
+     "Poner la Diligencia de creación al final: es la primera (qué IA y qué datos).",
+     "Leer deployment como desplegar en un servidor, y token como credencial.",
+     "Culpar a la alucinación cuando falla contando letras: eso es tokenización."
+    ],
+    "explicaloTu": "Explica con tus palabras cuándo pasa cada una de las tres Diligencias (creación, transparencia, implementación) y en qué se diferencia la ventana de contexto de la fecha de corte.",
+    "claves": [
+     "creación",
+     "transparencia",
+     "implementación",
+     "ventana",
+     "corte"
+    ]
+   },
+   "flashcards": [
+    {
+     "id": "aif-d7-f01",
+     "concepto": "Las 3 A y las 4 D: ¿son lo mismo?",
+     "explicacion": "No. Las 3 A (automatización, aumentación, agencia) son modos de trabajar con la IA. Las 4 D (Delegación, Descripción, Discernimiento, Diligencia) son destrezas tuyas, y valen en los tres modos.",
+     "ejemplo": "Ancla: A de Aparato (lo que hace la IA), D de Destreza (lo que pones tú). Con Claude Code en agencia sigues aplicando tus 4D."
+    },
+    {
+     "id": "aif-d7-f02",
+     "concepto": "Las 3 Diligencias: ¿cuándo pasa cada una?",
+     "explicacion": "Creación: antes de usar la IA (qué sistema y qué datos). Transparencia: al contarlo (decir qué hizo la IA a quien deba saberlo). Implementación: al entregar (verificas y respondes tú).",
+     "ejemplo": "Pregúntate «¿cuándo pasa?». Decidir si pegas el export de Entra de un cliente: antes, creación. Revisar el informe antes de mandarlo: al entregar, implementación."
+    },
+    {
+     "id": "aif-d7-f03",
+     "concepto": "Diligencia de creación o de implementación: ¿cuál va primero?",
+     "explicacion": "La de creación va primero: eliges la IA y los datos. La de implementación va al final: compruebas y firmas lo que entregas.",
+     "ejemplo": "Truco: creación no es «crear el resultado», es decidir con qué IA y con qué datos vas a crear."
+    },
+    {
+     "id": "aif-d7-f04",
+     "concepto": "Diligencia de transparencia o de implementación: ¿en qué se diferencian?",
+     "explicacion": "Transparencia es decir qué hizo la IA. Implementación es responder de que el resultado es correcto. Puedes cumplir una y fallar la otra.",
+     "ejemplo": "Avisas al cliente de que el borrador lo hizo la IA (transparencia), pero no revisaste las cifras (falla la implementación)."
+    },
+    {
+     "id": "aif-d7-f05",
+     "concepto": "Ventana de contexto o fecha de corte: ¿en qué se diferencian?",
+     "explicacion": "La ventana es lo que cabe en este chat: lo más antiguo se sale. La fecha de corte es hasta cuándo aprendió del mundo: lo posterior no lo sabe.",
+     "ejemplo": "Ventana = «olvida lo de antes en el chat». Corte = «no sabe lo nuevo del mundo»."
+    },
+    {
+     "id": "aif-d7-f06",
+     "concepto": "Ventana llena o fecha de corte: ¿cómo se arregla cada una?",
+     "explicacion": "Ventana llena: chat nuevo con un resumen de lo importante. Fecha de corte: búsqueda web o pegarle la fuente oficial.",
+     "ejemplo": "Para el temario vigente de SC-300, pásale la página de Learn (corte). Si el chat ya es eterno, abre otro con el resumen (ventana)."
+    },
+    {
+     "id": "aif-d7-f07",
+     "concepto": "Tokenización o alucinación: ¿en qué se diferencian?",
+     "explicacion": "Tokenización: el modelo ve trozos de palabra, no letras ni cifras sueltas; por eso cuenta y calcula mal. Alucinación: inventa un dato creíble y lo afirma con seguridad.",
+     "ejemplo": "Contar las «r» de «ferrocarril»: tokenización. Citar un cmdlet que no existe: alucinación."
+    },
+    {
+     "id": "aif-d7-f08",
+     "concepto": "Falso amigo de IT: ¿qué es un token en IA generativa?",
+     "explicacion": "Un trozo de texto (una palabra o parte de ella) que el modelo procesa. Ventanas, límites y precios se miden en tokens. No es una credencial.",
+     "ejemplo": "En SC-300, token = credencial con claims. En IA, token = trozo de texto. Misma palabra, dos mundos."
+    },
+    {
+     "id": "aif-d7-f09",
+     "concepto": "Falso amigo de IT: ¿qué significa «Deployment Diligence» en el curso?",
+     "explicacion": "Es la Diligencia de implementación: responder de lo que usas o compartes hecho con IA. No tiene nada que ver con desplegar en un servidor.",
+     "ejemplo": "Tu cabeza IT lee deployment = pipeline. Aquí léelo como «lo entrego y respondo de ello»."
+    },
+    {
+     "id": "aif-d7-f10",
+     "concepto": "Falso amigo: «dar contexto» o «ventana de contexto»",
+     "explicacion": "Dar contexto es información que aportas tú en el prompt. La ventana de contexto es el límite de memoria de trabajo del modelo. Dar contexto llena la ventana; no la amplía.",
+     "ejemplo": "«Soy técnico IT preparando SC-300» = dar contexto. «El chat es tan largo que olvidó el principio» = ventana."
+    },
+    {
+     "id": "aif-d7-f11",
+     "concepto": "Producto, proceso y desempeño: ¿en qué dos D aparecen?",
+     "explicacion": "En Descripción (los pides) y en Discernimiento (los evalúas). Mismos nombres, dirección opuesta.",
+     "ejemplo": "Pides: «una tabla, paso a paso, sé breve». Evalúas: «¿la tabla está bien?, ¿razonó bien?, ¿fue breve?»."
+    },
+    {
+     "id": "aif-d7-f12",
+     "concepto": "Discernimiento o Diligencia de implementación: las dos revisan el resultado. ¿Cuál es cuál?",
+     "explicacion": "Discernimiento: evalúas si el resultado te sirve mientras trabajas con la IA. Diligencia de implementación: respondes de él ante otros cuando lo entregas.",
+     "ejemplo": "Notar que el resumen se saltó un punto y pedir que lo corrija: discernimiento. Comprobar cada dato antes de enviarlo al cliente, porque firmas tú: implementación."
+    }
+   ],
+   "preguntas": [
+    {
+     "id": "aif-d7-q01",
+     "pregunta": "En AI Fluency, ¿qué son la automatización, la aumentación y la agencia?",
+     "opciones": [
+      {
+       "texto": "Los tres modos de trabajar con la IA.",
+       "correcta": true,
+       "explicacion": "Son las tres formas de repartir el trabajo con la IA: ella ejecuta, colaboran, o actúa por ti."
+      },
+      {
+       "texto": "Tres de las 4D.",
+       "correcta": false,
+       "explicacion": "Ninguna A es una D. Las D son destrezas tuyas: Delegación, Descripción, Discernimiento y Diligencia."
+      },
+      {
+       "texto": "Las tres sub-competencias de la Delegación.",
+       "correcta": false,
+       "explicacion": "Esas son conciencia del problema, conciencia de la plataforma y delegación de tareas."
+      },
+      {
+       "texto": "Los tres tipos de Diligencia.",
+       "correcta": false,
+       "explicacion": "Esos son creación, transparencia e implementación."
+      }
+     ],
+     "ejemplo": "Ancla: A de Aparato (lo que hace la IA), D de Destreza (lo que pones tú).",
+     "trampa": true
+    },
+    {
+     "id": "aif-d7-q02",
+     "pregunta": "Usas Claude Code en modo agencia para ordenar un repositorio. ¿Qué pasa con las 4D?",
+     "opciones": [
+      {
+       "texto": "Siguen aplicando: las 4D valen en los tres modos.",
+       "correcta": true,
+       "explicacion": "Las 4D son destrezas tuyas, y el curso dice que valen en automatización, aumentación y agencia."
+      },
+      {
+       "texto": "Ya no hacen falta: en agencia decide la IA.",
+       "correcta": false,
+       "explicacion": "Al revés: cuanto más delegas, más falta hacen el discernimiento y la diligencia."
+      },
+      {
+       "texto": "Solo aplica la Delegación.",
+       "correcta": false,
+       "explicacion": "También describes lo que quieres, evalúas el resultado y respondes de él."
+      },
+      {
+       "texto": "Las sustituyen las 3 A.",
+       "correcta": false,
+       "explicacion": "Las A son modos y las D son destrezas: unas no sustituyen a las otras."
+      }
+     ],
+     "ejemplo": "Le das permisos al agente (delegación), le explicas el objetivo (descripción), revisas el diff (discernimiento) y el commit lo firmas tú (diligencia).",
+     "trampa": false
+    },
+    {
+     "id": "aif-d7-q03",
+     "pregunta": "Justo antes de enviar a un cliente un informe hecho con IA, compruebas cada dato. ¿Qué Diligencia es?",
+     "opciones": [
+      {
+       "texto": "La de implementación (deployment): al entregar, respondes tú.",
+       "correcta": true,
+       "explicacion": "Al entregar, quien responde del contenido eres tú, no la IA: por eso lo verificas."
+      },
+      {
+       "texto": "La de creación.",
+       "correcta": false,
+       "explicacion": "La de creación es antes de usar la IA: qué sistema y qué datos."
+      },
+      {
+       "texto": "La de transparencia.",
+       "correcta": false,
+       "explicacion": "Transparencia sería decirle al cliente qué partes hizo la IA."
+      },
+      {
+       "texto": "Ninguna: eso es Discernimiento.",
+       "correcta": false,
+       "explicacion": "El discernimiento evalúa mientras trabajas. Responder de lo que entregas es Diligencia de implementación."
+      }
+     ],
+     "ejemplo": "Como el periodista del curso, que verifica cada dato antes de publicar.",
+     "trampa": false
+    },
+    {
+     "id": "aif-d7-q04",
+     "pregunta": "Antes de empezar, decides qué IA usar y si puedes pegarle los datos de un cliente. ¿Qué Diligencia es?",
+     "opciones": [
+      {
+       "texto": "La de creación: antes, eliges el sistema y cómo lo usas.",
+       "correcta": true,
+       "explicacion": "Elegir con criterio qué IA usas y qué datos le das es lo primero: va antes de empezar."
+      },
+      {
+       "texto": "La de implementación.",
+       "correcta": false,
+       "explicacion": "Esa llega al final, al entregar el resultado."
+      },
+      {
+       "texto": "La de transparencia.",
+       "correcta": false,
+       "explicacion": "Esa es contar el papel de la IA, no elegir la herramienta."
+      },
+      {
+       "texto": "Ninguna: eso es Delegación de tareas.",
+       "correcta": false,
+       "explicacion": "La Delegación reparte el trabajo. Aquí la duda es de privacidad y ética: Diligencia."
+      }
+     ],
+     "ejemplo": "Antes de pegar en un chatbot gratuito la lista de usuarios de un cliente: ¿lo permite el contrato?",
+     "trampa": false
+    },
+    {
+     "id": "aif-d7-q05",
+     "pregunta": "Entregas una propuesta con esta nota: «Las secciones 2 y 3 las redactó una IA y yo las revisé». ¿Qué Diligencia es la nota?",
+     "opciones": [
+      {
+       "texto": "La de transparencia: cuentas el papel de la IA a quien debe saberlo.",
+       "correcta": true,
+       "explicacion": "La nota les dice a los demás qué hizo la IA: eso es ser transparente."
+      },
+      {
+       "texto": "La de creación.",
+       "correcta": false,
+       "explicacion": "La de creación fue antes: elegir la IA y los datos."
+      },
+      {
+       "texto": "La de implementación.",
+       "correcta": false,
+       "explicacion": "Implementación es comprobar el contenido y responder de él. La nota en sí es transparencia."
+      },
+      {
+       "texto": "Ninguna: eso es Descripción.",
+       "correcta": false,
+       "explicacion": "Descripción es lo que le pides a la IA, no lo que les cuentas a las personas."
+      }
+     ],
+     "ejemplo": "Es la «declaración de diligencia» del curso: qué IA usaste, cómo contribuyó y cómo lo revisaste.",
+     "trampa": false
+    },
+    {
+     "id": "aif-d7-q06",
+     "pregunta": "¿Cuál de las tres Diligencias se decide ANTES de escribir el primer prompt?",
+     "opciones": [
+      {
+       "texto": "La de creación.",
+       "correcta": true,
+       "explicacion": "Qué IA usar y con qué datos se decide antes de escribirle nada."
+      },
+      {
+       "texto": "La de implementación.",
+       "correcta": false,
+       "explicacion": "Esa es al entregar: verificar y responder."
+      },
+      {
+       "texto": "La de transparencia.",
+       "correcta": false,
+       "explicacion": "Esa es al contar qué hizo la IA."
+      },
+      {
+       "texto": "Ninguna: la Diligencia siempre va al final.",
+       "correcta": false,
+       "explicacion": "Una parte va al principio: elegir bien la IA y los datos que le das."
+      }
+     ],
+     "ejemplo": "Pregunta comodín para este trío: «¿cuándo pasa?». Antes, creación. Al contarlo, transparencia. Al entregar, implementación.",
+     "trampa": true
+    },
+    {
+     "id": "aif-d7-q07",
+     "pregunta": "Claude «olvida» lo que le dijiste al principio de un chat muy largo. ¿Qué límite es?",
+     "opciones": [
+      {
+       "texto": "La ventana de contexto.",
+       "correcta": true,
+       "explicacion": "La ventana es la memoria de trabajo del chat: cuando se llena, lo más antiguo se sale."
+      },
+      {
+       "texto": "La fecha de corte.",
+       "correcta": false,
+       "explicacion": "Esa es sobre lo nuevo del mundo, no sobre tu chat."
+      },
+      {
+       "texto": "Una alucinación.",
+       "correcta": false,
+       "explicacion": "Olvidar no es inventar."
+      },
+      {
+       "texto": "La tokenización.",
+       "correcta": false,
+       "explicacion": "Esa trata de cómo trocea el texto, no de olvidar."
+      }
+     ],
+     "ejemplo": "Arreglo: chat nuevo con un resumen de lo importante.",
+     "trampa": false
+    },
+    {
+     "id": "aif-d7-q08",
+     "pregunta": "Claude no sabe que un examen cambió la semana pasada. ¿Qué límite es?",
+     "opciones": [
+      {
+       "texto": "La fecha de corte del conocimiento.",
+       "correcta": true,
+       "explicacion": "El modelo no sabe nada posterior a su entrenamiento, salvo que busque en la web."
+      },
+      {
+       "texto": "La ventana de contexto.",
+       "correcta": false,
+       "explicacion": "Esa es lo que olvida dentro del chat."
+      },
+      {
+       "texto": "Una alucinación.",
+       "correcta": false,
+       "explicacion": "No inventa nada: simplemente no lo sabe."
+      },
+      {
+       "texto": "El no determinismo.",
+       "correcta": false,
+       "explicacion": "Eso es que la respuesta varíe de una vez a otra."
+      }
+     ],
+     "ejemplo": "Como alguien que volvió de un retiro sin internet. Arreglo: búsqueda web o pegarle la página oficial de Learn.",
+     "trampa": false
+    },
+    {
+     "id": "aif-d7-q09",
+     "pregunta": "Claude cuenta mal las «r» de «ferrocarril» o se equivoca con números muy largos. ¿Cuál es la causa principal?",
+     "opciones": [
+      {
+       "texto": "La tokenización: ve trozos de palabra, no letras ni cifras sueltas.",
+       "correcta": true,
+       "explicacion": "El modelo lee tokens, no letras: contar o calcular carácter a carácter no es lo suyo."
+      },
+      {
+       "texto": "Una alucinación.",
+       "correcta": false,
+       "explicacion": "Lo parece, pero la raíz es que no ve las letras una a una."
+      },
+      {
+       "texto": "La ventana de contexto está llena.",
+       "correcta": false,
+       "explicacion": "La frase es corta: la ventana no tiene nada que ver."
+      },
+      {
+       "texto": "La fecha de corte.",
+       "correcta": false,
+       "explicacion": "Contar letras no depende de noticias nuevas."
+      }
+     ],
+     "ejemplo": "Para contar o calcular con exactitud, pídele que use código.",
+     "trampa": true
+    },
+    {
+     "id": "aif-d7-q10",
+     "pregunta": "Claude te da, con total seguridad, un cmdlet de PowerShell que no existe. ¿Qué es?",
+     "opciones": [
+      {
+       "texto": "Una alucinación: inventa algo creíble y lo afirma con confianza.",
+       "correcta": true,
+       "explicacion": "Genera por patrones: puede salirle un nombre creíble que nunca existió."
+      },
+      {
+       "texto": "La fecha de corte.",
+       "correcta": false,
+       "explicacion": "No es que le falte lo nuevo: se lo inventó."
+      },
+      {
+       "texto": "La tokenización.",
+       "correcta": false,
+       "explicacion": "No es un problema de letras ni de cifras."
+      },
+      {
+       "texto": "La ventana de contexto.",
+       "correcta": false,
+       "explicacion": "No olvidó nada del chat: lo generó mal."
+      }
+     ],
+     "ejemplo": "Antes de ejecutarlo, búscalo en Learn: discernimiento y diligencia.",
+     "trampa": false
+    },
+    {
+     "id": "aif-d7-q11",
+     "pregunta": "En IA generativa, ¿qué es un token?",
+     "opciones": [
+      {
+       "texto": "Un trozo de texto (una palabra o parte de ella) que el modelo procesa.",
+       "correcta": true,
+       "explicacion": "El modelo trocea el texto en tokens y trabaja con ellos, no con letras."
+      },
+      {
+       "texto": "Una credencial de acceso, como un token OAuth.",
+       "correcta": false,
+       "explicacion": "Eso es en identidad (SC-300). En un modelo de lenguaje es un trozo de texto."
+      },
+      {
+       "texto": "Una criptomoneda.",
+       "correcta": false,
+       "explicacion": "Nada que ver con cripto."
+      },
+      {
+       "texto": "Un código de un solo uso para MFA.",
+       "correcta": false,
+       "explicacion": "Tampoco: eso es una contraseña de un solo uso."
+      }
+     ],
+     "ejemplo": "Las ventanas de contexto, los límites y los precios se miden en tokens.",
+     "trampa": true
+    },
+    {
+     "id": "aif-d7-q12",
+     "pregunta": "En el curso, ¿qué significa «Deployment Diligence»?",
+     "opciones": [
+      {
+       "texto": "Responder de lo que usas o compartes hecho con IA: lo verificas y lo firmas tú.",
+       "correcta": true,
+       "explicacion": "En el curso, deployment es poner en circulación tu resultado: lo verificas y lo firmas."
+      },
+      {
+       "texto": "Desplegar el modelo en un servidor de producción.",
+       "correcta": false,
+       "explicacion": "Ese es el deployment de IT. Aquí es poner en circulación tu resultado."
+      },
+      {
+       "texto": "Instalar y configurar la IA en la empresa.",
+       "correcta": false,
+       "explicacion": "Elegir y preparar la herramienta se parece más a la Diligencia de creación."
+      },
+      {
+       "texto": "Avisar de que usaste IA.",
+       "correcta": false,
+       "explicacion": "Eso es la Diligencia de transparencia."
+      }
+     ],
+     "ejemplo": "Tu cabeza IT lee deployment = pipeline. Aquí léelo como «lo entrego y respondo de ello».",
+     "trampa": true
+    },
+    {
+     "id": "aif-d7-q13",
+     "pregunta": "«Dar contexto» en un prompt y «ventana de contexto»: ¿son lo mismo?",
+     "opciones": [
+      {
+       "texto": "No: dar contexto es información que aportas tú; la ventana es el límite de memoria de trabajo del modelo.",
+       "correcta": true,
+       "explicacion": "Lo que escribes para situar a la IA es contexto; lo que el modelo puede tener presente a la vez es la ventana."
+      },
+      {
+       "texto": "Sí, son sinónimos.",
+       "correcta": false,
+       "explicacion": "Uno es una técnica de prompting; el otro, un límite técnico."
+      },
+      {
+       "texto": "Dar contexto amplía la ventana.",
+       "correcta": false,
+       "explicacion": "Al revés: la va llenando."
+      },
+      {
+       "texto": "La ventana es el contexto que te da la IA.",
+       "correcta": false,
+       "explicacion": "La ventana contiene lo tuyo y lo suyo: es un límite, no algo que te da."
+      }
+     ],
+     "ejemplo": "«Soy técnico IT preparando SC-300» = dar contexto. «El chat es tan largo que olvidó el principio» = ventana.",
+     "trampa": false
+    },
+    {
+     "id": "aif-d7-q14",
+     "pregunta": "Producto, proceso y desempeño aparecen en dos de las 4D. ¿En cuáles?",
+     "opciones": [
+      {
+       "texto": "En Descripción (los pides) y en Discernimiento (los evalúas).",
+       "correcta": true,
+       "explicacion": "Los mismos tres nombres sirven para pedir (Descripción) y para evaluar (Discernimiento)."
+      },
+      {
+       "texto": "En Delegación y Diligencia.",
+       "correcta": false,
+       "explicacion": "Delegación: problema, plataforma, tarea. Diligencia: creación, transparencia, implementación."
+      },
+      {
+       "texto": "Solo en Descripción.",
+       "correcta": false,
+       "explicacion": "También en Discernimiento, para evaluar lo mismo que pediste."
+      },
+      {
+       "texto": "En Discernimiento y Diligencia.",
+       "correcta": false,
+       "explicacion": "La Diligencia tiene creación, transparencia e implementación."
+      }
+     ],
+     "ejemplo": "Pides: «una tabla, paso a paso, sé breve». Evalúas: «¿la tabla está bien?, ¿razonó bien?, ¿fue breve?».",
+     "trampa": false
+    },
+    {
+     "id": "aif-d7-q15",
+     "pregunta": "Mientras trabajas con Claude notas que su resumen se saltó un punto clave y le pides que lo corrija. ¿Qué competencia usas?",
+     "opciones": [
+      {
+       "texto": "Discernimiento: evalúas el resultado y das feedback.",
+       "correcta": true,
+       "explicacion": "Evaluar lo que te da la IA y pedirle que lo mejore es discernimiento."
+      },
+      {
+       "texto": "Diligencia de implementación.",
+       "correcta": false,
+       "explicacion": "Esa llega al entregar a otros: verificar y responder. Aquí todavía estás trabajando."
+      },
+      {
+       "texto": "Diligencia de transparencia.",
+       "correcta": false,
+       "explicacion": "Esa es contar el papel de la IA."
+      },
+      {
+       "texto": "Delegación.",
+       "correcta": false,
+       "explicacion": "Delegar es repartir el trabajo antes de empezar. Aquí ya estás evaluando."
+      }
+     ],
+     "ejemplo": "Describir, evaluar, refinar: es el ciclo Descripción-Discernimiento.",
+     "trampa": false
+    }
+   ],
+   "escenarios": []
+  },
+  {
    "id": "aif-d1",
    "dominio": "El marco: fluidez, 3 modos y 4D (lecciones 1-3)",
    "ponderacion": "",

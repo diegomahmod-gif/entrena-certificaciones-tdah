@@ -47,6 +47,34 @@ describe('cursos nuevos', () => {
   })
 })
 
+describe('AI-FLUENCY: pares que confundo', () => {
+  const pares = aif.dominios[0]
+  it('va el primero, para que la Misión de hoy lo proponga antes que el resto', () => {
+    expect(pares.id).toBe('aif-d7')
+    expect(siguienteDominio(aif, estadoInicial(), 'AI-FLUENCY').id).toBe('aif-d7')
+  })
+  it('da para un tema entero: 2 de calentamiento y 5 de quiz sin repetir', () => {
+    expect(pares.preguntas.length).toBeGreaterThanOrEqual(7)
+    expect(pares.flashcards.length).toBeGreaterThanOrEqual(10)
+  })
+  it('cada pregunta enfrenta la etiqueta buena con tres vecinas, todas con su porqué', () => {
+    for (const p of pares.preguntas) {
+      expect(p.opciones.length, p.id).toBe(4)
+      const textos = p.opciones.map((o) => o.texto)
+      expect(new Set(textos).size, p.id).toBe(4)
+      for (const o of p.opciones.filter((x) => !x.correcta)) expect(o.explicacion.length, p.id).toBeGreaterThan(20)
+      expect(p.ejemplo.length, p.id).toBeGreaterThan(20)
+    }
+  })
+  it('la explicación con tus palabras reconoce las cinco ideas aunque las digas a tu manera', () => {
+    const r = evaluarExplicacion(
+      'La de creacion va antes, la transparencia es contarlo y la implementacion es al entregar. La ventana olvida el chat y el corte es lo nuevo.',
+      pares.leccion.claves,
+    )
+    expect(r.faltan).toEqual([])
+  })
+})
+
 describe('aprendizaje', () => {
   it('evalúa la explicación sin exigir tildes', () => {
     const r = evaluarExplicacion('La Autenticación prueba quién eres; la autorizacion decide acceso', ['autentic', 'autoriz', 'mfa'])
