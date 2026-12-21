@@ -14,11 +14,11 @@
    "subtemas": [
     "Interés, novedad, reto, urgencia",
     "Dopamina y anticipación",
-    "Coste de arranque"
+    "Costo de arranque"
    ],
    "leccion": {
     "gancho": "¿Por qué puedes pasar 4 horas seguidas en un juego y no 10 minutos leyendo sobre Conditional Access?",
-    "resumen": "Tu atención no se enciende por importancia ni por deber: se enciende por interés, novedad, reto y urgencia. La dopamina no se dispara tanto con la recompensa como con la anticipación de una recompensa incierta. Por eso un premio fijo aburre en días y un reto con riesgo engancha. El cuello de botella casi nunca es aguantar, es empezar: cuanto menor el coste de arranque, más veces estudias. La app está hecha para eso: un botón, 60 segundos, algo que perder.",
+    "resumen": "Tu atención no se enciende por importancia ni por deber: se enciende por interés, novedad, reto y urgencia. La dopamina no se dispara tanto con la recompensa como con la anticipación de una recompensa incierta. Por eso un premio fijo aburre en días y un reto con riesgo engancha. El cuello de botella casi nunca es aguantar, es empezar: cuanto menor el costo de arranque, más veces estudias. La app está hecha para eso: un botón, 60 segundos, algo que perder.",
     "puntos": [
      "Las 4 palancas: interés, novedad, reto, urgencia.",
      "'Es importante para mi futuro' casi no activa nada.",
@@ -57,7 +57,7 @@
     {
      "id": "apr-d1-f03",
      "concepto": "El verdadero cuello de botella",
-     "explicacion": "Empezar. Bajar el coste de arranque vale más que alargar la sesión."
+     "explicacion": "Empezar. Bajar el costo de arranque vale más que alargar la sesión."
     }
    ],
    "preguntas": [
@@ -120,7 +120,7 @@
      "pregunta": "Para estudiar más a menudo, ¿qué conviene reducir primero?",
      "opciones": [
       {
-       "texto": "El coste de arrancar una sesión",
+       "texto": "El costo de arrancar una sesión",
        "correcta": true,
        "explicacion": "Un botón y 60 segundos: arrancar es lo más difícil."
       },
@@ -648,7 +648,7 @@
      "pregunta": "¿Por qué estudiar con Teams, WhatsApp y YouTube abiertos rinde poco?",
      "opciones": [
       {
-       "texto": "Porque cada cambio de foco tiene un coste y fragmenta la memoria",
+       "texto": "Porque cada cambio de foco tiene un costo y fragmenta la memoria",
        "correcta": true,
        "explicacion": "La multitarea real no existe: alternas y pierdes en cada cambio."
       },

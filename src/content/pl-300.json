@@ -401,7 +401,7 @@
           "opciones": [
             { "texto": "Paginated report (Report Builder)", "correcta": true, "explicacion": "Los paginated reports están diseñados para salida píxel-perfecto, multipágina y de gran volumen." },
             { "texto": "Un report interactivo exportado a PDF", "correcta": false, "explicacion": "La exportación de reports interactivos no controla el formato página a página con precisión de factura." },
-            { "texto": "Un dashboard del servicio", "correcta": false, "explicacion": "Los dashboards agregan tiles para monitorizar, no generan documentos." },
+            { "texto": "Un dashboard del servicio", "correcta": false, "explicacion": "Los dashboards agregan tiles para monitorear, no generan documentos." },
             { "texto": "Excel con Analyze in Excel", "correcta": false, "explicacion": "Sirve para análisis pivot, no para emitir documentos formateados." }
           ]
         },
@@ -496,7 +496,7 @@
         { "id": "pl300-d4-f01", "concepto": "Workspace", "explicacion": "Contenedor colaborativo en el servicio donde se publican semantic models, reports y dashboards. Es la unidad de trabajo en equipo y la base para distribuir contenido vía app." },
         { "id": "pl300-d4-f02", "concepto": "Roles de workspace", "explicacion": "Admin (control total), Member (publica y comparte), Contributor (crea y edita contenido), Viewer (solo consume). Asignar el mínimo necesario es la práctica correcta." },
         { "id": "pl300-d4-f03", "concepto": "App de Power BI", "explicacion": "Paquete de solo lectura que distribuye contenido seleccionado del workspace a audiencias amplias, con navegación propia y posibilidad de distintas audiencias por contenido." },
-        { "id": "pl300-d4-f04", "concepto": "Dashboard vs report", "explicacion": "El dashboard es una página de tiles anclados desde uno o varios reports, pensada para monitorizar de un vistazo; el report es interactivo y multipágina sobre un semantic model." },
+        { "id": "pl300-d4-f04", "concepto": "Dashboard vs report", "explicacion": "El dashboard es una página de tiles anclados desde uno o varios reports, pensada para monitorear de un vistazo; el report es interactivo y multipágina sobre un semantic model." },
         { "id": "pl300-d4-f05", "concepto": "Data alerts", "explicacion": "Alertas sobre tiles de dashboard (cards, gauges, KPIs) que notifican cuando el valor cruza un umbral definido." },
         { "id": "pl300-d4-f06", "concepto": "Subscriptions", "explicacion": "Envío programado por correo de una instantánea del report o dashboard a usuarios definidos, con frecuencia y condiciones configurables." },
         { "id": "pl300-d4-f07", "concepto": "Endorsement: Promoted vs Certified", "explicacion": "Promoted lo marca el propietario como contenido listo para usar; Certified lo valida un revisor autorizado por la organización, señalando la máxima confianza." },
@@ -567,7 +567,7 @@
             { "texto": "Un data alert sobre un tile (card/gauge/KPI) del dashboard", "correcta": true, "explicacion": "Las alertas de datos notifican al cruzar umbrales y se definen sobre tiles de dashboard compatibles." },
             { "texto": "Una subscription diaria del report", "correcta": false, "explicacion": "Envía instantáneas programadas, no avisos condicionados por umbral." },
             { "texto": "Conditional formatting en la matriz", "correcta": false, "explicacion": "Resalta visualmente pero no notifica a nadie." },
-            { "texto": "Un bookmark de stock bajo", "correcta": false, "explicacion": "Captura un estado del report; no monitoriza valores." }
+            { "texto": "Un bookmark de stock bajo", "correcta": false, "explicacion": "Captura un estado del report; no monitorea valores." }
           ]
         },
         {
@@ -604,7 +604,7 @@
           "id": "pl300-d4-q10",
           "pregunta": "El CFO quiere un vistazo único con KPIs procedentes de tres reports distintos. ¿Qué construyes?",
           "opciones": [
-            { "texto": "Un dashboard anclando tiles de los tres reports", "correcta": true, "explicacion": "El dashboard agrega tiles de múltiples reports en una sola vista de monitorización." },
+            { "texto": "Un dashboard anclando tiles de los tres reports", "correcta": true, "explicacion": "El dashboard agrega tiles de múltiples reports en una sola vista de monitoreo." },
             { "texto": "Un report nuevo con live connection a tres modelos a la vez", "correcta": false, "explicacion": "Un report se conecta a un modelo (o composite con trabajo extra); el dashboard resuelve el caso directamente." },
             { "texto": "Tres subscriptions diarias", "correcta": false, "explicacion": "Recibiría tres correos, no una vista única." },
             { "texto": "Una app sin más", "correcta": false, "explicacion": "La app distribuye contenido; el vistazo único agregado es el dashboard (que puede incluirse en la app)." }

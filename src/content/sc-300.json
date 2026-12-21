@@ -1886,7 +1886,7 @@
               "explicacion": "Por qué no: si PIM o la aprobación fallan, no podrías activarlas; deben ser activas y permanentes."
             },
             {
-              "texto": "Al menos dos cuentas de solo nube, con Global Administrator activo y permanente, autenticación resistente al phishing (por ejemplo passkey FIDO2) e inicios de sesión monitorizados.",
+              "texto": "Al menos dos cuentas de solo nube, con Global Administrator activo y permanente, autenticación resistente al phishing (por ejemplo passkey FIDO2) e inicios de sesión monitoreados.",
               "correcta": true,
               "explicacion": "Por qué sí: así no dependen de la infraestructura local, no hay que activarlas en PIM y cualquier uso dispara una alerta."
             },
@@ -2067,7 +2067,7 @@
           "situacion": "En un ministerio, un administrador aparece con inicios de sesión casi simultáneos desde dos ciudades lejanas. Tiene Global Administrator permanente y nadie cambia contraseñas. El tenant tiene P2 y Sentinel.",
           "pregunta": "¿Qué medidas propones, y cuáles no?",
           "respuestaEsperada": "Quitar Global Administrator permanente y usar PIM con asignación apta, MFA y aprobación; usar roles menos privilegiados (RBAC, mínimo privilegio). Activar directivas de riesgo con acceso condicional (riesgo de inicio de sesión: MFA; riesgo de usuario alto: corrección de riesgos). ID Protection detecta 'Atypical travel' sola. En Sentinel, consultar SigninLogs por ese UPN y revisar IPs y ubicaciones. Revocar sesiones y cambiar la contraseña ahora, porque hay indicios de compromiso. No proponer caducidad periódica de contraseñas: Microsoft ya no la recomienda.",
-          "razonamiento": "Mezcla PIM, ID Protection y monitorización, y separa el cambio de contraseña por sospecha (correcto) del cambio periódico (desaconsejado), que fue el error del profe en la bitácora."
+          "razonamiento": "Mezcla PIM, ID Protection y monitoreo, y separa el cambio de contraseña por sospecha (correcto) del cambio periódico (desaconsejado), que fue el error del profe en la bitácora."
         },
         {
           "id": "sc300-d4-e02",

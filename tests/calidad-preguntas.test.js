@@ -71,7 +71,8 @@ describe('español de América, no de España', () => {
   const DE_ESPANA = [
     /[a-záéíóúñ]+(áis|éis)(?![a-záéíóúñ])/i,
     /(^|[^a-záéíóúñ])(vosotr[oa]s|vuestr[oa]s?)(?![a-záéíóúñ])/i,
-    /(^|[^a-záéíóúñ])(ordenador(es)?|coches?|ficheros?|vídeos?|enfadad[oa]s?)(?![a-záéíóúñ])/i,
+    /(^|[^a-záéíóúñ])(ordenador(es)?|coches?|ficheros?|vídeos?|enfadad[oa]s?|costes?)(?![a-záéíóúñ])/i,
+    /(^|[^a-záéíóúñ])(monitoriz|infrautiliz)[a-záéíóúñ]+/i,
     /(^|[^a-záéíóúñ])(el|del|al|tu|su|mi) móvil(?![a-záéíóúñ])/i,
   ]
   const SALVO = /^(seis|dieciséis|veintiséis)$/i

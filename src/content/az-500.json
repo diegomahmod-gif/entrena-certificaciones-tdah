@@ -32,7 +32,7 @@
           "pregunta": "Los administradores tienen Owner permanente 'por si acaso'. Seguridad exige reducir el privilegio permanente sin bloquear las operaciones. ¿Qué implementas?",
           "opciones": [
             { "texto": "PIM con roles elegibles activables just-in-time con aprobación y MFA", "correcta": true, "explicacion": "El privilegio existe solo cuando se necesita, con control y trazabilidad: el estándar para acceso privilegiado." },
-            { "texto": "Quitar Owner a todos definitivamente", "correcta": false, "explicacion": "Bloquea las operaciones legítimas: PIM resuelve sin ese coste." },
+            { "texto": "Quitar Owner a todos definitivamente", "correcta": false, "explicacion": "Bloquea las operaciones legítimas: PIM resuelve sin ese costo." },
             { "texto": "Compartir una cuenta de emergencia entre todos", "correcta": false, "explicacion": "Las cuentas compartidas destruyen la trazabilidad y son un anti-patrón (los break-glass son excepcionales y controlados)." },
             { "texto": "Pasarlos a Contributor permanente", "correcta": false, "explicacion": "Sigue siendo privilegio permanente amplio; no cambia el modelo." }
           ]
@@ -54,7 +54,7 @@
           "situacion": "Un pentest interno demostró que, robando el token de un desarrollador, se podía llegar a producción: mismos privilegios todo el día, sin MFA para operaciones sensibles.",
           "pregunta": "¿Qué plan de endurecimiento de identidad propones?",
           "respuestaEsperada": "Conditional Access exigiendo MFA (idealmente phishing-resistant) y dispositivo conforme; PIM para todos los roles privilegiados con activación JIT y aprobación; separar cuentas de administración de las de uso diario; revisar service principals y secretos (migrar a managed identities); y access reviews periódicos.",
-          "razonamiento": "La defensa de identidad se construye en capas: reducir la ventana de privilegio (PIM), subir el coste del robo de credenciales (MFA/CA) y eliminar credenciales estáticas (managed identities)."
+          "razonamiento": "La defensa de identidad se construye en capas: reducir la ventana de privilegio (PIM), subir el costo del robo de credenciales (MFA/CA) y eliminar credenciales estáticas (managed identities)."
         }
       ]
     },
@@ -133,7 +133,7 @@
           "opciones": [
             { "texto": "Immutable storage con una política de retención time-based (WORM)", "correcta": true, "explicacion": "La inmutabilidad WORM bloquea escritura y borrado durante la retención, también para admins." },
             { "texto": "Soft delete con 5 años", "correcta": false, "explicacion": "Soft delete permite recuperar borrados, pero no impide borrar ni modifica el modelo de permisos." },
-            { "texto": "Tier Archive", "correcta": false, "explicacion": "Es un nivel de coste; los datos siguen siendo modificables/borrables." },
+            { "texto": "Tier Archive", "correcta": false, "explicacion": "Es un nivel de costo; los datos siguen siendo modificables/borrables." },
             { "texto": "Una access key guardada en Key Vault", "correcta": false, "explicacion": "Protege la credencial, no la inmutabilidad del dato." }
           ]
         }
@@ -156,7 +156,7 @@
         "Gobernanza: Azure Policy (policies e initiatives), Key Vault (accesos, rotación, backup), protección de backups y asset management",
         "Postura con Defender for Cloud: secure score, inventory, compliance frente a frameworks, estándares custom, multicloud (AWS/GCP), EASM",
         "Protección de cargas: planes de Defender (Servers, Databases, Storage), agentless scanning, vulnerability management, DevOps security",
-        "Monitorización y automatización: alertas, workflow automation, DCRs en Azure Monitor, Sentinel (data connectors, analytics rules, automation)"
+        "Monitoreo y automatización: alertas, workflow automation, DCRs en Azure Monitor, Sentinel (data connectors, analytics rules, automation)"
       ],
       "flashcards": [
         { "id": "az500-d4-f01", "concepto": "Secure score", "explicacion": "Métrica de Defender for Cloud que resume tu postura de seguridad: cada recomendación remediada suma. Sirve para priorizar y para reportar la evolución a dirección." },
@@ -168,7 +168,7 @@
           "pregunta": "El SOC quiere que, al detectarse un inicio de sesión imposible (dos países en minutos), se deshabilite la cuenta y se abra ticket automáticamente. ¿Qué combinación usas?",
           "opciones": [
             { "texto": "Una analytics rule de Sentinel con una automation rule que ejecuta un playbook", "correcta": true, "explicacion": "La regla detecta el patrón, la automatización lanza el playbook (Logic App) que deshabilita la cuenta y crea el ticket: SOAR de libro." },
-            { "texto": "Un data alert de Power BI", "correcta": false, "explicacion": "Power BI monitoriza métricas de negocio, no incidentes de seguridad." },
+            { "texto": "Un data alert de Power BI", "correcta": false, "explicacion": "Power BI monitorea métricas de negocio, no incidentes de seguridad." },
             { "texto": "Revisar los sign-in logs cada mañana", "correcta": false, "explicacion": "La respuesta manual llega horas tarde para un compromiso de cuenta." },
             { "texto": "Una policy con efecto deny", "correcta": false, "explicacion": "Policy gobierna configuraciones de recursos, no responde a eventos de identidad." }
           ]

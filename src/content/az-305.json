@@ -18,7 +18,7 @@
       "ponderacion": "25-30%",
       "subtemas": [
         "Logging: solución de logs y routing de logs (diagnostic settings, Log Analytics, Storage, Event Hubs)",
-        "Monitoring: solución de monitorización (Azure Monitor, Application Insights, alertas, insights)",
+        "Monitoring: solución de monitoreo (Azure Monitor, Application Insights, alertas, insights)",
         "Autenticación e identity management (Microsoft Entra ID, MFA, Conditional Access, identidad híbrida, External ID)",
         "Autorización a recursos de Azure (Azure RBAC, managed identities) y a recursos on-premises",
         "Secretos, certificados y claves (Key Vault, Managed HSM)",
@@ -54,7 +54,7 @@
         {
           "id": "az305-d1-f06",
           "concepto": "Key Vault Standard vs Premium vs Managed HSM",
-          "explicacion": "Standard protege claves por software (FIPS 140-2 Level 1); Premium añade claves respaldadas por HSM FIPS 140-3 Level 3 en un servicio multitenant; Managed HSM es un HSM single-tenant FIPS 140-3 Level 3 con security domain controlado por el cliente. Usa Standard para secretos y certificados, Premium si exigen claves HSM a coste moderado y Managed HSM si piden single-tenant y control de la raíz de confianza. Managed HSM solo guarda claves: los secretos y certificados siguen necesitando un Key Vault."
+          "explicacion": "Standard protege claves por software (FIPS 140-2 Level 1); Premium añade claves respaldadas por HSM FIPS 140-3 Level 3 en un servicio multitenant; Managed HSM es un HSM single-tenant FIPS 140-3 Level 3 con security domain controlado por el cliente. Usa Standard para secretos y certificados, Premium si exigen claves HSM a costo moderado y Managed HSM si piden single-tenant y control de la raíz de confianza. Managed HSM solo guarda claves: los secretos y certificados siguen necesitando un Key Vault."
         },
         {
           "id": "az305-d1-f07",
@@ -109,7 +109,7 @@
         {
           "id": "az305-d1-f17",
           "concepto": "Table plans Analytics / Basic / Auxiliary y retención",
-          "explicacion": "Analytics: ingestión estándar con 31 días incluidos, consultas sin coste extra, alertas e Insights, y analytics retention ampliable a 2 años. Basic: ingestión reducida, consultas pagadas por GB, 30 días de consulta interactiva y solo simple log alerts; útil para troubleshooting. Auxiliary: la ingestión más barata, consultas lentas sobre toda la retención y sin alertas; para logs verbosos, auditoría y cumplimiento. Todos admiten total retention de hasta 12 años, y los datos Analytics o Basic en long-term retention se recuperan con search jobs."
+          "explicacion": "Analytics: ingestión estándar con 31 días incluidos, consultas sin costo extra, alertas e Insights, y analytics retention ampliable a 2 años. Basic: ingestión reducida, consultas pagadas por GB, 30 días de consulta interactiva y solo simple log alerts; útil para troubleshooting. Auxiliary: la ingestión más barata, consultas lentas sobre toda la retención y sin alertas; para logs verbosos, auditoría y cumplimiento. Todos admiten total retention de hasta 12 años, y los datos Analytics o Basic en long-term retention se recuperan con search jobs."
         },
         {
           "id": "az305-d1-f18",
@@ -129,7 +129,7 @@
         {
           "id": "az305-d1-f21",
           "concepto": "Jerarquía de management groups",
-          "explicacion": "Los management groups agrupan suscripciones para heredar Azure Policy y Azure RBAC y para agregar costes y budgets, con hasta 6 niveles bajo el root. Diseña por arquetipo de carga (Platform, Landing zones Corp y Online, Sandbox, Decommissioned) en lugar de por organigrama, que cambia más a menudo. Evita jerarquías profundas y asignaciones suscripción a suscripción; usa la suscripción como unidad de escala y aislamiento y los resource groups por ciclo de vida de la carga."
+          "explicacion": "Los management groups agrupan suscripciones para heredar Azure Policy y Azure RBAC y para agregar costos y budgets, con hasta 6 niveles bajo el root. Diseña por arquetipo de carga (Platform, Landing zones Corp y Online, Sandbox, Decommissioned) en lugar de por organigrama, que cambia más a menudo. Evita jerarquías profundas y asignaciones suscripción a suscripción; usa la suscripción como unidad de escala y aislamiento y los resource groups por ciclo de vida de la carga."
         },
         {
           "id": "az305-d1-f22",
@@ -143,8 +143,8 @@
         },
         {
           "id": "az305-d1-f24",
-          "concepto": "Tags para costes: Policy Modify vs tag inheritance de Cost Management",
-          "explicacion": "Los tags no se heredan por defecto. Azure Policy con Modify (Inherit a tag from the resource group o subscription) escribe el tag en los recursos y, con remediation task, corrige los existentes: úsalo cuando el tag debe estar en el recurso (automatización, inventario, otras policies). La tag inheritance de Cost Management (EA, MCA, MPA) aplica tags de suscripción y resource group solo a los registros de uso, sin tocar recursos: úsala para informes de coste, también de recursos que no emiten tags."
+          "concepto": "Tags para costos: Policy Modify vs tag inheritance de Cost Management",
+          "explicacion": "Los tags no se heredan por defecto. Azure Policy con Modify (Inherit a tag from the resource group o subscription) escribe el tag en los recursos y, con remediation task, corrige los existentes: úsalo cuando el tag debe estar en el recurso (automatización, inventario, otras policies). La tag inheritance de Cost Management (EA, MCA, MPA) aplica tags de suscripción y resource group solo a los registros de uso, sin tocar recursos: úsala para informes de costo, también de recursos que no emiten tags."
         },
         {
           "id": "az305-d1-f25",
@@ -269,7 +269,7 @@
         },
         {
           "id": "az305-d1-q05",
-          "pregunta": "Un appliance envía 2 TB/día de logs verbosos a una tabla personalizada basada en DCR. Solo se consultan en auditorías, deben guardarse 7 años, no llevan alertas y el auditor quiere lanzar KQL sobre cualquier fecha sin pasos previos. ¿Qué plan de tabla minimiza el coste?",
+          "pregunta": "Un appliance envía 2 TB/día de logs verbosos a una tabla personalizada basada en DCR. Solo se consultan en auditorías, deben guardarse 7 años, no llevan alertas y el auditor quiere lanzar KQL sobre cualquier fecha sin pasos previos. ¿Qué plan de tabla minimiza el costo?",
           "opciones": [
             {
               "texto": "Auxiliary con total retention de 7 años",
@@ -295,7 +295,7 @@
         },
         {
           "id": "az305-d1-q06",
-          "pregunta": "La tabla ContainerLogV2 de varios clusters AKS dispara el coste de Log Analytics. Los desarrolladores solo la usan para troubleshooting de los últimos 30 días y necesitan una alerta simple cuando aparecen errores. ¿Qué cambio reduce más el coste sin perder eso?",
+          "pregunta": "La tabla ContainerLogV2 de varios clusters AKS dispara el costo de Log Analytics. Los desarrolladores solo la usan para troubleshooting de los últimos 30 días y necesitan una alerta simple cuando aparecen errores. ¿Qué cambio reduce más el costo sin perder eso?",
           "opciones": [
             {
               "texto": "Cambiar la tabla al plan Auxiliary",
@@ -815,7 +815,7 @@
         },
         {
           "id": "az305-d1-q26",
-          "pregunta": "Finanzas, con contrato MCA, quiere agrupar costes por el tag BusinessUnit definido en suscripciones y resource groups, incluso de recursos que no emiten tags en sus datos de uso. No se permite modificar los recursos. ¿Qué recomiendas?",
+          "pregunta": "Finanzas, con contrato MCA, quiere agrupar costos por el tag BusinessUnit definido en suscripciones y resource groups, incluso de recursos que no emiten tags en sus datos de uso. No se permite modificar los recursos. ¿Qué recomiendas?",
           "opciones": [
             {
               "texto": "Policy Modify para heredar BusinessUnit del resource group en cada recurso",
@@ -823,14 +823,14 @@
               "explicacion": "Escribe el tag en los recursos, lo que está prohibido, y no resuelve los recursos que no emiten tags en sus datos de uso."
             },
             {
-              "texto": "Cost allocation rules que repartan los costes entre suscripciones",
+              "texto": "Cost allocation rules que repartan los costos entre suscripciones",
               "correcta": false,
-              "explicacion": "Redistribuyen costes compartidos entre destinos, pero no etiquetan el uso con BusinessUnit."
+              "explicacion": "Redistribuyen costos compartidos entre destinos, pero no etiquetan el uso con BusinessUnit."
             },
             {
               "texto": "Budgets por resource group con alertas al responsable de cada unidad",
               "correcta": false,
-              "explicacion": "Controlan el gasto frente a un umbral, pero no agrupan costes por tag."
+              "explicacion": "Controlan el gasto frente a un umbral, pero no agrupan costos por tag."
             },
             {
               "texto": "Tag inheritance en Cost Management",
@@ -999,30 +999,30 @@
       "escenarios": [
         {
           "id": "az305-d1-s01",
-          "situacion": "Una multinacional aterriza en Azure: 4 unidades de negocio, entornos prod/dev separados, requisitos de cumplimiento distintos por país y necesidad de informes de coste por unidad.",
+          "situacion": "Una multinacional aterriza en Azure: 4 unidades de negocio, entornos prod/dev separados, requisitos de cumplimiento distintos por país y necesidad de informes de costo por unidad.",
           "pregunta": "¿Qué estructura de gobierno diseñas?",
           "respuestaEsperada": "Jerarquía de management groups poco profunda y basada en arquetipos (Azure landing zones): Platform (identity, management, connectivity), Landing Zones (Corp y Online), Sandbox y Decommissioned; un management group hijo por país solo si su regulación exige políticas realmente distintas. Suscripciones por carga de trabajo y entorno (prod/dev separados), iniciativas de Azure Policy regulatorias asignadas en el management group donde aplican, tags obligatorios (BusinessUnit, CostCenter, Env, Owner) forzados y heredados con Policy, y RBAC con grupos de Entra ID al scope mínimo.",
           "razonamiento": "Copiar el organigrama en management groups crea jerarquías profundas que hay que rehacer con cada reorganización; el Cloud Adoption Framework recomienda agruparlos por el tipo de gobierno que necesita cada carga. El reporte por unidad de negocio sale de los tags y de la propiedad de las suscripciones en Cost Management, y la herencia de Policy y RBAC aplica el cumplimiento sin configurar suscripción a suscripción."
         },
         {
           "id": "az305-d1-s02",
-          "situacion": "Una cadena de retail opera 450 VMs en West Europe y North Europe, 200 servidores on-premises y 80 servicios PaaS. El SOC adoptará Microsoft Sentinel, pero durante 12 meses debe seguir alimentando su SIEM de terceros. Los logs de firewall y DNS suman 3 TB/día y el regulador pide conservarlos 5 años y poder consultarlos. Operaciones necesita alertas de rendimiento y el CFO exige recortar el coste de logs.",
+          "situacion": "Una cadena de retail opera 450 VMs en West Europe y North Europe, 200 servidores on-premises y 80 servicios PaaS. El SOC adoptará Microsoft Sentinel, pero durante 12 meses debe seguir alimentando su SIEM de terceros. Los logs de firewall y DNS suman 3 TB/día y el regulador pide conservarlos 5 años y poder consultarlos. Operaciones necesita alertas de rendimiento y el CFO exige recortar el costo de logs.",
           "pregunta": "¿Qué arquitectura de logging y routing de logs propones?",
-          "respuestaEsperada": "Workspaces en West Europe separados para seguridad (con Sentinel) y operaciones, salvo que unirlos permita un commitment tier y el SOC acepte table-level RBAC. Servidores on-premises conectados con Azure Arc y Azure Monitor Agent en todas las máquinas, con DCRs distintas: eventos de seguridad filtrados con XPath hacia el workspace de Sentinel y rendimiento o logs operacionales hacia el operacional. Diagnostic settings de los PaaS desplegados con Azure Policy (DeployIfNotExists, category group allLogs o audit) hacia el workspace que corresponda, y un segundo diagnostic setting hacia Event Hubs en cada región para el SIEM de terceros mientras dure la transición; los eventos de las máquinas llegan a ese SIEM con una data export rule del workspace de seguridad hacia Event Hubs. Logs de firewall y DNS en el plan de menor coste que admita cada tabla (Auxiliary en tablas personalizadas basadas en DCR o compatibles, Basic si se necesitan simple log alerts) con total retention de 5 años; tablas de detección y alertas en Analytics. Workspace transformations para descartar registros de poco valor antes de almacenarlos.",
-          "razonamiento": "Separar operaciones y seguridad evita que todo el volumen operacional se facture a precio de Sentinel y da al SOC la propiedad de sus datos; unirlos solo compensa si alcanza un commitment tier. Arc + AMA + DCR es el único camino soportado tras la retirada de MMA y permite filtrar en origen. DeployIfNotExists garantiza cobertura en recursos nuevos sin configurar recurso a recurso. Event Hubs es el destino de streaming para un SIEM externo (en la misma región que el recurso), mejor que exportar desde storage. Retener 5 años de 3 TB/día en Analytics sería prohibitivo; los planes de bajo coste con retención total larga mantienen la consulta KQL, mientras que archivar solo en storage perdería la consulta directa exigida."
+          "respuestaEsperada": "Workspaces en West Europe separados para seguridad (con Sentinel) y operaciones, salvo que unirlos permita un commitment tier y el SOC acepte table-level RBAC. Servidores on-premises conectados con Azure Arc y Azure Monitor Agent en todas las máquinas, con DCRs distintas: eventos de seguridad filtrados con XPath hacia el workspace de Sentinel y rendimiento o logs operacionales hacia el operacional. Diagnostic settings de los PaaS desplegados con Azure Policy (DeployIfNotExists, category group allLogs o audit) hacia el workspace que corresponda, y un segundo diagnostic setting hacia Event Hubs en cada región para el SIEM de terceros mientras dure la transición; los eventos de las máquinas llegan a ese SIEM con una data export rule del workspace de seguridad hacia Event Hubs. Logs de firewall y DNS en el plan de menor costo que admita cada tabla (Auxiliary en tablas personalizadas basadas en DCR o compatibles, Basic si se necesitan simple log alerts) con total retention de 5 años; tablas de detección y alertas en Analytics. Workspace transformations para descartar registros de poco valor antes de almacenarlos.",
+          "razonamiento": "Separar operaciones y seguridad evita que todo el volumen operacional se facture a precio de Sentinel y da al SOC la propiedad de sus datos; unirlos solo compensa si alcanza un commitment tier. Arc + AMA + DCR es el único camino soportado tras la retirada de MMA y permite filtrar en origen. DeployIfNotExists garantiza cobertura en recursos nuevos sin configurar recurso a recurso. Event Hubs es el destino de streaming para un SIEM externo (en la misma región que el recurso), mejor que exportar desde storage. Retener 5 años de 3 TB/día en Analytics sería prohibitivo; los planes de bajo costo con retención total larga mantienen la consulta KQL, mientras que archivar solo en storage perdería la consulta directa exigida."
         },
         {
           "id": "az305-d1-s03",
           "situacion": "Una fintech ejecuta su plataforma de pagos en AKS y Azure Functions en dos regiones, con Azure SQL y Service Bus. Quiere detectar degradaciones antes que los clientes, seguir una transacción a través de todos los microservicios y avisar al equipo de guardia por Teams y SMS. Cada jueves hay una ventana de mantenimiento de 2 horas sin notificaciones, pero no quiere desactivar reglas. El equipo ya trabaja con dashboards de Grafana.",
-          "pregunta": "¿Qué solución de monitorización diseñas?",
+          "pregunta": "¿Qué solución de monitoreo diseñas?",
           "respuestaEsperada": "Application Insights workspace-based sobre el workspace operacional, instrumentado con la distro OpenTelemetry de Azure Monitor en microservicios y Functions, para trazas distribuidas y application map; standard availability tests desde varias regiones sobre los endpoints públicos. Container insights y Azure Monitor managed service for Prometheus (Azure Monitor workspace) para AKS, visualizados con Azure Managed Grafana. Alertas de métricas para Azure SQL y Service Bus (CPU, dead-letter), log search alerts y alertas de disponibilidad, todas con action groups (SMS, email y Teams mediante webhook o Logic App). Una alert processing rule con programación semanal suprime las notificaciones los jueves durante la ventana. Workbooks para seguimiento de SLO.",
-          "razonamiento": "Solo Application Insights da telemetría APM correlacionada entre servicios, y al ser workspace-based se cruza en KQL con los logs de infraestructura. Prometheus y Grafana gestionados evitan operar esa pila y reutilizan la experiencia del equipo. Las alert processing rules desacoplan la supresión de las reglas: no hay que deshabilitar ni recrear alertas y no hay riesgo de olvidar reactivarlas. Se descartan los diagnostic settings por sí solos (no correlacionan transacciones), Application Insights clásico (retirado) y herramientas de terceros (más coste e integración)."
+          "razonamiento": "Solo Application Insights da telemetría APM correlacionada entre servicios, y al ser workspace-based se cruza en KQL con los logs de infraestructura. Prometheus y Grafana gestionados evitan operar esa pila y reutilizan la experiencia del equipo. Las alert processing rules desacoplan la supresión de las reglas: no hay que deshabilitar ni recrear alertas y no hay riesgo de olvidar reactivarlas. Se descartan los diagnostic settings por sí solos (no correlacionan transacciones), Application Insights clásico (retirado) y herramientas de terceros (más costo e integración)."
         },
         {
           "id": "az305-d1-s04",
           "situacion": "Un grupo industrial de 12.000 empleados sincroniza su bosque AD con Entra Connect Sync y password hash sync, con los PCs Windows en hybrid join. Acaba de comprar una empresa de 3.000 usuarios cuyo bosque AD no tiene conectividad con el principal. Hay aplicaciones web on-premises con Kerberos y servidores de archivos SMB a los que los técnicos remotos entran por VPN. Tienen Microsoft 365 E3 (Entra ID P1) y quieren MFA resistente a phishing para los administradores.",
           "pregunta": "¿Qué diseño de identidad híbrida y de acceso a recursos on-premises recomiendas?",
-          "respuestaEsperada": "Mantener Connect Sync con PHS para el bosque principal, necesario mientras haya hybrid join de dispositivos, y añadir Microsoft Entra Cloud Sync con al menos dos agentes en el bosque adquirido, también con PHS. Conditional Access: MFA para todos, bloqueo de legacy authentication, authentication strength resistente a phishing (FIDO2 o passkeys, Windows Hello for Business, certificate-based authentication) para roles de administración y dos cuentas break-glass excluidas y monitorizadas. Publicar las apps web Kerberos con Entra application proxy y KCD, y sustituir la VPN de los técnicos por Entra Private Access para SMB y RDP (licencia Private Access o Entra Suite y cliente Global Secure Access). Private network connectors en grupos por ubicación, con al menos dos conectores por grupo.",
+          "respuestaEsperada": "Mantener Connect Sync con PHS para el bosque principal, necesario mientras haya hybrid join de dispositivos, y añadir Microsoft Entra Cloud Sync con al menos dos agentes en el bosque adquirido, también con PHS. Conditional Access: MFA para todos, bloqueo de legacy authentication, authentication strength resistente a phishing (FIDO2 o passkeys, Windows Hello for Business, certificate-based authentication) para roles de administración y dos cuentas break-glass excluidas y monitoreadas. Publicar las apps web Kerberos con Entra application proxy y KCD, y sustituir la VPN de los técnicos por Entra Private Access para SMB y RDP (licencia Private Access o Entra Suite y cliente Global Secure Access). Private network connectors en grupos por ubicación, con al menos dos conectores por grupo.",
           "razonamiento": "Cloud Sync es la única herramienta que sincroniza un bosque desconectado y puede coexistir con Connect Sync para otro bosque; Connect Sync sigue haciendo falta por la sincronización de dispositivos para hybrid join; conviene planificar la transición a Cloud Sync que Microsoft inició en 2026 cuando cubra ese requisito. PHS es la opción más simple y resiliente; PTA solo tendría sentido si la normativa prohibiera hashes en la nube. Con P1, Conditional Access supera a security defaults y a per-user MFA porque admite exclusiones, condiciones y authentication strengths. Application proxy cubre las apps web sin cliente; Private Access cubre protocolos no web con acceso por aplicación y Conditional Access, algo que la VPN no ofrece."
         },
         {
@@ -1041,7 +1041,7 @@
         },
         {
           "id": "az305-d1-s07",
-          "situacion": "Una cadena hotelera gestiona 70 suscripciones con Azure Blueprints que asignan policies, roles y un hub de red protegido con locks. Blueprints se retira por fases desde julio de 2026. Además debe acreditar cumplimiento de ISO 27001 y PCI DSS, incluir en el mismo gobierno 150 servidores on-premises y repartir costes por unidad de negocio aunque muchos equipos olvidan etiquetar. Los desarrolladores piden un entorno para experimentar sin las restricciones de producción.",
+          "situacion": "Una cadena hotelera gestiona 70 suscripciones con Azure Blueprints que asignan policies, roles y un hub de red protegido con locks. Blueprints se retira por fases desde julio de 2026. Además debe acreditar cumplimiento de ISO 27001 y PCI DSS, incluir en el mismo gobierno 150 servidores on-premises y repartir costos por unidad de negocio aunque muchos equipos olvidan etiquetar. Los desarrolladores piden un entorno para experimentar sin las restricciones de producción.",
           "pregunta": "¿Qué modelo de gobernanza propones para sustituir Blueprints y cubrir el resto de requisitos?",
           "respuestaEsperada": "Jerarquía de management groups al estilo Azure landing zones: Platform (Identity, Management, Connectivity), Landing zones (Corp y Online), Sandbox y Decommissioned. Migración de cada blueprint: sus policies pasan a iniciativas de Azure Policy asignadas en management groups (Deny para restricciones, Modify para tags, DeployIfNotExists para diagnostic settings y agentes, con managed identity y remediation tasks); sus roles, a asignaciones RBAC a grupos con PIM para los privilegiados; sus plantillas, a Template Specs versionados desplegados como deployment stacks en el scope padre con deny settings en lugar de los locks de Blueprints. Tags: tag obligatorio en resource groups (Deny), herencia a recursos con Modify, tag inheritance de Cost Management para los informes y budgets por unidad de negocio. Cumplimiento: Defender for Cloud con un plan de pago y los estándares ISO 27001 y PCI DSS del regulatory compliance dashboard asignados al management group. Servidores on-premises como Azure Arc-enabled servers para aplicarles las mismas policies (machine configuration), Azure Update Manager y Defender for Servers.",
           "razonamiento": "Deployment stacks con Template Specs son el sustituto recomendado de Blueprints: gestionan el ciclo de vida del conjunto y sus deny settings no las puede saltar un Owner, a diferencia de los locks. La herencia por management group reduce asignaciones y deja Sandbox fuera de las restricciones de producción sin exemptions. Policy Modify corrige la falta de tags en los recursos y la tag inheritance cubre los registros de uso sin tocar nada. El dashboard de Defender aporta evaluación continua y evidencia para auditores, algo que Blueprints nunca ofreció, y Arc evita un modelo de gobierno paralelo para on-premises."
@@ -1064,7 +1064,7 @@
         "Tier de servicio y de compute (DTU/vCore, General Purpose, Business Critical, Hyperscale, serverless)",
         "Escalabilidad y protección de datos relacionales (elastic pools, read scale-out, TDE, Always Encrypted)",
         "Datos semi-estructurados y no estructurados (Cosmos DB, Table Storage, Blob, ADLS Gen2, Azure Files)",
-        "Balance features/rendimiento/coste, protección y durabilidad (tiers de acceso, redundancia, immutability)",
+        "Balance features/rendimiento/costo, protección y durabilidad (tiers de acceso, redundancia, immutability)",
         "Integración y análisis de datos (Data Factory, Microsoft Fabric, Databricks, Synapse, Stream Analytics)"
       ],
       "flashcards": [
@@ -1106,7 +1106,7 @@
         {
           "id": "az305-d2-f08",
           "concepto": "Read scale-out",
-          "explicacion": "Envía las consultas de solo lectura a una réplica secundaria añadiendo ApplicationIntent=ReadOnly a la cadena de conexión, sin tocar el código. Viene incluido sin coste en Premium y Business Critical (también en Managed Instance Business Critical); en Hyperscale usa las HA replicas o named replicas. No existe en Basic, Standard ni General Purpose: ahí la alternativa es una geo-réplica legible, que se paga aparte."
+          "explicacion": "Envía las consultas de solo lectura a una réplica secundaria añadiendo ApplicationIntent=ReadOnly a la cadena de conexión, sin tocar el código. Viene incluido sin costo en Premium y Business Critical (también en Managed Instance Business Critical); en Hyperscale usa las HA replicas o named replicas. No existe en Basic, Standard ni General Purpose: ahí la alternativa es una geo-réplica legible, que se paga aparte."
         },
         {
           "id": "az305-d2-f09",
@@ -1156,7 +1156,7 @@
         {
           "id": "az305-d2-f18",
           "concepto": "Azure Table Storage vs Cosmos DB for Table",
-          "explicacion": "Ambos usan el modelo PartitionKey/RowKey y el mismo SDK de Azure Tables. Table Storage es el más barato para datos clave-valor fríos leídos por clave, pero solo indexa PartitionKey y RowKey, no garantiza latencia y es de una región (con secundaria opcional). Cosmos DB for Table añade índices automáticos en todas las propiedades, latencia con SLA, throughput dedicado y distribución global, a un coste bastante mayor: elígelo si filtras por otras propiedades o necesitas escala y varias regiones."
+          "explicacion": "Ambos usan el modelo PartitionKey/RowKey y el mismo SDK de Azure Tables. Table Storage es el más barato para datos clave-valor fríos leídos por clave, pero solo indexa PartitionKey y RowKey, no garantiza latencia y es de una región (con secundaria opcional). Cosmos DB for Table añade índices automáticos en todas las propiedades, latencia con SLA, throughput dedicado y distribución global, a un costo bastante mayor: elígelo si filtras por otras propiedades o necesitas escala y varias regiones."
         },
         {
           "id": "az305-d2-f19",
@@ -1166,7 +1166,7 @@
         {
           "id": "az305-d2-f20",
           "concepto": "Lifecycle management vs smart tier",
-          "explicacion": "Lifecycle management aplica reglas JSON por prefijo o blob index tags para pasar a Cool, Cold o Archive, o borrar, según días desde creación, modificación o último acceso (este último requiere access time tracking). Úsalo cuando la retención es predecible, necesitas umbrales propios, Archive o un borrado final. Smart tier mueve solo entre Hot, Cool y Cold con umbrales fijos (Cool tras 30 días sin acceso, Cold tras 90) y devuelve a Hot al leer, sin early deletion pero con una cuota de monitorización por objeto; exige GPv2 zone-redundant (ZRS, GZRS o RA-GZRS) y no llega a Archive."
+          "explicacion": "Lifecycle management aplica reglas JSON por prefijo o blob index tags para pasar a Cool, Cold o Archive, o borrar, según días desde creación, modificación o último acceso (este último requiere access time tracking). Úsalo cuando la retención es predecible, necesitas umbrales propios, Archive o un borrado final. Smart tier mueve solo entre Hot, Cool y Cold con umbrales fijos (Cool tras 30 días sin acceso, Cold tras 90) y devuelve a Hot al leer, sin early deletion pero con una cuota de monitoreo por objeto; exige GPv2 zone-redundant (ZRS, GZRS o RA-GZRS) y no llega a Archive."
         },
         {
           "id": "az305-d2-f21",
@@ -1259,7 +1259,7 @@
         },
         {
           "id": "az305-d2-q03",
-          "pregunta": "Un ERP en SQL Server 2019 guarda documentos con FILESTREAM y el fabricante exige instalar su agente de monitorización en el sistema operativo del servidor de base de datos. Debes migrarlo a Azure sin rediseñar la aplicación. ¿Qué recomiendas?",
+          "pregunta": "Un ERP en SQL Server 2019 guarda documentos con FILESTREAM y el fabricante exige instalar su agente de monitoreo en el sistema operativo del servidor de base de datos. Debes migrarlo a Azure sin rediseñar la aplicación. ¿Qué recomiendas?",
           "opciones": [
             {
               "texto": "Azure SQL Managed Instance Business Critical",
@@ -1285,7 +1285,7 @@
         },
         {
           "id": "az305-d2-q04",
-          "pregunta": "Una ISV aloja 180 bases pequeñas en Azure SQL Database, una por cliente, con uso medio bajo y picos a horas distintas. Quiere el menor coste mensual, predecible y sin latencia de reanudación, aplicando sus licencias SQL Server con Software Assurance. ¿Qué despliegas?",
+          "pregunta": "Una ISV aloja 180 bases pequeñas en Azure SQL Database, una por cliente, con uso medio bajo y picos a horas distintas. Quiere el menor costo mensual, predecible y sin latencia de reanudación, aplicando sus licencias SQL Server con Software Assurance. ¿Qué despliegas?",
           "opciones": [
             {
               "texto": "Un elastic pool vCore General Purpose con Azure Hybrid Benefit",
@@ -1300,18 +1300,18 @@
             {
               "texto": "180 bases serverless con auto-pause y Azure Hybrid Benefit",
               "correcta": false,
-              "explicacion": "Azure Hybrid Benefit no aplica a serverless, el auto-pause añade latencia al reanudar y el coste mensual no es predecible."
+              "explicacion": "Azure Hybrid Benefit no aplica a serverless, el auto-pause añade latencia al reanudar y el costo mensual no es predecible."
             },
             {
               "texto": "180 bases vCore provisioned, cada una dimensionada para su pico",
               "correcta": false,
-              "explicacion": "Cumple rendimiento y licencias, pero pagas el pico de cada base todo el tiempo: incumple el requisito de menor coste."
+              "explicacion": "Cumple rendimiento y licencias, pero pagas el pico de cada base todo el tiempo: incumple el requisito de menor costo."
             }
           ]
         },
         {
           "id": "az305-d2-q05",
-          "pregunta": "Una app interna de RR. HH. se usa unas dos horas al día en días laborables y el resto del tiempo nadie se conecta. Los usuarios aceptan esperar alrededor de un minuto en la primera conexión. Debes minimizar el coste de cómputo de su base de 50 GB en Azure SQL Database. ¿Qué eliges?",
+          "pregunta": "Una app interna de RR. HH. se usa unas dos horas al día en días laborables y el resto del tiempo nadie se conecta. Los usuarios aceptan esperar alrededor de un minuto en la primera conexión. Debes minimizar el costo de cómputo de su base de 50 GB en Azure SQL Database. ¿Qué eliges?",
           "opciones": [
             {
               "texto": "Hyperscale serverless con 0,5 vCores de mínimo y escalado automático",
@@ -1347,7 +1347,7 @@
             {
               "texto": "Business Critical con read scale-out (ApplicationIntent=ReadOnly)",
               "correcta": true,
-              "explicacion": "Business Critical usa SSD local, admite In-Memory OLTP e incluye una réplica legible sin coste extra para los informes."
+              "explicacion": "Business Critical usa SSD local, admite In-Memory OLTP e incluye una réplica legible sin costo extra para los informes."
             },
             {
               "texto": "General Purpose con una geo-réplica legible para informes",
@@ -1415,7 +1415,7 @@
         },
         {
           "id": "az305-d2-q09",
-          "pregunta": "Una tienda online migra desde MariaDB on-premises. Necesita un servicio gestionado y soportado compatible con su código MySQL, con HA entre zonas en producción y el menor coste posible en desarrollo. ¿Qué diseño propones?",
+          "pregunta": "Una tienda online migra desde MariaDB on-premises. Necesita un servicio gestionado y soportado compatible con su código MySQL, con HA entre zonas en producción y el menor costo posible en desarrollo. ¿Qué diseño propones?",
           "opciones": [
             {
               "texto": "MySQL flexible server General Purpose con HA zone-redundant; Burstable en desarrollo",
@@ -1571,7 +1571,7 @@
         },
         {
           "id": "az305-d2-q15",
-          "pregunta": "Debes guardar el histórico de 2 millones de dispositivos: varios TB, lecturas puntuales por DeviceId y fecha unas pocas veces al día, sin requisitos de latencia garantizada ni multi-región. Hay que minimizar el coste. ¿Qué almacén eliges?",
+          "pregunta": "Debes guardar el histórico de 2 millones de dispositivos: varios TB, lecturas puntuales por DeviceId y fecha unas pocas veces al día, sin requisitos de latencia garantizada ni multi-región. Hay que minimizar el costo. ¿Qué almacén eliges?",
           "opciones": [
             {
               "texto": "Cosmos DB for Table con 400 RU/s de throughput manual",
@@ -1591,7 +1591,7 @@
             {
               "texto": "Azure Table Storage con PartitionKey=DeviceId y RowKey=fecha",
               "correcta": true,
-              "explicacion": "Las lecturas usan el índice de PartitionKey y RowKey y solo pagas almacenamiento y transacciones: el menor coste para datos fríos clave-valor."
+              "explicacion": "Las lecturas usan el índice de PartitionKey y RowKey y solo pagas almacenamiento y transacciones: el menor costo para datos fríos clave-valor."
             }
           ]
         },
@@ -1680,7 +1680,7 @@
             {
               "texto": "Strong",
               "correcta": false,
-              "explicacion": "Siempre devuelve lo último en todas las regiones, pero duplica el coste de RU de lectura y añade latencia de escritura."
+              "explicacion": "Siempre devuelve lo último en todas las regiones, pero duplica el costo de RU de lectura y añade latencia de escritura."
             },
             {
               "texto": "Bounded staleness",
@@ -1690,7 +1690,7 @@
             {
               "texto": "Session",
               "correcta": true,
-              "explicacion": "Garantiza read-your-writes dentro de la sesión del usuario leyendo de una sola réplica, con el menor coste de RU."
+              "explicacion": "Garantiza read-your-writes dentro de la sesión del usuario leyendo de una sola réplica, con el menor costo de RU."
             },
             {
               "texto": "Eventual",
@@ -1701,7 +1701,7 @@
         },
         {
           "id": "az305-d2-q20",
-          "pregunta": "Una API nueva en Cosmos DB tendrá picos impredecibles de hasta 20.000 RU/s, pero de media usará menos del 20 % de ese máximo. Necesita réplicas en dos regiones, throughput garantizado con SLA y el menor coste posible. ¿Qué modelo de capacidad eliges?",
+          "pregunta": "Una API nueva en Cosmos DB tendrá picos impredecibles de hasta 20.000 RU/s, pero de media usará menos del 20 % de ese máximo. Necesita réplicas en dos regiones, throughput garantizado con SLA y el menor costo posible. ¿Qué modelo de capacidad eliges?",
           "opciones": [
             {
               "texto": "Serverless, pagando solo las RU consumidas",
@@ -1711,7 +1711,7 @@
             {
               "texto": "Throughput manual de 20.000 RU/s",
               "correcta": false,
-              "explicacion": "Absorbe los picos con SLA, pero pagas 20.000 RU/s todas las horas aunque uses una fracción: no es el menor coste."
+              "explicacion": "Absorbe los picos con SLA, pero pagas 20.000 RU/s todas las horas aunque uses una fracción: no es el menor costo."
             },
             {
               "texto": "Throughput manual de 4.000 RU/s",
@@ -1753,7 +1753,7 @@
         },
         {
           "id": "az305-d2-q22",
-          "pregunta": "Un proceso nocturno reescribe completo un dataset de 40 TB en Blob Storage y varias apps lo leen intensamente durante el día. Un compañero propone moverlo a Cool para ahorrar. ¿Qué tier minimiza el coste total?",
+          "pregunta": "Un proceso nocturno reescribe completo un dataset de 40 TB en Blob Storage y varias apps lo leen intensamente durante el día. Un compañero propone moverlo a Cool para ahorrar. ¿Qué tier minimiza el costo total?",
           "opciones": [
             {
               "texto": "Cool",
@@ -1779,7 +1779,7 @@
         },
         {
           "id": "az305-d2-q23",
-          "pregunta": "Una clínica guarda originales de imágenes médicas que deben sobrevivir a un desastre regional y archivarse al año al menor coste, y miniaturas que se regeneran desde los originales en pocas horas. ¿Qué redundancia usas en cada cuenta?",
+          "pregunta": "Una clínica guarda originales de imágenes médicas que deben sobrevivir a un desastre regional y archivarse al año al menor costo, y miniaturas que se regeneran desde los originales en pocas horas. ¿Qué redundancia usas en cada cuenta?",
           "opciones": [
             {
               "texto": "Originales en GZRS con lifecycle a Archive; miniaturas en ZRS",
@@ -2044,7 +2044,7 @@
           "situacion": "Una plataforma de e-commerce guarda: catálogo (lecturas masivas, esquema variable), pedidos (transaccional, integridad crítica) e imágenes de producto (estáticas, mucho volumen).",
           "pregunta": "¿Qué almacén asignas a cada tipo de dato y por qué?",
           "respuestaEsperada": "Catálogo en Cosmos DB (esquema flexible, lecturas globales), pedidos en Azure SQL Database (ACID, integridad relacional, tier según carga), imágenes en Blob Storage con Azure Front Door delante como CDN y lifecycle management hacia tiers fríos para versiones antiguas.",
-          "razonamiento": "El diseño 'polyglot persistence' asigna cada carga al motor cuyo modelo de coste y consistencia le corresponde, en lugar de forzar un único almacén para todo."
+          "razonamiento": "El diseño 'polyglot persistence' asigna cada carga al motor cuyo modelo de costo y consistencia le corresponde, en lugar de forzar un único almacén para todo."
         },
         {
           "id": "az305-d2-s02",
@@ -2055,14 +2055,14 @@
         },
         {
           "id": "az305-d2-s03",
-          "situacion": "Una cadena de retail migra a Azure SQL: (1) la base de pedidos, de 6 TB en SQL Server on-premises, crece 1 TB por trimestre, tiene picos en Black Friday y BI lanza consultas pesadas en horario laboral; (2) 150 bases pequeñas, una por tienda, con uso bajo y picos al cierre de caja a horas distintas; (3) 20 bases de dev/test usadas solo en horario de oficina. Tienen licencias SQL Server Enterprise con Software Assurance y ninguna app usa SQL Agent ni consultas cross-database. Quieren mínima administración y coste.",
+          "situacion": "Una cadena de retail migra a Azure SQL: (1) la base de pedidos, de 6 TB en SQL Server on-premises, crece 1 TB por trimestre, tiene picos en Black Friday y BI lanza consultas pesadas en horario laboral; (2) 150 bases pequeñas, una por tienda, con uso bajo y picos al cierre de caja a horas distintas; (3) 20 bases de dev/test usadas solo en horario de oficina. Tienen licencias SQL Server Enterprise con Software Assurance y ninguna app usa SQL Agent ni consultas cross-database. Quieren mínima administración y costo.",
           "pregunta": "¿Qué despliegue y modelo de compra propones para cada grupo de bases?",
           "respuestaEsperada": "(1) Azure SQL Database Hyperscale provisioned con 1-2 HA replicas y named replicas dimensionadas para BI (ApplicationIntent=ReadOnly o cadena propia); escalar el cómputo del primario antes de Black Friday y valorar reservas para la base estable (sin Azure Hybrid Benefit, que no aplica a Hyperscale nuevo). (2) Elastic pool vCore General Purpose con Azure Hybrid Benefit y mínimos/máximos por base. (3) Bases General Purpose serverless con auto-pause y mínimo de vCores bajo; sin Hybrid Benefit ni reservas, porque serverless no los admite, compensado con pagar solo el uso.",
           "razonamiento": "Hyperscale es el único tier de SQL Database que supera 4 TB (hasta 128 TB), escala cómputo sin mover datos y aísla BI en named replicas con tamaño propio; Business Critical se quedaría sin espacio y Managed Instance no aporta nada sin dependencias de instancia y tiene techo de 32 TB. El pool aprovecha que los picos de tiendas no coinciden; bases sueltas pagarían cada pico. Serverless con auto-pause en General Purpose elimina el cómputo nocturno; Hyperscale serverless no pausa. vCore frente a DTU porque solo vCore ofrece Hybrid Benefit, reservas, serverless y Hyperscale."
         },
         {
           "id": "az305-d2-s04",
-          "situacion": "Una SaaS de logística tiene su plataforma multi-tenant en Azure Cosmos DB for PostgreSQL (Citus), con 3.000 tenants y tablas distribuidas por tenant_id. Su portal de marketing es un WordPress que corría sobre MariaDB y hoy está en una VM provisional. Los entornos de pruebas solo se usan durante un sprint de dos semanas al mes. Dirección quiere servicios con soporte a largo plazo, mínimos cambios de código y recortar el coste de los entornos no productivos.",
+          "situacion": "Una SaaS de logística tiene su plataforma multi-tenant en Azure Cosmos DB for PostgreSQL (Citus), con 3.000 tenants y tablas distribuidas por tenant_id. Su portal de marketing es un WordPress que corría sobre MariaDB y hoy está en una VM provisional. Los entornos de pruebas solo se usan durante un sprint de dos semanas al mes. Dirección quiere servicios con soporte a largo plazo, mínimos cambios de código y recortar el costo de los entornos no productivos.",
           "pregunta": "¿A qué servicios migras cada carga y con qué configuración?",
           "respuestaEsperada": "Plataforma SaaS: Azure Database for PostgreSQL flexible server con elastic clusters, manteniendo row-based sharding por tenant_id y reference tables, en General Purpose o Memory Optimized según memoria y con HA zone-redundant. Portal: Azure Database for MySQL flexible server General Purpose con HA zone-redundant. Pruebas: flexible servers en Burstable, parados fuera de los sprints con una automatización de stop/start, y reservas solo para producción.",
           "razonamiento": "Cosmos DB for PostgreSQL está en retirada (ya no admite despliegues nuevos) y elastic clusters ofrece la misma extensión Citus y los mismos modelos de sharding, así que el código apenas cambia. Azure Database for MariaDB se retiró en septiembre de 2025 y su destino natural es MySQL flexible server por compatibilidad de protocolo y SQL. Burstable abarata dev/test pero no es para producción (créditos de CPU; en MySQL sin HA). Parar el servidor elimina el cargo de cómputo, aunque en PostgreSQL se reinicia solo a los 7 días, por eso hay que automatizar la parada. Descartes: Azure SQL Hyperscale (cambio de motor) y VMs con PostgreSQL o MariaDB (más administración)."
@@ -2071,8 +2071,8 @@
           "id": "az305-d2-s05",
           "situacion": "Un operador de videojuegos online tiene 8 millones de jugadores en Europa, Norteamérica y Asia. Guarda perfiles e inventarios en JSON que cambia cada temporada, con lecturas y escrituras por playerId, y el tráfico se multiplica por cinco durante los eventos. También conserva el histórico de partidas (varios TB, consultas puntuales por playerId y fecha), y negocio quiere analítica sobre los datos operacionales sin afectar al juego ni construir pipelines ETL.",
           "pregunta": "¿Qué almacenes y configuraciones propones para perfiles, histórico y analítica?",
-          "respuestaEsperada": "Perfiles e inventarios: Azure Cosmos DB for NoSQL con partition key /playerId, regiones en las tres geografías (multi-region writes si se exige escritura local), consistencia Session y autoscale con el máximo dimensionado para eventos. Histórico: Azure Table Storage con PartitionKey=playerId y RowKey con la fecha invertida para leer primero lo reciente. Analítica: Mirroring de Cosmos DB hacia Microsoft Fabric (OneLake en Delta) para Power BI y Spark sin consumir RU del contenedor transaccional; requiere continuous backup en la cuenta (el tier de 7 días no tiene coste).",
-          "razonamiento": "Cosmos DB da latencia de milisegundos cerca de cada jugador y esquema flexible; /playerId tiene alta cardinalidad y coincide con el patrón de acceso, así que evita consultas cross-partition. Session asegura que el jugador ve sus cambios con el menor coste de RU; Strong duplicaría las RU de lectura. Autoscale encaja con picos x5 y uso medio bajo, y serverless queda descartado porque solo admite una región. Table Storage es mucho más barato que Cosmos DB para TB fríos leídos por clave. Synapse Link para Cosmos DB ya no se admite en proyectos nuevos: Mirroring a Fabric es el sustituto zero-ETL."
+          "respuestaEsperada": "Perfiles e inventarios: Azure Cosmos DB for NoSQL con partition key /playerId, regiones en las tres geografías (multi-region writes si se exige escritura local), consistencia Session y autoscale con el máximo dimensionado para eventos. Histórico: Azure Table Storage con PartitionKey=playerId y RowKey con la fecha invertida para leer primero lo reciente. Analítica: Mirroring de Cosmos DB hacia Microsoft Fabric (OneLake en Delta) para Power BI y Spark sin consumir RU del contenedor transaccional; requiere continuous backup en la cuenta (el tier de 7 días no tiene costo).",
+          "razonamiento": "Cosmos DB da latencia de milisegundos cerca de cada jugador y esquema flexible; /playerId tiene alta cardinalidad y coincide con el patrón de acceso, así que evita consultas cross-partition. Session asegura que el jugador ve sus cambios con el menor costo de RU; Strong duplicaría las RU de lectura. Autoscale encaja con picos x5 y uso medio bajo, y serverless queda descartado porque solo admite una región. Table Storage es mucho más barato que Cosmos DB para TB fríos leídos por clave. Synapse Link para Cosmos DB ya no se admite en proyectos nuevos: Mirroring a Fabric es el sustituto zero-ETL."
         },
         {
           "id": "az305-d2-s06",
@@ -2090,10 +2090,10 @@
         },
         {
           "id": "az305-d2-s08",
-          "situacion": "Una eléctrica recibe 500.000 eventos por segundo de contadores inteligentes. Necesita alertar en menos de 10 segundos cuando el consumo medio de un transformador en ventanas de 1 minuto supere un umbral; que los analistas exploren de forma interactiva los últimos 12 meses con consultas ad hoc que respondan en segundos; y conservar el bruto 7 años al mínimo coste para reentrenar modelos.",
+          "situacion": "Una eléctrica recibe 500.000 eventos por segundo de contadores inteligentes. Necesita alertar en menos de 10 segundos cuando el consumo medio de un transformador en ventanas de 1 minuto supere un umbral; que los analistas exploren de forma interactiva los últimos 12 meses con consultas ad hoc que respondan en segundos; y conservar el bruto 7 años al mínimo costo para reentrenar modelos.",
           "pregunta": "¿Qué servicios usas para la ingesta, el hot path, el análisis interactivo y el cold path?",
           "respuestaEsperada": "Ingesta: Azure Event Hubs Premium o Dedicated dimensionado para ese volumen (Standard se queda corto). Hot path: Azure Stream Analytics con tumbling window de 1 minuto y salida a Azure Functions o Service Bus para las alertas. Análisis interactivo: Azure Data Explorer (o Eventhouse en Fabric Real-Time Intelligence) con ingesta desde Event Hubs, retención de 12 meses y hot cache para lo reciente. Cold path: Event Hubs Capture a ADLS Gen2 en Avro, con lifecycle a Cool y después a Archive en una cuenta LRS o GRS según el requisito de durabilidad.",
-          "razonamiento": "Cada servicio cubre un patrón: Stream Analytics evalúa ventanas en continuo con SQL y latencia de segundos; ADX está optimizado para KQL interactivo sobre miles de millones de filas, pero no para alertas continuas; Capture vuelca el bruto sin código ni jobs y el lifecycle a Archive minimiza el coste a 7 años. Descartes: guardar 7 años en ADX (cluster y almacenamiento caros), usar Stream Analytics como histórico (no almacena), Event Hubs Basic (sin Capture) o Event Hubs como almacén (retención de días en Standard y hasta 90 días en Premium)."
+          "razonamiento": "Cada servicio cubre un patrón: Stream Analytics evalúa ventanas en continuo con SQL y latencia de segundos; ADX está optimizado para KQL interactivo sobre miles de millones de filas, pero no para alertas continuas; Capture vuelca el bruto sin código ni jobs y el lifecycle a Archive minimiza el costo a 7 años. Descartes: guardar 7 años en ADX (cluster y almacenamiento caros), usar Stream Analytics como histórico (no almacena), Event Hubs Basic (sin Capture) o Event Hubs como almacén (retención de días en Standard y hasta 90 días en Premium)."
         }
       ]
     },
@@ -2133,7 +2133,7 @@
         {
           "id": "az305-d3-f05",
           "concepto": "Soft delete en Azure Backup",
-          "explicacion": "Retiene de 14 a 180 días (los primeros 14 sin coste) los datos de backup eliminados, incluidos los recovery points que se pierden al reducir la retención, y permite recuperarlos con undelete. Con secure by default ya no se puede desactivar en los Recovery Services vaults; en un Backup vault, márcalo always-on para que nadie lo apague. No impide borrar ni acortar retenciones, solo da una ventana para deshacerlo: para bloquear esas operaciones, combínalo con immutable vault y multi-user authorization."
+          "explicacion": "Retiene de 14 a 180 días (los primeros 14 sin costo) los datos de backup eliminados, incluidos los recovery points que se pierden al reducir la retención, y permite recuperarlos con undelete. Con secure by default ya no se puede desactivar en los Recovery Services vaults; en un Backup vault, márcalo always-on para que nadie lo apague. No impide borrar ni acortar retenciones, solo da una ventana para deshacerlo: para bloquear esas operaciones, combínalo con immutable vault y multi-user authorization."
         },
         {
           "id": "az305-d3-f06",
@@ -2153,7 +2153,7 @@
         {
           "id": "az305-d3-f09",
           "concepto": "Política Enhanced vs Standard (backup de VMs)",
-          "explicacion": "Enhanced permite backups cada 4, 6, 8 o 12 horas, instant restore de hasta 30 días con snapshots zone-resilient y es obligatoria para Premium SSD v2 y Ultra Disk. Standard hace un backup al día con instant restore de 1 a 5 días y genera menos coste de snapshots. Elige Enhanced cuando el RPO de backup deba ser menor de 24 h; ten en cuenta que no se puede volver de Enhanced a Standard."
+          "explicacion": "Enhanced permite backups cada 4, 6, 8 o 12 horas, instant restore de hasta 30 días con snapshots zone-resilient y es obligatoria para Premium SSD v2 y Ultra Disk. Standard hace un backup al día con instant restore de 1 a 5 días y genera menos costo de snapshots. Elige Enhanced cuando el RPO de backup deba ser menor de 24 h; ten en cuenta que no se puede volver de Enhanced a Standard."
         },
         {
           "id": "az305-d3-f10",
@@ -2208,7 +2208,7 @@
         {
           "id": "az305-d3-f20",
           "concepto": "Always On availability groups en SQL Server en VMs",
-          "explicacion": "Réplicas síncronas en zonas distintas dan failover automático con RPO 0, y una réplica asíncrona en otra región cubre el DR; se recomienda cloud witness como quórum. Úsalo cuando SQL Server debe quedarse en IaaS y necesitas RPO 0 local. No lo sustituyas por ASR en la capa de datos, y aprovecha las réplicas pasivas de HA/DR sin coste de licencia (con Software Assurance, o PAYG si todo está en Azure)."
+          "explicacion": "Réplicas síncronas en zonas distintas dan failover automático con RPO 0, y una réplica asíncrona en otra región cubre el DR; se recomienda cloud witness como quórum. Úsalo cuando SQL Server debe quedarse en IaaS y necesitas RPO 0 local. No lo sustituyas por ASR en la capa de datos, y aprovecha las réplicas pasivas de HA/DR sin costo de licencia (con Software Assurance, o PAYG si todo está en Azure)."
         },
         {
           "id": "az305-d3-f21",
@@ -2218,7 +2218,7 @@
         {
           "id": "az305-d3-f22",
           "concepto": "Cosmos DB: multi-region writes vs single write region con service-managed failover",
-          "explicacion": "Multi-region writes acepta escrituras en todas las regiones (99,999 % de lectura y escritura) y sigue escribiendo ante una caída regional, a cambio de resolver conflictos y renunciar a strong consistency. Single write region permite strong, pero si cae la región de escritura las escrituras se detienen hasta el service-managed failover, que puede tardar una hora o más, o hasta que pones tú la región offline (forced failover). Si con un solo escritor necesitas recuperación automática en minutos, activa per-partition automatic failover (PPAF): admite strong con RPO 0, pero tiene coste adicional."
+          "explicacion": "Multi-region writes acepta escrituras en todas las regiones (99,999 % de lectura y escritura) y sigue escribiendo ante una caída regional, a cambio de resolver conflictos y renunciar a strong consistency. Single write region permite strong, pero si cae la región de escritura las escrituras se detienen hasta el service-managed failover, que puede tardar una hora o más, o hasta que pones tú la región offline (forced failover). Si con un solo escritor necesitas recuperación automática en minutos, activa per-partition automatic failover (PPAF): admite strong con RPO 0, pero tiene costo adicional."
         },
         {
           "id": "az305-d3-f23",
@@ -2249,12 +2249,12 @@
       "preguntas": [
         {
           "id": "az305-d3-q01",
-          "pregunta": "El negocio define RPO de 5 minutos y RTO de 1 hora para una app en VMs ante un desastre regional. ¿Qué diseño lo cumple con mejor coste?",
+          "pregunta": "El negocio define RPO de 5 minutos y RTO de 1 hora para una app en VMs ante un desastre regional. ¿Qué diseño lo cumple con mejor costo?",
           "opciones": [
             {
               "texto": "Azure Site Recovery replicando a la región secundaria con failover orquestado",
               "correcta": true,
-              "explicacion": "ASR ofrece replicación casi continua (RPO de minutos) y recovery plans que cumplen un RTO de una hora sin duplicar el coste de un activo-activo."
+              "explicacion": "ASR ofrece replicación casi continua (RPO de minutos) y recovery plans que cumplen un RTO de una hora sin duplicar el costo de un activo-activo."
             },
             {
               "texto": "Backup diario a un vault geo-redundante",
@@ -2264,7 +2264,7 @@
             {
               "texto": "Activo-activo multi-región con balanceo global",
               "correcta": false,
-              "explicacion": "Cumpliría de sobra, pero duplica costes: no es la opción de mejor coste para RTO de 1 hora."
+              "explicacion": "Cumpliría de sobra, pero duplica costos: no es la opción de mejor costo para RTO de 1 hora."
             },
             {
               "texto": "Snapshots manuales semanales",
@@ -2405,7 +2405,7 @@
         },
         {
           "id": "az305-d3-q07",
-          "pregunta": "El auditor exige un simulacro trimestral restaurando VMs en la región pareada, sin esperar a ninguna declaración de desastre. El RPO regional aceptado es de 48 horas y buscas el menor coste. Las VMs usan un Recovery Services vault GRS. ¿Qué haces?",
+          "pregunta": "El auditor exige un simulacro trimestral restaurando VMs en la región pareada, sin esperar a ninguna declaración de desastre. El RPO regional aceptado es de 48 horas y buscas el menor costo. Las VMs usan un Recovery Services vault GRS. ¿Qué haces?",
           "opciones": [
             {
               "texto": "Dejar el vault GRS como está y restaurar desde la secundaria en cada simulacro",
@@ -2613,7 +2613,7 @@
         },
         {
           "id": "az305-d3-q15",
-          "pregunta": "Una Azure SQL Database de un portal interno no crítico tolera perder algunas horas de datos y estar hasta un día caída ante un desastre regional. Quieres el menor coste. ¿Qué diseño recomiendas?",
+          "pregunta": "Una Azure SQL Database de un portal interno no crítico tolera perder algunas horas de datos y estar hasta un día caída ante un desastre regional. Quieres el menor costo. ¿Qué diseño recomiendas?",
           "opciones": [
             {
               "texto": "Un failover group con una secundaria en la región pareada",
@@ -2628,7 +2628,7 @@
             {
               "texto": "Active geo-replication con una réplica legible en otra región",
               "correcta": false,
-              "explicacion": "Igual que el failover group, añade el coste de una secundaria continua innecesaria."
+              "explicacion": "Igual que el failover group, añade el costo de una secundaria continua innecesaria."
             },
             {
               "texto": "Cambiar el backup storage a LRS y confiar en point-in-time restore",
@@ -2644,7 +2644,7 @@
             {
               "texto": "Continuous backup en el tier de 30 días",
               "correcta": false,
-              "explicacion": "Cumple la restauración, pero cobra almacenamiento de backup: incumple el requisito de coste."
+              "explicacion": "Cumple la restauración, pero cobra almacenamiento de backup: incumple el requisito de costo."
             },
             {
               "texto": "Periodic backup cada hora con retención de 7 días",
@@ -2763,7 +2763,7 @@
             {
               "texto": "Dos VMSS Flexible activos en dos regiones distintas",
               "correcta": false,
-              "explicacion": "Cubre una caída regional que no se pide, con el doble de coste y complejidad; para la caída de zona basta un scale set zonal."
+              "explicacion": "Cubre una caída regional que no se pide, con el doble de costo y complejidad; para la caída de zona basta un scale set zonal."
             }
           ]
         },
@@ -2847,7 +2847,7 @@
         },
         {
           "id": "az305-d3-q24",
-          "pregunta": "Una Azure SQL Database en Standard S3 (DTU) debe sobrevivir a la caída de una zona sin perder transacciones confirmadas y sin cambios en la aplicación, al menor coste. ¿Qué haces?",
+          "pregunta": "Una Azure SQL Database en Standard S3 (DTU) debe sobrevivir a la caída de una zona sin perder transacciones confirmadas y sin cambios en la aplicación, al menor costo. ¿Qué haces?",
           "opciones": [
             {
               "texto": "Activar zone redundancy en la base Standard actual",
@@ -2977,7 +2977,7 @@
         },
         {
           "id": "az305-d3-q29",
-          "pregunta": "Un sistema de reservas en Cosmos DB for NoSQL exige consistencia strong y RPO 0 ante un desastre regional. Basta con que las escrituras se recuperen solas en unas horas, sin intervención y al menor coste. ¿Qué configuras?",
+          "pregunta": "Un sistema de reservas en Cosmos DB for NoSQL exige consistencia strong y RPO 0 ante un desastre regional. Basta con que las escrituras se recuperen solas en unas horas, sin intervención y al menor costo. ¿Qué configuras?",
           "opciones": [
             {
               "texto": "Multi-region writes en dos regiones",
@@ -3083,10 +3083,10 @@
       "escenarios": [
         {
           "id": "az305-d3-s01",
-          "situacion": "Dirección pide 'cero caídas' para todos los sistemas. Al presentar el coste del activo-activo multi-región para todo, piden 'algo razonable'.",
+          "situacion": "Dirección pide 'cero caídas' para todos los sistemas. Al presentar el costo del activo-activo multi-región para todo, piden 'algo razonable'.",
           "pregunta": "¿Cómo aterrizas los requisitos de continuidad de forma realista?",
-          "respuestaEsperada": "Clasificar aplicaciones por criticidad y acordar RTO/RPO por clase: crítico (activo-activo o ASR con RTO corto), importante (ASR/failover groups), resto (backup geo-redundante). Presentar coste por clase y dejar que el negocio decida el nivel que paga cada sistema.",
-          "razonamiento": "La continuidad se diseña por objetivos medibles, no por eslóganes: la matriz criticidad→RTO/RPO→solución→coste convierte 'cero caídas' en decisiones económicas informadas."
+          "respuestaEsperada": "Clasificar aplicaciones por criticidad y acordar RTO/RPO por clase: crítico (activo-activo o ASR con RTO corto), importante (ASR/failover groups), resto (backup geo-redundante). Presentar costo por clase y dejar que el negocio decida el nivel que paga cada sistema.",
+          "razonamiento": "La continuidad se diseña por objetivos medibles, no por eslóganes: la matriz criticidad→RTO/RPO→solución→costo convierte 'cero caídas' en decisiones económicas informadas."
         },
         {
           "id": "az305-d3-s02",
@@ -3097,10 +3097,10 @@
         },
         {
           "id": "az305-d3-s03",
-          "situacion": "Una tienda online en West Europe usa App Service (plan Standard) para la web, AKS con StatefulSets sobre discos LRS para el carrito y Azure SQL Database General Purpose para pedidos. El negocio exige cero pérdida de pedidos ante la caída de una zona y, ante un desastre regional, RTO de 1 hora y RPO de minutos para la base. La región secundaria solo se usará para DR y finanzas quiere recortar su coste. Las imágenes de producto están en Blob Storage y deben seguir visibles aunque caiga la región.",
+          "situacion": "Una tienda online en West Europe usa App Service (plan Standard) para la web, AKS con StatefulSets sobre discos LRS para el carrito y Azure SQL Database General Purpose para pedidos. El negocio exige cero pérdida de pedidos ante la caída de una zona y, ante un desastre regional, RTO de 1 hora y RPO de minutos para la base. La región secundaria solo se usará para DR y finanzas quiere recortar su costo. Las imágenes de producto están en Blob Storage y deben seguir visibles aunque caiga la región.",
           "pregunta": "¿Qué diseño de alta disponibilidad y DR recomiendas?",
           "respuestaEsperada": "Zona: App Service Premium v3 con zone redundancy y al menos 3 instancias; AKS con node pools en tres zonas, réplicas repartidas con topology spread y storage class con discos ZRS; SQL Database General Purpose con zone redundancy. Región: failover group de SQL hacia la región pareada con política customer-managed, secundaria designada como standby replica sin licencia y la app usando el listener read-write. Imágenes en RA-GZRS leyendo del secundario si falla el primario. En la secundaria, plan de App Service y clúster AKS ya desplegados con capacidad mínima (warm standby, escalables por IaC) y Front Door para conmutar el tráfico.",
-          "razonamiento": "Zone redundancy da RPO 0 ante la caída de una zona sin tocar el código; Standard no la admite y los discos LRS impiden que los pods se muevan de zona. El failover group mantiene el endpoint y conmuta todas las bases juntas; active geo-replication obligaría a cambiar cadenas de conexión. La standby replica elimina el coste de licencia de una secundaria que solo sirve para DR. El warm standby mínimo cumple el RTO de 1 hora sin pagar una segunda región a plena capacidad; Business Critical o activo-activo multi-región cumplirían, pero a un coste que ese RTO no justifica."
+          "razonamiento": "Zone redundancy da RPO 0 ante la caída de una zona sin tocar el código; Standard no la admite y los discos LRS impiden que los pods se muevan de zona. El failover group mantiene el endpoint y conmuta todas las bases juntas; active geo-replication obligaría a cambiar cadenas de conexión. La standby replica elimina el costo de licencia de una secundaria que solo sirve para DR. El warm standby mínimo cumple el RTO de 1 hora sin pagar una segunda región a plena capacidad; Business Critical o activo-activo multi-región cumplirían, pero a un costo que ese RTO no justifica."
         },
         {
           "id": "az305-d3-s04",
@@ -3175,7 +3175,7 @@
         {
           "id": "az305-d4-f05",
           "concepto": "Azure Functions: Flex Consumption vs Premium vs Dedicated",
-          "explicacion": "Flex Consumption es el plan serverless recomendado: Linux, VNet integration, escala a cero, always-ready instances opcionales y sin timeout máximo (30 min por defecto, ampliable); no admite deployment slots ni contenedores. Premium mantiene siempre al menos una instancia caliente (sin cold start) y admite VNet, slots y contenedores Linux, a cambio de pagar 24/7. Dedicated (App Service plan) encaja si ya pagas capacidad infrautilizada, quieres coste totalmente predecible o necesitas ASE, pero escala por reglas, no por eventos. El Consumption clásico es legacy (sin VNet, máximo 10 minutos) y, en cualquier plan, una función HTTP debe responder en 230 s: para más, patrón asíncrono con Durable Functions."
+          "explicacion": "Flex Consumption es el plan serverless recomendado: Linux, VNet integration, escala a cero, always-ready instances opcionales y sin timeout máximo (30 min por defecto, ampliable); no admite deployment slots ni contenedores. Premium mantiene siempre al menos una instancia caliente (sin cold start) y admite VNet, slots y contenedores Linux, a cambio de pagar 24/7. Dedicated (App Service plan) encaja si ya pagas capacidad subutilizada, quieres costo totalmente predecible o necesitas ASE, pero escala por reglas, no por eventos. El Consumption clásico es legacy (sin VNet, máximo 10 minutos) y, en cualquier plan, una función HTTP debe responder en 230 s: para más, patrón asíncrono con Durable Functions."
         },
         {
           "id": "az305-d4-f06",
@@ -3426,7 +3426,7 @@
         },
         {
           "id": "az305-d4-q06",
-          "pregunta": "Una función Python procesa lotes de 20 a 40 minutos disparados por eventos, con horas sin actividad. Debe leer una cuenta de Storage accesible solo por private endpoint y no generar coste de cómputo mientras está inactiva; el cold start es aceptable. ¿Qué plan de hosting eliges?",
+          "pregunta": "Una función Python procesa lotes de 20 a 40 minutos disparados por eventos, con horas sin actividad. Debe leer una cuenta de Storage accesible solo por private endpoint y no generar costo de cómputo mientras está inactiva; el cold start es aceptable. ¿Qué plan de hosting eliges?",
           "opciones": [
             {
               "texto": "Premium (Elastic Premium) con VNet integration",
@@ -3441,7 +3441,7 @@
             {
               "texto": "Flex Consumption con VNet integration",
               "correcta": true,
-              "explicacion": "Llega al private endpoint por VNet integration, admite ejecuciones sin límite máximo (subiendo functionTimeout sobre los 30 min por defecto) y escala a cero, sin coste en reposo."
+              "explicacion": "Llega al private endpoint por VNet integration, admite ejecuciones sin límite máximo (subiendo functionTimeout sobre los 30 min por defecto) y escala a cero, sin costo en reposo."
             },
             {
               "texto": "Dedicated (App Service plan) con Always On",
@@ -3509,7 +3509,7 @@
             {
               "texto": "Premium con retención de 30 días y customer-managed key",
               "correcta": true,
-              "explicacion": "Premium retiene hasta 90 días, admite CMK y el endpoint Kafka con aislamiento de recursos, sin el coste de un clúster Dedicated."
+              "explicacion": "Premium retiene hasta 90 días, admite CMK y el endpoint Kafka con aislamiento de recursos, sin el costo de un clúster Dedicated."
             },
             {
               "texto": "Standard con Capture hacia ADLS Gen2 y retención máxima",
@@ -3634,7 +3634,7 @@
         },
         {
           "id": "az305-d4-q14",
-          "pregunta": "Vas a publicar en producción APIs cuyos backends están en una VNet sin acceso público. El gateway puede seguir siendo público, no hace falta multirregión y el criterio decisivo es el menor coste con SLA. ¿Qué tier de API Management eliges?",
+          "pregunta": "Vas a publicar en producción APIs cuyos backends están en una VNet sin acceso público. El gateway puede seguir siendo público, no hace falta multirregión y el criterio decisivo es el menor costo con SLA. ¿Qué tier de API Management eliges?",
           "opciones": [
             {
               "texto": "Basic v2 con el gateway público",
@@ -3644,7 +3644,7 @@
             {
               "texto": "Standard v2 con VNet integration",
               "correcta": true,
-              "explicacion": "Alcanza backends aislados en una VNet con el gateway público y SLA de producción, a menor coste que cualquier tier Premium."
+              "explicacion": "Alcanza backends aislados en una VNet con el gateway público y SLA de producción, a menor costo que cualquier tier Premium."
             },
             {
               "texto": "Premium v2 con VNet injection completa",
@@ -3816,7 +3816,7 @@
         },
         {
           "id": "az305-d4-q21",
-          "pregunta": "Tienes 45 apps ASP.NET (.NET Framework 4.8) en IIS sobre VMware y la mayoría sale Ready en la evaluación. Quieres eliminar pronto el parcheo de SO e IIS, sin tocar código, y gestionar la migración de forma centralizada con coste estimado por app. ¿Qué recomiendas?",
+          "pregunta": "Tienes 45 apps ASP.NET (.NET Framework 4.8) en IIS sobre VMware y la mayoría sale Ready en la evaluación. Quieres eliminar pronto el parcheo de SO e IIS, sin tocar código, y gestionar la migración de forma centralizada con costo estimado por app. ¿Qué recomiendas?",
           "opciones": [
             {
               "texto": "Rehost: replicar las VMs IIS con Azure Migrate y mantenerlas como Azure VMs con Update Manager",
@@ -3826,7 +3826,7 @@
             {
               "texto": "Replatform: evaluación de App Service en Azure Migrate y migración a escala a App Service",
               "correcta": true,
-              "explicacion": "App Service elimina la gestión de SO e IIS sin cambios de código, y Azure Migrate da readiness, SKU y coste por app y migra en bloque desde un único proyecto."
+              "explicacion": "App Service elimina la gestión de SO e IIS sin cambios de código, y Azure Migrate da readiness, SKU y costo por app y migra en bloque desde un único proyecto."
             },
             {
               "texto": "Contenerizar cada app en Windows containers y desplegarla en un clúster de AKS",
@@ -3847,7 +3847,7 @@
             {
               "texto": "Importar el CSV de la CMDB en Azure Migrate y generar el business case sobre ese inventario",
               "correcta": false,
-              "explicacion": "La importación sirve para estimar costes, pero no aporta datos de dependencias para agrupar las olas."
+              "explicacion": "La importación sirve para estimar costos, pero no aporta datos de dependencias para agrupar las olas."
             },
             {
               "texto": "Dependency agent en cada servidor con Service Map y una estimación en la Azure Pricing Calculator",
@@ -3860,7 +3860,7 @@
               "explicacion": "Los appliances descubren sin agentes (vCenter y conexión remota a los físicos), las dependencias agentless definen las olas y el business case calcula TCO y ahorro por AHB."
             },
             {
-              "texto": "Replicar todo con Azure Site Recovery y medir durante un mes el coste real en Azure",
+              "texto": "Replicar todo con Azure Site Recovery y medir durante un mes el costo real en Azure",
               "correcta": false,
               "explicacion": "Site Recovery resuelve DR, instala el Mobility service en los servidores y no ofrece análisis de dependencias ni TCO comparado."
             }
@@ -3972,7 +3972,7 @@
         },
         {
           "id": "az305-d4-q27",
-          "pregunta": "Una logística expone desde su datacenter un protocolo TCP propietario (no HTTP) en el puerto 7443 y añade un despliegue en North Europe. Los clientes usan un nombre DNS y deben ir a on-prem salvo que falle, y entonces a Azure. ¿Qué solución de menor coste cumple?",
+          "pregunta": "Una logística expone desde su datacenter un protocolo TCP propietario (no HTTP) en el puerto 7443 y añade un despliegue en North Europe. Los clientes usan un nombre DNS y deben ir a on-prem salvo que falle, y entonces a Azure. ¿Qué solución de menor costo cumple?",
           "opciones": [
             {
               "texto": "Load Balancer global (cross-region) con el datacenter y el Load Balancer regional como backends",
@@ -4076,7 +4076,7 @@
         },
         {
           "id": "az305-d4-q31",
-          "pregunta": "Las VMs de una subnet solo deben usar dos cuentas de Storage de la empresa, y seguridad exige que desde esa subnet no se pueda escribir en ninguna otra cuenta de Storage. No hay acceso on-prem. Buscas el menor coste y no tocar el DNS. ¿Qué recomiendas?",
+          "pregunta": "Las VMs de una subnet solo deben usar dos cuentas de Storage de la empresa, y seguridad exige que desde esa subnet no se pueda escribir en ninguna otra cuenta de Storage. No hay acceso on-prem. Buscas el menor costo y no tocar el DNS. ¿Qué recomiendas?",
           "opciones": [
             {
               "texto": "Un Private Endpoint para cada una de las dos cuentas, con sus Private DNS zones privatelink",
@@ -4096,13 +4096,13 @@
             {
               "texto": "Service endpoint de Storage en la subnet y una service endpoint policy con las dos cuentas",
               "correcta": true,
-              "explicacion": "La policy filtra el tráfico a Storage que sale por el service endpoint y solo permite las cuentas listadas; no tiene coste adicional ni cambia el DNS."
+              "explicacion": "La policy filtra el tráfico a Storage que sale por el service endpoint y solo permite las cuentas listadas; no tiene costo adicional ni cambia el DNS."
             }
           ]
         },
         {
           "id": "az305-d4-q32",
-          "pregunta": "Una fábrica necesita conectividad privada a Azure con latencia predecible para SAP (1 Gbps). Si cae la peering location de ExpressRoute debe seguir conectada; en esa contingencia acepta menos ancho de banda por internet cifrado. Hay que minimizar coste. ¿Qué recomiendas?",
+          "pregunta": "Una fábrica necesita conectividad privada a Azure con latencia predecible para SAP (1 Gbps). Si cae la peering location de ExpressRoute debe seguir conectada; en esa contingencia acepta menos ancho de banda por internet cifrado. Hay que minimizar costo. ¿Qué recomiendas?",
           "opciones": [
             {
               "texto": "Un circuito ExpressRoute estándar: sus conexiones primaria y secundaria ya cubren esa caída",
@@ -4112,7 +4112,7 @@
             {
               "texto": "Circuito ExpressRoute más VPN S2S de respaldo, con ambos gateways coexistiendo en la VNet",
               "correcta": true,
-              "explicacion": "ExpressRoute da la latencia predecible y la VPN cifrada por internet cubre la caída al menor coste; Azure prefiere ExpressRoute para prefijos iguales."
+              "explicacion": "ExpressRoute da la latencia predecible y la VPN cifrada por internet cubre la caída al menor costo; Azure prefiere ExpressRoute para prefijos iguales."
             },
             {
               "texto": "Dos circuitos ExpressRoute en peering locations distintas con gateways zone redundant",
@@ -4236,8 +4236,8 @@
           "id": "az305-d4-s01",
           "situacion": "Debes migrar 120 servidores (apps .NET, file servers, SQL) a Azure en 9 meses. El comité pregunta '¿todo a VMs o modernizamos?'.",
           "pregunta": "¿Qué enfoque de migración propones?",
-          "respuestaEsperada": "Seguir el Cloud Adoption Framework: descubrir y evaluar con Azure Migrate (inventario, dependencias, costes) y decidir por carga entre retire, retain, rehost, replatform, refactor, rearchitect, rebuild o replace. Rehost a VMs lo urgente y legado, replatform de apps web estándar a App Service y de SQL a Azure SQL Managed Instance o Database cuando la compatibilidad lo permita, retirar lo obsoleto, y desplegar la landing zone (redes, identidad, gobernanza) antes de la primera ola.",
-          "razonamiento": "La respuesta correcta nunca es binaria: la evaluación por carga determina el destino de cada app equilibrando plazo, coste y deuda técnica, sobre una landing zone que evita rehacer los cimientos después."
+          "respuestaEsperada": "Seguir el Cloud Adoption Framework: descubrir y evaluar con Azure Migrate (inventario, dependencias, costos) y decidir por carga entre retire, retain, rehost, replatform, refactor, rearchitect, rebuild o replace. Rehost a VMs lo urgente y legado, replatform de apps web estándar a App Service y de SQL a Azure SQL Managed Instance o Database cuando la compatibilidad lo permita, retirar lo obsoleto, y desplegar la landing zone (redes, identidad, gobernanza) antes de la primera ola.",
+          "razonamiento": "La respuesta correcta nunca es binaria: la evaluación por carga determina el destino de cada app equilibrando plazo, costo y deuda técnica, sobre una landing zone que evita rehacer los cimientos después."
         },
         {
           "id": "az305-d4-s02",
@@ -4257,7 +4257,7 @@
           "id": "az305-d4-s04",
           "situacion": "Moda Norte, retailer online con clientes en España y México y dos regiones de Azure activas, rediseña su backend. Al confirmar un pedido deben reaccionar facturación, inventario y notificaciones, cada uno a su ritmo y sin perder mensajes. Las fotos de producto subidas a Blob Storage deben generar miniaturas automáticamente. El clickstream, decenas de miles de eventos por segundo, alimenta analítica casi en tiempo real. Partners externos consumen APIs de catálogo y pedidos con cuotas por partner, y el catálogo recibe lecturas masivas.",
           "pregunta": "¿Qué arquitectura de mensajería, eventos, APIs y caché propones?",
-          "respuestaEsperada": "Pedidos: topic de Service Bus Premium con una suscripción por consumidor, filtros cuando proceda, dead-letter y duplicate detection; private endpoints y Geo-Replication si se exige continuidad regional. Fotos: Event Grid system topic de la cuenta de Storage con filtro BlobCreated por prefijo de ruta y entrega a una función en Flex Consumption que genera miniaturas, con dead-letter a Blob. Clickstream: Event Hubs (Standard o Premium según throughput) con Capture a ADLS Gen2 y consumo por Stream Analytics o Microsoft Fabric. APIs: API Management con products y subscriptions por partner, validate-jwt y rate-limit-by-key/quota-by-key; Premium clásico con gateway en ambas regiones, o dos instancias Standard v2 detrás de Front Door si prima el coste. Caché: Azure Managed Redis en cada región con active geo-replication y patrón cache-aside para el catálogo.",
+          "respuestaEsperada": "Pedidos: topic de Service Bus Premium con una suscripción por consumidor, filtros cuando proceda, dead-letter y duplicate detection; private endpoints y Geo-Replication si se exige continuidad regional. Fotos: Event Grid system topic de la cuenta de Storage con filtro BlobCreated por prefijo de ruta y entrega a una función en Flex Consumption que genera miniaturas, con dead-letter a Blob. Clickstream: Event Hubs (Standard o Premium según throughput) con Capture a ADLS Gen2 y consumo por Stream Analytics o Microsoft Fabric. APIs: API Management con products y subscriptions por partner, validate-jwt y rate-limit-by-key/quota-by-key; Premium clásico con gateway en ambas regiones, o dos instancias Standard v2 detrás de Front Door si prima el costo. Caché: Azure Managed Redis en cada región con active geo-replication y patrón cache-aside para el catálogo.",
           "razonamiento": "Cada flujo usa el servicio que encaja con su semántica: los pedidos son mensajes de negocio que no pueden perderse (copia por consumidor, backlog independiente y dead-letter en Service Bus); las fotos son eventos discretos de estado (Event Grid evita el polling); el clickstream es streaming de alto volumen con retención y replay (Event Hubs). Usar Event Grid para los pedidos perdería el backlog propio de cada consumidor, y usar Service Bus para el clickstream sería caro y sin replay. API Management centraliza seguridad y cuotas por partner sin tocar los backends; los tiers v2 no hacen multirregión, de ahí la elección entre Premium clásico o dos instancias. Azure Managed Redis sustituye a Azure Cache for Redis, que no admite cachés nuevas desde 2026-04-01, y la active geo-replication da caché local en ambas regiones."
         },
         {
@@ -4279,11 +4279,11 @@
           "situacion": "Contoso Energía tiene datacenters en Madrid y Frankfurt, cada uno con su circuito ExpressRoute en peering locations distintas, y paga un MPLS entre ambos que quiere eliminar. En Azure usa West Europe y Germany West Central con 14 spokes y 4 oficinas pequeñas conectadas por VPN. Auditoría exige inspección TLS e IDPS de la salida a internet, Storage y Key Vault sin acceso público pero accesibles desde on-prem, RDP de administradores sin IP públicas y con grabación de sesiones, y conectividad cifrada de respaldo si cae el ExpressRoute de un datacenter.",
           "pregunta": "¿Qué topología y servicios de red propones?",
           "respuestaEsperada": "Hub-spoke gestionado por el cliente en cada región, dentro de la suscripción Connectivity de la platform landing zone, con global peering entre hubs. ExpressRoute Global Reach entre los circuitos de Madrid y Frankfurt para sustituir el MPLS. En cada hub, gateways de ExpressRoute y VPN coexistentes: VPN S2S de respaldo desde cada datacenter (preferencia BGP local hacia ExpressRoute) y S2S para las 4 oficinas. Azure Firewall Premium en cada hub con UDR 0.0.0.0/0 desde los spokes, TLS inspection con CA intermedia en Key Vault e IDPS en alert and deny. Private Endpoints para Storage y Key Vault con acceso público deshabilitado, Private DNS zones centralizadas vinculadas a los hubs y Azure DNS Private Resolver (inbound endpoint para los reenviadores condicionales on-prem, outbound endpoint con ruleset para los dominios on-prem). Azure Bastion Premium en despliegue private-only, accesible por ExpressRoute, con session recording; virtual network flow logs y Traffic analytics para visibilidad.",
-          "razonamiento": "Global Reach reaprovecha los circuitos existentes y lleva el tráfico entre datacenters por el backbone de Microsoft; al estar ambos en la misma región geopolítica no requiere Premium. Con dos regiones, cuatro oficinas y necesidad de control fino, un hub-spoke propio es más simple y barato que Virtual WAN, que compensa con decenas de sedes o SD-WAN. La VPN de respaldo cumple cifrado y resiliencia con menor coste que un segundo circuito por datacenter. Firewall Standard no descifra TLS ni hace IDPS y un NSG no ve contenido; Service Endpoints no valen porque el acceso llega desde on-prem y el recurso seguiría en su IP pública. El Private Resolver evita VMs DNS, y el reenviador on-prem no puede apuntar a 168.63.129.16. Bastion Premium es el único SKU con private-only y grabación; RDP con IP pública, aunque sea con JIT, contradice la auditoría."
+          "razonamiento": "Global Reach reaprovecha los circuitos existentes y lleva el tráfico entre datacenters por el backbone de Microsoft; al estar ambos en la misma región geopolítica no requiere Premium. Con dos regiones, cuatro oficinas y necesidad de control fino, un hub-spoke propio es más simple y barato que Virtual WAN, que compensa con decenas de sedes o SD-WAN. La VPN de respaldo cumple cifrado y resiliencia con menor costo que un segundo circuito por datacenter. Firewall Standard no descifra TLS ni hace IDPS y un NSG no ve contenido; Service Endpoints no valen porque el acceso llega desde on-prem y el recurso seguiría en su IP pública. El Private Resolver evita VMs DNS, y el reenviador on-prem no puede apuntar a 168.63.129.16. Bastion Premium es el único SKU con private-only y grabación; RDP con IP pública, aunque sea con JIT, contradice la auditoría."
         },
         {
           "id": "az305-d4-s08",
-          "situacion": "Northwind Games lanza un juego online con portal web y APIs REST (HTTPS) y servidores de partida que usan UDP en East US, West Europe y Southeast Asia. El cliente del juego lleva codificada una única IP, debe conectar a la región sana más cercana y el failover no puede depender de cachés DNS. Los orígenes web no pueden ser accesibles desde internet, cada lanzamiento atrae bots y ataques DDoS, y finanzas quiere protección de costes si un ataque dispara el escalado. Los servidores de partida envían telemetría a un proveedor que filtra por IP de origen.",
+          "situacion": "Northwind Games lanza un juego online con portal web y APIs REST (HTTPS) y servidores de partida que usan UDP en East US, West Europe y Southeast Asia. El cliente del juego lleva codificada una única IP, debe conectar a la región sana más cercana y el failover no puede depender de cachés DNS. Los orígenes web no pueden ser accesibles desde internet, cada lanzamiento atrae bots y ataques DDoS, y finanzas quiere protección de costos si un ataque dispara el escalado. Los servidores de partida envían telemetría a un proveedor que filtra por IP de origen.",
           "pregunta": "¿Qué solución de balanceo, routing y protección de red propones?",
           "respuestaEsperada": "Web y APIs: Azure Front Door Premium con política WAF (Default Rule Set gestionado, Bot Manager y rate limiting) y orígenes conectados por Private Link (App Service, Application Gateway o Load Balancer interno en cada región), con health probes y routing por latencia. UDP: Load Balancer global (cross-region, tier Global) con IP anycast estática delante de Standard Load Balancers públicos regionales con VMSS; preserva la IP del cliente y conmuta de región sin cambiar DNS. DDoS Network Protection (un plan para todo el tenant) en las VNets que alojan las IP públicas regionales: mitigación adaptada, cost protection y DDoS Rapid Response. NAT Gateway StandardV2 en las subnets de partida para una salida con IP estática y zone redundant, y NSG que solo abran los puertos UDP del juego.",
           "razonamiento": "Front Door solo maneja HTTP(S): cubre el portal pero no las partidas, y hace falta Premium para managed rules, bot protection y Private Link al origen. Para UDP, Traffic Manager depende del DNS y de su TTL, justo lo prohibido, y Application Gateway es regional y no balancea UDP; el Load Balancer global da una IP fija anycast y failover inmediato entre regiones. DDoS IP Protection no incluye cost protection ni DDoS Rapid Response y sale caro con muchas IP. NAT Gateway ofrece la IP estable que exige el proveedor de telemetría; la salida implícita de default outbound ya no existe en VNets nuevas y nunca fue fija."

@@ -22,7 +22,7 @@
         "Self-service password reset (SSPR)",
         "Acceso a recursos: roles built-in, asignación en distintos scopes e interpretación de asignaciones",
         "Azure Policy, resource locks, tags, resource groups y suscripciones",
-        "Costes (alerts, budgets, Azure Advisor) y management groups"
+        "Costos (alerts, budgets, Azure Advisor) y management groups"
       ],
       "flashcards": [
         {
@@ -138,7 +138,7 @@
         {
           "id": "az104-d1-f23",
           "concepto": "Tags: sin herencia automática",
-          "explicacion": "Los tags de una suscripción o RG no se heredan a sus recursos, y los management groups no admiten tags. Para exigirlos o heredarlos usa Azure Policy (Require a tag on resource groups, Inherit a tag from the resource group) y remediation para lo existente; una definición propia para RG debe usar mode All, porque Indexed ignora los RG. Tag Contributor gestiona tags sin acceso al recurso, y la tag inheritance de Cost Management solo copia tags a los registros de coste, no a los recursos."
+          "explicacion": "Los tags de una suscripción o RG no se heredan a sus recursos, y los management groups no admiten tags. Para exigirlos o heredarlos usa Azure Policy (Require a tag on resource groups, Inherit a tag from the resource group) y remediation para lo existente; una definición propia para RG debe usar mode All, porque Indexed ignora los RG. Tag Contributor gestiona tags sin acceso al recurso, y la tag inheritance de Cost Management solo copia tags a los registros de costo, no a los recursos."
         },
         {
           "id": "az104-d1-f24",
@@ -148,7 +148,7 @@
         {
           "id": "az104-d1-f25",
           "concepto": "Budgets vs cost alerts vs Advisor",
-          "explicacion": "Un budget compara el coste real o previsto con un importe por periodo y avisa por umbrales; nunca detiene recursos, aunque en suscripción o RG puede lanzar un action group que automatice acciones. Cost alerts reúne los avisos (budget, anomaly, credit…); las anomaly alerts detectan picos diarios por suscripción. Advisor no vigila importes: recomienda ahorros como redimensionar o apagar VMs infrautilizadas o comprar reservas."
+          "explicacion": "Un budget compara el costo real o previsto con un importe por periodo y avisa por umbrales; nunca detiene recursos, aunque en suscripción o RG puede lanzar un action group que automatice acciones. Cost alerts reúne los avisos (budget, anomaly, credit…); las anomaly alerts detectan picos diarios por suscripción. Advisor no vigila importes: recomienda ahorros como redimensionar o apagar VMs subutilizadas o comprar reservas."
         },
         {
           "id": "az104-d1-f26",
@@ -1042,8 +1042,8 @@
           "id": "az104-d1-s07",
           "situacion": "Proseware tiene 12 suscripciones bajo mg-dev y mg-prod con un contrato Enterprise Agreement. El gasto de desarrollo subió un 40% el último trimestre. Finanzas quiere crear y ajustar budgets sin poder tocar recursos. Desarrollo acepta que sus VMs se desasignen automáticamente al llegar al 100% del presupuesto mensual de cada suscripción de dev, pero quiere aviso previo. También quieren detectar picos anómalos y revisar cada mes las oportunidades de ahorro.",
           "pregunta": "¿Qué configuración de Cost Management y Advisor propones?",
-          "respuestaEsperada": "Finanzas: Cost Management Contributor en mg-dev y mg-prod. Un budget mensual por suscripción de dev con alertas Actual al 80% (email) y al 100% (action group que lanza un runbook de Azure Automation o una Logic App para desasignar las VMs de dev), más una alerta Forecasted al 100% como aviso previo. Un budget en mg-dev solo con emails para la visión global. Anomaly alerts en cada suscripción. Advisor: revisar las recomendaciones de coste, ajustar el lookback period si hay picos periódicos, crear Advisor alerts de categoría Cost hacia un action group y un recommendation digest mensual. Exigir el tag CostCenter con Azure Policy y, si se quiere agrupar coste por tags de RG sin tocar recursos, activar la tag inheritance de Cost Management.",
-          "razonamiento": "Un budget no detiene nada por sí mismo: la automatización necesita un action group, que solo está disponible en budgets de suscripción o de RG, no de MG. Los datos de coste llegan con 8 a 24 horas de retraso y el budget se evalúa cada 24 horas, así que no es un tope en tiempo real; la alerta Forecasted da margen para reaccionar. Cost Management Contributor permite gestionar budgets sin permisos sobre recursos, a diferencia de Contributor. Las anomaly alerts detectan picos que un budget mensual aún no ha alcanzado, y Advisor aporta recomendaciones de ahorro, no control de importes."
+          "respuestaEsperada": "Finanzas: Cost Management Contributor en mg-dev y mg-prod. Un budget mensual por suscripción de dev con alertas Actual al 80% (email) y al 100% (action group que lanza un runbook de Azure Automation o una Logic App para desasignar las VMs de dev), más una alerta Forecasted al 100% como aviso previo. Un budget en mg-dev solo con emails para la visión global. Anomaly alerts en cada suscripción. Advisor: revisar las recomendaciones de costo, ajustar el lookback period si hay picos periódicos, crear Advisor alerts de categoría Cost hacia un action group y un recommendation digest mensual. Exigir el tag CostCenter con Azure Policy y, si se quiere agrupar costo por tags de RG sin tocar recursos, activar la tag inheritance de Cost Management.",
+          "razonamiento": "Un budget no detiene nada por sí mismo: la automatización necesita un action group, que solo está disponible en budgets de suscripción o de RG, no de MG. Los datos de costo llegan con 8 a 24 horas de retraso y el budget se evalúa cada 24 horas, así que no es un tope en tiempo real; la alerta Forecasted da margen para reaccionar. Cost Management Contributor permite gestionar budgets sin permisos sobre recursos, a diferencia de Contributor. Las anomaly alerts detectan picos que un budget mensual aún no ha alcanzado, y Advisor aporta recomendaciones de ahorro, no control de importes."
         },
         {
           "id": "az104-d1-s08",
@@ -1190,7 +1190,7 @@
         {
           "id": "az104-d2-f25",
           "concepto": "Azure Files: billing models y tiers",
-          "explicacion": "Provisioned v2 (SSD o HDD) es el modelo recomendado para shares nuevos: provisionas capacidad, IOPS y throughput por separado y pagas lo provisionado, con coste predecible. En pay-as-you-go (HDD en cuentas GPv2) eliges transaction optimized, hot o cool: cool tiene el almacenamiento más barato y las transacciones más caras, así que una migración debe empezar en transaction optimized. Elige SSD solo si necesitas latencia baja o NFS; un share no cambia de HDD a SSD in situ."
+          "explicacion": "Provisioned v2 (SSD o HDD) es el modelo recomendado para shares nuevos: provisionas capacidad, IOPS y throughput por separado y pagas lo provisionado, con costo predecible. En pay-as-you-go (HDD en cuentas GPv2) eliges transaction optimized, hot o cool: cool tiene el almacenamiento más barato y las transacciones más caras, así que una migración debe empezar en transaction optimized. Elige SSD solo si necesitas latencia baja o NFS; un share no cambia de HDD a SSD in situ."
         },
         {
           "id": "az104-d2-f26",
@@ -1200,7 +1200,7 @@
         {
           "id": "az104-d2-f27",
           "concepto": "Smart tier vs lifecycle management",
-          "explicacion": "Smart tier es un tier por defecto de cuenta que mueve cada blob entre Hot, Cool y Cold según su último acceso, sin early deletion ni cargos de recuperación (sí una cuota de monitorización por objeto de más de 128 KiB), pero exige standard GPv2 con ZRS, GZRS o RA-GZRS y nunca usa Archive. Úsalo cuando el patrón de acceso sea impredecible y no quieras mantener reglas de tiering; lifecycle management puede seguir borrando esos blobs por antigüedad. Si necesitas Archive, tiering por prefijo o tags, o la cuenta es LRS o GRS, usa lifecycle management (con last access time tracking si decides por acceso)."
+          "explicacion": "Smart tier es un tier por defecto de cuenta que mueve cada blob entre Hot, Cool y Cold según su último acceso, sin early deletion ni cargos de recuperación (sí una cuota de monitoreo por objeto de más de 128 KiB), pero exige standard GPv2 con ZRS, GZRS o RA-GZRS y nunca usa Archive. Úsalo cuando el patrón de acceso sea impredecible y no quieras mantener reglas de tiering; lifecycle management puede seguir borrando esos blobs por antigüedad. Si necesitas Archive, tiering por prefijo o tags, o la cuenta es LRS o GRS, usa lifecycle management (con last access time tracking si decides por acceso)."
         }
       ],
       "preguntas": [
@@ -1242,7 +1242,7 @@
             {
               "texto": "El tier Archive",
               "correcta": false,
-              "explicacion": "Es un nivel de coste de acceso, no un mecanismo de recuperación."
+              "explicacion": "Es un nivel de costo de acceso, no un mecanismo de recuperación."
             },
             {
               "texto": "Object replication",
@@ -1336,7 +1336,7 @@
         },
         {
           "id": "az104-d2-q06",
-          "pregunta": "Un share SMB HDD provisioned v2 de 4 TiB usa el 35 % de su capacidad y en horas punta le faltan unas 2.000 IOPS; el throughput sobra. ¿Qué cambio resuelve el throttling con el menor coste?",
+          "pregunta": "Un share SMB HDD provisioned v2 de 4 TiB usa el 35 % de su capacidad y en horas punta le faltan unas 2.000 IOPS; el throughput sobra. ¿Qué cambio resuelve el throttling con el menor costo?",
           "opciones": [
             {
               "texto": "Ampliar la capacidad provisionada para que el share obtenga más IOPS",
@@ -1856,7 +1856,7 @@
         },
         {
           "id": "az104-d2-q26",
-          "pregunta": "Vas a migrar 8 TB con Robocopy a un share pay-as-you-go de una cuenta GPv2. Tras la migración el acceso será esporádico. ¿Qué tier usas y cuándo para minimizar el coste total?",
+          "pregunta": "Vas a migrar 8 TB con Robocopy a un share pay-as-you-go de una cuenta GPv2. Tras la migración el acceso será esporádico. ¿Qué tier usas y cuándo para minimizar el costo total?",
           "opciones": [
             {
               "texto": "Hot durante la migración y transaction optimized después",
@@ -2041,7 +2041,7 @@
         {
           "id": "az104-d2-s01",
           "situacion": "Tu cuenta de storage acumula 40 TB de logs: los del último mes se consultan a diario, los de 1-12 meses rara vez, y por normativa hay que guardar 7 años.",
-          "pregunta": "¿Cómo optimizas el coste sin perder cumplimiento?",
+          "pregunta": "¿Cómo optimizas el costo sin perder cumplimiento?",
           "respuestaEsperada": "Definir lifecycle management: mantener Hot 30 días, mover a Cool (o Cold) hasta 12 meses, luego Archive hasta 7 años y eliminar después. Activar soft delete/versioning según riesgo y validar que el tiempo de rehidratación de Archive es aceptable para auditorías.",
           "razonamiento": "El patrón de acceso decreciente en el tiempo es el caso ideal de tiering automático: cada franja de edad paga el nivel de almacenamiento que corresponde a su uso real."
         },
@@ -2082,17 +2082,17 @@
         },
         {
           "id": "az104-d2-s07",
-          "situacion": "Woodgrove guarda contratos y adjuntos de clientes (50 TB) en una cuenta GPv2 sin hierarchical namespace. Requisitos: deshacer borrados o sobrescrituras de blobs sueltos durante 30 días, recuperar containers borrados, poder revertir todo el dataset a un momento de las últimas 2 semanas si una app corrompe datos, y que las versiones antiguas no disparen el coste. También quieren impedir que alguien borre la cuenta.",
+          "situacion": "Woodgrove guarda contratos y adjuntos de clientes (50 TB) en una cuenta GPv2 sin hierarchical namespace. Requisitos: deshacer borrados o sobrescrituras de blobs sueltos durante 30 días, recuperar containers borrados, poder revertir todo el dataset a un momento de las últimas 2 semanas si una app corrompe datos, y que las versiones antiguas no disparen el costo. También quieren impedir que alguien borre la cuenta.",
           "pregunta": "¿Qué protección de datos configuras?",
           "respuestaEsperada": "Blob soft delete con 30 días; container soft delete con 30 días; blob versioning; change feed; point-in-time restore con 14 días (menor que los 30 de soft delete). Lifecycle management con delete de previous versions a partir de 90 días desde su creación (daysAfterCreationGreaterThan), manteniendo la versión actual en Hot o Cool. Resource lock CanNotDelete en la storage account. Opcionalmente, Azure Backup para blobs como copia fuera de la cuenta.",
           "razonamiento": "Cada función cubre un caso distinto: soft delete y versioning recuperan blobs sueltos, container soft delete recupera containers (PITR no restaura containers borrados) y PITR revierte en bloque sin ir blob a blob. PITR exige versioning, change feed y soft delete, su retención debe ser menor que la de soft delete y solo restaura datos en Hot y Cool, así que la versión actual no debe ir a Cold ni Archive si ha de poder revertirse. Las versiones previas no caducan solas: sin la regla de lifecycle, cada sobrescritura suma capacidad. Ojo: en versiones previas daysAfterCreationGreaterThan cuenta desde que se escribió esa versión, no desde que pasó a ser previa, así que una versión antigua recién sobrescrita puede caer en la regla enseguida; con soft delete de 30 días sigue siendo recuperable ese tiempo. Nada de lo anterior protege del borrado de la cuenta, por eso el lock. Con hierarchical namespace no habría versioning ni PITR y el diseño cambiaría."
         },
         {
           "id": "az104-d2-s08",
-          "situacion": "Litware crea shares SMB en Azure para 6 departamentos (unos 12 TB en total) y otro para una aplicación de renderizado que necesita latencia baja. Finanzas quiere un coste mensual predecible y sin sorpresas por transacciones. Los usuarios deben poder recuperar ellos mismos archivos borrados en los últimos 30 días, y el año pasado un administrador borró un share entero por error. Todo debe resistir la caída de una zona.",
+          "situacion": "Litware crea shares SMB en Azure para 6 departamentos (unos 12 TB en total) y otro para una aplicación de renderizado que necesita latencia baja. Finanzas quiere un costo mensual predecible y sin sorpresas por transacciones. Los usuarios deben poder recuperar ellos mismos archivos borrados en los últimos 30 días, y el año pasado un administrador borró un share entero por error. Todo debe resistir la caída de una zona.",
           "pregunta": "¿Qué tipo de cuenta, modelo de facturación y protección configuras?",
           "respuestaEsperada": "Shares departamentales en una cuenta FileStorage HDD provisioned v2 con ZRS (StandardV2_ZRS), provisionando capacidad, IOPS y throughput por share. Share de renderizado en otra cuenta SSD provisioned v2 con ZRS (PremiumV2_ZRS). Azure Backup para Azure Files con snapshots diarios retenidos 30 días, que los usuarios usan desde Previous Versions, y soft delete de shares con 30 días en ambas cuentas. Acceso por identidad (AD DS o Entra Kerberos) con roles SMB y ACL NTFS.",
-          "razonamiento": "Provisioned v2 es el modelo recomendado para shares nuevos y da coste predecible: pagas lo provisionado, no las transacciones, al contrario que pay-as-you-go (transaction optimized, hot, cool), cuyo coste depende del uso. HDD basta para ofimática y SSD solo donde la latencia importa; van en cuentas distintas porque el SKU de la cuenta FileStorage fija el medio (StandardV2 o PremiumV2). Los snapshots (hasta 200 por share) restauran archivos sueltos pero desaparecen si se borra el share; soft delete recupera el share completo con sus snapshots, por eso hacen falta los dos. Azure Backup de Azure Files exige mantener 'Allow storage account key access' habilitado en esas cuentas. ZRS cubre la caída de zona; GRS o GZRS solo existen en HDD, por si más adelante se exige copia en otra región."
+          "razonamiento": "Provisioned v2 es el modelo recomendado para shares nuevos y da costo predecible: pagas lo provisionado, no las transacciones, al contrario que pay-as-you-go (transaction optimized, hot, cool), cuyo costo depende del uso. HDD basta para ofimática y SSD solo donde la latencia importa; van en cuentas distintas porque el SKU de la cuenta FileStorage fija el medio (StandardV2 o PremiumV2). Los snapshots (hasta 200 por share) restauran archivos sueltos pero desaparecen si se borra el share; soft delete recupera el share completo con sus snapshots, por eso hacen falta los dos. Azure Backup de Azure Files exige mantener 'Allow storage account key access' habilitado en esas cuentas. ZRS cubre la caída de zona; GRS o GZRS solo existen en HDD, por si más adelante se exige copia en otra región."
         }
       ]
     },
@@ -2182,7 +2182,7 @@
         {
           "id": "az104-d3-f15",
           "concepto": "Availability set vs availability zones",
-          "explicacion": "Un availability set reparte VMs dentro de un datacenter en hasta 3 fault domains (rack, energía, red) y hasta 20 update domains (mantenimiento planificado), sin coste extra y con SLA del 99,95 % para 2 o más VMs. Las availability zones separan VMs en datacenters distintos de la región y dan 99,99 % con 2 o más VMs en 2 o más zonas. Elige zones para sobrevivir a la caída de un datacenter y set si la región no tiene zonas o necesitas latencia mínima; una VM solo entra en un set al crearla y no puede estar en set y zona a la vez."
+          "explicacion": "Un availability set reparte VMs dentro de un datacenter en hasta 3 fault domains (rack, energía, red) y hasta 20 update domains (mantenimiento planificado), sin costo extra y con SLA del 99,95 % para 2 o más VMs. Las availability zones separan VMs en datacenters distintos de la región y dan 99,99 % con 2 o más VMs en 2 o más zonas. Elige zones para sobrevivir a la caída de un datacenter y set si la región no tiene zonas o necesitas latencia mínima; una VM solo entra en un set al crearla y no puede estar en set y zona a la vez."
         },
         {
           "id": "az104-d3-f16",
@@ -2612,7 +2612,7 @@
         },
         {
           "id": "az104-d3-q15",
-          "pregunta": "Una VM zonal con SQL Server necesita discos de datos con latencia submilisegundo y poder subir IOPS y throughput en picos sin downtime, al menor coste. El disco de SO no cambia. ¿Qué eliges para los datos?",
+          "pregunta": "Una VM zonal con SQL Server necesita discos de datos con latencia submilisegundo y poder subir IOPS y throughput en picos sin downtime, al menor costo. El disco de SO no cambia. ¿Qué eliges para los datos?",
           "opciones": [
             {
               "texto": "Ultra Disk",
@@ -2872,7 +2872,7 @@
         },
         {
           "id": "az104-d3-q25",
-          "pregunta": "Una web app en B2 necesita un slot de staging para hacer swaps y autoscale por reglas de CPU entre 2 y 6 instancias. ¿Cuál es el tier de menor coste que cumple?",
+          "pregunta": "Una web app en B2 necesita un slot de staging para hacer swaps y autoscale por reglas de CPU entre 2 y 6 instancias. ¿Cuál es el tier de menor costo que cumple?",
           "opciones": [
             {
               "texto": "Basic (B3)",
@@ -3099,7 +3099,7 @@
           "situacion": "Banco Andino migra a Azure 30 VMs Windows con SQL Server. El regulador exige claves propias (CMK) rotadas anualmente para los discos, que temp disks y cachés también estén cifrados en reposo y que no haya agentes de cifrado dentro del SO en las VMs nuevas. Seis VMs ya desplegadas usan Azure Disk Encryption. Los discos de datos de SQL necesitan latencia submilisegundo y subir IOPS en los cierres de mes sin paradas.",
           "pregunta": "¿Qué configuración de cifrado y discos recomiendas, y qué haces con las seis VMs existentes?",
           "respuestaEsperada": "Key Vault con modelo de permisos Azure RBAC, soft delete y purge protection, con una clave RSA; disk encryption set apuntando a esa clave con rotación automática. Registrar la feature EncryptionAtHost y crear las VMs nuevas en availability zones con encryption at host y el disk encryption set (SSE con CMK). Disco de SO Premium SSD; discos de datos Premium SSD v2 (VM zonal, sin host caching), subiendo IOPS y throughput en los cierres. Para las seis VMs con ADE: plan de migración antes del 2028-09-15 creando discos y VMs nuevos con encryption at host y copiando los datos, porque no se puede activar en VMs que tuvieron ADE ni convertir in-place.",
-          "razonamiento": "SSE con CMK da control de la clave y rotación, pero no cubre temp disk ni cachés; encryption at host sí, sin agentes ni CPU del invitado: las cachés heredan la CMK del disco y el temp disk se cifra con claves de plataforma. ADE contradice la regla de no usar agentes, se retira el 2028-09-15 y es incompatible con encryption at host en la misma VM. Premium SSD v2 ofrece latencia submilisegundo e IOPS ajustables en caliente a menor coste que Ultra, pero no puede ser disco de SO, por eso el SO va en Premium SSD. Purge protection es obligatoria en el vault para cifrar managed disks con CMK."
+          "razonamiento": "SSE con CMK da control de la clave y rotación, pero no cubre temp disk ni cachés; encryption at host sí, sin agentes ni CPU del invitado: las cachés heredan la CMK del disco y el temp disk se cifra con claves de plataforma. ADE contradice la regla de no usar agentes, se retira el 2028-09-15 y es incompatible con encryption at host en la misma VM. Premium SSD v2 ofrece latencia submilisegundo e IOPS ajustables en caliente a menor costo que Ultra, pero no puede ser disco de SO, por eso el SO va en Premium SSD. Purge protection es obligatoria en el vault para cifrar managed disks con CMK."
         },
         {
           "id": "az104-d3-s04",
@@ -3249,7 +3249,7 @@
         {
           "id": "az104-d4-f20",
           "concepto": "Service endpoint vs private endpoint",
-          "explicacion": "Service endpoint: la subnet llega al PaaS por el backbone con su identidad de VNet, pero el recurso conserva su IP pública; es gratis y solo sirve desde subnets de Azure. Private endpoint: NIC con IP privada de tu VNet mapeada a un recurso concreto, alcanzable desde VNets emparejadas y on-premises, y permite deshabilitar el acceso público a cambio de gestionar DNS privado. Elige private endpoint con acceso híbrido o requisito de solo IP privada; service endpoint si basta restringir desde subnets de Azure a coste cero."
+          "explicacion": "Service endpoint: la subnet llega al PaaS por el backbone con su identidad de VNet, pero el recurso conserva su IP pública; es gratis y solo sirve desde subnets de Azure. Private endpoint: NIC con IP privada de tu VNet mapeada a un recurso concreto, alcanzable desde VNets emparejadas y on-premises, y permite deshabilitar el acceso público a cambio de gestionar DNS privado. Elige private endpoint con acceso híbrido o requisito de solo IP privada; service endpoint si basta restringir desde subnets de Azure a costo cero."
         },
         {
           "id": "az104-d4-f21",
@@ -3394,7 +3394,7 @@
         },
         {
           "id": "az104-d4-q05",
-          "pregunta": "Hub está emparejado con Spoke1 y con Spoke2. Las VMs de Spoke1 no llegan a las de Spoke2 y en el hub no hay NVA ni firewall. Quieres habilitar ese tráfico con el menor coste y esfuerzo. ¿Qué haces?",
+          "pregunta": "Hub está emparejado con Spoke1 y con Spoke2. Las VMs de Spoke1 no llegan a las de Spoke2 y en el hub no hay NVA ni firewall. Quieres habilitar ese tráfico con el menor costo y esfuerzo. ¿Qué haces?",
           "opciones": [
             {
               "texto": "Crear un peering directo entre Spoke1 y Spoke2",
@@ -3435,7 +3435,7 @@
             {
               "texto": "Un VPN Gateway en Spoke3 conectado a on-premises y Use remote gateways en su peering",
               "correcta": false,
-              "explicacion": "No puedes usar gateways remotos si la VNet tiene gateway propio, y añadirías un coste innecesario."
+              "explicacion": "No puedes usar gateways remotos si la VNet tiene gateway propio, y añadirías un costo innecesario."
             },
             {
               "texto": "Solo Allow forwarded traffic en los dos enlaces del peering",
@@ -3758,7 +3758,7 @@
         },
         {
           "id": "az104-d4-q19",
-          "pregunta": "Los administradores quieren conectarse a VMs Linux con su cliente SSH local (az network bastion ssh) y subir archivos a las VMs. ¿Cuál es la SKU de Bastion de menor coste que lo permite?",
+          "pregunta": "Los administradores quieren conectarse a VMs Linux con su cliente SSH local (az network bastion ssh) y subir archivos a las VMs. ¿Cuál es la SKU de Bastion de menor costo que lo permite?",
           "opciones": [
             {
               "texto": "Basic",
@@ -3768,7 +3768,7 @@
             {
               "texto": "Premium",
               "correcta": false,
-              "explicacion": "Lo permite, pero añade session recording y private-only que no pides: no es la de menor coste."
+              "explicacion": "Lo permite, pero añade session recording y private-only que no pides: no es la de menor costo."
             },
             {
               "texto": "Developer",
@@ -3784,7 +3784,7 @@
         },
         {
           "id": "az104-d4-q20",
-          "pregunta": "En un entorno de pruebas usas Bastion Developer en VNet-Hub. Ahora debes conectarte a VMs de Spoke1, emparejada con el hub, y abrir sesiones a varias VMs a la vez. ¿Qué haces con el menor coste?",
+          "pregunta": "En un entorno de pruebas usas Bastion Developer en VNet-Hub. Ahora debes conectarte a VMs de Spoke1, emparejada con el hub, y abrir sesiones a varias VMs a la vez. ¿Qué haces con el menor costo?",
           "opciones": [
             {
               "texto": "Subir a Basic tras crear AzureBastionSubnet /26 y con una IP pública Standard",
@@ -4134,7 +4134,7 @@
           "situacion": "Fabrikam tiene en West Europe un hub (10.0.0.0/16) con VPN Gateway hacia on-premises (192.168.0.0/16) y Azure Firewall, y dos spokes emparejados: Spoke-Web (10.1.0.0/16) y Spoke-ERP (10.2.0.0/16). El equipo de BI creó Spoke-BI con 10.1.128.0/17 y todavía no tiene recursos. Todos los spokes deben llegar a on-premises por el gateway del hub, el tráfico entre spokes debe pasar por el firewall y la salida a internet también. No se quiere desplegar ningún gateway más.",
           "pregunta": "¿Qué direccionamiento, configuración de peering y rutas aplicas?",
           "respuestaEsperada": "1) Cambiar el address space de Spoke-BI a un rango libre (10.3.0.0/16) antes de emparejarlo, porque solapa con Spoke-Web. 2) En cada enlace hub→spoke: Allow gateway transit y Allow forwarded traffic; en cada spoke→hub: Use remote gateways y Allow forwarded traffic. 3) Route table en las subnets de cada spoke con 0.0.0.0/0 → Virtual appliance (IP privada de Azure Firewall) y 10.0.0.0/8 → Virtual appliance (misma IP), manteniendo la propagación de rutas del gateway. 4) Reglas de red en Azure Firewall que permitan solo los flujos entre spokes autorizados. Verificar con Next hop desde una VM de Spoke-Web hacia 10.2.x.x (debe devolver la IP del firewall).",
-          "razonamiento": "El solape impide el peering, así que cambiar su rango mientras Spoke-BI está vacío es lo barato. Gateway transit evita un gateway por spoke (coste y gestión) y un spoke con gateway propio no podría usar el remoto. El peering no es transitivo: el tráfico Spoke-Web→Spoke-ERP no tiene ruta de sistema, así que la UDR 10.0.0.0/8 lo lleva al firewall; el tráfico al hub y dentro del propio spoke sigue por sus rutas /16, más específicas (longest prefix match). Las rutas de on-premises aprendidas por el gateway son más específicas que 0.0.0.0/0 y siguen yendo directas al gateway. Un peering directo entre spokes sería más simple, pero se saltaría la inspección exigida. Azure Firewall no necesita configurar IP forwarding; un NVA de terceros sí."
+          "razonamiento": "El solape impide el peering, así que cambiar su rango mientras Spoke-BI está vacío es lo barato. Gateway transit evita un gateway por spoke (costo y gestión) y un spoke con gateway propio no podría usar el remoto. El peering no es transitivo: el tráfico Spoke-Web→Spoke-ERP no tiene ruta de sistema, así que la UDR 10.0.0.0/8 lo lleva al firewall; el tráfico al hub y dentro del propio spoke sigue por sus rutas /16, más específicas (longest prefix match). Las rutas de on-premises aprendidas por el gateway son más específicas que 0.0.0.0/0 y siguen yendo directas al gateway. Un peering directo entre spokes sería más simple, pero se saltaría la inspección exigida. Azure Firewall no necesita configurar IP forwarding; un NVA de terceros sí."
         },
         {
           "id": "az104-d4-s03",
@@ -4169,7 +4169,7 @@
           "situacion": "Tailwind Traders publica una tienda web en seis VMs Linux repartidas en las zonas 1, 2 y 3 de West Europe. La app guarda el carrito en la memoria de cada VM y no se puede cambiar este trimestre. Necesitan HTTPS 443 desde internet con una sola IP que sobreviva a la caída de una zona, sacar de rotación una VM cuando su endpoint /health no devuelva 200, salida hacia la pasarela de pagos desde una IP fija y ningún puerto de administración expuesto.",
           "pregunta": "¿Qué configuras en el Load Balancer y a su alrededor?",
           "respuestaEsperada": "Load Balancer Standard público con frontend en una IP pública Standard zone-redundant y backend pool por NIC con las seis VMs. Health probe HTTP (o HTTPS) a /health en el puerto de la app y load-balancing rule TCP 443 con session persistence Client IP. NSG en la subnet backend con Allow 443 desde Internet, sin bloquear AzureLoadBalancer antes de la regla por defecto. Salida: NAT Gateway en la subnet con una IP pública fija, que es la que se da a la pasarela de pagos (StandardV2 con IP Standard V2 si la salida también debe resistir la caída de una zona). Administración con Azure Bastion, sin inbound NAT rules hacia 22.",
-          "razonamiento": "La IP Standard zone-redundant es el único frontend que sobrevive a la caída de una zona y Basic ya no existe. El probe HTTP a /health refleja el estado real de la app; un probe TCP daría por sana una VM con el proceso colgado pero el puerto abierto. Client IP mantiene cada cliente en la misma VM mientras el carrito siga en memoria; su coste es un reparto menos uniforme (clientes tras un proxy cuentan como uno), y si más adelante necesitan afinidad por cookie o WAF, Application Gateway v2 es la opción. Standard LB y la IP Standard están cerrados por defecto: sin el Allow 443 no entra tráfico. NAT Gateway da una IP de salida fija y tiene prioridad sobre el SNAT del LB; las outbound rules con una IP de frontend dedicada serían la alternativa si no quieren otro recurso. Las inbound NAT rules a SSH expondrían justo lo que se quiere evitar."
+          "razonamiento": "La IP Standard zone-redundant es el único frontend que sobrevive a la caída de una zona y Basic ya no existe. El probe HTTP a /health refleja el estado real de la app; un probe TCP daría por sana una VM con el proceso colgado pero el puerto abierto. Client IP mantiene cada cliente en la misma VM mientras el carrito siga en memoria; su costo es un reparto menos uniforme (clientes tras un proxy cuentan como uno), y si más adelante necesitan afinidad por cookie o WAF, Application Gateway v2 es la opción. Standard LB y la IP Standard están cerrados por defecto: sin el Allow 443 no entra tráfico. NAT Gateway da una IP de salida fija y tiene prioridad sobre el SNAT del LB; las outbound rules con una IP de frontend dedicada serían la alternativa si no quieren otro recurso. Las inbound NAT rules a SSH expondrían justo lo que se quiere evitar."
         },
         {
           "id": "az104-d4-s08",
@@ -4236,7 +4236,7 @@
         {
           "id": "az104-d5-f09",
           "concepto": "Metric alert vs log search alert",
-          "explicacion": "Una metric alert evalúa métricas (de plataforma o de guest enviadas a Azure Monitor Metrics) casi en tiempo real, admite dimensiones y dynamic thresholds, y puede cubrir varios recursos del mismo tipo en la misma región. Una log search alert ejecuta una consulta KQL sobre Log Analytics con una frecuencia fija; úsala cuando la condición depende de logs, de joins o de recursos de varias regiones y suscripciones. No elijas log search si basta una métrica (más latencia y coste), ni metric alert si el dato solo existe en logs."
+          "explicacion": "Una metric alert evalúa métricas (de plataforma o de guest enviadas a Azure Monitor Metrics) casi en tiempo real, admite dimensiones y dynamic thresholds, y puede cubrir varios recursos del mismo tipo en la misma región. Una log search alert ejecuta una consulta KQL sobre Log Analytics con una frecuencia fija; úsala cuando la condición depende de logs, de joins o de recursos de varias regiones y suscripciones. No elijas log search si basta una métrica (más latencia y costo), ni metric alert si el dato solo existe en logs."
         },
         {
           "id": "az104-d5-f10",
@@ -4306,7 +4306,7 @@
         {
           "id": "az104-d5-f23",
           "concepto": "Soft delete vs immutable vault",
-          "explicacion": "Soft delete conserva los datos de backup borrados entre 14 y 180 días (14 sin coste) para poder hacer Undelete; está activado por defecto y, en modo always-on, no se puede desactivar. Immutable vault impide operaciones que pierden recovery points antes de caducar, como reducir la retención o detener la protección borrando datos; en estado Enabled se puede desactivar y en Locked es irreversible. Usa soft delete contra borrados accidentales e immutable Locked cuando el cumplimiento o el ransomware exigen que ni un administrador pueda acortar la protección (no cubre operational backups de blobs ni discos)."
+          "explicacion": "Soft delete conserva los datos de backup borrados entre 14 y 180 días (14 sin costo) para poder hacer Undelete; está activado por defecto y, en modo always-on, no se puede desactivar. Immutable vault impide operaciones que pierden recovery points antes de caducar, como reducir la retención o detener la protección borrando datos; en estado Enabled se puede desactivar y en Locked es irreversible. Usa soft delete contra borrados accidentales e immutable Locked cuando el cumplimiento o el ransomware exigen que ni un administrador pueda acortar la protección (no cubre operational backups de blobs ni discos)."
         },
         {
           "id": "az104-d5-f24",
@@ -4919,7 +4919,7 @@
             {
               "texto": "Restore disks y adjuntar a la VM el disco restaurado",
               "correcta": false,
-              "explicacion": "Adjuntar un disco cambia la configuración de la VM, y restaurar discos completos lleva más pasos, tiempo y coste que recuperar una carpeta."
+              "explicacion": "Adjuntar un disco cambia la configuración de la VM, y restaurar discos completos lleva más pasos, tiempo y costo que recuperar una carpeta."
             },
             {
               "texto": "Restaurar la carpeta desde los share snapshots de Azure Files de hace 3 días",
@@ -5174,7 +5174,7 @@
         {
           "id": "az104-d5-s02",
           "situacion": "Northwind Logística tiene 120 VMs (70 Windows y 50 Linux) repartidas entre West Europe y North Europe. Todas usan todavía el Log Analytics agent y solo hay alertas de CPU sueltas. Quieren alertas de espacio libre en disco y de VMs no disponibles, con avisos a la guardia que no se pierdan en incidentes grandes. Cada domingo de 01:00 a 05:00 parchean y no quieren notificaciones en esa ventana.",
-          "pregunta": "¿Qué configuración de monitorización implementas?",
+          "pregunta": "¿Qué configuración de monitoreo implementas?",
           "respuestaEsperada": "1) Sustituir el Log Analytics agent por Azure Monitor Agent desplegado con la initiative de VM insights (AMA) mediante Azure Policy y una remediation task, más una DCR propia que recoja el porcentaje de espacio libre de los volúmenes (Windows y Linux) hacia Azure Monitor Metrics y Log Analytics. 2) Alertas: una metric alert multi-recurso por región para Percentage CPU y Available Memory Percentage (métricas de plataforma), una alerta de espacio libre sobre la métrica de guest (o una log search alert sobre Perf con split por Computer) y Resource Health alerts para las VMs críticas. 3) Un action group con email, push y un webhook o Logic App hacia la herramienta de guardias. 4) Una alert processing rule de supresión sobre las suscripciones o resource groups afectados, con horario semanal los domingos de 01:00 a 05:00.",
           "razonamiento": "El Log Analytics agent está retirado y sin soporte; AMA con DCR es el camino, y Azure Policy asegura que las VMs nuevas queden cubiertas. El espacio libre por volumen no es una métrica de plataforma, por eso necesita la DCR; la CPU y la memoria disponible sí lo son. Las metric alerts multi-recurso solo abarcan una región, de ahí una regla por región. SMS y voz tienen un rate limit de uno cada 5 minutos por número, así que en incidentes grandes el canal principal debe ser webhook o Logic App. Deshabilitar reglas en cada ventana es frágil y no deja registro; la alert processing rule suprime solo las notificaciones y mantiene las alertas visibles."
         },

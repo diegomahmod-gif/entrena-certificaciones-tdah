@@ -1030,8 +1030,8 @@
      "t": "Dos cuentas con Global Administrator apto en PIM."
     },
     {
-     "h": "38913f2843be8a6c",
-     "t": "Al menos dos cuentas de solo nube, con Global Administrator activo y permanente, autenticación resistente al phishing (por ejemplo passkey FIDO2) e inicios de sesión monitorizados."
+     "h": "b8d06e2c358b9fd8",
+     "t": "Al menos dos cuentas de solo nube, con Global Administrator activo y permanente, autenticación resistente al phishing (por ejemplo passkey FIDO2) e inicios de sesión monitoreados."
     },
     {
      "h": "5904eb3f70a77e93",
@@ -2195,8 +2195,8 @@
      "t": "La policy aún no se ha propagado en la cuenta"
     },
     {
-     "h": "43b3f074e0371250",
-     "t": "Un share SMB HDD provisioned v2 de 4 TiB usa el 35 % de su capacidad y en horas punta le faltan unas 2.000 IOPS; el throughput sobra. ¿Qué cambio resuelve el throttling con el menor coste?"
+     "h": "c3ccbeda60ec07a6",
+     "t": "Un share SMB HDD provisioned v2 de 4 TiB usa el 35 % de su capacidad y en horas punta le faltan unas 2.000 IOPS; el throughput sobra. ¿Qué cambio resuelve el throttling con el menor costo?"
     },
     {
      "h": "3e543917842ff4b3",
@@ -2595,8 +2595,8 @@
      "t": "Deshabilitar blob versioning para que la regla no evalúe versiones"
     },
     {
-     "h": "976ac311dd9359fd",
-     "t": "Vas a migrar 8 TB con Robocopy a un share pay-as-you-go de una cuenta GPv2. Tras la migración el acceso será esporádico. ¿Qué tier usas y cuándo para minimizar el coste total?"
+     "h": "ce04441fc121602b",
+     "t": "Vas a migrar 8 TB con Robocopy a un share pay-as-you-go de una cuenta GPv2. Tras la migración el acceso será esporádico. ¿Qué tier usas y cuándo para minimizar el costo total?"
     },
     {
      "h": "016130f265adc806",
@@ -3011,8 +3011,8 @@
      "t": "Deallocate de todas las VMs del set, redimensionar VM2 y arrancarlas de nuevo"
     },
     {
-     "h": "b67825f545926939",
-     "t": "Una VM zonal con SQL Server necesita discos de datos con latencia submilisegundo y poder subir IOPS y throughput en picos sin downtime, al menor coste. El disco de SO no cambia. ¿Qué eliges para los datos?"
+     "h": "119d37db44a7d2bf",
+     "t": "Una VM zonal con SQL Server necesita discos de datos con latencia submilisegundo y poder subir IOPS y throughput en picos sin downtime, al menor costo. El disco de SO no cambia. ¿Qué eliges para los datos?"
     },
     {
      "h": "86ea737eb56af4da",
@@ -3211,8 +3211,8 @@
      "t": "Dos container apps con una regla de escala HTTP distinta en cada una"
     },
     {
-     "h": "66af8169d5ed731d",
-     "t": "Una web app en B2 necesita un slot de staging para hacer swaps y autoscale por reglas de CPU entre 2 y 6 instancias. ¿Cuál es el tier de menor coste que cumple?"
+     "h": "1733ed57dc46c7ab",
+     "t": "Una web app en B2 necesita un slot de staging para hacer swaps y autoscale por reglas de CPU entre 2 y 6 instancias. ¿Cuál es el tier de menor costo que cumple?"
     },
     {
      "h": "635e22293e9b85ad",
@@ -3451,8 +3451,8 @@
      "t": "/27"
     },
     {
-     "h": "966c8309c217f33d",
-     "t": "Hub está emparejado con Spoke1 y con Spoke2. Las VMs de Spoke1 no llegan a las de Spoke2 y en el hub no hay NVA ni firewall. Quieres habilitar ese tráfico con el menor coste y esfuerzo. ¿Qué haces?"
+     "h": "569bb1f354a57c77",
+     "t": "Hub está emparejado con Spoke1 y con Spoke2. Las VMs de Spoke1 no llegan a las de Spoke2 y en el hub no hay NVA ni firewall. Quieres habilitar ese tráfico con el menor costo y esfuerzo. ¿Qué haces?"
     },
     {
      "h": "617e61eb5fa17a3f",
@@ -3731,8 +3731,8 @@
      "t": "Asociar a la subnet una route table con 0.0.0.0/0 hacia el firewall"
     },
     {
-     "h": "55ed6cc55ce03759",
-     "t": "Los administradores quieren conectarse a VMs Linux con su cliente SSH local (az network bastion ssh) y subir archivos a las VMs. ¿Cuál es la SKU de Bastion de menor coste que lo permite?"
+     "h": "c8365957ae22d8ab",
+     "t": "Los administradores quieren conectarse a VMs Linux con su cliente SSH local (az network bastion ssh) y subir archivos a las VMs. ¿Cuál es la SKU de Bastion de menor costo que lo permite?"
     },
     {
      "h": "d72f84ddeb40cb99",
@@ -3743,8 +3743,8 @@
      "t": "Developer"
     },
     {
-     "h": "7173a78044ddee0c",
-     "t": "En un entorno de pruebas usas Bastion Developer en VNet-Hub. Ahora debes conectarte a VMs de Spoke1, emparejada con el hub, y abrir sesiones a varias VMs a la vez. ¿Qué haces con el menor coste?"
+     "h": "f18c75e66afcbc52",
+     "t": "En un entorno de pruebas usas Bastion Developer en VNet-Hub. Ahora debes conectarte a VMs de Spoke1, emparejada con el hub, y abrir sesiones a varias VMs a la vez. ¿Qué haces con el menor costo?"
     },
     {
      "h": "c32b70f607958472",
@@ -6549,8 +6549,8 @@
      "t": "Para estudiar más a menudo, ¿qué conviene reducir primero?"
     },
     {
-     "h": "bb95b391d10a063d",
-     "t": "El coste de arrancar una sesión"
+     "h": "8967e6e31f0fc45f",
+     "t": "El costo de arrancar una sesión"
     },
     {
      "h": "72d7d3f61b61104a",
@@ -6809,8 +6809,8 @@
      "t": "¿Por qué estudiar con Teams, WhatsApp y YouTube abiertos rinde poco?"
     },
     {
-     "h": "4b76bce66b5a156a",
-     "t": "Porque cada cambio de foco tiene un coste y fragmenta la memoria"
+     "h": "8f8c8ba48a4872b8",
+     "t": "Porque cada cambio de foco tiene un costo y fragmenta la memoria"
     },
     {
      "h": "e33a84d00d12dedc",
@@ -7991,8 +7991,8 @@
      "t": "En una VM IaaS de Azure, ¿de qué es SIEMPRE responsable el cliente según el shared responsibility model?"
     },
     {
-     "h": "2cc1ad8bfedad4df",
-     "t": "Sus datos, identidades y la gestión de accesos"
+     "h": "022c6e25cc6d4b89",
+     "t": "Sus datos, identidades y accesos"
     },
     {
      "h": "346b72901585600c",
@@ -8031,8 +8031,8 @@
      "t": "¿Qué caracteriza al modelo basado en consumo?"
     },
     {
-     "h": "50c4034ecc1f1ffa",
-     "t": "Pagas por lo que usas, sin inversión inicial en hardware"
+     "h": "4f5c6fb3764b23f7",
+     "t": "Pagas por lo que usas, sin inversión inicial"
     },
     {
      "h": "9d6c4d3086519d2c",
@@ -8043,16 +8043,16 @@
      "t": "Comprar licencias perpetuas por adelantado"
     },
     {
-     "h": "02cbce753b1f6ce9",
-     "t": "Pagar solo si el SLA se incumple"
+     "h": "06f5f8d2c1e56756",
+     "t": "Pagar solo cuando el proveedor incumple el SLA"
     },
     {
      "h": "fc8fd3158513f9e1",
      "t": "Tu aplicación web duplica usuarios cada Navidad y vuelve a la normalidad en enero. ¿Qué propiedad de la nube resuelve esto sin sobredimensionar todo el año?"
     },
     {
-     "h": "0523f8eb9ffc6797",
-     "t": "Elasticidad (autoscaling)"
+     "h": "a8006628ce4c3494",
+     "t": "Elasticidad"
     },
     {
      "h": "aabddc66aeca3f12",
@@ -8071,8 +8071,8 @@
      "t": "¿Cuál es un ejemplo de escalado horizontal (scale out)?"
     },
     {
-     "h": "ce5e462b3f92d487",
-     "t": "Pasar de 2 a 6 instancias del web server tras un pico de tráfico"
+     "h": "409deb0760effe73",
+     "t": "Pasar de 2 a 6 instancias del web server"
     },
     {
      "h": "dc1148a07af52c94",
@@ -8083,8 +8083,8 @@
      "t": "Migrar la app a una región más cercana"
     },
     {
-     "h": "7dc7afcb8f57124f",
-     "t": "Comprimir la base de datos"
+     "h": "0464bd7a4b96766e",
+     "t": "Comprimir la base de datos para ganar espacio"
     },
     {
      "h": "92179b93af887f27",
@@ -8119,8 +8119,8 @@
      "t": "Una Azure Virtual Machine con Windows Server"
     },
     {
-     "h": "5ffc1e8bbd7798df",
-     "t": "Microsoft 365"
+     "h": "38b455164a9c77da",
+     "t": "Microsoft 365 con Exchange Online y Teams"
     },
     {
      "h": "9fcef84970d93d5d",
@@ -8147,56 +8147,60 @@
      "t": "Un CFO quiere evitar la compra de servidores que se deprecian y pasar a gasto operativo mensual. ¿Qué beneficio de la nube responde a esto?"
     },
     {
-     "h": "c6b19bc21f7b1146",
-     "t": "El cambio de CapEx a OpEx del modelo de consumo"
+     "h": "aee743fc83c802f0",
+     "t": "El paso de CapEx a OpEx"
     },
     {
-     "h": "21509b1870b6ab84",
-     "t": "La escalabilidad horizontal"
+     "h": "8d318ae8085d20cc",
+     "t": "La escalabilidad horizontal bajo demanda"
     },
     {
-     "h": "29bcf0eca1541608",
-     "t": "El modelo de nube privada"
+     "h": "adebb7171ab3931b",
+     "t": "El modelo de nube privada dedicada"
     },
     {
-     "h": "7e0e174d16b21581",
-     "t": "La redundancia geográfica"
+     "h": "2a3d606fae799b33",
+     "t": "La redundancia geográfica entre regiones"
     },
     {
      "h": "fe49b7b5895b3cd9",
      "t": "¿Qué describe mejor la 'predictibilidad' como beneficio de la nube?"
     },
     {
-     "h": "b91d92bb1a554b57",
-     "t": "Poder anticipar rendimiento y costes gracias a autoscaling, SLAs y herramientas de análisis de gasto"
+     "h": "332d3b9a384e285e",
+     "t": "Poder anticipar el rendimiento y el costo de tus recursos"
     },
     {
-     "h": "01f7e536a066e242",
-     "t": "Que la nube nunca falla"
+     "h": "2035b3f6d61ee622",
+     "t": "Tener la garantía de que la nube nunca va a fallar"
     },
     {
-     "h": "a77acaf3100b4007",
-     "t": "Que los precios nunca cambian"
+     "h": "8a2375d4388d0100",
+     "t": "Saber que los precios de Azure nunca van a cambiar"
     },
     {
-     "h": "24e1c6f1123ac735",
-     "t": "Que todos los servicios tienen el mismo SLA"
+     "h": "70b21bdb8cb4c34f",
+     "t": "Contar con el mismo SLA en todos los servicios"
     },
     {
      "h": "993a315eae2f5882",
      "t": "Tu aplicación debe seguir funcionando aunque falle un datacenter completo de la región. ¿Qué usas?"
     },
     {
-     "h": "6b9d6b387f9fc1e4",
-     "t": "Desplegar en múltiples availability zones"
+     "h": "7509d7dfa0b430c3",
+     "t": "Desplegar en varias availability zones"
     },
     {
-     "h": "c5d2a2113842ffc5",
-     "t": "Un availability set"
+     "h": "2387b2f9510aa4bd",
+     "t": "Desplegar en un availability set"
     },
     {
-     "h": "21a20bdbd8f632d7",
-     "t": "Discos premium"
+     "h": "9894e8168ba4e92a",
+     "t": "Desplegar con discos premium"
+    },
+    {
+     "h": "15f29b67e2f59f9b",
+     "t": "Desplegar en una VM más grande"
     },
     {
      "h": "e0c7f3abe700af3f",
@@ -8207,16 +8211,16 @@
      "t": "En un management group que contenga esas suscripciones"
     },
     {
-     "h": "cf423d5f26cc4803",
-     "t": "En cada resource group, uno a uno"
+     "h": "d70596660e2d7322",
+     "t": "En cada resource group de las 15 suscripciones, uno a uno"
     },
     {
-     "h": "04092366e2dff212",
-     "t": "En la tabla de rutas de la VNet"
+     "h": "f0e5f00f78828b13",
+     "t": "En la tabla de rutas de la VNet de cada suscripción"
     },
     {
-     "h": "d21fac36ece3b662",
-     "t": "En el portal de facturación"
+     "h": "75ae2a20d058c6b4",
+     "t": "En el portal de facturación de la cuenta"
     },
     {
      "h": "6ea4597cf6c9de20",
@@ -8271,8 +8275,8 @@
      "t": "Un public endpoint"
     },
     {
-     "h": "5b0fb5a163591bed",
-     "t": "Debes retener backups 10 años por normativa, con acceso casi nunca y al mínimo coste. ¿Qué tier de blob usas?"
+     "h": "a98bf70b49068cc7",
+     "t": "Debes retener backups 10 años por normativa, con acceso casi nunca y al mínimo costo. ¿Qué tier de blob usas?"
     },
     {
      "h": "73690b65355b77d1",
@@ -8343,20 +8347,20 @@
      "t": "¿Qué principio define al modelo Zero Trust?"
     },
     {
-     "h": "6aa18e71995a07ad",
-     "t": "Verificar explícitamente cada acceso, aplicar mínimo privilegio y asumir brecha"
+     "h": "81a2b03666767e8a",
+     "t": "Verificar cada acceso, dar el mínimo privilegio y asumir brecha"
     },
     {
      "h": "d3ebea5cc543b4e0",
      "t": "Confiar en todo el tráfico interno de la red corporativa"
     },
     {
-     "h": "f3b457104dec028c",
-     "t": "Usar solo nube privada"
+     "h": "24b104e56e992071",
+     "t": "Usar solo nube privada para aislar los datos de internet"
     },
     {
-     "h": "320431b6becc2fd2",
-     "t": "Eliminar todas las contraseñas"
+     "h": "2aa6da78267191c4",
+     "t": "Eliminar todas las contraseñas y usar solo biometría"
     },
     {
      "h": "dbe45e3b2478d297",
@@ -8395,12 +8399,8 @@
      "t": "Azure Advisor"
     },
     {
-     "h": "db74bccfc466e913",
-     "t": "Antes de migrar, el CFO pide comparar el coste actual on-premises (hardware, energía, personal) contra Azure. ¿Qué herramienta usas?"
-    },
-    {
-     "h": "daa526b746f54ac3",
-     "t": "TCO calculator"
+     "h": "af7cc9c4b4f6ab80",
+     "t": "Antes de desplegar nada, el CFO pide saber cuánto costará al mes una arquitectura con 4 VMs, una base de datos SQL y 2 TB de storage en Switzerland North. ¿Qué herramienta usas?"
     },
     {
      "h": "440dcb473d9f1523",
@@ -8419,28 +8419,36 @@
      "t": "Un budget con alerta en Microsoft Cost Management"
     },
     {
-     "h": "aeb9779d3c96fd11",
-     "t": "Una policy de tags"
+     "h": "5fd0004253a14446",
+     "t": "Un resource lock sobre la suscripción"
+    },
+    {
+     "h": "c0c732ca691c708e",
+     "t": "Una policy de tags con el límite de gasto"
+    },
+    {
+     "h": "0c710b194b17c86d",
+     "t": "Una alerta de Azure Service Health"
     },
     {
      "h": "2558ac3c6d8d04b8",
      "t": "Necesitas impedir que se creen recursos fuera de las regiones suizas en toda la suscripción. ¿Qué usas?"
     },
     {
-     "h": "4e56fa92b8d9a9f6",
-     "t": "Azure Policy con efecto deny sobre las ubicaciones permitidas"
+     "h": "9b716f3b1a591597",
+     "t": "Azure Policy con efecto deny y las regiones permitidas"
     },
     {
-     "h": "af83b74fcb779793",
-     "t": "RBAC con rol Reader"
+     "h": "5865960cebf2b058",
+     "t": "RBAC con el rol Reader para todos los usuarios"
     },
     {
-     "h": "b9924b9533daaf91",
-     "t": "Un resource lock ReadOnly"
+     "h": "9961b69a7c00c636",
+     "t": "Un resource lock ReadOnly sobre la suscripción"
     },
     {
-     "h": "721ccf30e42544fc",
-     "t": "Tags obligatorios"
+     "h": "60be60079d8a297b",
+     "t": "Tags obligatorios con el nombre de la región"
     },
     {
      "h": "b2de2191bea7f43d",
@@ -8451,36 +8459,36 @@
      "t": "Un resource lock CannotDelete sobre los recursos críticos"
     },
     {
-     "h": "93d69633e20ece7f",
-     "t": "Quitar el rol Owner a todo el mundo"
+     "h": "df6627626811c45e",
+     "t": "Quitar el rol Owner a todos los usuarios de la suscripción"
     },
     {
-     "h": "9facbdbdd2c5b291",
-     "t": "Un tag 'NoBorrar'"
+     "h": "7e8a910b8254133f",
+     "t": "Un tag 'NoBorrar' sobre los recursos críticos"
     },
     {
-     "h": "e75c5da0fcd03cb4",
-     "t": "Mover la VNet a otra suscripción"
+     "h": "f8a2117f80fe6fcb",
+     "t": "Mover la VNet a otra suscripción más protegida"
     },
     {
-     "h": "91ba79ee04d1c962",
-     "t": "Finanzas quiere informes de coste desglosados por departamento y entorno (prod/dev). ¿Qué práctica lo habilita?"
+     "h": "fc6515286627fabc",
+     "t": "Finanzas quiere informes de costo desglosados por departamento y entorno (prod/dev). ¿Qué práctica lo habilita?"
     },
     {
-     "h": "fc90147769aa2723",
-     "t": "Aplicar tags consistentes (p. ej. CostCenter, Env) y filtrar en Cost Management"
+     "h": "d4218b4f5d95f96b",
+     "t": "Aplicar tags como CostCenter y Env, y filtrar por ellos"
     },
     {
-     "h": "e326b3b290a2fc9e",
-     "t": "Crear una región por departamento"
+     "h": "8852e06a2adc35c6",
+     "t": "Crear una región de Azure distinta para cada departamento"
     },
     {
-     "h": "3e900d0c752fe900",
-     "t": "Usar solo el pricing calculator"
+     "h": "00a31378e274f9cc",
+     "t": "Estimar cada entorno por separado en el pricing calculator"
     },
     {
-     "h": "632df8ee954ee652",
-     "t": "Un lock por departamento"
+     "h": "c3829aa1e743d6a5",
+     "t": "Poner un resource lock distinto en cada departamento"
     },
     {
      "h": "eb897e5b7137d52f",
@@ -8551,16 +8559,12 @@
      "t": "Los usuarios reportan lentitud en tu web app y quieres ver tiempos de respuesta, excepciones y dependencias lentas. ¿Qué herramienta usas?"
     },
     {
-     "h": "8dd222aa0e086ee6",
-     "t": "Application Insights (Azure Monitor)"
-    },
-    {
      "h": "c714beaa515f5b8e",
      "t": "Azure Policy"
     },
     {
-     "h": "06f0e41247a5b6f6",
-     "t": "¿Qué servicio recomienda redimensionar VMs infrautilizadas para ahorrar, además de sugerencias de seguridad y fiabilidad?"
+     "h": "7595d972646a0b56",
+     "t": "¿Qué servicio recomienda redimensionar VMs subutilizadas para ahorrar, además de sugerencias de seguridad y fiabilidad?"
     },
     {
      "h": "0f723b4140100abd",
@@ -8656,8 +8660,8 @@
      "t": "Un Log Analytics workspace central con tablas Auxiliary y total retention de 7 años"
     },
     {
-     "h": "2c1db0f932874c9d",
-     "t": "Un appliance envía 2 TB/día de logs verbosos a una tabla personalizada basada en DCR. Solo se consultan en auditorías, deben guardarse 7 años, no llevan alertas y el auditor quiere lanzar KQL sobre cualquier fecha sin pasos previos. ¿Qué plan de tabla minimiza el coste?"
+     "h": "ac367f5fb33c41f3",
+     "t": "Un appliance envía 2 TB/día de logs verbosos a una tabla personalizada basada en DCR. Solo se consultan en auditorías, deben guardarse 7 años, no llevan alertas y el auditor quiere lanzar KQL sobre cualquier fecha sin pasos previos. ¿Qué plan de tabla minimiza el costo?"
     },
     {
      "h": "9f24c0da9db6f50e",
@@ -8676,8 +8680,8 @@
      "t": "Analytics con 30 días y una data export rule hacia storage para el resto"
     },
     {
-     "h": "f525b066e023186a",
-     "t": "La tabla ContainerLogV2 de varios clusters AKS dispara el coste de Log Analytics. Los desarrolladores solo la usan para troubleshooting de los últimos 30 días y necesitan una alerta simple cuando aparecen errores. ¿Qué cambio reduce más el coste sin perder eso?"
+     "h": "f797197aed3353fe",
+     "t": "La tabla ContainerLogV2 de varios clusters AKS dispara el costo de Log Analytics. Los desarrolladores solo la usan para troubleshooting de los últimos 30 días y necesitan una alerta simple cuando aparecen errores. ¿Qué cambio reduce más el costo sin perder eso?"
     },
     {
      "h": "cd8975016cb70475",
@@ -9072,16 +9076,16 @@
      "t": "Una policy con efecto Audit y un informe mensual para que cada equipo corrija sus recursos"
     },
     {
-     "h": "98f2f7998d535da5",
-     "t": "Finanzas, con contrato MCA, quiere agrupar costes por el tag BusinessUnit definido en suscripciones y resource groups, incluso de recursos que no emiten tags en sus datos de uso. No se permite modificar los recursos. ¿Qué recomiendas?"
+     "h": "a1efd2f71ecca0b3",
+     "t": "Finanzas, con contrato MCA, quiere agrupar costos por el tag BusinessUnit definido en suscripciones y resource groups, incluso de recursos que no emiten tags en sus datos de uso. No se permite modificar los recursos. ¿Qué recomiendas?"
     },
     {
      "h": "756f31d7991120d3",
      "t": "Policy Modify para heredar BusinessUnit del resource group en cada recurso"
     },
     {
-     "h": "e270a95259b8bbc6",
-     "t": "Cost allocation rules que repartan los costes entre suscripciones"
+     "h": "5b385b44478eed58",
+     "t": "Cost allocation rules que repartan los costos entre suscripciones"
     },
     {
      "h": "0c40905f34661b6b",
@@ -9252,8 +9256,8 @@
      "t": "Blob storage con tier Hot"
     },
     {
-     "h": "fdb0ec4058b02eac",
-     "t": "Un ERP en SQL Server 2019 guarda documentos con FILESTREAM y el fabricante exige instalar su agente de monitorización en el sistema operativo del servidor de base de datos. Debes migrarlo a Azure sin rediseñar la aplicación. ¿Qué recomiendas?"
+     "h": "78197d2a1582f596",
+     "t": "Un ERP en SQL Server 2019 guarda documentos con FILESTREAM y el fabricante exige instalar su agente de monitoreo en el sistema operativo del servidor de base de datos. Debes migrarlo a Azure sin rediseñar la aplicación. ¿Qué recomiendas?"
     },
     {
      "h": "d84a2f472f501f6b",
@@ -9272,8 +9276,8 @@
      "t": "Azure SQL Managed Instance alimentada con Managed Instance link"
     },
     {
-     "h": "40ca0f7121c1487d",
-     "t": "Una ISV aloja 180 bases pequeñas en Azure SQL Database, una por cliente, con uso medio bajo y picos a horas distintas. Quiere el menor coste mensual, predecible y sin latencia de reanudación, aplicando sus licencias SQL Server con Software Assurance. ¿Qué despliegas?"
+     "h": "104566e3f67155bf",
+     "t": "Una ISV aloja 180 bases pequeñas en Azure SQL Database, una por cliente, con uso medio bajo y picos a horas distintas. Quiere el menor costo mensual, predecible y sin latencia de reanudación, aplicando sus licencias SQL Server con Software Assurance. ¿Qué despliegas?"
     },
     {
      "h": "1b9a7206abe6397a",
@@ -9292,8 +9296,8 @@
      "t": "180 bases vCore provisioned, cada una dimensionada para su pico"
     },
     {
-     "h": "5f5f506c818d4640",
-     "t": "Una app interna de RR. HH. se usa unas dos horas al día en días laborables y el resto del tiempo nadie se conecta. Los usuarios aceptan esperar alrededor de un minuto en la primera conexión. Debes minimizar el coste de cómputo de su base de 50 GB en Azure SQL Database. ¿Qué eliges?"
+     "h": "1f2ddb46cd85780a",
+     "t": "Una app interna de RR. HH. se usa unas dos horas al día en días laborables y el resto del tiempo nadie se conecta. Los usuarios aceptan esperar alrededor de un minuto en la primera conexión. Debes minimizar el costo de cómputo de su base de 50 GB en Azure SQL Database. ¿Qué eliges?"
     },
     {
      "h": "a468d8f3330d078f",
@@ -9372,8 +9376,8 @@
      "t": "PostgreSQL flexible server con elastic clusters por tenant_id"
     },
     {
-     "h": "6c247cd7e6444d13",
-     "t": "Una tienda online migra desde MariaDB on-premises. Necesita un servicio gestionado y soportado compatible con su código MySQL, con HA entre zonas en producción y el menor coste posible en desarrollo. ¿Qué diseño propones?"
+     "h": "536137c51f505c41",
+     "t": "Una tienda online migra desde MariaDB on-premises. Necesita un servicio gestionado y soportado compatible con su código MySQL, con HA entre zonas en producción y el menor costo posible en desarrollo. ¿Qué diseño propones?"
     },
     {
      "h": "6878ed05415c22b1",
@@ -9492,8 +9496,8 @@
      "t": "Azure Table Storage con entity group transactions"
     },
     {
-     "h": "b03464bdd8baaab1",
-     "t": "Debes guardar el histórico de 2 millones de dispositivos: varios TB, lecturas puntuales por DeviceId y fecha unas pocas veces al día, sin requisitos de latencia garantizada ni multi-región. Hay que minimizar el coste. ¿Qué almacén eliges?"
+     "h": "1ecdf93fb94fb9b3",
+     "t": "Debes guardar el histórico de 2 millones de dispositivos: varios TB, lecturas puntuales por DeviceId y fecha unas pocas veces al día, sin requisitos de latencia garantizada ni multi-región. Hay que minimizar el costo. ¿Qué almacén eliges?"
     },
     {
      "h": "cf632e841b6586c8",
@@ -9592,8 +9596,8 @@
      "t": "Eventual"
     },
     {
-     "h": "9d3db4edce34a331",
-     "t": "Una API nueva en Cosmos DB tendrá picos impredecibles de hasta 20.000 RU/s, pero de media usará menos del 20 % de ese máximo. Necesita réplicas en dos regiones, throughput garantizado con SLA y el menor coste posible. ¿Qué modelo de capacidad eliges?"
+     "h": "8dc9c083dfb82137",
+     "t": "Una API nueva en Cosmos DB tendrá picos impredecibles de hasta 20.000 RU/s, pero de media usará menos del 20 % de ese máximo. Necesita réplicas en dos regiones, throughput garantizado con SLA y el menor costo posible. ¿Qué modelo de capacidad eliges?"
     },
     {
      "h": "6c5dbd732e47a0cf",
@@ -9632,8 +9636,8 @@
      "t": "Una Azure Function con timer que revise y mueva blobs"
     },
     {
-     "h": "d64875d7328e89a3",
-     "t": "Un proceso nocturno reescribe completo un dataset de 40 TB en Blob Storage y varias apps lo leen intensamente durante el día. Un compañero propone moverlo a Cool para ahorrar. ¿Qué tier minimiza el coste total?"
+     "h": "638c9639be924c05",
+     "t": "Un proceso nocturno reescribe completo un dataset de 40 TB en Blob Storage y varias apps lo leen intensamente durante el día. Un compañero propone moverlo a Cool para ahorrar. ¿Qué tier minimiza el costo total?"
     },
     {
      "h": "6a72bc2f70dbcc5b",
@@ -9644,8 +9648,8 @@
      "t": "Archive con rehidratación de alta prioridad"
     },
     {
-     "h": "a8fc9b60fe929a4c",
-     "t": "Una clínica guarda originales de imágenes médicas que deben sobrevivir a un desastre regional y archivarse al año al menor coste, y miniaturas que se regeneran desde los originales en pocas horas. ¿Qué redundancia usas en cada cuenta?"
+     "h": "35a2ed8ee616b47a",
+     "t": "Una clínica guarda originales de imágenes médicas que deben sobrevivir a un desastre regional y archivarse al año al menor costo, y miniaturas que se regeneran desde los originales en pocas horas. ¿Qué redundancia usas en cada cuenta?"
     },
     {
      "h": "3b0bf2e0070cf814",
@@ -9840,8 +9844,8 @@
      "t": "Subir a Standard y activar Capture hacia ADLS Gen2 estándar"
     },
     {
-     "h": "098219322215c0ae",
-     "t": "El negocio define RPO de 5 minutos y RTO de 1 hora para una app en VMs ante un desastre regional. ¿Qué diseño lo cumple con mejor coste?"
+     "h": "099123bcf1dc27e8",
+     "t": "El negocio define RPO de 5 minutos y RTO de 1 hora para una app en VMs ante un desastre regional. ¿Qué diseño lo cumple con mejor costo?"
     },
     {
      "h": "6df638568bfefe9a",
@@ -9948,8 +9952,8 @@
      "t": "Multi-user authorization con Resource Guard"
     },
     {
-     "h": "2ef6adf426725b78",
-     "t": "El auditor exige un simulacro trimestral restaurando VMs en la región pareada, sin esperar a ninguna declaración de desastre. El RPO regional aceptado es de 48 horas y buscas el menor coste. Las VMs usan un Recovery Services vault GRS. ¿Qué haces?"
+     "h": "d635fdc2e47e8796",
+     "t": "El auditor exige un simulacro trimestral restaurando VMs en la región pareada, sin esperar a ninguna declaración de desastre. El RPO regional aceptado es de 48 horas y buscas el menor costo. Las VMs usan un Recovery Services vault GRS. ¿Qué haces?"
     },
     {
      "h": "e59b39a85d3a95d4",
@@ -10108,8 +10112,8 @@
      "t": "Geo-restore desde los backups geo-replicados de la base"
     },
     {
-     "h": "4d50a99feb0fd20b",
-     "t": "Una Azure SQL Database de un portal interno no crítico tolera perder algunas horas de datos y estar hasta un día caída ante un desastre regional. Quieres el menor coste. ¿Qué diseño recomiendas?"
+     "h": "986f5d4db146b7e9",
+     "t": "Una Azure SQL Database de un portal interno no crítico tolera perder algunas horas de datos y estar hasta un día caída ante un desastre regional. Quieres el menor costo. ¿Qué diseño recomiendas?"
     },
     {
      "h": "d0843527356f1193",
@@ -10288,8 +10292,8 @@
      "t": "Storage class con discos ZRS para los PVC"
     },
     {
-     "h": "934d5e07289e8ba3",
-     "t": "Una Azure SQL Database en Standard S3 (DTU) debe sobrevivir a la caída de una zona sin perder transacciones confirmadas y sin cambios en la aplicación, al menor coste. ¿Qué haces?"
+     "h": "3060b7210d571f7d",
+     "t": "Una Azure SQL Database en Standard S3 (DTU) debe sobrevivir a la caída de una zona sin perder transacciones confirmadas y sin cambios en la aplicación, al menor costo. ¿Qué haces?"
     },
     {
      "h": "3a9b079c8b4baf80",
@@ -10388,8 +10392,8 @@
      "t": "Una sola región con availability zones y Azure Front Door delante"
     },
     {
-     "h": "57a48c4eab42ea52",
-     "t": "Un sistema de reservas en Cosmos DB for NoSQL exige consistencia strong y RPO 0 ante un desastre regional. Basta con que las escrituras se recuperen solas en unas horas, sin intervención y al menor coste. ¿Qué configuras?"
+     "h": "bb3d0dbca0291c40",
+     "t": "Un sistema de reservas en Cosmos DB for NoSQL exige consistencia strong y RPO 0 ante un desastre regional. Basta con que las escrituras se recuperen solas en unas horas, sin intervención y al menor costo. ¿Qué configuras?"
     },
     {
      "h": "8381f8f4328b7708",
@@ -10568,8 +10572,8 @@
      "t": "Container Apps job de tipo Event con escalador KEDA de Service Bus"
     },
     {
-     "h": "f9a94acabe526496",
-     "t": "Una función Python procesa lotes de 20 a 40 minutos disparados por eventos, con horas sin actividad. Debe leer una cuenta de Storage accesible solo por private endpoint y no generar coste de cómputo mientras está inactiva; el cold start es aceptable. ¿Qué plan de hosting eliges?"
+     "h": "8e56f19482022da0",
+     "t": "Una función Python procesa lotes de 20 a 40 minutos disparados por eventos, con horas sin actividad. Debe leer una cuenta de Storage accesible solo por private endpoint y no generar costo de cómputo mientras está inactiva; el cold start es aceptable. ¿Qué plan de hosting eliges?"
     },
     {
      "h": "33e41dbeef3f7b72",
@@ -10728,8 +10732,8 @@
      "t": "Standard v2 con VNet integration hacia los backends"
     },
     {
-     "h": "fe1af46a7aa5dabe",
-     "t": "Vas a publicar en producción APIs cuyos backends están en una VNet sin acceso público. El gateway puede seguir siendo público, no hace falta multirregión y el criterio decisivo es el menor coste con SLA. ¿Qué tier de API Management eliges?"
+     "h": "76ffc72076632b14",
+     "t": "Vas a publicar en producción APIs cuyos backends están en una VNet sin acceso público. El gateway puede seguir siendo público, no hace falta multirregión y el criterio decisivo es el menor costo con SLA. ¿Qué tier de API Management eliges?"
     },
     {
      "h": "fce022de19c4cd22",
@@ -10868,8 +10872,8 @@
      "t": "Volver a la fase Plan y refactorizar las 30 VMs a PaaS antes de iniciar la migración"
     },
     {
-     "h": "5ad3062b1a86ce17",
-     "t": "Tienes 45 apps ASP.NET (.NET Framework 4.8) en IIS sobre VMware y la mayoría sale Ready en la evaluación. Quieres eliminar pronto el parcheo de SO e IIS, sin tocar código, y gestionar la migración de forma centralizada con coste estimado por app. ¿Qué recomiendas?"
+     "h": "fdd1f061c771f17d",
+     "t": "Tienes 45 apps ASP.NET (.NET Framework 4.8) en IIS sobre VMware y la mayoría sale Ready en la evaluación. Quieres eliminar pronto el parcheo de SO e IIS, sin tocar código, y gestionar la migración de forma centralizada con costo estimado por app. ¿Qué recomiendas?"
     },
     {
      "h": "485923eda475af51",
@@ -10904,8 +10908,8 @@
      "t": "Appliances de Azure Migrate (VMware y físico) con dependencias agentless y un business case"
     },
     {
-     "h": "7bdd6d6c0ab13e28",
-     "t": "Replicar todo con Azure Site Recovery y medir durante un mes el coste real en Azure"
+     "h": "7adad81afea8da16",
+     "t": "Replicar todo con Azure Site Recovery y medir durante un mes el costo real en Azure"
     },
     {
      "h": "0585bf05cbcf2f41",
@@ -10988,8 +10992,8 @@
      "t": "AzCopy programado a Blob Storage con acceso de los usuarios por NFS 3.0"
     },
     {
-     "h": "ea7974ff3ec3e793",
-     "t": "Una logística expone desde su datacenter un protocolo TCP propietario (no HTTP) en el puerto 7443 y añade un despliegue en North Europe. Los clientes usan un nombre DNS y deben ir a on-prem salvo que falle, y entonces a Azure. ¿Qué solución de menor coste cumple?"
+     "h": "768ea7f57924d049",
+     "t": "Una logística expone desde su datacenter un protocolo TCP propietario (no HTTP) en el puerto 7443 y añade un despliegue en North Europe. Los clientes usan un nombre DNS y deben ir a on-prem salvo que falle, y entonces a Azure. ¿Qué solución de menor costo cumple?"
     },
     {
      "h": "4c950718637c1e94",
@@ -11068,8 +11072,8 @@
      "t": "ExpressRoute Microsoft peering y firewall de la cuenta que permita las IP NAT de on-premises"
     },
     {
-     "h": "2c78dec9341cd64d",
-     "t": "Las VMs de una subnet solo deben usar dos cuentas de Storage de la empresa, y seguridad exige que desde esa subnet no se pueda escribir en ninguna otra cuenta de Storage. No hay acceso on-prem. Buscas el menor coste y no tocar el DNS. ¿Qué recomiendas?"
+     "h": "ef882eebf53ea73f",
+     "t": "Las VMs de una subnet solo deben usar dos cuentas de Storage de la empresa, y seguridad exige que desde esa subnet no se pueda escribir en ninguna otra cuenta de Storage. No hay acceso on-prem. Buscas el menor costo y no tocar el DNS. ¿Qué recomiendas?"
     },
     {
      "h": "1570e368a19049ac",
@@ -11088,8 +11092,8 @@
      "t": "Service endpoint de Storage en la subnet y una service endpoint policy con las dos cuentas"
     },
     {
-     "h": "6c3a6f0827e18b6c",
-     "t": "Una fábrica necesita conectividad privada a Azure con latencia predecible para SAP (1 Gbps). Si cae la peering location de ExpressRoute debe seguir conectada; en esa contingencia acepta menos ancho de banda por internet cifrado. Hay que minimizar coste. ¿Qué recomiendas?"
+     "h": "5563817e62c20bb2",
+     "t": "Una fábrica necesita conectividad privada a Azure con latencia predecible para SAP (1 Gbps). Si cae la peering location de ExpressRoute debe seguir conectada; en esa contingencia acepta menos ancho de banda por internet cifrado. Hay que minimizar costo. ¿Qué recomiendas?"
     },
     {
      "h": "d688eb3093f0d33c",

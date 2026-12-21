@@ -27,15 +27,15 @@
         { "id": "az900-d1-f01", "concepto": "Cloud computing", "explicacion": "Entrega de recursos de computación (servidores, almacenamiento, redes, software) a través de internet, pagando por lo que se usa en lugar de poseer la infraestructura." },
         { "id": "az900-d1-f02", "concepto": "Shared responsibility model", "explicacion": "Reparto de responsabilidades entre proveedor y cliente: el proveedor asegura la infraestructura física; el cliente siempre es responsable de sus datos, identidades y accesos. El reparto varía según IaaS/PaaS/SaaS." },
         { "id": "az900-d1-f03", "concepto": "Nube pública", "explicacion": "Servicios ofrecidos por un proveedor a múltiples clientes sobre infraestructura compartida. Sin CapEx inicial, escalado rápido; el hardware no es dedicado." },
-        { "id": "az900-d1-f04", "concepto": "Nube privada", "explicacion": "Infraestructura de nube dedicada a una sola organización (propia o alojada). Máximo control y cumplimiento, a cambio de coste y responsabilidad de hardware." },
+        { "id": "az900-d1-f04", "concepto": "Nube privada", "explicacion": "Infraestructura de nube dedicada a una sola organización (propia o alojada). Máximo control y cumplimiento, a cambio de costo y responsabilidad de hardware." },
         { "id": "az900-d1-f05", "concepto": "Nube híbrida", "explicacion": "Combinación de nube pública y privada/on-premises trabajando juntas. Permite mantener cargas sensibles locales y aprovechar la elasticidad de la pública." },
         { "id": "az900-d1-f06", "concepto": "Consumption-based model", "explicacion": "Pagas solo por los recursos que usas (pay-as-you-go), sin inversión inicial: convierte CapEx (gasto de capital) en OpEx (gasto operativo)." },
         { "id": "az900-d1-f07", "concepto": "CapEx vs OpEx", "explicacion": "CapEx: inversión inicial en activos físicos (comprar servidores). OpEx: gasto recurrente por servicios consumidos (alquilar capacidad en la nube). La nube desplaza el gasto hacia OpEx." },
         { "id": "az900-d1-f08", "concepto": "Serverless", "explicacion": "Modelo donde el proveedor gestiona toda la infraestructura y el código se ejecuta bajo demanda (p. ej. Azure Functions): pagas por ejecución, escala a cero cuando no hay uso." },
         { "id": "az900-d1-f09", "concepto": "Alta disponibilidad (HA)", "explicacion": "Capacidad de un sistema de seguir operando pese a fallos, medida como porcentaje de uptime (SLA, p. ej. 99,9%). Se logra con redundancia y eliminación de puntos únicos de fallo." },
         { "id": "az900-d1-f10", "concepto": "Escalabilidad vertical vs horizontal", "explicacion": "Vertical (scale up): dar más potencia a la misma máquina. Horizontal (scale out): añadir más instancias. La horizontal es la base de la elasticidad en la nube." },
-        { "id": "az900-d1-f11", "concepto": "Elasticidad", "explicacion": "Ajuste automático de recursos a la demanda: escala hacia fuera en picos y hacia dentro en valles, optimizando coste y rendimiento sin intervención manual." },
-        { "id": "az900-d1-f12", "concepto": "Fiabilidad y predictibilidad", "explicacion": "Fiabilidad: el sistema se recupera de fallos (diseño resiliente, múltiples regiones). Predictibilidad: rendimiento y costes anticipables gracias a autoscaling, SLAs y herramientas de análisis de gasto." },
+        { "id": "az900-d1-f11", "concepto": "Elasticidad", "explicacion": "Ajuste automático de recursos a la demanda: escala hacia fuera en picos y hacia dentro en valles, optimizando costo y rendimiento sin intervención manual." },
+        { "id": "az900-d1-f12", "concepto": "Fiabilidad y predictibilidad", "explicacion": "Fiabilidad: el sistema se recupera de fallos (diseño resiliente, múltiples regiones). Predictibilidad: rendimiento y costos anticipables gracias a autoscaling, SLAs y herramientas de análisis de gasto." },
         { "id": "az900-d1-f13", "concepto": "IaaS (Infrastructure as a Service)", "explicacion": "El proveedor da la infraestructura (VMs, redes, discos); tú gestionas SO, parches y aplicaciones. Máxima flexibilidad y máxima responsabilidad. Ejemplo: Azure Virtual Machines." },
         { "id": "az900-d1-f14", "concepto": "PaaS (Platform as a Service)", "explicacion": "El proveedor gestiona infraestructura y plataforma (SO, runtime); tú despliegas tu código y datos. Ejemplo: Azure App Service, Azure SQL Database." },
         { "id": "az900-d1-f15", "concepto": "SaaS (Software as a Service)", "explicacion": "Aplicación completa lista para usar por suscripción; el proveedor gestiona todo excepto tus datos y usuarios. Ejemplo: Microsoft 365." },
@@ -46,7 +46,7 @@
           "id": "az900-d1-q01",
           "pregunta": "En una VM IaaS de Azure, ¿de qué es SIEMPRE responsable el cliente según el shared responsibility model?",
           "opciones": [
-            { "texto": "Sus datos, identidades y la gestión de accesos", "correcta": true, "explicacion": "Datos, cuentas e identidades permanecen bajo responsabilidad del cliente en todos los modelos, incluido IaaS." },
+            { "texto": "Sus datos, identidades y accesos", "correcta": true, "explicacion": "Datos, cuentas e identidades permanecen bajo responsabilidad del cliente en todos los modelos, incluido IaaS." },
             { "texto": "La seguridad física del datacenter", "correcta": false, "explicacion": "La seguridad física es siempre del proveedor." },
             { "texto": "El mantenimiento del hipervisor", "correcta": false, "explicacion": "El hipervisor lo gestiona Azure en todos los modelos de servicio." },
             { "texto": "La red física entre datacenters", "correcta": false, "explicacion": "La infraestructura de red física corresponde al proveedor." }
@@ -66,17 +66,17 @@
           "id": "az900-d1-q03",
           "pregunta": "¿Qué caracteriza al modelo basado en consumo?",
           "opciones": [
-            { "texto": "Pagas por lo que usas, sin inversión inicial en hardware", "correcta": true, "explicacion": "Es la definición: costes proporcionales al uso real, convirtiendo CapEx en OpEx." },
+            { "texto": "Pagas por lo que usas, sin inversión inicial", "correcta": true, "explicacion": "Es la definición: costos proporcionales al uso real, convirtiendo CapEx en OpEx." },
             { "texto": "Una cuota fija mensual independiente del uso", "correcta": false, "explicacion": "Eso es una suscripción plana, lo contrario del consumo." },
             { "texto": "Comprar licencias perpetuas por adelantado", "correcta": false, "explicacion": "Modelo de licenciamiento tradicional, no de consumo." },
-            { "texto": "Pagar solo si el SLA se incumple", "correcta": false, "explicacion": "Los créditos por SLA son compensaciones, no el modelo de facturación." }
+            { "texto": "Pagar solo cuando el proveedor incumple el SLA", "correcta": false, "explicacion": "Los créditos por SLA son compensaciones, no el modelo de facturación." }
           ]
         },
         {
           "id": "az900-d1-q04",
           "pregunta": "Tu aplicación web duplica usuarios cada Navidad y vuelve a la normalidad en enero. ¿Qué propiedad de la nube resuelve esto sin sobredimensionar todo el año?",
           "opciones": [
-            { "texto": "Elasticidad (autoscaling)", "correcta": true, "explicacion": "El escalado automático añade instancias en el pico y las retira después: pagas la capacidad extra solo cuando existe la demanda." },
+            { "texto": "Elasticidad", "correcta": true, "explicacion": "El escalado automático añade instancias en el pico y las retira después: pagas la capacidad extra solo cuando existe la demanda." },
             { "texto": "Alta disponibilidad", "correcta": false, "explicacion": "HA protege frente a fallos; no dimensiona capacidad según demanda." },
             { "texto": "Gobernanza", "correcta": false, "explicacion": "La gobernanza aplica políticas y estándares, no capacidad." },
             { "texto": "Latencia reducida", "correcta": false, "explicacion": "La cercanía de regiones mejora latencia, pero no gestiona picos de carga." }
@@ -86,10 +86,10 @@
           "id": "az900-d1-q05",
           "pregunta": "¿Cuál es un ejemplo de escalado horizontal (scale out)?",
           "opciones": [
-            { "texto": "Pasar de 2 a 6 instancias del web server tras un pico de tráfico", "correcta": true, "explicacion": "Añadir instancias es escalar horizontalmente: la base del autoscaling en la nube." },
+            { "texto": "Pasar de 2 a 6 instancias del web server", "correcta": true, "explicacion": "Añadir instancias es escalar horizontalmente: la base del autoscaling en la nube." },
             { "texto": "Ampliar la VM de 8 a 32 GB de RAM", "correcta": false, "explicacion": "Aumentar recursos de la misma máquina es escalado vertical." },
             { "texto": "Migrar la app a una región más cercana", "correcta": false, "explicacion": "Es un cambio de ubicación, no de escala." },
-            { "texto": "Comprimir la base de datos", "correcta": false, "explicacion": "Optimización de almacenamiento, no escalado." }
+            { "texto": "Comprimir la base de datos para ganar espacio", "correcta": false, "explicacion": "Optimización de almacenamiento, no escalado." }
           ]
         },
         {
@@ -108,7 +108,7 @@
           "opciones": [
             { "texto": "Azure App Service para alojar tu aplicación web", "correcta": true, "explicacion": "Despliegas tu código y Azure gestiona SO, parches y runtime: la definición de PaaS." },
             { "texto": "Una Azure Virtual Machine con Windows Server", "correcta": false, "explicacion": "Es IaaS: tú administras el sistema operativo." },
-            { "texto": "Microsoft 365", "correcta": false, "explicacion": "Es SaaS: aplicación terminada por suscripción." },
+            { "texto": "Microsoft 365 con Exchange Online y Teams", "correcta": false, "explicacion": "Es SaaS: aplicación terminada por suscripción." },
             { "texto": "Un servidor físico en tu oficina", "correcta": false, "explicacion": "Es on-premises, fuera de los modelos de servicio en la nube." }
           ]
         },
@@ -126,20 +126,20 @@
           "id": "az900-d1-q09",
           "pregunta": "Un CFO quiere evitar la compra de servidores que se deprecian y pasar a gasto operativo mensual. ¿Qué beneficio de la nube responde a esto?",
           "opciones": [
-            { "texto": "El cambio de CapEx a OpEx del modelo de consumo", "correcta": true, "explicacion": "La nube elimina la inversión inicial en activos y la sustituye por gasto operativo proporcional al uso." },
-            { "texto": "La escalabilidad horizontal", "correcta": false, "explicacion": "Es un beneficio técnico de capacidad, no la transformación financiera descrita." },
-            { "texto": "El modelo de nube privada", "correcta": false, "explicacion": "La privada suele implicar más CapEx, no menos." },
-            { "texto": "La redundancia geográfica", "correcta": false, "explicacion": "Mejora la resiliencia, no cambia el modelo de gasto." }
+            { "texto": "El paso de CapEx a OpEx", "correcta": true, "explicacion": "La nube elimina la inversión inicial en activos y la sustituye por gasto operativo proporcional al uso." },
+            { "texto": "La escalabilidad horizontal bajo demanda", "correcta": false, "explicacion": "Es un beneficio técnico de capacidad, no la transformación financiera descrita." },
+            { "texto": "El modelo de nube privada dedicada", "correcta": false, "explicacion": "La privada suele implicar más CapEx, no menos." },
+            { "texto": "La redundancia geográfica entre regiones", "correcta": false, "explicacion": "Mejora la resiliencia, no cambia el modelo de gasto." }
           ]
         },
         {
           "id": "az900-d1-q10",
           "pregunta": "¿Qué describe mejor la 'predictibilidad' como beneficio de la nube?",
           "opciones": [
-            { "texto": "Poder anticipar rendimiento y costes gracias a autoscaling, SLAs y herramientas de análisis de gasto", "correcta": true, "explicacion": "La predictibilidad abarca rendimiento (capacidad ante demanda) y coste (previsión y control del gasto)." },
-            { "texto": "Que la nube nunca falla", "correcta": false, "explicacion": "Ningún proveedor garantiza cero fallos; para eso existen SLAs y diseño resiliente." },
-            { "texto": "Que los precios nunca cambian", "correcta": false, "explicacion": "Los precios pueden variar; la predictibilidad viene de las herramientas de estimación y control." },
-            { "texto": "Que todos los servicios tienen el mismo SLA", "correcta": false, "explicacion": "Cada servicio define su propio SLA." }
+            { "texto": "Poder anticipar el rendimiento y el costo de tus recursos", "correcta": true, "explicacion": "La predictibilidad abarca rendimiento (capacidad ante la demanda, con autoscaling y SLAs) y costo (previsión y control del gasto con herramientas de análisis)." },
+            { "texto": "Tener la garantía de que la nube nunca va a fallar", "correcta": false, "explicacion": "Ningún proveedor garantiza cero fallos; para eso existen SLAs y diseño resiliente." },
+            { "texto": "Saber que los precios de Azure nunca van a cambiar", "correcta": false, "explicacion": "Los precios pueden variar; la predictibilidad viene de las herramientas de estimación y control." },
+            { "texto": "Contar con el mismo SLA en todos los servicios", "correcta": false, "explicacion": "Cada servicio define su propio SLA." }
           ]
         }
       ],
@@ -147,15 +147,15 @@
         {
           "id": "az900-d1-s01",
           "situacion": "Una pyme con un servidor físico envejecido debe decidir: comprar hardware nuevo (30k CHF) o migrar a la nube. Su carga es estable de lunes a viernes y casi nula el fin de semana.",
-          "pregunta": "¿Qué argumentos de modelo de coste y elasticidad darías para la decisión?",
-          "respuestaEsperada": "Migrar convierte el CapEx de 30k en OpEx mensual; con una carga que baja los fines de semana, el autoscaling o el apagado programado reducen el coste real. Añadir el ahorro en mantenimiento, energía y renovación de hardware, y la mejora de disponibilidad frente a un único servidor físico.",
+          "pregunta": "¿Qué argumentos de modelo de costo y elasticidad darías para la decisión?",
+          "respuestaEsperada": "Migrar convierte el CapEx de 30k en OpEx mensual; con una carga que baja los fines de semana, el autoscaling o el apagado programado reducen el costo real. Añadir el ahorro en mantenimiento, energía y renovación de hardware, y la mejora de disponibilidad frente a un único servidor físico.",
           "razonamiento": "El caso combina consumo (pagar por uso), elasticidad (carga variable) y shared responsibility (menos gestión de hardware): los tres pilares conceptuales del dominio."
         },
         {
           "id": "az900-d1-s02",
           "situacion": "Tu equipo debate si llevar una app interna a IaaS (lift-and-shift a VMs) o modernizarla a PaaS (App Service + Azure SQL).",
           "pregunta": "¿Qué criterios usas para recomendar una opción?",
-          "respuestaEsperada": "IaaS: migración rápida, mínimo cambio de código, pero sigues gestionando SO y parches. PaaS: menos administración, parcheo y escalado gestionados, mejor coste operativo a medio plazo, pero puede requerir adaptar la app. Si la app es estándar y hay capacidad de adaptación, PaaS; si urge salir del datacenter, IaaS primero y modernizar después.",
+          "respuestaEsperada": "IaaS: migración rápida, mínimo cambio de código, pero sigues gestionando SO y parches. PaaS: menos administración, parcheo y escalado gestionados, mejor costo operativo a medio plazo, pero puede requerir adaptar la app. Si la app es estándar y hay capacidad de adaptación, PaaS; si urge salir del datacenter, IaaS primero y modernizar después.",
           "razonamiento": "La elección IaaS/PaaS es un balance entre velocidad de migración y responsabilidad de gestión: exactamente el eje del shared responsibility model."
         },
         {
@@ -193,8 +193,8 @@
         { "id": "az900-d2-f11", "concepto": "VNet peering", "explicacion": "Conexión directa entre dos VNets (misma región o distintas) por la red troncal de Microsoft, sin pasar por internet." },
         { "id": "az900-d2-f12", "concepto": "VPN Gateway vs ExpressRoute", "explicacion": "VPN Gateway: túnel cifrado sobre internet público, económico. ExpressRoute: conexión privada dedicada con el datacenter, mayor ancho de banda y fiabilidad, sin tránsito por internet." },
         { "id": "az900-d2-f13", "concepto": "Public vs private endpoint", "explicacion": "El endpoint público expone el servicio a internet; el private endpoint le da una IP privada dentro de tu VNet para que el tráfico no salga de la red privada." },
-        { "id": "az900-d2-f14", "concepto": "Storage tiers (Hot/Cool/Cold/Archive)", "explicacion": "Niveles según frecuencia de acceso: Hot para acceso frecuente, Cool y Cold para acceso esporádico con menor coste de almacenamiento, Archive para retención a largo plazo con horas de rehidratación." },
-        { "id": "az900-d2-f15", "concepto": "Redundancia de storage (LRS/ZRS/GRS/GZRS)", "explicacion": "LRS: 3 copias en un datacenter. ZRS: copias entre availability zones. GRS/GZRS: añaden réplica en la región emparejada. Más letras, más resiliencia y coste." },
+        { "id": "az900-d2-f14", "concepto": "Storage tiers (Hot/Cool/Cold/Archive)", "explicacion": "Niveles según frecuencia de acceso: Hot para acceso frecuente, Cool y Cold para acceso esporádico con menor costo de almacenamiento, Archive para retención a largo plazo con horas de rehidratación." },
+        { "id": "az900-d2-f15", "concepto": "Redundancia de storage (LRS/ZRS/GRS/GZRS)", "explicacion": "LRS: 3 copias en un datacenter. ZRS: copias entre availability zones. GRS/GZRS: añaden réplica en la región emparejada. Más letras, más resiliencia y costo." },
         { "id": "az900-d2-f16", "concepto": "AzCopy, Storage Explorer y File Sync", "explicacion": "AzCopy: CLI para transferir datos a/desde storage. Storage Explorer: interfaz gráfica de gestión. File Sync: sincroniza file shares de Azure con servidores Windows locales (caché local + nube)." },
         { "id": "az900-d2-f17", "concepto": "Azure Migrate y Data Box", "explicacion": "Azure Migrate: descubre, evalúa y migra servidores, bases de datos y apps hacia Azure. Data Box: dispositivo físico para transferir volúmenes masivos cuando la red no es viable." },
         { "id": "az900-d2-f18", "concepto": "Microsoft Entra ID", "explicacion": "Servicio de identidad y acceso en la nube (antes Azure AD): autentica usuarios, aplica SSO a aplicaciones y es la base de Conditional Access y RBAC." },
@@ -210,10 +210,10 @@
           "id": "az900-d2-q01",
           "pregunta": "Tu aplicación debe seguir funcionando aunque falle un datacenter completo de la región. ¿Qué usas?",
           "opciones": [
-            { "texto": "Desplegar en múltiples availability zones", "correcta": true, "explicacion": "Las zones son datacenters independientes dentro de la región: el fallo de uno no afecta a las réplicas en los demás." },
-            { "texto": "Un availability set", "correcta": false, "explicacion": "Protege frente a fallos de rack/host dentro de un datacenter, no frente a la caída del datacenter completo." },
-            { "texto": "Discos premium", "correcta": false, "explicacion": "Mejoran rendimiento, no disponibilidad ante fallo de datacenter." },
-            { "texto": "Una VM más grande", "correcta": false, "explicacion": "El escalado vertical no aporta redundancia." }
+            { "texto": "Desplegar en varias availability zones", "correcta": true, "explicacion": "Las zones son datacenters independientes dentro de la región: el fallo de uno no afecta a las réplicas en los demás." },
+            { "texto": "Desplegar en un availability set", "correcta": false, "explicacion": "Protege frente a fallos de rack/host dentro de un datacenter, no frente a la caída del datacenter completo." },
+            { "texto": "Desplegar con discos premium", "correcta": false, "explicacion": "Mejoran rendimiento, no disponibilidad ante fallo de datacenter." },
+            { "texto": "Desplegar en una VM más grande", "correcta": false, "explicacion": "El escalado vertical no aporta redundancia." }
           ]
         },
         {
@@ -221,9 +221,9 @@
           "pregunta": "Necesitas aplicar una política a 15 suscripciones de la empresa de una sola vez. ¿Dónde la asignas?",
           "opciones": [
             { "texto": "En un management group que contenga esas suscripciones", "correcta": true, "explicacion": "Los management groups agrupan suscripciones y las políticas asignadas se heredan a todas." },
-            { "texto": "En cada resource group, uno a uno", "correcta": false, "explicacion": "Sería repetitivo y propenso a inconsistencias." },
-            { "texto": "En la tabla de rutas de la VNet", "correcta": false, "explicacion": "Las rutas gestionan tráfico de red, no gobernanza." },
-            { "texto": "En el portal de facturación", "correcta": false, "explicacion": "La facturación no asigna políticas de gobernanza." }
+            { "texto": "En cada resource group de las 15 suscripciones, uno a uno", "correcta": false, "explicacion": "Sería repetitivo y propenso a inconsistencias." },
+            { "texto": "En la tabla de rutas de la VNet de cada suscripción", "correcta": false, "explicacion": "Las rutas gestionan tráfico de red, no gobernanza." },
+            { "texto": "En el portal de facturación de la cuenta", "correcta": false, "explicacion": "La facturación no asigna políticas de gobernanza." }
           ]
         },
         {
@@ -258,9 +258,9 @@
         },
         {
           "id": "az900-d2-q06",
-          "pregunta": "Debes retener backups 10 años por normativa, con acceso casi nunca y al mínimo coste. ¿Qué tier de blob usas?",
+          "pregunta": "Debes retener backups 10 años por normativa, con acceso casi nunca y al mínimo costo. ¿Qué tier de blob usas?",
           "opciones": [
-            { "texto": "Archive", "correcta": true, "explicacion": "El coste de almacenamiento más bajo; a cambio, la recuperación tarda horas (rehidratación), aceptable para retención legal." },
+            { "texto": "Archive", "correcta": true, "explicacion": "El costo de almacenamiento más bajo; a cambio, la recuperación tarda horas (rehidratación), aceptable para retención legal." },
             { "texto": "Hot", "correcta": false, "explicacion": "El más caro de almacenar: pensado para acceso frecuente." },
             { "texto": "Cool", "correcta": false, "explicacion": "Más barato que Hot pero no es el mínimo para datos que casi nunca se leen." },
             { "texto": "Premium", "correcta": false, "explicacion": "Optimizado para latencia baja, el extremo opuesto del caso." }
@@ -300,10 +300,10 @@
           "id": "az900-d2-q10",
           "pregunta": "¿Qué principio define al modelo Zero Trust?",
           "opciones": [
-            { "texto": "Verificar explícitamente cada acceso, aplicar mínimo privilegio y asumir brecha", "correcta": true, "explicacion": "Los tres pilares de Zero Trust: nada es de confianza por estar 'dentro de la red'." },
+            { "texto": "Verificar cada acceso, dar el mínimo privilegio y asumir brecha", "correcta": true, "explicacion": "Los tres pilares de Zero Trust: verificar explícitamente, mínimo privilegio y asumir brecha. Nada es de confianza por estar 'dentro de la red'." },
             { "texto": "Confiar en todo el tráfico interno de la red corporativa", "correcta": false, "explicacion": "Es el modelo perimetral clásico que Zero Trust reemplaza." },
-            { "texto": "Usar solo nube privada", "correcta": false, "explicacion": "Zero Trust es independiente del modelo de despliegue." },
-            { "texto": "Eliminar todas las contraseñas", "correcta": false, "explicacion": "Passwordless puede formar parte, pero no define el modelo." }
+            { "texto": "Usar solo nube privada para aislar los datos de internet", "correcta": false, "explicacion": "Zero Trust es independiente del modelo de despliegue." },
+            { "texto": "Eliminar todas las contraseñas y usar solo biometría", "correcta": false, "explicacion": "Passwordless puede formar parte, pero no define el modelo." }
           ]
         },
         {
@@ -322,7 +322,7 @@
           "opciones": [
             { "texto": "Microsoft Defender for Cloud", "correcta": true, "explicacion": "Es el CSPM de Azure: evalúa configuraciones, puntúa la postura y recomienda remediaciones, también en entornos híbridos y multicloud." },
             { "texto": "Azure Monitor", "correcta": false, "explicacion": "Recoge métricas y logs de rendimiento; no es la herramienta de postura de seguridad." },
-            { "texto": "Azure Advisor", "correcta": false, "explicacion": "Da recomendaciones generales (coste, rendimiento, fiabilidad y también seguridad básica), pero el servicio de postura y protección es Defender for Cloud." },
+            { "texto": "Azure Advisor", "correcta": false, "explicacion": "Da recomendaciones generales (costo, rendimiento, fiabilidad y también seguridad básica), pero el servicio de postura y protección es Defender for Cloud." },
             { "texto": "Azure Service Health", "correcta": false, "explicacion": "Informa de incidencias de la plataforma Azure, no de tu configuración." }
           ]
         }
@@ -356,26 +356,26 @@
       "dominio": "Describe Azure management and governance (Administración y gobernanza)",
       "ponderacion": "30-35%",
       "subtemas": [
-        "Gestión de costes: factores, pricing calculator, Cost Management, tags",
+        "Gestión de costos: factores, pricing calculator, Cost Management, tags",
         "Gobernanza y cumplimiento: Microsoft Purview, Azure Policy, resource locks",
         "Herramientas de administración: portal, Cloud Shell, CLI, PowerShell, Azure Arc",
         "Infrastructure as code: ARM templates",
-        "Monitorización: Azure Advisor, Service Health, Azure Monitor (Log Analytics, alerts, Application Insights)"
+        "Monitoreo: Azure Advisor, Service Health, Azure Monitor (Log Analytics, alerts, Application Insights)"
       ],
       "flashcards": [
-        { "id": "az900-d3-f01", "concepto": "Factores que afectan al coste", "explicacion": "Tipo y tamaño de recurso, región, tiempo de uso, tráfico de red saliente (egress), licencias y modelo de facturación (pay-as-you-go vs reservas). Apagar o redimensionar recursos reduce coste." },
-        { "id": "az900-d3-f02", "concepto": "Pricing calculator vs TCO calculator", "explicacion": "Pricing calculator estima el coste mensual de una arquitectura Azure concreta; TCO calculator compara el coste total de tu infraestructura on-premises frente a migrarla a Azure." },
-        { "id": "az900-d3-f03", "concepto": "Microsoft Cost Management", "explicacion": "Herramienta para analizar el gasto real, crear presupuestos (budgets) y alertas de coste, y detectar anomalías de consumo en las suscripciones." },
-        { "id": "az900-d3-f04", "concepto": "Tags", "explicacion": "Pares clave-valor sobre recursos (p. ej. CostCenter=IT, Env=Prod) para organizar, filtrar informes de coste y automatizar gobernanza. No se heredan por defecto." },
+        { "id": "az900-d3-f01", "concepto": "Factores que afectan al costo", "explicacion": "Tipo y tamaño de recurso, región, tiempo de uso, tráfico de red saliente (egress), licencias y modelo de facturación (pay-as-you-go vs reservas). Apagar o redimensionar recursos reduce costo." },
+        { "id": "az900-d3-f02", "concepto": "Pricing calculator", "explicacion": "Estima el costo mensual de una arquitectura Azure concreta antes de desplegarla: eliges servicios, región, tamaño y horas de uso, y puedes guardar o compartir la estimación. No mira tu gasto real: eso es Cost Management." },
+        { "id": "az900-d3-f03", "concepto": "Microsoft Cost Management", "explicacion": "Herramienta para analizar el gasto real, crear presupuestos (budgets) y alertas de costo, y detectar anomalías de consumo en las suscripciones." },
+        { "id": "az900-d3-f04", "concepto": "Tags", "explicacion": "Pares clave-valor sobre recursos (p. ej. CostCenter=IT, Env=Prod) para organizar, filtrar informes de costo y automatizar gobernanza. No se heredan por defecto." },
         { "id": "az900-d3-f05", "concepto": "Azure Policy", "explicacion": "Servicio que define y evalúa reglas sobre recursos (regiones permitidas, SKUs prohibidas, tags obligatorios): audita el cumplimiento y puede denegar o corregir configuraciones no conformes." },
         { "id": "az900-d3-f06", "concepto": "Resource locks", "explicacion": "Bloqueos a nivel de recurso, grupo o suscripción: ReadOnly impide cambios, CannotDelete impide el borrado incluso a Owners hasta retirar el lock. Protegen frente a errores humanos." },
         { "id": "az900-d3-f07", "concepto": "Microsoft Purview", "explicacion": "Familia de gobernanza de datos y cumplimiento: cataloga y clasifica datos en todo el estate (Azure, on-premises, multicloud) y ayuda a gestionar riesgos y normativa." },
         { "id": "az900-d3-f08", "concepto": "Azure portal, CLI y PowerShell", "explicacion": "Tres vías de administración: portal web (visual e interactiva), Azure CLI (comandos 'az', multiplataforma) y Azure PowerShell (cmdlets 'Az'). CLI y PowerShell permiten automatizar." },
         { "id": "az900-d3-f09", "concepto": "Azure Cloud Shell", "explicacion": "Terminal en el navegador (Bash o PowerShell) ya autenticado y con las herramientas instaladas: administras Azure sin instalar nada en tu equipo." },
-        { "id": "az900-d3-f10", "concepto": "Azure Arc", "explicacion": "Extiende la administración de Azure (Policy, RBAC, monitorización) a servidores, Kubernetes y datos que están fuera de Azure: on-premises u otras nubes, gestionados como recursos Azure." },
+        { "id": "az900-d3-f10", "concepto": "Azure Arc", "explicacion": "Extiende la administración de Azure (Policy, RBAC, monitoreo) a servidores, Kubernetes y datos que están fuera de Azure: on-premises u otras nubes, gestionados como recursos Azure." },
         { "id": "az900-d3-f11", "concepto": "Infrastructure as code (IaC)", "explicacion": "Definir la infraestructura en archivos declarativos versionables en lugar de clics manuales: despliegues repetibles, revisables y sin desviaciones entre entornos." },
         { "id": "az900-d3-f12", "concepto": "ARM templates", "explicacion": "Plantillas JSON declarativas de Azure Resource Manager que describen los recursos a desplegar. ARM es la capa de gestión que procesa todas las peticiones (portal, CLI, PowerShell, templates)." },
-        { "id": "az900-d3-f13", "concepto": "Azure Advisor", "explicacion": "Recomendaciones personalizadas y gratuitas en cinco pilares: coste, seguridad, fiabilidad, excelencia operativa y rendimiento, basadas en tu uso real." },
+        { "id": "az900-d3-f13", "concepto": "Azure Advisor", "explicacion": "Recomendaciones personalizadas y gratuitas en cinco pilares: costo, seguridad, fiabilidad, excelencia operativa y rendimiento, basadas en tu uso real." },
         { "id": "az900-d3-f14", "concepto": "Azure Service Health", "explicacion": "Informa de incidencias de la plataforma que te afectan: cortes de servicio (service issues), mantenimientos planificados y avisos de salud, con alertas configurables." },
         { "id": "az900-d3-f15", "concepto": "Azure Monitor", "explicacion": "Plataforma de observabilidad: recoge métricas y logs de recursos y aplicaciones, los analiza (Log Analytics con KQL) y actúa (alerts, dashboards)." },
         { "id": "az900-d3-f16", "concepto": "Log Analytics y Application Insights", "explicacion": "Log Analytics: workspace donde consultas logs con KQL. Application Insights: APM para aplicaciones (rendimiento, excepciones, dependencias, disponibilidad), parte de Azure Monitor." }
@@ -383,12 +383,12 @@
       "preguntas": [
         {
           "id": "az900-d3-q01",
-          "pregunta": "Antes de migrar, el CFO pide comparar el coste actual on-premises (hardware, energía, personal) contra Azure. ¿Qué herramienta usas?",
+          "pregunta": "Antes de desplegar nada, el CFO pide saber cuánto costará al mes una arquitectura con 4 VMs, una base de datos SQL y 2 TB de storage en Switzerland North. ¿Qué herramienta usas?",
           "opciones": [
-            { "texto": "TCO calculator", "correcta": true, "explicacion": "Compara el coste total de propiedad on-premises frente al equivalente en Azure: exactamente ese análisis." },
-            { "texto": "Pricing calculator", "correcta": false, "explicacion": "Estima el coste de una arquitectura Azure, pero no modela tus costes actuales on-premises." },
-            { "texto": "Azure Advisor", "correcta": false, "explicacion": "Recomienda sobre recursos ya desplegados, no compara escenarios de migración." },
-            { "texto": "Cost Management", "correcta": false, "explicacion": "Analiza gasto real existente en Azure, no proyecciones comparativas." }
+            { "texto": "Pricing calculator", "correcta": true, "explicacion": "Estima el costo de los servicios que eliges, con su región, tamaño y horas de uso, antes de desplegar nada." },
+            { "texto": "Azure Service Health", "correcta": false, "explicacion": "Informa de incidencias y mantenimientos de la plataforma, no de costos." },
+            { "texto": "Azure Advisor", "correcta": false, "explicacion": "Recomienda sobre recursos ya desplegados; aquí todavía no hay nada desplegado." },
+            { "texto": "Cost Management", "correcta": false, "explicacion": "Analiza el gasto real de lo que ya tienes en Azure; no estima una arquitectura nueva." }
           ]
         },
         {
@@ -396,19 +396,19 @@
           "pregunta": "Quieres recibir un aviso cuando el gasto mensual de la suscripción supere 5.000 CHF. ¿Qué configuras?",
           "opciones": [
             { "texto": "Un budget con alerta en Microsoft Cost Management", "correcta": true, "explicacion": "Los budgets definen umbrales de gasto y disparan alertas al alcanzarlos." },
-            { "texto": "Un resource lock", "correcta": false, "explicacion": "Los locks impiden cambios o borrados, no monitorizan gasto." },
-            { "texto": "Una policy de tags", "correcta": false, "explicacion": "Los tags ayudan a atribuir costes, pero no generan alertas de gasto por sí mismos." },
-            { "texto": "Azure Service Health", "correcta": false, "explicacion": "Avisa de incidencias de la plataforma, no de costes." }
+            { "texto": "Un resource lock sobre la suscripción", "correcta": false, "explicacion": "Los locks impiden cambios o borrados, no monitorean gasto." },
+            { "texto": "Una policy de tags con el límite de gasto", "correcta": false, "explicacion": "Los tags ayudan a atribuir costos, pero no generan alertas de gasto por sí mismos." },
+            { "texto": "Una alerta de Azure Service Health", "correcta": false, "explicacion": "Avisa de incidencias de la plataforma, no de costos." }
           ]
         },
         {
           "id": "az900-d3-q03",
           "pregunta": "Necesitas impedir que se creen recursos fuera de las regiones suizas en toda la suscripción. ¿Qué usas?",
           "opciones": [
-            { "texto": "Azure Policy con efecto deny sobre las ubicaciones permitidas", "correcta": true, "explicacion": "Policy evalúa cada despliegue y deniega los que incumplen la regla de regiones permitidas." },
-            { "texto": "RBAC con rol Reader", "correcta": false, "explicacion": "RBAC controla quién hace qué, no dónde se crean los recursos." },
-            { "texto": "Un resource lock ReadOnly", "correcta": false, "explicacion": "Congelaría todos los cambios, no solo los de región incorrecta." },
-            { "texto": "Tags obligatorios", "correcta": false, "explicacion": "Los tags clasifican; no restringen ubicaciones." }
+            { "texto": "Azure Policy con efecto deny y las regiones permitidas", "correcta": true, "explicacion": "Policy evalúa cada despliegue y deniega los que incumplen la regla de regiones permitidas." },
+            { "texto": "RBAC con el rol Reader para todos los usuarios", "correcta": false, "explicacion": "RBAC controla quién hace qué, no dónde se crean los recursos." },
+            { "texto": "Un resource lock ReadOnly sobre la suscripción", "correcta": false, "explicacion": "Congelaría todos los cambios, no solo los de región incorrecta." },
+            { "texto": "Tags obligatorios con el nombre de la región", "correcta": false, "explicacion": "Los tags clasifican; no restringen ubicaciones." }
           ]
         },
         {
@@ -416,19 +416,19 @@
           "pregunta": "Alguien borró por error la VNet de producción el mes pasado. ¿Qué medida simple evita que se repita?",
           "opciones": [
             { "texto": "Un resource lock CannotDelete sobre los recursos críticos", "correcta": true, "explicacion": "El lock impide el borrado incluso a usuarios con permisos, hasta que se retire conscientemente." },
-            { "texto": "Quitar el rol Owner a todo el mundo", "correcta": false, "explicacion": "Drástico y poco operativo; además otros roles también pueden borrar." },
-            { "texto": "Un tag 'NoBorrar'", "correcta": false, "explicacion": "Los tags son informativos: no impiden ninguna acción." },
-            { "texto": "Mover la VNet a otra suscripción", "correcta": false, "explicacion": "Cambiar de sitio el recurso no lo protege de borrados." }
+            { "texto": "Quitar el rol Owner a todos los usuarios de la suscripción", "correcta": false, "explicacion": "Drástico y poco operativo; además otros roles también pueden borrar." },
+            { "texto": "Un tag 'NoBorrar' sobre los recursos críticos", "correcta": false, "explicacion": "Los tags son informativos: no impiden ninguna acción." },
+            { "texto": "Mover la VNet a otra suscripción más protegida", "correcta": false, "explicacion": "Cambiar de sitio el recurso no lo protege de borrados." }
           ]
         },
         {
           "id": "az900-d3-q05",
-          "pregunta": "Finanzas quiere informes de coste desglosados por departamento y entorno (prod/dev). ¿Qué práctica lo habilita?",
+          "pregunta": "Finanzas quiere informes de costo desglosados por departamento y entorno (prod/dev). ¿Qué práctica lo habilita?",
           "opciones": [
-            { "texto": "Aplicar tags consistentes (p. ej. CostCenter, Env) y filtrar en Cost Management", "correcta": true, "explicacion": "Los tags permiten agrupar y filtrar el gasto por las dimensiones del negocio." },
-            { "texto": "Crear una región por departamento", "correcta": false, "explicacion": "Las regiones son geográficas, no unidades contables." },
-            { "texto": "Usar solo el pricing calculator", "correcta": false, "explicacion": "Estima costes futuros; no desglosa el gasto real." },
-            { "texto": "Un lock por departamento", "correcta": false, "explicacion": "Los locks protegen recursos, no clasifican costes." }
+            { "texto": "Aplicar tags como CostCenter y Env, y filtrar por ellos", "correcta": true, "explicacion": "Los tags permiten agrupar y filtrar el gasto en Cost Management por las dimensiones del negocio." },
+            { "texto": "Crear una región de Azure distinta para cada departamento", "correcta": false, "explicacion": "Las regiones son geográficas, no unidades contables." },
+            { "texto": "Estimar cada entorno por separado en el pricing calculator", "correcta": false, "explicacion": "Estima costos futuros; no desglosa el gasto real." },
+            { "texto": "Poner un resource lock distinto en cada departamento", "correcta": false, "explicacion": "Los locks protegen recursos, no clasifican costos." }
           ]
         },
         {
@@ -445,7 +445,7 @@
           "id": "az900-d3-q07",
           "pregunta": "Tu empresa tiene 40 servidores on-premises y quiere aplicarles Azure Policy y verlos en el portal como recursos de Azure. ¿Qué servicio lo permite?",
           "opciones": [
-            { "texto": "Azure Arc", "correcta": true, "explicacion": "Arc proyecta servidores externos como recursos Azure, habilitando Policy, RBAC y monitorización sobre ellos." },
+            { "texto": "Azure Arc", "correcta": true, "explicacion": "Arc proyecta servidores externos como recursos Azure, habilitando Policy, RBAC y monitoreo sobre ellos." },
             { "texto": "Azure Migrate", "correcta": false, "explicacion": "Evalúa y migra hacia Azure; no gestiona lo que permanece fuera." },
             { "texto": "VPN Gateway", "correcta": false, "explicacion": "Da conectividad de red, no gestión ni gobernanza." },
             { "texto": "Azure DNS", "correcta": false, "explicacion": "Resolución de nombres; sin relación con la gestión de servidores." }
@@ -468,24 +468,24 @@
             { "texto": "Azure Service Health", "correcta": true, "explicacion": "Comunica incidencias y mantenimientos planificados de la plataforma que afectan a tus recursos, con alertas configurables." },
             { "texto": "Azure Advisor", "correcta": false, "explicacion": "Recomienda mejoras; no anuncia eventos de la plataforma." },
             { "texto": "Cost Management", "correcta": false, "explicacion": "Gestiona gasto, no salud de la plataforma." },
-            { "texto": "Application Insights", "correcta": false, "explicacion": "Monitoriza tu aplicación, no los avisos de mantenimiento de Azure." }
+            { "texto": "Application Insights", "correcta": false, "explicacion": "Monitorea tu aplicación, no los avisos de mantenimiento de Azure." }
           ]
         },
         {
           "id": "az900-d3-q10",
           "pregunta": "Los usuarios reportan lentitud en tu web app y quieres ver tiempos de respuesta, excepciones y dependencias lentas. ¿Qué herramienta usas?",
           "opciones": [
-            { "texto": "Application Insights (Azure Monitor)", "correcta": true, "explicacion": "Es el APM de Azure: rastrea rendimiento, errores y dependencias de la aplicación." },
-            { "texto": "Azure Policy", "correcta": false, "explicacion": "Gobierna configuraciones; no monitoriza rendimiento." },
+            { "texto": "Application Insights", "correcta": true, "explicacion": "Es el APM de Azure, parte de Azure Monitor: rastrea rendimiento, errores y dependencias de la aplicación." },
+            { "texto": "Azure Policy", "correcta": false, "explicacion": "Gobierna configuraciones; no monitorea rendimiento." },
             { "texto": "Azure Service Health", "correcta": false, "explicacion": "Salud de la plataforma Azure, no de tu código." },
-            { "texto": "Pricing calculator", "correcta": false, "explicacion": "Estimación de costes; irrelevante aquí." }
+            { "texto": "Pricing calculator", "correcta": false, "explicacion": "Estimación de costos; irrelevante aquí." }
           ]
         },
         {
           "id": "az900-d3-q11",
-          "pregunta": "¿Qué servicio recomienda redimensionar VMs infrautilizadas para ahorrar, además de sugerencias de seguridad y fiabilidad?",
+          "pregunta": "¿Qué servicio recomienda redimensionar VMs subutilizadas para ahorrar, además de sugerencias de seguridad y fiabilidad?",
           "opciones": [
-            { "texto": "Azure Advisor", "correcta": true, "explicacion": "Advisor analiza tu uso real y recomienda en coste, seguridad, fiabilidad, operación y rendimiento." },
+            { "texto": "Azure Advisor", "correcta": true, "explicacion": "Advisor analiza tu uso real y recomienda en costo, seguridad, fiabilidad, operación y rendimiento." },
             { "texto": "Azure Arc", "correcta": false, "explicacion": "Extiende la gestión a recursos externos; no emite recomendaciones de optimización." },
             { "texto": "Log Analytics", "correcta": false, "explicacion": "Es el motor de consultas de logs; las recomendaciones personalizadas vienen de Advisor." },
             { "texto": "Microsoft Purview", "correcta": false, "explicacion": "Gobernanza de datos, no optimización de recursos." }
@@ -496,9 +496,9 @@
         {
           "id": "az900-d3-s01",
           "situacion": "Tras 6 meses en Azure, la factura creció un 40% y nadie sabe qué proyecto lo causa. Hay recursos sin etiquetar y suscripciones compartidas entre equipos.",
-          "pregunta": "¿Qué plan de gobernanza de costes propones?",
-          "respuestaEsperada": "Definir una taxonomía de tags obligatorios (CostCenter, Project, Env) forzada con Azure Policy; analizar el gasto en Cost Management por esas dimensiones; crear budgets con alertas por equipo; revisar recomendaciones de coste de Advisor (VMs infrautilizadas, discos huérfanos) y considerar reservas para cargas estables.",
-          "razonamiento": "El control de costes une los conceptos del dominio: tags para atribución, Policy para forzarlos, Cost Management para visibilidad y presupuestos, Advisor para optimización."
+          "pregunta": "¿Qué plan de gobernanza de costos propones?",
+          "respuestaEsperada": "Definir una taxonomía de tags obligatorios (CostCenter, Project, Env) forzada con Azure Policy; analizar el gasto en Cost Management por esas dimensiones; crear budgets con alertas por equipo; revisar recomendaciones de costo de Advisor (VMs subutilizadas, discos huérfanos) y considerar reservas para cargas estables.",
+          "razonamiento": "El control de costos une los conceptos del dominio: tags para atribución, Policy para forzarlos, Cost Management para visibilidad y presupuestos, Advisor para optimización."
         },
         {
           "id": "az900-d3-s02",
@@ -510,9 +510,9 @@
         {
           "id": "az900-d3-s03",
           "situacion": "Tu web app de producción sufre caídas intermitentes. El equipo revisa a mano el portal cada mañana para ver si 'todo está verde'.",
-          "pregunta": "¿Cómo montas una monitorización proactiva básica?",
+          "pregunta": "¿Cómo montas un monitoreo proactivo básico?",
           "respuestaEsperada": "Instrumentar la app con Application Insights (disponibilidad, excepciones, tiempos), centralizar logs en Log Analytics, definir alertas de Azure Monitor (p. ej. disponibilidad < umbral, errores 5xx) hacia el equipo, y suscribirse a alertas de Service Health para distinguir incidencias propias de las de plataforma.",
-          "razonamiento": "Pasar de revisión manual a alertas convierte la monitorización en proactiva. Separar 'mi app falla' (App Insights) de 'Azure tiene una incidencia' (Service Health) acorta el diagnóstico."
+          "razonamiento": "Pasar de revisión manual a alertas convierte el monitoreo en proactivo. Separar 'mi app falla' (App Insights) de 'Azure tiene una incidencia' (Service Health) acorta el diagnóstico."
         }
       ]
     }
