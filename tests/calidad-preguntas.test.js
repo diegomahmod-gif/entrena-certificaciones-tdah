@@ -37,16 +37,18 @@ describe('las opciones no delatan la respuesta', () => {
     })
   }
 
-  it('AI-FLUENCY: la correcta es la más larga solo las veces que tocan por azar', () => {
-    const curso = cursos.find((c) => c.codigo === 'AI-FLUENCY').datos
-    const preguntas = preguntasDe(curso)
-    const masLarga = preguntas.filter((p) => {
-      const buena = p.opciones.find((o) => o.correcta).texto.length
-      return p.opciones.every((o) => o.correcta || o.texto.length < buena)
+  // Cursos ya revisados. Con 4 opciones, por azar la correcta sería la más larga
+  // el 25 % de las veces. Antes de la revisión: AI-FLUENCY 93 %, SC-300 64 %, AZ-900 55 %.
+  for (const codigo of ['AI-FLUENCY', 'SC-300', 'AZ-900']) {
+    it(`${codigo}: la correcta es la más larga solo las veces que tocan por azar`, () => {
+      const preguntas = preguntasDe(cursos.find((c) => c.codigo === codigo).datos)
+      const masLarga = preguntas.filter((p) => {
+        const buena = p.opciones.find((o) => o.correcta).texto.length
+        return p.opciones.every((o) => o.correcta || o.texto.length < buena)
+      })
+      expect(masLarga.length / preguntas.length).toBeLessThan(0.35)
     })
-    // Con 4 opciones, por azar sería el 25 %. Antes de la revisión era el 93 %.
-    expect(masLarga.length / preguntas.length).toBeLessThan(0.35)
-  })
+  }
 
   it('AI-FLUENCY: el porqué de la correcta explica, no repite la opción', () => {
     const curso = cursos.find((c) => c.codigo === 'AI-FLUENCY').datos

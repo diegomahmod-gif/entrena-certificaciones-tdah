@@ -131,12 +131,12 @@
               "explicacion": "Por qué sí: Microsoft necesita saber en qué país se usa el servicio para asignar la licencia; sin usage location la asignación falla."
             },
             {
-              "texto": "Que el usuario tenga el rol License Administrator.",
+              "texto": "Que el usuario tenga asignado el rol License Administrator.",
               "correcta": false,
               "explicacion": "Por qué no: ese rol lo necesita quien asigna, no quien recibe la licencia."
             },
             {
-              "texto": "Que el usuario esté sincronizado desde un AD local.",
+              "texto": "Que el usuario esté sincronizado desde un Active Directory local.",
               "correcta": false,
               "explicacion": "Por qué no: los usuarios solo de nube reciben licencias igual; la sincronización no es requisito."
             }
@@ -171,12 +171,12 @@
           "pregunta": "Un cliente quiere permitir invitaciones B2B solo a los dominios fabrikam.com y tailspin.ch, y además bloquear gmail.com. ¿Cómo lo configuras en las restricciones de colaboración?",
           "opciones": [
             {
-              "texto": "Una lista de permitidos con los dos dominios y una lista de denegados con gmail.com.",
+              "texto": "Los dos socios en permitidos y gmail.com en una lista de denegados.",
               "correcta": false,
               "explicacion": "Por qué no: Entra admite una lista de permitidos o una de denegados, nunca las dos a la vez."
             },
             {
-              "texto": "Una lista de denegados con gmail.com solamente.",
+              "texto": "Solo una lista de denegados con gmail.com.",
               "correcta": false,
               "explicacion": "Por qué no: así se podría invitar a cualquier otro dominio, no solo a los dos socios."
             },
@@ -186,7 +186,7 @@
               "explicacion": "Por qué no: el acceso condicional controla el inicio de sesión, no a qué dominios se puede invitar."
             },
             {
-              "texto": "Una lista de permitidos con fabrikam.com y tailspin.ch; gmail.com queda bloqueado automáticamente.",
+              "texto": "Solo una lista de permitidos con fabrikam.com y tailspin.ch.",
               "correcta": true,
               "explicacion": "Por qué sí: con una lista de permitidos, cualquier dominio que no esté en ella queda bloqueado, gmail.com incluido."
             }
@@ -198,22 +198,22 @@
           "pregunta": "El equipo de soporte de la sucursal de Ginebra debe poder restablecer contraseñas solo de los usuarios de Ginebra, no del resto del tenant. ¿Qué solución usas?",
           "opciones": [
             {
-              "texto": "Asignar Helpdesk Administrator a todo el directorio y confiar en que no toquen a otros usuarios.",
+              "texto": "Helpdesk Administrator en todo el directorio y confiar en el equipo.",
               "correcta": false,
               "explicacion": "Por qué no: el alcance de directorio deja actuar sobre todo el tenant; viola el mínimo privilegio."
             },
             {
-              "texto": "Crear un grupo dinámico de Ginebra y asignarle el rol Helpdesk Administrator al grupo.",
+              "texto": "Helpdesk Administrator asignado a un grupo dinámico de Ginebra.",
               "correcta": false,
-              "explicacion": "Por qué no: asignar el rol a un grupo da el rol a sus miembros, pero con alcance de todo el directorio; no limita a quién administran."
+              "explicacion": "Por qué no: un rol asignado a un grupo vale para todo el directorio, no limita a quién administran; además, un grupo al que se asignan roles no puede ser dinámico."
             },
             {
-              "texto": "Crear una unidad administrativa con los usuarios de Ginebra y asignar Helpdesk Administrator con alcance en esa unidad.",
+              "texto": "Helpdesk Administrator con alcance en una unidad administrativa.",
               "correcta": true,
-              "explicacion": "Por qué sí: la unidad administrativa existe justamente para limitar el alcance de un rol a un subconjunto de usuarios."
+              "explicacion": "Por qué sí: la unidad administrativa existe justamente para limitar el alcance de un rol a un subconjunto de usuarios: metes en ella a los de Ginebra y asignas el rol con ese alcance."
             },
             {
-              "texto": "Crear un tenant separado para Ginebra.",
+              "texto": "Helpdesk Administrator en un tenant separado para Ginebra.",
               "correcta": false,
               "explicacion": "Por qué no: rompe la colaboración y multiplica la administración; es desproporcionado."
             }
@@ -225,12 +225,12 @@
           "pregunta": "Asignaste una licencia de Office 365 E3 al grupo GRP-Ventas. Dentro de GRP-Ventas hay otro grupo, GRP-Ventas-Ginebra, con 12 usuarios que no son miembros directos de GRP-Ventas. ¿Qué pasa con esos 12 usuarios?",
           "opciones": [
             {
-              "texto": "Reciben la licencia porque heredan la membresía.",
+              "texto": "Reciben la licencia porque heredan la membresía del grupo.",
               "correcta": false,
               "explicacion": "Por qué no: el licenciamiento basado en grupos no admite grupos anidados."
             },
             {
-              "texto": "No reciben la licencia: solo la reciben los miembros directos del grupo.",
+              "texto": "No reciben la licencia: solo llega a los miembros directos.",
               "correcta": true,
               "explicacion": "Por qué sí: Microsoft solo procesa a los miembros directos; hay que agregar el grupo anidado a la asignación o a los usuarios directamente."
             },
@@ -240,7 +240,7 @@
               "explicacion": "Por qué no: el tipo de membresía no cambia la regla; lo que cuenta es que sea miembro directo."
             },
             {
-              "texto": "Reciben la licencia si son menos de 20 usuarios.",
+              "texto": "Reciben la licencia si el grupo anidado tiene menos de 20 usuarios.",
               "correcta": false,
               "explicacion": "Por qué no: no hay límite de tamaño de grupo ligado a 20 usuarios; el 20 es la cantidad de grupos por asignación."
             }
@@ -252,7 +252,7 @@
           "pregunta": "Quieres que cada empleado cuyo atributo department sea 'Marketing' entre y salga solo de un grupo, sin intervención manual. ¿Qué necesitas?",
           "opciones": [
             {
-              "texto": "Un grupo con membresía dinámica de usuarios y licencia Entra ID P1.",
+              "texto": "Un grupo de membresía dinámica y licencia Entra ID P1.",
               "correcta": true,
               "explicacion": "Por qué sí: la regla user.department -eq \"Marketing\" mantiene la membresía al día; las reglas dinámicas requieren P1."
             },
@@ -267,9 +267,9 @@
               "explicacion": "Por qué no: una unidad administrativa limita el alcance de roles, no reemplaza a un grupo para dar acceso o licencias."
             },
             {
-              "texto": "Un paquete de acceso de Entitlement Management.",
+              "texto": "Un paquete de acceso que cada empleado pida por su cuenta.",
               "correcta": false,
-              "explicacion": "Por qué no: el paquete de acceso funciona por solicitud o asignación, no por atributo de forma automática."
+              "explicacion": "Por qué no: si el empleado tiene que pedirlo, ya no es automático; entrar y salir según un atributo es justo lo que hace la membresía dinámica."
             }
           ],
           "trampa": false
@@ -333,14 +333,14 @@
           "pregunta": "Tus invitados de un tenant socio ya hacen MFA en su propia organización, pero tu tenant les vuelve a pedir que registren MFA. ¿Qué configuras para evitarlo?",
           "opciones": [
             {
-              "texto": "Desactivar el MFA para todos los invitados.",
+              "texto": "Desactivar el MFA para todos los invitados del tenant socio.",
               "correcta": false,
               "explicacion": "Por qué no: quita seguridad en lugar de aprovechar el MFA que ya existe."
             },
             {
-              "texto": "En la configuración de acceso entre tenants, la confianza de entrada en el MFA del tenant socio.",
+              "texto": "Confiar en el MFA del socio, en el acceso entre tenants.",
               "correcta": true,
-              "explicacion": "Por qué sí: la configuración de confianza de entrada permite aceptar las notificaciones de MFA del tenant de origen del invitado."
+              "explicacion": "Por qué sí: en la configuración de acceso entre tenants, la confianza de entrada (inbound trust) acepta el MFA que el invitado ya hizo en su tenant de origen."
             },
             {
               "texto": "Cambiar el nivel de acceso de invitados a 'igual que los miembros'.",
@@ -348,7 +348,7 @@
               "explicacion": "Por qué no: eso cambia lo que ven en el directorio, no cómo se autentican."
             },
             {
-              "texto": "Activar la sincronización entre tenants.",
+              "texto": "Activar la sincronización entre tenants con el socio.",
               "correcta": false,
               "explicacion": "Por qué no: la sincronización crea usuarios B2B automáticamente; no decide en qué MFA confías."
             }
@@ -360,22 +360,22 @@
           "pregunta": "Descargas la plantilla CSV de Bulk create de Entra, agregas 10 usuarios debajo de la fila de ejemplo y la subes. El resultado muestra 10 filas con Success y el lote como 'Failed'. ¿Qué pasó?",
           "opciones": [
             {
-              "texto": "Falló la fila de ejemplo de la plantilla, que tiene un valor inválido; hay que borrarla antes de subir el archivo.",
+              "texto": "Falló la fila de ejemplo de la plantilla, que no borraste.",
               "correcta": true,
-              "explicacion": "Por qué sí: es lo que pasó en tu Lab 01: la fila 'Example' (Chris Green, chris@contoso.com) falla y marca el lote como Failed."
+              "explicacion": "Por qué sí: es lo que pasó en tu Lab 01: la fila 'Example' (Chris Green, chris@contoso.com) tiene un valor inválido, falla y marca el lote como Failed. Hay que borrarla antes de subir el archivo."
             },
             {
-              "texto": "El CSV superó el máximo de usuarios por lote.",
+              "texto": "El CSV superó el máximo de usuarios permitido por lote.",
               "correcta": false,
               "explicacion": "Por qué no: 11 filas está muy lejos de cualquier límite; además, los 10 usuarios se crearon."
             },
             {
-              "texto": "Falta asignar licencias antes de crear usuarios en bloque.",
+              "texto": "Faltaba asignar licencias antes de crear usuarios en bloque.",
               "correcta": false,
               "explicacion": "Por qué no: crear un usuario no requiere licencia; se puede licenciar después."
             },
             {
-              "texto": "Bulk create solo funciona con PowerShell.",
+              "texto": "Bulk create solo termina bien si se lanza desde PowerShell.",
               "correcta": false,
               "explicacion": "Por qué no: Bulk create es una operación del portal; PowerShell (New-MgUser) es otra vía."
             }
@@ -469,7 +469,7 @@
               "explicacion": "Por qué sí: dentro de los 30 días se puede restaurar; es lo que hiciste con Chris Green en el Lab 01."
             },
             {
-              "texto": "Nada: los usuarios eliminados se purgan al instante.",
+              "texto": "Nada: los usuarios eliminados se purgan al instante del directorio.",
               "correcta": false,
               "explicacion": "Por qué no: los usuarios borrados quedan en Usuarios eliminados durante 30 días."
             },
@@ -619,7 +619,7 @@
           "pregunta": "Creas una directiva de acceso condicional que exige MFA a Delia para Office 365. Delia ya hace MFA al entrar, pero en la página de MFA por usuario sigue apareciendo como 'disabled'. ¿Qué significa?",
           "opciones": [
             {
-              "texto": "La directiva no se está aplicando; hay que habilitar MFA por usuario además.",
+              "texto": "La directiva no se aplica; hay que habilitar además MFA por usuario.",
               "correcta": false,
               "explicacion": "Por qué no: si Delia ya hace MFA, la directiva sí funciona; activar MFA por usuario encima no se recomienda."
             },
@@ -634,7 +634,7 @@
               "explicacion": "Por qué no: el estado por usuario no depende de la licencia; el acceso condicional requiere P1."
             },
             {
-              "texto": "Es normal: el acceso condicional no cambia el estado de MFA por usuario.",
+              "texto": "Es normal: el acceso condicional no cambia ese estado.",
               "correcta": true,
               "explicacion": "Por qué sí: son mecanismos distintos; Microsoft incluso recomienda no habilitar MFA por usuario si usas acceso condicional."
             }
@@ -668,12 +668,12 @@
           "pregunta": "En un tenant, SSPR exige 2 métodos. Allan registró Microsoft Authenticator y tiene contraseña. Al intentar 'Olvidé mi contraseña' recibe: 'you haven't registered for password reset'. ¿Por qué?",
           "opciones": [
             {
-              "texto": "Porque Authenticator no sirve para SSPR.",
+              "texto": "Porque Authenticator no sirve como método para SSPR.",
               "correcta": false,
               "explicacion": "Por qué no: Authenticator sí es un método válido para SSPR."
             },
             {
-              "texto": "Porque la contraseña no cuenta como método; Allan tiene 1 de 2 métodos requeridos.",
+              "texto": "Porque la contraseña no cuenta: Allan tiene 1 de 2 métodos.",
               "correcta": true,
               "explicacion": "Por qué sí: un usuario cuenta como registrado solo si tiene al menos los métodos requeridos; la contraseña no es uno de ellos."
             },
@@ -683,7 +683,7 @@
               "explicacion": "Por qué no: el MFA por usuario no influye en el registro de SSPR."
             },
             {
-              "texto": "Porque SSPR solo funciona con licencia P2.",
+              "texto": "Porque SSPR solo funciona en tenants con licencia P2.",
               "correcta": false,
               "explicacion": "Por qué no: SSPR para usuarios de la nube no requiere P2; además el mensaje habla de registro, no de licencia."
             }
@@ -696,9 +696,9 @@
           "pregunta": "SSPR está configurado como 'Seleccionado' con el grupo SSPRTesters. Grady no está en ese grupo e intenta restablecer su contraseña. ¿Qué ve?",
           "opciones": [
             {
-              "texto": "Un mensaje de que el restablecimiento de contraseña no está habilitado para su cuenta.",
+              "texto": "Un aviso de que su cuenta no puede restablecer la contraseña.",
               "correcta": true,
-              "explicacion": "Por qué sí: con alcance Seleccionado, solo los miembros del grupo pueden usar SSPR; es lo que viste en el Lab 09, tarea 5."
+              "explicacion": "Por qué sí: con alcance Seleccionado, solo los miembros del grupo pueden usar SSPR; a los demás les dice que el restablecimiento no está habilitado para su cuenta. Es lo que viste en el Lab 09, tarea 5."
             },
             {
               "texto": "La pantalla de verificación con Authenticator, igual que Allan.",
@@ -728,7 +728,7 @@
               "explicacion": "Por qué no: el bloqueo inteligente está siempre activo en todos los tenants."
             },
             {
-              "texto": "Porque el umbral por defecto es 50 intentos.",
+              "texto": "Porque el umbral por defecto es de 50 intentos fallidos.",
               "correcta": false,
               "explicacion": "Por qué no: el umbral por defecto es 10."
             },
@@ -738,9 +738,9 @@
               "explicacion": "Por qué no: el bloqueo funciona en todos los tenants; solo personalizarlo requiere P1."
             },
             {
-              "texto": "Porque Entra no cuenta una misma contraseña mala repetida; hay que usar contraseñas incorrectas distintas.",
+              "texto": "Porque Entra no cuenta la misma contraseña mala repetida.",
               "correcta": true,
-              "explicacion": "Por qué sí: Entra recuerda los hashes de las últimas contraseñas malas y no suma la repetida; así evita bloquear a quien se equivoca igual varias veces."
+              "explicacion": "Por qué sí: Entra recuerda los hashes de las últimas contraseñas malas y no suma la repetida; así evita bloquear a quien se equivoca igual varias veces. Para probar el bloqueo hay que usar contraseñas incorrectas distintas."
             }
           ],
           "ejemplo": "Es lo que le pasaba a Ricardo en la clase del 05.12.",
@@ -783,17 +783,17 @@
               "explicacion": "Por qué no: Solo informe nunca aplica el control."
             },
             {
-              "texto": "Debra entra a Sway y el registro de inicio de sesión muestra en la pestaña Solo informe que la directiva la habría bloqueado.",
+              "texto": "Debra entra a Sway y el registro anota que la habría bloqueado.",
               "correcta": true,
-              "explicacion": "Por qué sí: Solo informe evalúa y registra sin aplicar; para el bloqueo real hay que pasarla a Activado."
+              "explicacion": "Por qué sí: Solo informe evalúa y registra sin aplicar: en el registro de inicio de sesión, la pestaña Solo informe muestra que la directiva la habría bloqueado. Para el bloqueo real hay que pasarla a Activado."
             },
             {
-              "texto": "Debra recibe un aviso para hacer MFA.",
+              "texto": "Debra recibe un aviso para hacer MFA antes de entrar a Sway.",
               "correcta": false,
               "explicacion": "Por qué no: el control configurado es bloquear, no exigir MFA, y además no se aplica."
             },
             {
-              "texto": "La directiva no se evalúa en absoluto.",
+              "texto": "Debra entra a Sway y la directiva no se evalúa en absoluto.",
               "correcta": false,
               "explicacion": "Por qué no: sí se evalúa; justamente para eso existe Solo informe."
             }
@@ -847,9 +847,9 @@
               "explicacion": "Por qué no: el bloqueo inteligente actúa ante contraseñas incorrectas, no por tiempo."
             },
             {
-              "texto": "La configuración predeterminada de Entra: una ventana móvil de 90 días para pedir de nuevo las credenciales.",
+              "texto": "La ventana móvil de 90 días que Entra trae por defecto.",
               "correcta": true,
-              "explicacion": "Por qué sí: sin frecuencia configurada, Entra usa una ventana móvil de 90 días; además un cambio de contraseña o una cuenta deshabilitada revocan la sesión."
+              "explicacion": "Por qué sí: sin una frecuencia configurada, Entra usa por defecto una ventana móvil de 90 días para volver a pedir las credenciales; además un cambio de contraseña o una cuenta deshabilitada revocan la sesión."
             }
           ],
           "ejemplo": "El caso de Juan Medina y Wilson del 05.12.",
@@ -914,17 +914,17 @@
           "pregunta": "Un cliente compró una webcam Full HD normal para usar Windows Hello con reconocimiento facial y no funciona. ¿Por qué?",
           "opciones": [
             {
-              "texto": "Windows Hello facial necesita una cámara de infrarrojo cercano (IR).",
+              "texto": "Necesita una cámara de infrarrojo cercano (IR).",
               "correcta": true,
               "explicacion": "Por qué sí: la cámara ilumina con su propia luz IR y lee el reflejo; una webcam normal no tiene ese sensor."
             },
             {
-              "texto": "Windows Hello facial necesita una cámara térmica que mida la temperatura del rostro.",
+              "texto": "Necesita una cámara térmica que mida la temperatura del rostro.",
               "correcta": false,
               "explicacion": "Por qué no: no mide temperatura; las cámaras térmicas son de infrarrojo lejano y otra tecnología."
             },
             {
-              "texto": "Necesita resolución 4K.",
+              "texto": "Necesita una cámara con resolución 4K.",
               "correcta": false,
               "explicacion": "Por qué no: la resolución no es el requisito; lo es el sensor IR."
             },
@@ -1153,7 +1153,7 @@
               "explicacion": "Por qué sí: Azure gestiona sus credenciales y la identidad se crea y se borra con la VM."
             },
             {
-              "texto": "Una entidad de servicio con secreto de cliente guardado en un archivo de la VM.",
+              "texto": "Una entidad de servicio con su secreto guardado en la VM.",
               "correcta": false,
               "explicacion": "Por qué no: sigue habiendo un secreto guardado, justo lo que se prohíbe."
             },
@@ -1181,19 +1181,19 @@
               "explicacion": "Por qué no: habría que dar el permiso diez veces y repetirlo cada vez que se recrea una VM."
             },
             {
-              "texto": "La cuenta del administrador global.",
+              "texto": "La cuenta del administrador global en las diez VMs.",
               "correcta": false,
               "explicacion": "Por qué no: viola el mínimo privilegio y usa una identidad humana para una carga de trabajo."
             },
             {
-              "texto": "Un Temporary Access Pass.",
+              "texto": "Un Temporary Access Pass compartido por las diez VMs.",
               "correcta": false,
               "explicacion": "Por qué no: el TAP es para que personas registren métodos de autenticación, no para cargas de trabajo."
             },
             {
-              "texto": "Una identidad administrada asignada por el usuario, asignada a las diez VMs.",
+              "texto": "Una sola identidad administrada asignada por el usuario.",
               "correcta": true,
-              "explicacion": "Por qué sí: se crea una vez, se le da el rol una vez y sobrevive a la recreación de las VMs."
+              "explicacion": "Por qué sí: se crea una vez, se asigna a las diez VMs, se le da el rol una vez y sobrevive a la recreación de las VMs."
             }
           ],
           "trampa": false
@@ -1213,7 +1213,7 @@
               "explicacion": "Por qué no: Key Vault no emite tokens; los recibe."
             },
             {
-              "texto": "http://169.254.169.254/metadata/identity/oauth2/token con el encabezado Metadata: true.",
+              "texto": "http://169.254.169.254/metadata/identity/oauth2/token con Metadata: true.",
               "correcta": true,
               "explicacion": "Por qué sí: es el Instance Metadata Service (IMDS), solo accesible desde la VM; el encabezado Metadata evita peticiones falsificadas."
             },
@@ -1230,7 +1230,7 @@
           "pregunta": "Tu vault se llama kvcontoso y el secreto se llama labsecret. Ya tienes el token de acceso en una variable. ¿Qué solicitud es correcta?",
           "opciones": [
             {
-              "texto": "GET https://kvcontoso.azure.net/secrets/labsecret con Authorization: Bearer <token>.",
+              "texto": "GET https://kvcontoso.azure.net/secrets/labsecret?api-version=... con Authorization: Bearer <token>.",
               "correcta": false,
               "explicacion": "Por qué no: falta .vault en el host; da 'The remote name could not be resolved', como le pasó al profe."
             },
@@ -1245,7 +1245,7 @@
               "explicacion": "Por qué no: después de /secrets/ va el nombre del secreto, no el token."
             },
             {
-              "texto": "GET https://<kvcontoso>.vault.azure.net/secrets/labsecret con Authorization: Bearer <token>.",
+              "texto": "GET https://<kvcontoso>.vault.azure.net/secrets/labsecret?api-version=... con Authorization: Bearer <token>.",
               "correcta": false,
               "explicacion": "Por qué no: los símbolos < > del marcador no se dejan; dan 'Invalid URI'."
             }
@@ -1257,12 +1257,12 @@
           "pregunta": "Diste a la identidad de una VM una access policy con la plantilla Secret Management, pero la VM sigue recibiendo 403 Forbidden al leer un secreto. El vault está configurado con el modelo de permisos Azure RBAC. ¿Qué haces?",
           "opciones": [
             {
-              "texto": "Asignar a la identidad de la VM el rol Key Vault Secrets User en el vault.",
+              "texto": "Dar a la identidad de la VM el rol Key Vault Secrets User.",
               "correcta": true,
               "explicacion": "Por qué sí: en modo RBAC los permisos se dan con roles de Azure; Key Vault Secrets User permite leer el contenido de los secretos."
             },
             {
-              "texto": "Repetir la access policy con la plantilla Key, Secret & Certificate Management.",
+              "texto": "Otra access policy, con Key, Secret & Certificate Management.",
               "correcta": false,
               "explicacion": "Por qué no: con el vault en RBAC, ninguna access policy se evalúa, sea cual sea la plantilla."
             },
@@ -1294,14 +1294,14 @@
               "explicacion": "Por qué no: la longitud del GUID no dice nada sobre a qué VM pertenece."
             },
             {
-              "texto": "Renombras la VM para que el nombre sea único.",
+              "texto": "Renombras la VM para que el nombre de la identidad sea único.",
               "correcta": false,
               "explicacion": "Por qué no: la identidad del sistema conserva su vínculo; además, buscar por Object ID es más simple y fiable."
             },
             {
-              "texto": "Copias el Object (principal) ID desde VM > Security > Identity y lo buscas en el selector.",
+              "texto": "Buscas por el Object (principal) ID que muestra la VM.",
               "correcta": true,
-              "explicacion": "Por qué sí: el Object ID es único; si la búsqueda devuelve un solo resultado, es tu identidad."
+              "explicacion": "Por qué sí: el Object ID es único; lo copias desde VM > Security > Identity y, si la búsqueda devuelve un solo resultado, es tu identidad."
             }
           ],
           "ejemplo": "El error del profe traía oid=... de otra identidad: su access policy apuntaba a una homónima.",
@@ -1312,22 +1312,22 @@
           "pregunta": "Un proveedor te entrega una app que, cada noche, sin ningún usuario conectado, lee el perfil de todos los usuarios del tenant con Microsoft Graph. ¿Qué tipo de permiso necesita?",
           "opciones": [
             {
-              "texto": "Permiso delegado User.Read.",
+              "texto": "Delegado User.Read, consentido por el usuario.",
               "correcta": false,
               "explicacion": "Por qué no: los delegados actúan en nombre de un usuario conectado y User.Read solo lee el propio perfil."
             },
             {
-              "texto": "Permiso delegado User.Read.All con consentimiento del usuario.",
+              "texto": "Delegado User.Read.All, consentido por un administrador.",
               "correcta": false,
-              "explicacion": "Por qué no: sigue necesitando un usuario conectado, y User.Read.All no lo puede consentir un usuario normal."
+              "explicacion": "Por qué no: aunque un administrador lo consienta, un permiso delegado actúa en nombre de un usuario conectado, y de noche no hay ninguno."
             },
             {
-              "texto": "Permiso de aplicación User.Read.All con consentimiento de administrador.",
+              "texto": "De aplicación User.Read.All, consentido por un administrador.",
               "correcta": true,
               "explicacion": "Por qué sí: sin usuario conectado se usan permisos de aplicación, que siempre requieren consentimiento de administrador."
             },
             {
-              "texto": "Ningún permiso: basta con asignar la app a todos los usuarios.",
+              "texto": "Ninguno: basta con asignar la app a todos los usuarios.",
               "correcta": false,
               "explicacion": "Por qué no: asignar usuarios controla quién puede iniciar sesión en la app, no qué puede leer en Graph."
             }
@@ -1339,22 +1339,22 @@
           "pregunta": "Al exponer una API en el registro de Demo app intentas usar el URI de id. de aplicación api://DemoAppAPI y Entra lo rechaza. ¿Qué formato aceptará la directiva predeterminada del tenant?",
           "opciones": [
             {
-              "texto": "Cualquier URI que empiece por https://.",
+              "texto": "Cualquier URI que empiece por https:// en lugar de api://.",
               "correcta": false,
               "explicacion": "Por qué no: el prefijo no es el problema; falta el dominio verificado, el ID del tenant o el ID de la app."
             },
             {
-              "texto": "Un URI que contenga un dominio verificado del tenant, el ID del tenant o el ID de la aplicación, por ejemplo api://<ID de la app>.",
+              "texto": "Un URI con un dominio verificado, el ID del tenant o el de la app.",
               "correcta": true,
               "explicacion": "Por qué sí: la directiva por defecto exige que los URI nuevos incluyan alguno de esos tres elementos; por eso funcionó el valor por defecto api://<ID de la app>."
             },
             {
-              "texto": "Solo URIs con el dominio onmicrosoft.com de Microsoft.",
+              "texto": "Solo un URI con el dominio onmicrosoft.com inicial de tu tenant.",
               "correcta": false,
               "explicacion": "Por qué no: también vale un dominio personalizado verificado, el ID del tenant o el ID de la app."
             },
             {
-              "texto": "Ninguno: hay que desactivar la exposición de API.",
+              "texto": "Ninguno: hay que desactivar la exposición de API en el registro.",
               "correcta": false,
               "explicacion": "Por qué no: la API se expone igual con un URI válido."
             }
@@ -1367,9 +1367,9 @@
           "pregunta": "Creaste un secreto de cliente para Demo app y cerraste la página sin copiar el valor. ¿Qué haces?",
           "opciones": [
             {
-              "texto": "Creas un secreto nuevo, copias su valor y eliminas el anterior.",
+              "texto": "Creas un secreto nuevo y eliminas el anterior.",
               "correcta": true,
-              "explicacion": "Por qué sí: es la única forma de obtener un valor utilizable; borrar el viejo evita dejar secretos huérfanos."
+              "explicacion": "Por qué sí: es la única forma de obtener un valor utilizable: creas otro secreto y copias su valor en el momento; borrar el viejo evita dejar secretos huérfanos."
             },
             {
               "texto": "Vuelves a Certificados y secretos y copias el valor.",
@@ -1382,7 +1382,7 @@
               "explicacion": "Por qué no: el token nunca contiene el secreto de cliente."
             },
             {
-              "texto": "Lo pides a Microsoft Support.",
+              "texto": "Lo pides a Microsoft Support con un caso de soporte.",
               "correcta": false,
               "explicacion": "Por qué no: Microsoft tampoco puede mostrarlo."
             }
@@ -1394,7 +1394,7 @@
           "pregunta": "Un cliente tiene una aplicación web interna en un servidor local y quiere que los empleados la usen desde casa con inicio de sesión de Entra y MFA, sin VPN y sin abrir puertos de entrada en el firewall. ¿Qué usas?",
           "opciones": [
             {
-              "texto": "Abrir el puerto 443 del servidor hacia Internet y proteger con contraseña.",
+              "texto": "Abrir el puerto 443 del servidor a Internet, con contraseña.",
               "correcta": false,
               "explicacion": "Por qué no: expone el servidor y no aplica la identidad de Entra ni MFA."
             },
@@ -1455,12 +1455,12 @@
               "explicacion": "Por qué no: elimina el control y abre la puerta a apps OAuth maliciosas."
             },
             {
-              "texto": "El flujo de solicitud de consentimiento de administrador (admin consent workflow).",
+              "texto": "El flujo de solicitud de consentimiento de administrador.",
               "correcta": true,
-              "explicacion": "Por qué sí: el usuario envía una solicitud y los revisores designados la aprueban o rechazan."
+              "explicacion": "Por qué sí: con el admin consent workflow el usuario envía una solicitud y los revisores designados la aprueban o rechazan."
             },
             {
-              "texto": "Una revisión de acceso sobre la app.",
+              "texto": "Una revisión de acceso periódica sobre la app.",
               "correcta": false,
               "explicacion": "Por qué no: las revisiones de acceso revisan asignaciones existentes, no solicitudes de consentimiento."
             },
@@ -1477,7 +1477,7 @@
           "pregunta": "El jefe de TI sospecha que los empleados usan servicios de almacenamiento en la nube no autorizados. Quiere un informe de qué apps se usan y su riesgo, a partir de los registros del firewall. ¿Qué función usa?",
           "opciones": [
             {
-              "texto": "Cloud Discovery de Microsoft Defender for Cloud Apps.",
+              "texto": "Cloud Discovery de Defender for Cloud Apps.",
               "correcta": true,
               "explicacion": "Por qué sí: analiza registros de tráfico y los compara con el catálogo de apps en la nube, con puntuación de riesgo."
             },
@@ -1504,22 +1504,22 @@
           "pregunta": "Quieres que los empleados puedan leer documentos de SharePoint desde equipos no administrados, pero sin poder descargarlos, y con supervisión de la sesión en tiempo real. ¿Qué configuras?",
           "opciones": [
             {
-              "texto": "Una directiva de acceso condicional que bloquee los equipos no administrados.",
+              "texto": "Acceso condicional que bloquee los equipos no administrados.",
               "correcta": false,
               "explicacion": "Por qué no: bloquearía también la lectura; pides permitir con restricciones."
             },
             {
-              "texto": "Una directiva de protección de contraseña.",
+              "texto": "Una directiva de protección de contraseña más estricta.",
               "correcta": false,
               "explicacion": "Por qué no: no tiene relación con sesiones ni descargas."
             },
             {
-              "texto": "Una frecuencia de inicio de sesión de 1 hora.",
+              "texto": "Una frecuencia de inicio de sesión de 1 hora en esos equipos.",
               "correcta": false,
               "explicacion": "Por qué no: obliga a reautenticar, pero no impide descargar."
             },
             {
-              "texto": "Control de apps de acceso condicional con una directiva de sesión en Defender for Cloud Apps.",
+              "texto": "Control de apps de acceso condicional con una directiva de sesión.",
               "correcta": true,
               "explicacion": "Por qué sí: el acceso condicional envía la sesión a Defender for Cloud Apps, que aplica la directiva de sesión, por ejemplo bloquear descargas."
             }
@@ -1663,14 +1663,14 @@
               "explicacion": "Por qué no: rompe el modelo justo a tiempo; el rol quedaría siempre activo."
             },
             {
-              "texto": "MiriamG ya tiene los permisos: apto significa que puede usarlos en cualquier momento.",
+              "texto": "MiriamG ya tiene los permisos: apto significa usarlos cuando quiera.",
               "correcta": false,
               "explicacion": "Por qué no: apto significa que puede activar el rol; hasta activarlo no tiene permisos."
             },
             {
-              "texto": "MiriamG entra a PIM > Mis roles, activa el rol con justificación y MFA, y un aprobador aprueba la solicitud.",
+              "texto": "MiriamG activa el rol en PIM y un aprobador acepta la solicitud.",
               "correcta": true,
-              "explicacion": "Por qué sí: es el flujo de activación de PIM con aprobación, el del Lab 26."
+              "explicacion": "Por qué sí: es el flujo del Lab 26: en PIM > Mis roles activa el rol con justificación y MFA, y la solicitud espera a que un aprobador la acepte."
             },
             {
               "texto": "MiriamG cierra sesión y vuelve a entrar; el rol se activa solo.",
@@ -1690,12 +1690,12 @@
               "explicacion": "Por qué no: PIM usa aprobadores por defecto."
             },
             {
-              "texto": "Los administradores globales y los administradores de roles con privilegios.",
+              "texto": "Los administradores globales y los de roles con privilegios.",
               "correcta": true,
-              "explicacion": "Por qué sí: son los aprobadores por defecto cuando no se elige ninguno."
+              "explicacion": "Por qué sí: Global Administrator y Privileged Role Administrator son los aprobadores por defecto cuando no se elige ninguno."
             },
             {
-              "texto": "El propio usuario.",
+              "texto": "El propio usuario, con una justificación por escrito.",
               "correcta": false,
               "explicacion": "Por qué no: un usuario no puede aprobar su propia activación."
             },
@@ -1712,12 +1712,12 @@
           "pregunta": "En PIM, un usuario con el rol Contributor en una suscripción intenta asignar a otro el rol API Management Service Contributor como apto, y recibe 'Role assignment failed'. ¿Cuál es la causa?",
           "opciones": [
             {
-              "texto": "Contributor no puede asignar roles; hace falta Owner o User Access Administrator en ese alcance.",
+              "texto": "Contributor no puede asignar roles en ese alcance.",
               "correcta": true,
               "explicacion": "Por qué sí: Contributor administra recursos pero no el control de acceso; asignar roles exige Owner, User Access Administrator o RBAC Administrator."
             },
             {
-              "texto": "El grupo de recursos no tiene recursos dentro.",
+              "texto": "El grupo de recursos elegido no tiene recursos dentro.",
               "correcta": false,
               "explicacion": "Por qué no: en PIM se puede asignar en un grupo de recursos vacío; los alcances no dependen de que haya recursos."
             },
@@ -1727,7 +1727,7 @@
               "explicacion": "Por qué no: los roles de recursos de Azure admiten asignaciones aptas en PIM."
             },
             {
-              "texto": "Falta una licencia P1.",
+              "texto": "Al tenant le falta una licencia Entra ID P1.",
               "correcta": false,
               "explicacion": "Por qué no: PIM requiere P2 o Governance, y el tenant del lab ya lo tenía; el error es de permisos de Azure."
             }
@@ -1768,7 +1768,7 @@
           "pregunta": "Un invitado entró a tu tenant mediante un paquete de acceso. Su asignación vence y no tiene ningún otro paquete. La configuración de ciclo de vida de externos está en 'bloquear' y 'eliminar tras 30 días'. ¿Qué pasa?",
           "opciones": [
             {
-              "texto": "Se elimina en el acto.",
+              "texto": "Se elimina del directorio en el acto, sin pasar por el bloqueo.",
               "correcta": false,
               "explicacion": "Por qué no: eso pasaría con 0 días; con 30 primero se bloquea."
             },
@@ -1778,12 +1778,12 @@
               "explicacion": "Por qué no: Entitlement Management sí puede eliminarlos si entraron por un paquete de acceso."
             },
             {
-              "texto": "Queda bloqueado para iniciar sesión y se elimina del directorio a los 30 días.",
+              "texto": "Queda bloqueado y se elimina del directorio a los 30 días.",
               "correcta": true,
-              "explicacion": "Por qué sí: es exactamente lo que hacen esas dos opciones del Lab 24."
+              "explicacion": "Por qué sí: es exactamente lo que hacen esas dos opciones del Lab 24: primero no puede iniciar sesión y a los 30 días se borra."
             },
             {
-              "texto": "Pasa a ser miembro del tenant.",
+              "texto": "Pasa a ser miembro del tenant y conserva su cuenta.",
               "correcta": false,
               "explicacion": "Por qué no: perder el acceso nunca convierte a un invitado en miembro."
             }
@@ -1795,22 +1795,22 @@
           "pregunta": "Quieres que los empleados de Marketing puedan pedir, en una sola solicitud, acceso al grupo Retail, a Box, a Salesforce y al sitio de SharePoint Brand, con aprobación y vencimiento a 90 días. ¿Qué creas?",
           "opciones": [
             {
-              "texto": "Un grupo dinámico con todos los recursos.",
+              "texto": "Un grupo dinámico con todos esos recursos dentro.",
               "correcta": false,
               "explicacion": "Por qué no: los grupos no 'contienen' apps ni sitios y no tienen flujo de solicitud ni vencimiento."
             },
             {
-              "texto": "Un paquete de acceso dentro de un catálogo que contenga esos recursos.",
+              "texto": "Un paquete de acceso en un catálogo con esos recursos.",
               "correcta": true,
               "explicacion": "Por qué sí: el paquete de acceso reúne recursos y directivas de solicitud, aprobación y vencimiento; el catálogo es su contenedor."
             },
             {
-              "texto": "Una unidad administrativa.",
+              "texto": "Una unidad administrativa con esos recursos.",
               "correcta": false,
               "explicacion": "Por qué no: limita el alcance de roles de administración, no da acceso a recursos."
             },
             {
-              "texto": "Una revisión de acceso.",
+              "texto": "Una revisión de acceso sobre esos recursos.",
               "correcta": false,
               "explicacion": "Por qué no: revisa accesos existentes; no los otorga."
             }
@@ -1822,22 +1822,22 @@
           "pregunta": "Una agencia externa con su propio tenant de Entra debe poder solicitar por sí misma tu paquete de acceso 'Campaña 2027'. ¿Qué configuras?",
           "opciones": [
             {
-              "texto": "La agencia como organización conectada y una directiva del paquete que permita solicitudes de usuarios de organizaciones conectadas.",
+              "texto": "La agencia como organización conectada y una directiva para ella.",
               "correcta": true,
-              "explicacion": "Por qué sí: así sus usuarios pueden pedir el paquete y, al aprobarse, se crean como invitados."
+              "explicacion": "Por qué sí: agregas la agencia como organización conectada y una directiva del paquete que admita solicitudes de sus usuarios; al aprobarse, se crean como invitados."
             },
             {
-              "texto": "Invitar a todos sus usuarios uno por uno.",
+              "texto": "Invitar a todos sus usuarios uno por uno desde el portal.",
               "correcta": false,
               "explicacion": "Por qué no: funciona, pero no da autoservicio ni ciclo de vida automático."
             },
             {
-              "texto": "Sincronización entre tenants con la agencia.",
+              "texto": "Sincronización entre tenants que traiga a los usuarios de la agencia.",
               "correcta": false,
               "explicacion": "Por qué no: está pensada para tenants de una misma organización, no para socios externos."
             },
             {
-              "texto": "Un grupo dinámico de invitados.",
+              "texto": "Un grupo dinámico con todos los invitados de la agencia.",
               "correcta": false,
               "explicacion": "Por qué no: no permite que los externos soliciten acceso."
             }
@@ -1854,19 +1854,19 @@
               "explicacion": "Por qué no: se muestra como enlace, pero no obliga a aceptar ni registra la aceptación."
             },
             {
-              "texto": "Una etiqueta de confidencialidad de Purview.",
+              "texto": "Una etiqueta de confidencialidad de Purview en el sitio.",
               "correcta": false,
               "explicacion": "Por qué no: protege documentos, no pide aceptación de condiciones al iniciar sesión."
             },
             {
-              "texto": "Una revisión de acceso.",
+              "texto": "Una revisión de acceso mensual de los invitados.",
               "correcta": false,
               "explicacion": "Por qué no: revisa accesos, no presenta condiciones."
             },
             {
-              "texto": "Términos de uso (ToU) exigidos como control de concesión en una directiva de acceso condicional.",
+              "texto": "Términos de uso exigidos con acceso condicional.",
               "correcta": true,
-              "explicacion": "Por qué sí: los términos de uso se muestran al iniciar sesión, registran quién aceptó y cuándo, y se exigen con acceso condicional."
+              "explicacion": "Por qué sí: los términos de uso (ToU) se muestran al iniciar sesión, registran quién aceptó y cuándo, y se exigen como control de concesión de una directiva de acceso condicional."
             }
           ],
           "trampa": false
@@ -1876,22 +1876,22 @@
           "pregunta": "¿Cuál es una buena práctica para las cuentas de acceso de emergencia (break-glass)?",
           "opciones": [
             {
-              "texto": "Una sola cuenta sincronizada desde el AD local con contraseña compartida por todo el equipo.",
+              "texto": "Una cuenta sincronizada del AD local con la contraseña compartida.",
               "correcta": false,
               "explicacion": "Por qué no: si el AD o la sincronización fallan, la cuenta no sirve; y una contraseña compartida no deja rastro de quién la usó."
             },
             {
-              "texto": "Dos cuentas con Global Administrator apto en PIM.",
+              "texto": "Dos cuentas de solo nube con Global Administrator apto en PIM.",
               "correcta": false,
               "explicacion": "Por qué no: si PIM o la aprobación fallan, no podrías activarlas; deben ser activas y permanentes."
             },
             {
-              "texto": "Al menos dos cuentas de solo nube, con Global Administrator activo y permanente, autenticación resistente al phishing (por ejemplo passkey FIDO2) e inicios de sesión monitoreados.",
+              "texto": "Dos cuentas de solo nube con Global Administrator activo y permanente.",
               "correcta": true,
-              "explicacion": "Por qué sí: así no dependen de la infraestructura local, no hay que activarlas en PIM y cualquier uso dispara una alerta."
+              "explicacion": "Por qué sí: al menos dos, de solo nube y con el rol activo y permanente: así no dependen de la infraestructura local ni de activarlas en PIM. Además, autenticación resistente al phishing (por ejemplo passkey FIDO2) e inicios de sesión monitoreados con alerta."
             },
             {
-              "texto": "Usar la cuenta personal de Microsoft del director.",
+              "texto": "La cuenta personal de Microsoft del director, como invitado.",
               "correcta": false,
               "explicacion": "Por qué no: una cuenta personal no es del tenant ni controlable por la empresa."
             }
@@ -2011,14 +2011,14 @@
           "pregunta": "Un cliente pregunta por un inicio de sesión sospechoso de hace dos meses. El tenant tiene P2 y nunca configuró la configuración de diagnóstico. ¿Qué le dices?",
           "opciones": [
             {
-              "texto": "Que está en los registros de inicio de sesión del portal, que guardan 1 año.",
+              "texto": "Que sigue en los registros del portal, que guardan 1 año.",
               "correcta": false,
               "explicacion": "Por qué no: con P1 o P2 el portal guarda 30 días."
             },
             {
-              "texto": "Que ya no está disponible: con P2 la retención es de 30 días; para el futuro hay que enviar los registros a Log Analytics o a una cuenta de almacenamiento.",
+              "texto": "Que ya no está disponible: con P2 el portal guarda 30 días.",
               "correcta": true,
-              "explicacion": "Por qué sí: la retención por defecto es de 30 días con P1/P2 (7 con Free); para conservar más tiempo se usa la configuración de diagnóstico."
+              "explicacion": "Por qué sí: la retención por defecto es de 30 días con P1/P2 (7 con Free). Para conservar más tiempo hay que enviar los registros, con la configuración de diagnóstico, a Log Analytics o a una cuenta de almacenamiento."
             },
             {
               "texto": "Que hay que pedir a Microsoft los registros a través de Pearson VUE.",
@@ -2188,12 +2188,12 @@
           "pregunta": "Un colega dice: 'La asignación de licencias por grupo solo sirve para grupos pequeños, de 15 o 20 usuarios'. ¿Qué es lo correcto?",
           "opciones": [
             {
-              "texto": "Es cierto: más de 20 usuarios por grupo no se procesa.",
+              "texto": "Es cierto: un grupo con más de 20 usuarios no se procesa.",
               "correcta": false,
               "explicacion": "Por qué no: es la confusión del profe; el licenciamiento por grupo no limita el tamaño del grupo."
             },
             {
-              "texto": "El límite es de 500 usuarios con E3 y sin límite con E5.",
+              "texto": "El límite real es de 500 usuarios con E3 y ninguno con E5.",
               "correcta": false,
               "explicacion": "Por qué no: el tipo de licencia no cambia el tamaño admitido."
             },
@@ -2203,9 +2203,9 @@
               "explicacion": "Por qué no: funciona con grupos de seguridad (es lo habitual); el tamaño tampoco es el problema."
             },
             {
-              "texto": "No hay límite de tamaño de grupo; el límite de 20 es la cantidad de grupos por asignación en el centro de M365.",
+              "texto": "No existe ese límite: el 20 es de grupos por asignación.",
               "correcta": true,
-              "explicacion": "Por qué sí: Microsoft menciona grupos de hasta 100 000 usuarios; el 20 aplica a grupos por asignación y al reprocesamiento de usuarios."
+              "explicacion": "Por qué sí: Microsoft menciona grupos de hasta 100 000 usuarios; el 20 aplica a grupos por asignación en el centro de M365 y al reprocesamiento de usuarios."
             }
           ],
           "trampa": true
@@ -2225,7 +2225,7 @@
               "explicacion": "Por qué no: es al revés."
             },
             {
-              "texto": "OAuth 2.0 es para autorización (access token) y OIDC le añade autenticación (ID token).",
+              "texto": "OAuth 2.0 autoriza con access token; OIDC autentica con ID token.",
               "correcta": true,
               "explicacion": "Por qué sí: son dos tokens con funciones distintas que pueden pedirse en una sola solicitud."
             },
@@ -2242,17 +2242,17 @@
           "pregunta": "Copias un access token de Entra ID en jwt.ms y ves el nombre del usuario, sus grupos y su tenant. ¿Qué conclusión es correcta?",
           "opciones": [
             {
-              "texto": "Es un fallo grave: los tokens deberían estar cifrados para que nadie los lea.",
+              "texto": "Es grave: los tokens deberían ir cifrados para que nadie los lea.",
               "correcta": false,
               "explicacion": "Por qué no: los JWT de acceso están codificados en Base64url, no cifrados; leerlos es normal."
             },
             {
-              "texto": "Es normal: la seguridad del token está en la firma de Entra, que la app valida con la clave pública.",
+              "texto": "Es normal: lo que protege al token es la firma de Entra.",
               "correcta": true,
-              "explicacion": "Por qué sí: cualquiera puede leer el contenido, pero nadie puede modificarlo sin invalidar la firma."
+              "explicacion": "Por qué sí: cualquiera puede leer el contenido, pero nadie puede modificarlo sin invalidar la firma, que la app valida con la clave pública de Entra."
             },
             {
-              "texto": "Es normal porque jwt.ms recibió del emisor una fórmula para decodificarlo.",
+              "texto": "Es normal: jwt.ms recibió del emisor una fórmula para decodificarlo.",
               "correcta": false,
               "explicacion": "Por qué no: no existe ninguna 'fórmula'; Base64url es una codificación pública."
             },
@@ -2275,7 +2275,7 @@
               "explicacion": "Por qué sí: amr lista los métodos usados; 'mfa' se emite solo cuando el MFA ya se completó."
             },
             {
-              "texto": "Que la app solicita que el usuario haga MFA en el próximo inicio de sesión.",
+              "texto": "Que la app pide que el usuario haga MFA en el próximo inicio.",
               "correcta": false,
               "explicacion": "Por qué no: así lo dijo el profe ('viaja la solicitud del MFA'), pero amr registra cómo se autenticó el usuario."
             },
@@ -2334,14 +2334,14 @@
               "explicacion": "Por qué no: Entra nunca necesita la contraseña de Google."
             },
             {
-              "texto": "El ID de cliente y el secreto de cliente del cliente OAuth creado en Google Cloud.",
+              "texto": "El ID y el secreto del cliente OAuth creado en Google Cloud.",
               "correcta": true,
               "explicacion": "Por qué sí: Entra usa ese secreto para canjear con Google el código de autorización por tokens; si está mal pegado, el error aparece al volver a Microsoft."
             },
             {
-              "texto": "El ID del tenant de Entra.",
+              "texto": "El ID del tenant de Entra y su dominio inicial.",
               "correcta": false,
-              "explicacion": "Por qué no: ese valor va en Google, dentro de los URI de redirección, no al revés."
+              "explicacion": "Por qué no: esos valores van en Google, dentro de los URI de redirección, no al revés."
             }
           ],
           "ejemplo": "Tu cliente 'Cliente web 1' del proyecto MyB2BApp.",
@@ -2357,9 +2357,9 @@
               "explicacion": "Por qué no: así terminó el profe en su cuenta personal de Microsoft, con Office de consumo; fue un falso positivo."
             },
             {
-              "texto": "Iniciar sesión con contexto del tenant: 'Iniciar sesión en una organización' o https://myapps.microsoft.com/<tenant>.onmicrosoft.com.",
+              "texto": "Iniciar sesión con el contexto del tenant de la empresa.",
               "correcta": true,
-              "explicacion": "Por qué sí: sin contexto de tenant Microsoft lo trata como cuenta personal; con el tenant explícito entra como invitado con Google."
+              "explicacion": "Por qué sí: sin contexto de tenant Microsoft lo trata como cuenta personal. Con 'Iniciar sesión en una organización' o https://myapps.microsoft.com/<tenant>.onmicrosoft.com entra como invitado con Google."
             },
             {
               "texto": "Usar el botón 'Continuar con Google' de la pantalla común.",
@@ -2379,9 +2379,9 @@
           "pregunta": "Un invitado B2B tiene asignado un rol de administrador de Entra, pero no ve ninguna opción de administración. Un compañero dice: 'Por política de RBAC los externos no pueden ser administradores'. ¿Qué es lo correcto?",
           "opciones": [
             {
-              "texto": "A un invitado sí se le puede asignar un rol; lo más probable es que haya entrado con su cuenta personal y no en el contexto del tenant.",
+              "texto": "Sí se le puede asignar; quizá entró sin el contexto del tenant.",
               "correcta": true,
-              "explicacion": "Por qué sí: la FAQ de B2B lo confirma, y entrar sin contexto de tenant explica que no vea nada."
+              "explicacion": "Por qué sí: la FAQ de B2B confirma que un invitado puede tener roles; lo más probable es que haya entrado con su cuenta personal y no en el contexto del tenant, y por eso no ve nada."
             },
             {
               "texto": "Es cierto: los roles de Entra no se pueden asignar a invitados.",
@@ -2389,12 +2389,12 @@
               "explicacion": "Por qué no: Microsoft lo permite explícitamente; un invitado puede ser administrador limitado."
             },
             {
-              "texto": "Solo los invitados de otro tenant de Entra pueden tener roles; los de Gmail no.",
+              "texto": "Solo pueden tener roles los invitados de otro tenant de Entra.",
               "correcta": false,
               "explicacion": "Por qué no: el tipo de cuenta de origen no impide asignar roles."
             },
             {
-              "texto": "El invitado debe convertirse primero en miembro.",
+              "texto": "El invitado debe convertirse primero en miembro del tenant.",
               "correcta": false,
               "explicacion": "Por qué no: no es necesario para asignarle un rol."
             }
@@ -2406,12 +2406,12 @@
           "pregunta": "¿Qué recomienda hoy Microsoft sobre la caducidad de las contraseñas en Microsoft 365?",
           "opciones": [
             {
-              "texto": "Obligar a cambiarlas cada 30 días; es la única forma de proteger las cuentas.",
+              "texto": "Que se cambien cada 30 días, la única forma de proteger las cuentas.",
               "correcta": false,
               "explicacion": "Por qué no: el profe lo dijo así, pero forzar cambios lleva a contraseñas predecibles."
             },
             {
-              "texto": "Que caduquen cada 90 días, que es el valor por defecto en Microsoft 365.",
+              "texto": "Que caduquen cada 90 días, el valor por defecto en Microsoft 365.",
               "correcta": false,
               "explicacion": "Por qué no: el valor por defecto actual es que no caduquen."
             },
@@ -2421,9 +2421,9 @@
               "explicacion": "Por qué no: no existe tal recomendación; para administradores se recomienda PIM y métodos resistentes al phishing."
             },
             {
-              "texto": "Que no caduquen (valor por defecto) y combinar MFA, Password Protection y directivas de riesgo; cambiarlas solo si hay indicios de compromiso.",
+              "texto": "Que no caduquen y cambiarlas solo si hay indicios de compromiso.",
               "correcta": true,
-              "explicacion": "Por qué sí: es la guía actual de Microsoft; el profe terminó dándote la razón."
+              "explicacion": "Por qué sí: es la guía actual de Microsoft: que no caduquen (valor por defecto), combinar MFA, Password Protection y directivas de riesgo, y cambiarlas solo si hay indicios de compromiso. El profe terminó dándote la razón."
             }
           ],
           "trampa": true
@@ -2465,17 +2465,17 @@
               "explicacion": "Por qué no: la latencia de ingesta es de segundos a minutos; esperar no ayuda si no hay fuente de datos."
             },
             {
-              "texto": "Configurar el conector (configuración de diagnóstico de Entra hacia el workspace) con los permisos y la licencia P1/P2 necesarios.",
+              "texto": "Configurar el conector de Entra ID hacia el workspace.",
               "correcta": true,
-              "explicacion": "Por qué sí: sin conector no llega nada; hacen falta Security Administrator, Microsoft Sentinel Contributor y P1/P2 para los sign-in logs."
+              "explicacion": "Por qué sí: sin el conector (la configuración de diagnóstico de Entra hacia el workspace) no llega nada; hacen falta Security Administrator, Microsoft Sentinel Contributor y P1/P2 para los sign-in logs."
             },
             {
-              "texto": "Quitar la sangría de la consulta.",
+              "texto": "Quitar la sangría de la consulta y volver a ejecutarla.",
               "correcta": false,
               "explicacion": "Por qué no: a KQL no le importan los espacios; lo que corta una consulta es una línea en blanco."
             },
             {
-              "texto": "Cambiar el rango de tiempo a 'Last hour'.",
+              "texto": "Cambiar el rango de tiempo de la consulta a 'Last hour'.",
               "correcta": false,
               "explicacion": "Por qué no: reduce la ventana; no crea datos que nunca llegaron."
             }
@@ -2488,22 +2488,22 @@
           "pregunta": "¿Cómo funciona la puntuación de un examen de certificación de Microsoft como el SC-300?",
           "opciones": [
             {
-              "texto": "Escala de 1 a 1000; se aprueba con 700, y es un puntaje escalado que no equivale a 70 % de aciertos.",
+              "texto": "Escala de 1 a 1000; se aprueba con 700, un puntaje escalado.",
               "correcta": true,
-              "explicacion": "Por qué sí: es lo que documenta Microsoft; cada pregunta no vale lo mismo."
+              "explicacion": "Por qué sí: es lo que documenta Microsoft: 700 es un puntaje escalado que no equivale a 70 % de aciertos, porque cada pregunta no vale lo mismo."
             },
             {
-              "texto": "Se aprueba con 700 de 800 puntos.",
+              "texto": "Escala de 1 a 800; se aprueba con 700 puntos.",
               "correcta": false,
-              "explicacion": "Por qué no: lo dijo el profe, pero la escala no llega a 800."
+              "explicacion": "Por qué no: lo dijo el profe ('700 de 800'), pero la escala llega a 1000."
             },
             {
-              "texto": "Se aprueba con el 70 % de respuestas correctas.",
+              "texto": "Escala de 1 a 1000; 700 equivale al 70 % de respuestas correctas.",
               "correcta": false,
               "explicacion": "Por qué no: el puntaje es escalado; 700 no equivale a 70 % de aciertos."
             },
             {
-              "texto": "Escala de 1 a 1000; se aprueba con 800.",
+              "texto": "Escala de 1 a 1000; se aprueba con 800 puntos.",
               "correcta": false,
               "explicacion": "Por qué no: el mínimo es 700."
             }
@@ -2515,7 +2515,7 @@
           "pregunta": "¿Con qué proveedor se agenda el examen SC-300?",
           "opciones": [
             {
-              "texto": "Prometric.",
+              "texto": "Prometric, en un centro de exámenes autorizado.",
               "correcta": false,
               "explicacion": "Por qué no: el profe lo mencionó, pero los exámenes de Microsoft ya no se hacen con Prometric."
             },
@@ -2530,7 +2530,7 @@
               "explicacion": "Por qué no: en Learn se renueva la certificación gratis, pero el examen se rinde con Pearson VUE."
             },
             {
-              "texto": "Pearson VUE, en un centro de exámenes o en línea con OnVUE.",
+              "texto": "Pearson VUE, en un centro o en línea con OnVUE.",
               "correcta": true,
               "explicacion": "Por qué sí: es el proveedor que aparece en la página de Microsoft; se puede agendar con hasta 90 días de antelación."
             }
@@ -2547,14 +2547,14 @@
               "explicacion": "Por qué no: Microsoft considera fraude usar brain dumps también para prepararse."
             },
             {
-              "texto": "Está permitido si solo se usan las respuestas votadas por la comunidad.",
+              "texto": "Se permite si solo se usan las respuestas votadas por la comunidad.",
               "correcta": false,
               "explicacion": "Por qué no: el problema es el origen del material (preguntas reales filtradas), no quién vota la respuesta."
             },
             {
-              "texto": "Usar brain dumps antes o durante el examen es fraude y puede llevar a prohibición permanente y revocación de todas las certificaciones.",
+              "texto": "No tiene razón: usarlo para prepararse también es fraude.",
               "correcta": true,
-              "explicacion": "Por qué sí: es lo que dice la política de seguridad de exámenes; te arriesgarías a perder también AZ-900 y AZ-104."
+              "explicacion": "Por qué sí: la política de exámenes de Microsoft trata los brain dumps como fraude antes o durante el examen; puede llevar a prohibición permanente y a la revocación de todas tus certificaciones."
             },
             {
               "texto": "Solo está prohibido compartir las preguntas, no leerlas.",
@@ -2570,22 +2570,22 @@
           "pregunta": "Un cliente quiere que sus datos estén en una nube 'soberana' y alguien le ofrece la región Brazil South como 'la región soberana de Latinoamérica'. ¿Qué es lo correcto?",
           "opciones": [
             {
-              "texto": "Brazil South es una nube soberana porque los datos no salen de Brasil.",
+              "texto": "Brazil South es una nube soberana: sus datos no salen de Brasil.",
               "correcta": false,
               "explicacion": "Por qué no: la ubicación de los datos no convierte una región pública en nube soberana."
             },
             {
-              "texto": "Brazil South es una región de la nube pública de Azure, no una nube soberana separada.",
+              "texto": "Brazil South es una región de la nube pública, no una nube soberana.",
               "correcta": true,
               "explicacion": "Por qué sí: las nubes soberanas son instancias separadas (Azure US Government, Azure operada por 21Vianet en China y nubes de socios europeos); Learn no documenta ninguna en Latinoamérica."
             },
             {
-              "texto": "Todas las regiones de Azure son soberanas.",
+              "texto": "Todas las regiones de Azure son nubes soberanas por diseño.",
               "correcta": false,
               "explicacion": "Por qué no: región y nube soberana son conceptos distintos."
             },
             {
-              "texto": "Chile Central es la región soberana de Latinoamérica.",
+              "texto": "La nube soberana de Latinoamérica es la región Chile Central.",
               "correcta": false,
               "explicacion": "Por qué no: Chile Central (en Santiago) también es una región de la nube pública."
             }

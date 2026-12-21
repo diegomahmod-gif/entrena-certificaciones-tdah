@@ -50,12 +50,12 @@
      "t": "Que el usuario tenga configurada la ubicación de uso (usage location)."
     },
     {
-     "h": "e59a86180b506534",
-     "t": "Que el usuario tenga el rol License Administrator."
+     "h": "d022bdecce1fe330",
+     "t": "Que el usuario tenga asignado el rol License Administrator."
     },
     {
-     "h": "813e665ea705c44a",
-     "t": "Que el usuario esté sincronizado desde un AD local."
+     "h": "420e51fe8b696eca",
+     "t": "Que el usuario esté sincronizado desde un Active Directory local."
     },
     {
      "h": "b11cbdfc50b9e078",
@@ -78,68 +78,68 @@
      "t": "Un cliente quiere permitir invitaciones B2B solo a los dominios fabrikam.com y tailspin.ch, y además bloquear gmail.com. ¿Cómo lo configuras en las restricciones de colaboración?"
     },
     {
-     "h": "cff416ff0b78df33",
-     "t": "Una lista de permitidos con los dos dominios y una lista de denegados con gmail.com."
+     "h": "61f9bbf39cf671af",
+     "t": "Los dos socios en permitidos y gmail.com en una lista de denegados."
     },
     {
-     "h": "cc625aea27d08676",
-     "t": "Una lista de denegados con gmail.com solamente."
+     "h": "94a2494b645e297f",
+     "t": "Solo una lista de denegados con gmail.com."
     },
     {
      "h": "8dd68db348cd3fdf",
      "t": "Una directiva de acceso condicional que bloquee gmail.com."
     },
     {
-     "h": "dda86f2db1e36811",
-     "t": "Una lista de permitidos con fabrikam.com y tailspin.ch; gmail.com queda bloqueado automáticamente."
+     "h": "8c5817f07d89f754",
+     "t": "Solo una lista de permitidos con fabrikam.com y tailspin.ch."
     },
     {
      "h": "f7226ba592957261",
      "t": "El equipo de soporte de la sucursal de Ginebra debe poder restablecer contraseñas solo de los usuarios de Ginebra, no del resto del tenant. ¿Qué solución usas?"
     },
     {
-     "h": "3d664c902bfda534",
-     "t": "Asignar Helpdesk Administrator a todo el directorio y confiar en que no toquen a otros usuarios."
+     "h": "092954dcde05d980",
+     "t": "Helpdesk Administrator en todo el directorio y confiar en el equipo."
     },
     {
-     "h": "d54fb9dcd26b3170",
-     "t": "Crear un grupo dinámico de Ginebra y asignarle el rol Helpdesk Administrator al grupo."
+     "h": "ca80b2fd67518e31",
+     "t": "Helpdesk Administrator asignado a un grupo dinámico de Ginebra."
     },
     {
-     "h": "6d331d14ffa66cc0",
-     "t": "Crear una unidad administrativa con los usuarios de Ginebra y asignar Helpdesk Administrator con alcance en esa unidad."
+     "h": "0aeb1c5733b0ed83",
+     "t": "Helpdesk Administrator con alcance en una unidad administrativa."
     },
     {
-     "h": "51f67e58a04d8b54",
-     "t": "Crear un tenant separado para Ginebra."
+     "h": "c1370ad7a8fde8ab",
+     "t": "Helpdesk Administrator en un tenant separado para Ginebra."
     },
     {
      "h": "5f4cef33e684c6bf",
      "t": "Asignaste una licencia de Office 365 E3 al grupo GRP-Ventas. Dentro de GRP-Ventas hay otro grupo, GRP-Ventas-Ginebra, con 12 usuarios que no son miembros directos de GRP-Ventas. ¿Qué pasa con esos 12 usuarios?"
     },
     {
-     "h": "dd6c1ac249f4aa06",
-     "t": "Reciben la licencia porque heredan la membresía."
+     "h": "f74d6336247af012",
+     "t": "Reciben la licencia porque heredan la membresía del grupo."
     },
     {
-     "h": "43e7cc96cb3bb81a",
-     "t": "No reciben la licencia: solo la reciben los miembros directos del grupo."
+     "h": "27e7e1c5624ee119",
+     "t": "No reciben la licencia: solo llega a los miembros directos."
     },
     {
      "h": "9ac4d08268252c2e",
      "t": "Reciben la licencia solo si el grupo anidado es dinámico."
     },
     {
-     "h": "128f097a0a3a9086",
-     "t": "Reciben la licencia si son menos de 20 usuarios."
+     "h": "8e3139a929491c55",
+     "t": "Reciben la licencia si el grupo anidado tiene menos de 20 usuarios."
     },
     {
      "h": "62fb34d608141252",
      "t": "Quieres que cada empleado cuyo atributo department sea 'Marketing' entre y salga solo de un grupo, sin intervención manual. ¿Qué necesitas?"
     },
     {
-     "h": "c0a9a1472c8b6a33",
-     "t": "Un grupo con membresía dinámica de usuarios y licencia Entra ID P1."
+     "h": "969be2d8b9596044",
+     "t": "Un grupo de membresía dinámica y licencia Entra ID P1."
     },
     {
      "h": "b2ddfd7a3c0a4efe",
@@ -150,8 +150,8 @@
      "t": "Una unidad administrativa llamada Marketing."
     },
     {
-     "h": "989be64d6ec2dd41",
-     "t": "Un paquete de acceso de Entitlement Management."
+     "h": "473fda824fea90f6",
+     "t": "Un paquete de acceso que cada empleado pida por su cuenta."
     },
     {
      "h": "38a1878827b640cc",
@@ -198,40 +198,40 @@
      "t": "Tus invitados de un tenant socio ya hacen MFA en su propia organización, pero tu tenant les vuelve a pedir que registren MFA. ¿Qué configuras para evitarlo?"
     },
     {
-     "h": "978f55127b8e4e3e",
-     "t": "Desactivar el MFA para todos los invitados."
+     "h": "9b09107afb484b2e",
+     "t": "Desactivar el MFA para todos los invitados del tenant socio."
     },
     {
-     "h": "81dcb99362a8b8ef",
-     "t": "En la configuración de acceso entre tenants, la confianza de entrada en el MFA del tenant socio."
+     "h": "8bb3cd9cebc49790",
+     "t": "Confiar en el MFA del socio, en el acceso entre tenants."
     },
     {
      "h": "c0bd96307eda318c",
      "t": "Cambiar el nivel de acceso de invitados a 'igual que los miembros'."
     },
     {
-     "h": "e4cc44a383bf1b37",
-     "t": "Activar la sincronización entre tenants."
+     "h": "f1d3d18f5dc508a3",
+     "t": "Activar la sincronización entre tenants con el socio."
     },
     {
      "h": "d308226530796269",
      "t": "Descargas la plantilla CSV de Bulk create de Entra, agregas 10 usuarios debajo de la fila de ejemplo y la subes. El resultado muestra 10 filas con Success y el lote como 'Failed'. ¿Qué pasó?"
     },
     {
-     "h": "d547b880b50ff594",
-     "t": "Falló la fila de ejemplo de la plantilla, que tiene un valor inválido; hay que borrarla antes de subir el archivo."
+     "h": "d1809f9932a23c15",
+     "t": "Falló la fila de ejemplo de la plantilla, que no borraste."
     },
     {
-     "h": "8143a28302cd7def",
-     "t": "El CSV superó el máximo de usuarios por lote."
+     "h": "55d55f9cf6bd3248",
+     "t": "El CSV superó el máximo de usuarios permitido por lote."
     },
     {
-     "h": "f36739c6f8c215ba",
-     "t": "Falta asignar licencias antes de crear usuarios en bloque."
+     "h": "118df5c556ceb4e9",
+     "t": "Faltaba asignar licencias antes de crear usuarios en bloque."
     },
     {
-     "h": "1d1dd3dc720c10f0",
-     "t": "Bulk create solo funciona con PowerShell."
+     "h": "dd692fcc25f361c8",
+     "t": "Bulk create solo termina bien si se lanza desde PowerShell."
     },
     {
      "h": "96d2c0204c6bc05c",
@@ -294,8 +294,8 @@
      "t": "Restaurarlo desde Usuarios eliminados, con sus atributos y membresías."
     },
     {
-     "h": "e0f85235210c4fa9",
-     "t": "Nada: los usuarios eliminados se purgan al instante."
+     "h": "7f7d7d2a7edd6886",
+     "t": "Nada: los usuarios eliminados se purgan al instante del directorio."
     },
     {
      "h": "3415c1628d9f4dae",
@@ -310,8 +310,8 @@
      "t": "Creas una directiva de acceso condicional que exige MFA a Delia para Office 365. Delia ya hace MFA al entrar, pero en la página de MFA por usuario sigue apareciendo como 'disabled'. ¿Qué significa?"
     },
     {
-     "h": "24ad3bc2eeaf0f3e",
-     "t": "La directiva no se está aplicando; hay que habilitar MFA por usuario además."
+     "h": "0c5e6a3d36713121",
+     "t": "La directiva no se aplica; hay que habilitar además MFA por usuario."
     },
     {
      "h": "eed9ea4b33b76e2f",
@@ -322,8 +322,8 @@
      "t": "Delia necesita licencia P2 para que el estado cambie."
     },
     {
-     "h": "e6f11c5bacbeb867",
-     "t": "Es normal: el acceso condicional no cambia el estado de MFA por usuario."
+     "h": "0fed76b72a8ed75b",
+     "t": "Es normal: el acceso condicional no cambia ese estado."
     },
     {
      "h": "7852ae10ed372f64",
@@ -346,28 +346,28 @@
      "t": "En un tenant, SSPR exige 2 métodos. Allan registró Microsoft Authenticator y tiene contraseña. Al intentar 'Olvidé mi contraseña' recibe: 'you haven't registered for password reset'. ¿Por qué?"
     },
     {
-     "h": "3c6e4678493eb5cc",
-     "t": "Porque Authenticator no sirve para SSPR."
+     "h": "302d04e30cd09197",
+     "t": "Porque Authenticator no sirve como método para SSPR."
     },
     {
-     "h": "ba5bf185b55234e1",
-     "t": "Porque la contraseña no cuenta como método; Allan tiene 1 de 2 métodos requeridos."
+     "h": "8f32e3ead66ac996",
+     "t": "Porque la contraseña no cuenta: Allan tiene 1 de 2 métodos."
     },
     {
      "h": "7c47906549c49619",
      "t": "Porque Allan no está en el grupo de MFA por usuario."
     },
     {
-     "h": "16cd442b3131a67f",
-     "t": "Porque SSPR solo funciona con licencia P2."
+     "h": "39c6a52b1209e07f",
+     "t": "Porque SSPR solo funciona en tenants con licencia P2."
     },
     {
      "h": "d7ed8731467daeed",
      "t": "SSPR está configurado como 'Seleccionado' con el grupo SSPRTesters. Grady no está en ese grupo e intenta restablecer su contraseña. ¿Qué ve?"
     },
     {
-     "h": "19f57e231e5e35d7",
-     "t": "Un mensaje de que el restablecimiento de contraseña no está habilitado para su cuenta."
+     "h": "f92e740d18209ab1",
+     "t": "Un aviso de que su cuenta no puede restablecer la contraseña."
     },
     {
      "h": "2d36eb9b4146f6d7",
@@ -390,16 +390,16 @@
      "t": "Porque el bloqueo inteligente está desactivado por defecto."
     },
     {
-     "h": "07a248c7a1ae5083",
-     "t": "Porque el umbral por defecto es 50 intentos."
+     "h": "c7a40810a8001e54",
+     "t": "Porque el umbral por defecto es de 50 intentos fallidos."
     },
     {
      "h": "bb0770349c63f6d8",
      "t": "Porque hace falta licencia P2 para que el bloqueo funcione."
     },
     {
-     "h": "dc2f1eaeb6178322",
-     "t": "Porque Entra no cuenta una misma contraseña mala repetida; hay que usar contraseñas incorrectas distintas."
+     "h": "9504986940ab685d",
+     "t": "Porque Entra no cuenta la misma contraseña mala repetida."
     },
     {
      "h": "1200e9ed74eeeab9",
@@ -430,16 +430,16 @@
      "t": "Debra queda bloqueada y el resultado se guarda en los registros."
     },
     {
-     "h": "b5963d16c4ce230a",
-     "t": "Debra entra a Sway y el registro de inicio de sesión muestra en la pestaña Solo informe que la directiva la habría bloqueado."
+     "h": "c733ccf64b55f16a",
+     "t": "Debra entra a Sway y el registro anota que la habría bloqueado."
     },
     {
-     "h": "55922ff5dbb87eb9",
-     "t": "Debra recibe un aviso para hacer MFA."
+     "h": "d74fb11e8f9cb2f2",
+     "t": "Debra recibe un aviso para hacer MFA antes de entrar a Sway."
     },
     {
-     "h": "2c9b2d50557038a4",
-     "t": "La directiva no se evalúa en absoluto."
+     "h": "c011083a16d1253e",
+     "t": "Debra entra a Sway y la directiva no se evalúa en absoluto."
     },
     {
      "h": "a76b941abac63bfe",
@@ -478,8 +478,8 @@
      "t": "Que el bloqueo inteligente reinicia la sesión."
     },
     {
-     "h": "9abe74bba8e0abc7",
-     "t": "La configuración predeterminada de Entra: una ventana móvil de 90 días para pedir de nuevo las credenciales."
+     "h": "139463d198b05edd",
+     "t": "La ventana móvil de 90 días que Entra trae por defecto."
     },
     {
      "h": "bd3304d4c17e51f0",
@@ -518,16 +518,16 @@
      "t": "Un cliente compró una webcam Full HD normal para usar Windows Hello con reconocimiento facial y no funciona. ¿Por qué?"
     },
     {
-     "h": "68b28ba49b0d8248",
-     "t": "Windows Hello facial necesita una cámara de infrarrojo cercano (IR)."
+     "h": "1a26172bd5bb19f7",
+     "t": "Necesita una cámara de infrarrojo cercano (IR)."
     },
     {
-     "h": "ddd53e69b718eee5",
-     "t": "Windows Hello facial necesita una cámara térmica que mida la temperatura del rostro."
+     "h": "bb4d50404eee72ac",
+     "t": "Necesita una cámara térmica que mida la temperatura del rostro."
     },
     {
-     "h": "d38db73e55b0753a",
-     "t": "Necesita resolución 4K."
+     "h": "7d67b3c6b4367282",
+     "t": "Necesita una cámara con resolución 4K."
     },
     {
      "h": "1e36a8b405a14890",
@@ -598,8 +598,8 @@
      "t": "Una identidad administrada asignada por el sistema."
     },
     {
-     "h": "51321c7f728920e3",
-     "t": "Una entidad de servicio con secreto de cliente guardado en un archivo de la VM."
+     "h": "b1ac9d643aeaf650",
+     "t": "Una entidad de servicio con su secreto guardado en la VM."
     },
     {
      "h": "c7dce314857c9f80",
@@ -618,12 +618,16 @@
      "t": "Una identidad administrada del sistema en cada VM."
     },
     {
-     "h": "c806997d303363c1",
-     "t": "La cuenta del administrador global."
+     "h": "3e6795f8c2b4893c",
+     "t": "La cuenta del administrador global en las diez VMs."
     },
     {
-     "h": "701f9a67974102a3",
-     "t": "Una identidad administrada asignada por el usuario, asignada a las diez VMs."
+     "h": "39bb0e4df7a8d361",
+     "t": "Un Temporary Access Pass compartido por las diez VMs."
+    },
+    {
+     "h": "60b1b5abf641c867",
+     "t": "Una sola identidad administrada asignada por el usuario."
     },
     {
      "h": "88581ea357970147",
@@ -638,8 +642,8 @@
      "t": "https://NOMBRE.vault.azure.net/token."
     },
     {
-     "h": "078cb15a719380de",
-     "t": "http://169.254.169.254/metadata/identity/oauth2/token con el encabezado Metadata: true."
+     "h": "8e2de6371fe06b4b",
+     "t": "http://169.254.169.254/metadata/identity/oauth2/token con Metadata: true."
     },
     {
      "h": "e6ff02c4d0e2ea28",
@@ -650,8 +654,8 @@
      "t": "Tu vault se llama kvcontoso y el secreto se llama labsecret. Ya tienes el token de acceso en una variable. ¿Qué solicitud es correcta?"
     },
     {
-     "h": "cd3dca6b4d8aa5d7",
-     "t": "GET https://kvcontoso.azure.net/secrets/labsecret con Authorization: Bearer <token>."
+     "h": "d25eb60cd08acba8",
+     "t": "GET https://kvcontoso.azure.net/secrets/labsecret?api-version=... con Authorization: Bearer <token>."
     },
     {
      "h": "4a37aec219cef41e",
@@ -662,20 +666,20 @@
      "t": "GET https://kvcontoso.vault.azure.net/secrets/<token> con el nombre del secreto en el encabezado."
     },
     {
-     "h": "6bfa413356482fcf",
-     "t": "GET https://<kvcontoso>.vault.azure.net/secrets/labsecret con Authorization: Bearer <token>."
+     "h": "f5a3cdd494a52c40",
+     "t": "GET https://<kvcontoso>.vault.azure.net/secrets/labsecret?api-version=... con Authorization: Bearer <token>."
     },
     {
      "h": "69f68bd0f4362094",
      "t": "Diste a la identidad de una VM una access policy con la plantilla Secret Management, pero la VM sigue recibiendo 403 Forbidden al leer un secreto. El vault está configurado con el modelo de permisos Azure RBAC. ¿Qué haces?"
     },
     {
-     "h": "7157ceea840b177e",
-     "t": "Asignar a la identidad de la VM el rol Key Vault Secrets User en el vault."
+     "h": "6bccc898e14d3404",
+     "t": "Dar a la identidad de la VM el rol Key Vault Secrets User."
     },
     {
-     "h": "e6f88636ec6b5a72",
-     "t": "Repetir la access policy con la plantilla Key, Secret & Certificate Management."
+     "h": "a8d6a6407387d924",
+     "t": "Otra access policy, con Key, Secret & Certificate Management."
     },
     {
      "h": "2250c1e56aa137b1",
@@ -698,60 +702,60 @@
      "t": "Eliges la que tiene el Application ID más corto."
     },
     {
-     "h": "1c6088885bbaf594",
-     "t": "Renombras la VM para que el nombre sea único."
+     "h": "cf03fad842be30c4",
+     "t": "Renombras la VM para que el nombre de la identidad sea único."
     },
     {
-     "h": "1f92b178c08e39ac",
-     "t": "Copias el Object (principal) ID desde VM > Security > Identity y lo buscas en el selector."
+     "h": "b408c69156cd29d5",
+     "t": "Buscas por el Object (principal) ID que muestra la VM."
     },
     {
      "h": "b68d4dfd549a9829",
      "t": "Un proveedor te entrega una app que, cada noche, sin ningún usuario conectado, lee el perfil de todos los usuarios del tenant con Microsoft Graph. ¿Qué tipo de permiso necesita?"
     },
     {
-     "h": "2c46bba0d6a38b24",
-     "t": "Permiso delegado User.Read."
+     "h": "6c3498534795912f",
+     "t": "Delegado User.Read, consentido por el usuario."
     },
     {
-     "h": "d32d4a59647d019d",
-     "t": "Permiso delegado User.Read.All con consentimiento del usuario."
+     "h": "951b60470e286243",
+     "t": "Delegado User.Read.All, consentido por un administrador."
     },
     {
-     "h": "a86ddf60b0ebac7c",
-     "t": "Permiso de aplicación User.Read.All con consentimiento de administrador."
+     "h": "ee5b44832f8b8abf",
+     "t": "De aplicación User.Read.All, consentido por un administrador."
     },
     {
-     "h": "58a7fc9c8faf6f30",
-     "t": "Ningún permiso: basta con asignar la app a todos los usuarios."
+     "h": "f8e0e7c69dd6afaa",
+     "t": "Ninguno: basta con asignar la app a todos los usuarios."
     },
     {
      "h": "42e0aab667497f52",
      "t": "Al exponer una API en el registro de Demo app intentas usar el URI de id. de aplicación api://DemoAppAPI y Entra lo rechaza. ¿Qué formato aceptará la directiva predeterminada del tenant?"
     },
     {
-     "h": "16b574bb9f330f77",
-     "t": "Cualquier URI que empiece por https://."
+     "h": "23b90326b6c731e2",
+     "t": "Cualquier URI que empiece por https:// en lugar de api://."
     },
     {
-     "h": "18c69a909bf4c06c",
-     "t": "Un URI que contenga un dominio verificado del tenant, el ID del tenant o el ID de la aplicación, por ejemplo api://<ID de la app>."
+     "h": "46056a3228f28996",
+     "t": "Un URI con un dominio verificado, el ID del tenant o el de la app."
     },
     {
-     "h": "520ad422de2fcfd6",
-     "t": "Solo URIs con el dominio onmicrosoft.com de Microsoft."
+     "h": "b3e54c6c3af7bfa8",
+     "t": "Solo un URI con el dominio onmicrosoft.com inicial de tu tenant."
     },
     {
-     "h": "f35a1dd6c9ef8daa",
-     "t": "Ninguno: hay que desactivar la exposición de API."
+     "h": "eef4249977d2fe7d",
+     "t": "Ninguno: hay que desactivar la exposición de API en el registro."
     },
     {
      "h": "11d24a8e4ec59ff2",
      "t": "Creaste un secreto de cliente para Demo app y cerraste la página sin copiar el valor. ¿Qué haces?"
     },
     {
-     "h": "21a6def510be7ad9",
-     "t": "Creas un secreto nuevo, copias su valor y eliminas el anterior."
+     "h": "9126fc94a7bdaf58",
+     "t": "Creas un secreto nuevo y eliminas el anterior."
     },
     {
      "h": "a8b39716a8439302",
@@ -762,16 +766,16 @@
      "t": "Lo lees desde el token de la app en jwt.ms."
     },
     {
-     "h": "dc66570de7203ed9",
-     "t": "Lo pides a Microsoft Support."
+     "h": "5cc5b5b11cfc4155",
+     "t": "Lo pides a Microsoft Support con un caso de soporte."
     },
     {
      "h": "530494b042a0a2f4",
      "t": "Un cliente tiene una aplicación web interna en un servidor local y quiere que los empleados la usen desde casa con inicio de sesión de Entra y MFA, sin VPN y sin abrir puertos de entrada en el firewall. ¿Qué usas?"
     },
     {
-     "h": "777ec909cd81d18d",
-     "t": "Abrir el puerto 443 del servidor hacia Internet y proteger con contraseña."
+     "h": "880e617703c90f6b",
+     "t": "Abrir el puerto 443 del servidor a Internet, con contraseña."
     },
     {
      "h": "dd703632c1cd81ce",
@@ -814,12 +818,12 @@
      "t": "Permitir que los usuarios den consentimiento a todas las apps."
     },
     {
-     "h": "434bf55e1c59d5c2",
-     "t": "El flujo de solicitud de consentimiento de administrador (admin consent workflow)."
+     "h": "f093fa7779273afb",
+     "t": "El flujo de solicitud de consentimiento de administrador."
     },
     {
-     "h": "68ce6b2daac37a99",
-     "t": "Una revisión de acceso sobre la app."
+     "h": "700b9e96f595f962",
+     "t": "Una revisión de acceso periódica sobre la app."
     },
     {
      "h": "4992eb786a20eba4",
@@ -830,8 +834,8 @@
      "t": "El jefe de TI sospecha que los empleados usan servicios de almacenamiento en la nube no autorizados. Quiere un informe de qué apps se usan y su riesgo, a partir de los registros del firewall. ¿Qué función usa?"
     },
     {
-     "h": "fe3147fec080575a",
-     "t": "Cloud Discovery de Microsoft Defender for Cloud Apps."
+     "h": "bb4eae5e0b64a232",
+     "t": "Cloud Discovery de Defender for Cloud Apps."
     },
     {
      "h": "10e5c046a875c4f2",
@@ -846,20 +850,20 @@
      "t": "Quieres que los empleados puedan leer documentos de SharePoint desde equipos no administrados, pero sin poder descargarlos, y con supervisión de la sesión en tiempo real. ¿Qué configuras?"
     },
     {
-     "h": "54772fbf539754c3",
-     "t": "Una directiva de acceso condicional que bloquee los equipos no administrados."
+     "h": "4d32eff707032973",
+     "t": "Acceso condicional que bloquee los equipos no administrados."
     },
     {
-     "h": "f05d0efbba918617",
-     "t": "Una directiva de protección de contraseña."
+     "h": "a77bca906a47b18c",
+     "t": "Una directiva de protección de contraseña más estricta."
     },
     {
-     "h": "d8130f9110edf2ad",
-     "t": "Una frecuencia de inicio de sesión de 1 hora."
+     "h": "70381e1695326342",
+     "t": "Una frecuencia de inicio de sesión de 1 hora en esos equipos."
     },
     {
-     "h": "c8b7ca317142be8d",
-     "t": "Control de apps de acceso condicional con una directiva de sesión en Defender for Cloud Apps."
+     "h": "09dc63efd37eb563",
+     "t": "Control de apps de acceso condicional con una directiva de sesión."
     },
     {
      "h": "1b6b55a3431dd10f",
@@ -870,12 +874,12 @@
      "t": "Un administrador cambia su asignación a activa y permanente."
     },
     {
-     "h": "bcf2de637a17e1e7",
-     "t": "MiriamG ya tiene los permisos: apto significa que puede usarlos en cualquier momento."
+     "h": "ec87a58300dd6927",
+     "t": "MiriamG ya tiene los permisos: apto significa usarlos cuando quiera."
     },
     {
-     "h": "7f3a7a4a674654be",
-     "t": "MiriamG entra a PIM > Mis roles, activa el rol con justificación y MFA, y un aprobador aprueba la solicitud."
+     "h": "d6db8dbd02e25359",
+     "t": "MiriamG activa el rol en PIM y un aprobador acepta la solicitud."
     },
     {
      "h": "5909ca748652e128",
@@ -890,12 +894,12 @@
      "t": "Nadie: la activación queda pendiente para siempre."
     },
     {
-     "h": "8f1a720433f0c680",
-     "t": "Los administradores globales y los administradores de roles con privilegios."
+     "h": "ac4831cd9cd27b31",
+     "t": "Los administradores globales y los de roles con privilegios."
     },
     {
-     "h": "85432ae14f80cfb5",
-     "t": "El propio usuario."
+     "h": "e19c654fa21ec763",
+     "t": "El propio usuario, con una justificación por escrito."
     },
     {
      "h": "afada153018434af",
@@ -906,20 +910,20 @@
      "t": "En PIM, un usuario con el rol Contributor en una suscripción intenta asignar a otro el rol API Management Service Contributor como apto, y recibe 'Role assignment failed'. ¿Cuál es la causa?"
     },
     {
-     "h": "04bd796daf837369",
-     "t": "Contributor no puede asignar roles; hace falta Owner o User Access Administrator en ese alcance."
+     "h": "00a58e5d3643e201",
+     "t": "Contributor no puede asignar roles en ese alcance."
     },
     {
-     "h": "e533bb2c951f3cb0",
-     "t": "El grupo de recursos no tiene recursos dentro."
+     "h": "cf995e4599a96b09",
+     "t": "El grupo de recursos elegido no tiene recursos dentro."
     },
     {
      "h": "02e69a4ff4e2f47b",
      "t": "El rol solo se puede asignar como activo, no como apto."
     },
     {
-     "h": "df2d3d82e1b0763e",
-     "t": "Falta una licencia P1."
+     "h": "9e9495012efa8c95",
+     "t": "Al tenant le falta una licencia Entra ID P1."
     },
     {
      "h": "9ed009aebd67aa8a",
@@ -946,60 +950,60 @@
      "t": "Un invitado entró a tu tenant mediante un paquete de acceso. Su asignación vence y no tiene ningún otro paquete. La configuración de ciclo de vida de externos está en 'bloquear' y 'eliminar tras 30 días'. ¿Qué pasa?"
     },
     {
-     "h": "c9dbf7ef16fa17c3",
-     "t": "Se elimina en el acto."
+     "h": "900bebb8750e0eec",
+     "t": "Se elimina del directorio en el acto, sin pasar por el bloqueo."
     },
     {
      "h": "178efdc31e2f6a37",
      "t": "No pasa nada; los invitados nunca se eliminan solos."
     },
     {
-     "h": "816eb1b5f84ac359",
-     "t": "Queda bloqueado para iniciar sesión y se elimina del directorio a los 30 días."
+     "h": "ffbcc1c05f5bf59c",
+     "t": "Queda bloqueado y se elimina del directorio a los 30 días."
     },
     {
-     "h": "788a37b5d6bb7b19",
-     "t": "Pasa a ser miembro del tenant."
+     "h": "48c264492defeb15",
+     "t": "Pasa a ser miembro del tenant y conserva su cuenta."
     },
     {
      "h": "6a6491d7aa566e23",
      "t": "Quieres que los empleados de Marketing puedan pedir, en una sola solicitud, acceso al grupo Retail, a Box, a Salesforce y al sitio de SharePoint Brand, con aprobación y vencimiento a 90 días. ¿Qué creas?"
     },
     {
-     "h": "f503cb8df2d044a9",
-     "t": "Un grupo dinámico con todos los recursos."
+     "h": "d951376b89434407",
+     "t": "Un grupo dinámico con todos esos recursos dentro."
     },
     {
-     "h": "1fff3b6d7e6040c9",
-     "t": "Un paquete de acceso dentro de un catálogo que contenga esos recursos."
+     "h": "5c928ef948aab40d",
+     "t": "Un paquete de acceso en un catálogo con esos recursos."
     },
     {
-     "h": "110446905c2f733c",
-     "t": "Una unidad administrativa."
+     "h": "07d4b5762d705e02",
+     "t": "Una unidad administrativa con esos recursos."
     },
     {
-     "h": "2110f7d81bf2f624",
-     "t": "Una revisión de acceso."
+     "h": "422b7f05d0290161",
+     "t": "Una revisión de acceso sobre esos recursos."
     },
     {
      "h": "3354517b9f84da47",
      "t": "Una agencia externa con su propio tenant de Entra debe poder solicitar por sí misma tu paquete de acceso 'Campaña 2027'. ¿Qué configuras?"
     },
     {
-     "h": "a3193c8e672c0f1a",
-     "t": "La agencia como organización conectada y una directiva del paquete que permita solicitudes de usuarios de organizaciones conectadas."
+     "h": "991629adbab56511",
+     "t": "La agencia como organización conectada y una directiva para ella."
     },
     {
-     "h": "756aa83fb6f69ffb",
-     "t": "Invitar a todos sus usuarios uno por uno."
+     "h": "73567b71ca9cf335",
+     "t": "Invitar a todos sus usuarios uno por uno desde el portal."
     },
     {
-     "h": "cf42a54b7c7fe5af",
-     "t": "Sincronización entre tenants con la agencia."
+     "h": "83987c3958d7d46d",
+     "t": "Sincronización entre tenants que traiga a los usuarios de la agencia."
     },
     {
-     "h": "2d94a450c19176fc",
-     "t": "Un grupo dinámico de invitados."
+     "h": "4a6cc7bcdef8ead8",
+     "t": "Un grupo dinámico con todos los invitados de la agencia."
     },
     {
      "h": "9555196f74e9af43",
@@ -1010,32 +1014,36 @@
      "t": "La URL de la declaración de privacidad del tenant."
     },
     {
-     "h": "520d4300f37c64dc",
-     "t": "Una etiqueta de confidencialidad de Purview."
+     "h": "da910f3c4f6a8830",
+     "t": "Una etiqueta de confidencialidad de Purview en el sitio."
     },
     {
-     "h": "2d38cd6610049be2",
-     "t": "Términos de uso (ToU) exigidos como control de concesión en una directiva de acceso condicional."
+     "h": "0fdd38499d6afb1d",
+     "t": "Una revisión de acceso mensual de los invitados."
+    },
+    {
+     "h": "e916bb0eea2dd642",
+     "t": "Términos de uso exigidos con acceso condicional."
     },
     {
      "h": "ce5c6ff452845c00",
      "t": "¿Cuál es una buena práctica para las cuentas de acceso de emergencia (break-glass)?"
     },
     {
-     "h": "f269195cfad417f0",
-     "t": "Una sola cuenta sincronizada desde el AD local con contraseña compartida por todo el equipo."
+     "h": "d04946cc84ea1c60",
+     "t": "Una cuenta sincronizada del AD local con la contraseña compartida."
     },
     {
-     "h": "9a3478db5cb6da3f",
-     "t": "Dos cuentas con Global Administrator apto en PIM."
+     "h": "c33fd135bb7b8ab1",
+     "t": "Dos cuentas de solo nube con Global Administrator apto en PIM."
     },
     {
-     "h": "b8d06e2c358b9fd8",
-     "t": "Al menos dos cuentas de solo nube, con Global Administrator activo y permanente, autenticación resistente al phishing (por ejemplo passkey FIDO2) e inicios de sesión monitoreados."
+     "h": "c117d4ca85b972c6",
+     "t": "Dos cuentas de solo nube con Global Administrator activo y permanente."
     },
     {
-     "h": "5904eb3f70a77e93",
-     "t": "Usar la cuenta personal de Microsoft del director."
+     "h": "ab4cefc860956de4",
+     "t": "La cuenta personal de Microsoft del director, como invitado."
     },
     {
      "h": "a96cf60738702093",
@@ -1114,12 +1122,12 @@
      "t": "Un cliente pregunta por un inicio de sesión sospechoso de hace dos meses. El tenant tiene P2 y nunca configuró la configuración de diagnóstico. ¿Qué le dices?"
     },
     {
-     "h": "76c4b5ff421589eb",
-     "t": "Que está en los registros de inicio de sesión del portal, que guardan 1 año."
+     "h": "209a82f183ab8a65",
+     "t": "Que sigue en los registros del portal, que guardan 1 año."
     },
     {
-     "h": "7149dca4923d6630",
-     "t": "Que ya no está disponible: con P2 la retención es de 30 días; para el futuro hay que enviar los registros a Log Analytics o a una cuenta de almacenamiento."
+     "h": "7beab08cfd295bc8",
+     "t": "Que ya no está disponible: con P2 el portal guarda 30 días."
     },
     {
      "h": "c5bb67eece1d5522",
@@ -1154,20 +1162,20 @@
      "t": "Un colega dice: 'La asignación de licencias por grupo solo sirve para grupos pequeños, de 15 o 20 usuarios'. ¿Qué es lo correcto?"
     },
     {
-     "h": "36a60de75383e52b",
-     "t": "Es cierto: más de 20 usuarios por grupo no se procesa."
+     "h": "1392ec4300f67d77",
+     "t": "Es cierto: un grupo con más de 20 usuarios no se procesa."
     },
     {
-     "h": "f5ea562a75be6ce6",
-     "t": "El límite es de 500 usuarios con E3 y sin límite con E5."
+     "h": "ae3199bd1e6fcb21",
+     "t": "El límite real es de 500 usuarios con E3 y ninguno con E5."
     },
     {
      "h": "b1403a4e02774ada",
      "t": "Solo funciona con grupos de Microsoft 365, no de seguridad."
     },
     {
-     "h": "6b8c1b1fed7f0beb",
-     "t": "No hay límite de tamaño de grupo; el límite de 20 es la cantidad de grupos por asignación en el centro de M365."
+     "h": "f294e43459b01d48",
+     "t": "No existe ese límite: el 20 es de grupos por asignación."
     },
     {
      "h": "b9b733e6809eb63a",
@@ -1182,8 +1190,8 @@
      "t": "OAuth 2.0 autentica al usuario y OIDC autoriza el acceso a la API."
     },
     {
-     "h": "00fef2e6fbb202fa",
-     "t": "OAuth 2.0 es para autorización (access token) y OIDC le añade autenticación (ID token)."
+     "h": "0e545d489eb22ee4",
+     "t": "OAuth 2.0 autoriza con access token; OIDC autentica con ID token."
     },
     {
      "h": "0824bc396644c45d",
@@ -1194,16 +1202,16 @@
      "t": "Copias un access token de Entra ID en jwt.ms y ves el nombre del usuario, sus grupos y su tenant. ¿Qué conclusión es correcta?"
     },
     {
-     "h": "0a2c2b98d2b3a954",
-     "t": "Es un fallo grave: los tokens deberían estar cifrados para que nadie los lea."
+     "h": "b56346bf320f8f93",
+     "t": "Es grave: los tokens deberían ir cifrados para que nadie los lea."
     },
     {
-     "h": "746bc8d90ffceb45",
-     "t": "Es normal: la seguridad del token está en la firma de Entra, que la app valida con la clave pública."
+     "h": "a859900d7dd39301",
+     "t": "Es normal: lo que protege al token es la firma de Entra."
     },
     {
-     "h": "8c80b3240c2adf10",
-     "t": "Es normal porque jwt.ms recibió del emisor una fórmula para decodificarlo."
+     "h": "80525b9028a6a23c",
+     "t": "Es normal: jwt.ms recibió del emisor una fórmula para decodificarlo."
     },
     {
      "h": "ec514e77cfbc1543",
@@ -1218,8 +1226,8 @@
      "t": "Que el usuario completó la autenticación multifactor."
     },
     {
-     "h": "1302e65e53f73972",
-     "t": "Que la app solicita que el usuario haga MFA en el próximo inicio de sesión."
+     "h": "debeba6fc607e703",
+     "t": "Que la app pide que el usuario haga MFA en el próximo inicio."
     },
     {
      "h": "ff62a9a4ae497c90",
@@ -1262,12 +1270,12 @@
      "t": "La contraseña de la cuenta de Gmail del administrador."
     },
     {
-     "h": "a9f1078de88171b9",
-     "t": "El ID de cliente y el secreto de cliente del cliente OAuth creado en Google Cloud."
+     "h": "b3d41797c2c8fa7b",
+     "t": "El ID y el secreto del cliente OAuth creado en Google Cloud."
     },
     {
-     "h": "c12f7b37683a3f2b",
-     "t": "El ID del tenant de Entra."
+     "h": "6be206e6eafd5f52",
+     "t": "El ID del tenant de Entra y su dominio inicial."
     },
     {
      "h": "59dc46099f8e2855",
@@ -1278,8 +1286,8 @@
      "t": "Completar su fecha de nacimiento en account.live.com y seguir."
     },
     {
-     "h": "9b441d506a5e9784",
-     "t": "Iniciar sesión con contexto del tenant: 'Iniciar sesión en una organización' o https://myapps.microsoft.com/<tenant>.onmicrosoft.com."
+     "h": "e01e3405f2ae3679",
+     "t": "Iniciar sesión con el contexto del tenant de la empresa."
     },
     {
      "h": "e9eb4ca5a3010271",
@@ -1294,40 +1302,40 @@
      "t": "Un invitado B2B tiene asignado un rol de administrador de Entra, pero no ve ninguna opción de administración. Un compañero dice: 'Por política de RBAC los externos no pueden ser administradores'. ¿Qué es lo correcto?"
     },
     {
-     "h": "5163307e01c7d892",
-     "t": "A un invitado sí se le puede asignar un rol; lo más probable es que haya entrado con su cuenta personal y no en el contexto del tenant."
+     "h": "ce8205b034e62664",
+     "t": "Sí se le puede asignar; quizá entró sin el contexto del tenant."
     },
     {
      "h": "af33af0c47780a08",
      "t": "Es cierto: los roles de Entra no se pueden asignar a invitados."
     },
     {
-     "h": "d3d862528436ea7e",
-     "t": "Solo los invitados de otro tenant de Entra pueden tener roles; los de Gmail no."
+     "h": "9a2bd21bf0fb2e07",
+     "t": "Solo pueden tener roles los invitados de otro tenant de Entra."
     },
     {
-     "h": "7778d78e2ebff14a",
-     "t": "El invitado debe convertirse primero en miembro."
+     "h": "521581cf55621543",
+     "t": "El invitado debe convertirse primero en miembro del tenant."
     },
     {
      "h": "0b77793b82a311cf",
      "t": "¿Qué recomienda hoy Microsoft sobre la caducidad de las contraseñas en Microsoft 365?"
     },
     {
-     "h": "fdb7ca82e72a3c96",
-     "t": "Obligar a cambiarlas cada 30 días; es la única forma de proteger las cuentas."
+     "h": "5e218b51655a749d",
+     "t": "Que se cambien cada 30 días, la única forma de proteger las cuentas."
     },
     {
-     "h": "9f8989465051d7a2",
-     "t": "Que caduquen cada 90 días, que es el valor por defecto en Microsoft 365."
+     "h": "61ff825b56007d8f",
+     "t": "Que caduquen cada 90 días, el valor por defecto en Microsoft 365."
     },
     {
      "h": "76953d44387bd7b8",
      "t": "Que caduquen solo para los administradores, cada 7 días."
     },
     {
-     "h": "262cba00dd474004",
-     "t": "Que no caduquen (valor por defecto) y combinar MFA, Password Protection y directivas de riesgo; cambiarlas solo si hay indicios de compromiso."
+     "h": "20013da5e79c2db1",
+     "t": "Que no caduquen y cambiarlas solo si hay indicios de compromiso."
     },
     {
      "h": "e52e68d553bd6ee9",
@@ -1358,44 +1366,44 @@
      "t": "Esperar al menos una hora, porque Log Analytics registra por horas."
     },
     {
-     "h": "b179e91931f73185",
-     "t": "Configurar el conector (configuración de diagnóstico de Entra hacia el workspace) con los permisos y la licencia P1/P2 necesarios."
+     "h": "2be51ce5ccb31229",
+     "t": "Configurar el conector de Entra ID hacia el workspace."
     },
     {
-     "h": "5367af47a6a14d8b",
-     "t": "Quitar la sangría de la consulta."
+     "h": "8496f0a5bf7ff8e9",
+     "t": "Quitar la sangría de la consulta y volver a ejecutarla."
     },
     {
-     "h": "83f54ac6388ff0ba",
-     "t": "Cambiar el rango de tiempo a 'Last hour'."
+     "h": "772f5bc3c278f64f",
+     "t": "Cambiar el rango de tiempo de la consulta a 'Last hour'."
     },
     {
      "h": "b214fb80cdfa1d7c",
      "t": "¿Cómo funciona la puntuación de un examen de certificación de Microsoft como el SC-300?"
     },
     {
-     "h": "91ee0fa982bed49d",
-     "t": "Escala de 1 a 1000; se aprueba con 700, y es un puntaje escalado que no equivale a 70 % de aciertos."
+     "h": "bf120318f789390c",
+     "t": "Escala de 1 a 1000; se aprueba con 700, un puntaje escalado."
     },
     {
-     "h": "1f742d1e174f299a",
-     "t": "Se aprueba con 700 de 800 puntos."
+     "h": "382acda69c7967da",
+     "t": "Escala de 1 a 800; se aprueba con 700 puntos."
     },
     {
-     "h": "baea71caf1dc28be",
-     "t": "Se aprueba con el 70 % de respuestas correctas."
+     "h": "632a13078484c633",
+     "t": "Escala de 1 a 1000; 700 equivale al 70 % de respuestas correctas."
     },
     {
-     "h": "edef9ee3ef4549cf",
-     "t": "Escala de 1 a 1000; se aprueba con 800."
+     "h": "5db2af28e2f5f41c",
+     "t": "Escala de 1 a 1000; se aprueba con 800 puntos."
     },
     {
      "h": "8d461db251eda036",
      "t": "¿Con qué proveedor se agenda el examen SC-300?"
     },
     {
-     "h": "dfe346b63818797a",
-     "t": "Prometric."
+     "h": "99b6f2791f0ecaf5",
+     "t": "Prometric, en un centro de exámenes autorizado."
     },
     {
      "h": "299fa80ff57acbdb",
@@ -1406,8 +1414,8 @@
      "t": "Directamente en Microsoft Learn, sin proveedor externo."
     },
     {
-     "h": "121792bb59ec4087",
-     "t": "Pearson VUE, en un centro de exámenes o en línea con OnVUE."
+     "h": "0857e83398e52897",
+     "t": "Pearson VUE, en un centro o en línea con OnVUE."
     },
     {
      "h": "2fcd788deecd3989",
@@ -1418,12 +1426,12 @@
      "t": "Tiene razón: solo está prohibido consultarlo durante el examen."
     },
     {
-     "h": "6a94539b5fb8f96f",
-     "t": "Está permitido si solo se usan las respuestas votadas por la comunidad."
+     "h": "eb86c4722f61209e",
+     "t": "Se permite si solo se usan las respuestas votadas por la comunidad."
     },
     {
-     "h": "31ff24819d5484f5",
-     "t": "Usar brain dumps antes o durante el examen es fraude y puede llevar a prohibición permanente y revocación de todas las certificaciones."
+     "h": "6984766d170bd8d9",
+     "t": "No tiene razón: usarlo para prepararse también es fraude."
     },
     {
      "h": "eca74099f017871d",
@@ -1434,20 +1442,20 @@
      "t": "Un cliente quiere que sus datos estén en una nube 'soberana' y alguien le ofrece la región Brazil South como 'la región soberana de Latinoamérica'. ¿Qué es lo correcto?"
     },
     {
-     "h": "e60cea6cc8c94848",
-     "t": "Brazil South es una nube soberana porque los datos no salen de Brasil."
+     "h": "4635f813c3491b7f",
+     "t": "Brazil South es una nube soberana: sus datos no salen de Brasil."
     },
     {
-     "h": "e5b1d53698f4180a",
-     "t": "Brazil South es una región de la nube pública de Azure, no una nube soberana separada."
+     "h": "1333fc41edb8babd",
+     "t": "Brazil South es una región de la nube pública, no una nube soberana."
     },
     {
-     "h": "bce40fda318fb7b6",
-     "t": "Todas las regiones de Azure son soberanas."
+     "h": "33be2df2315ca876",
+     "t": "Todas las regiones de Azure son nubes soberanas por diseño."
     },
     {
-     "h": "a59460c73f5690eb",
-     "t": "Chile Central es la región soberana de Latinoamérica."
+     "h": "d95006b28dd6e316",
+     "t": "La nube soberana de Latinoamérica es la región Chile Central."
     }
    ]
   },
