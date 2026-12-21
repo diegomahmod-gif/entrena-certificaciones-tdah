@@ -135,7 +135,7 @@
        "explicacion": "La dificultad bien medida engancha."
       },
       {
-       "texto": "Las notificaciones del móvil",
+       "texto": "Las notificaciones del celular",
        "correcta": false,
        "explicacion": "Ayuda, pero no ataca el problema de iniciar."
       }
@@ -565,7 +565,7 @@
     "trampas": [
      "Abrir un curso nuevo cada vez que el actual se pone difícil.",
      "Medir el estudio en horas en vez de en lo que recuerdas.",
-     "Creer que ver el vídeo equivale a haber aprendido."
+     "Creer que ver el video equivale a haber aprendido."
     ],
     "explicaloTu": "Cuenta una vez en que tu hiperfoco se fue a algo nuevo en vez de a lo que tocaba, y qué regla te habría ayudado.",
     "claves": [
@@ -591,7 +591,7 @@
    "preguntas": [
     {
      "id": "apr-d4-q01",
-     "pregunta": "Terminas de ver un vídeo de 40 min y 'lo entendiste todo'. ¿Qué es lo más probable?",
+     "pregunta": "Terminas de ver un video de 40 min y 'lo entendiste todo'. ¿Qué es lo más probable?",
      "opciones": [
       {
        "texto": "Que te resulte familiar, pero no podrías explicarlo sin mirar",
@@ -609,7 +609,7 @@
        "explicacion": "Sin repaso espaciado, en una semana queda poco."
       },
       {
-       "texto": "Que el vídeo era fácil",
+       "texto": "Que el video era fácil",
        "correcta": false,
        "explicacion": "Puede ser, pero eso no garantiza memoria."
       }

@@ -15,7 +15,7 @@ export default function Scenario({ data, onResuelto }) {
       {!revelado ? (
         <div>
           <label className="etiqueta mb-1.5 block" htmlFor="apunte">
-            Apunta tu idea si quieres (no se guarda)
+            Anota tu idea si quieres (no se guarda)
           </label>
           <textarea
             id="apunte"

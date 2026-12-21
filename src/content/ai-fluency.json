@@ -130,22 +130,22 @@
      "pregunta": "En AI Fluency, ¿qué son la automatización, la aumentación y la agencia?",
      "opciones": [
       {
-       "texto": "Los tres modos de trabajar con la IA.",
+       "texto": "Los tres modos de trabajar con la IA",
        "correcta": true,
        "explicacion": "Son las tres formas de repartir el trabajo con la IA: ella ejecuta, colaboran, o actúa por ti."
       },
       {
-       "texto": "Tres de las 4D.",
+       "texto": "Tres de las cuatro D del marco",
        "correcta": false,
        "explicacion": "Ninguna A es una D. Las D son destrezas tuyas: Delegación, Descripción, Discernimiento y Diligencia."
       },
       {
-       "texto": "Las tres sub-competencias de la Delegación.",
+       "texto": "Las tres sub-competencias de la Delegación",
        "correcta": false,
        "explicacion": "Esas son conciencia del problema, conciencia de la plataforma y delegación de tareas."
       },
       {
-       "texto": "Los tres tipos de Diligencia.",
+       "texto": "Los tres tipos de Diligencia",
        "correcta": false,
        "explicacion": "Esos son creación, transparencia e implementación."
       }
@@ -158,22 +158,22 @@
      "pregunta": "Usas Claude Code en modo agencia para ordenar un repositorio. ¿Qué pasa con las 4D?",
      "opciones": [
       {
-       "texto": "Siguen aplicando: las 4D valen en los tres modos.",
+       "texto": "Siguen aplicando: las 4D valen en los tres modos",
        "correcta": true,
        "explicacion": "Las 4D son destrezas tuyas, y el curso dice que valen en automatización, aumentación y agencia."
       },
       {
-       "texto": "Ya no hacen falta: en agencia decide la IA.",
+       "texto": "Ya no hacen falta: en agencia decide la IA",
        "correcta": false,
        "explicacion": "Al revés: cuanto más delegas, más falta hacen el discernimiento y la diligencia."
       },
       {
-       "texto": "Solo aplica la Delegación.",
+       "texto": "Solo aplica la Delegación: lo demás lo hace la IA",
        "correcta": false,
        "explicacion": "También describes lo que quieres, evalúas el resultado y respondes de él."
       },
       {
-       "texto": "Las sustituyen las 3 A.",
+       "texto": "Las sustituyen las 3 A: son la versión avanzada",
        "correcta": false,
        "explicacion": "Las A son modos y las D son destrezas: unas no sustituyen a las otras."
       }
@@ -186,22 +186,22 @@
      "pregunta": "Justo antes de enviar a un cliente un informe hecho con IA, compruebas cada dato. ¿Qué Diligencia es?",
      "opciones": [
       {
-       "texto": "La de implementación (deployment): al entregar, respondes tú.",
+       "texto": "La de implementación",
        "correcta": true,
-       "explicacion": "Al entregar, quien responde del contenido eres tú, no la IA: por eso lo verificas."
+       "explicacion": "Pasa al entregar (deployment): quien responde del contenido eres tú, no la IA. Por eso lo verificas."
       },
       {
-       "texto": "La de creación.",
+       "texto": "La de creación",
        "correcta": false,
        "explicacion": "La de creación es antes de usar la IA: qué sistema y qué datos."
       },
       {
-       "texto": "La de transparencia.",
+       "texto": "La de transparencia",
        "correcta": false,
        "explicacion": "Transparencia sería decirle al cliente qué partes hizo la IA."
       },
       {
-       "texto": "Ninguna: eso es Discernimiento.",
+       "texto": "Ninguna: eso es Discernimiento",
        "correcta": false,
        "explicacion": "El discernimiento evalúa mientras trabajas. Responder de lo que entregas es Diligencia de implementación."
       }
@@ -214,22 +214,22 @@
      "pregunta": "Antes de empezar, decides qué IA usar y si puedes pegarle los datos de un cliente. ¿Qué Diligencia es?",
      "opciones": [
       {
-       "texto": "La de creación: antes, eliges el sistema y cómo lo usas.",
+       "texto": "La de creación",
        "correcta": true,
-       "explicacion": "Elegir con criterio qué IA usas y qué datos le das es lo primero: va antes de empezar."
+       "explicacion": "Pasa antes de empezar: eliges con criterio qué IA usas y qué datos le das."
       },
       {
-       "texto": "La de implementación.",
+       "texto": "La de implementación",
        "correcta": false,
        "explicacion": "Esa llega al final, al entregar el resultado."
       },
       {
-       "texto": "La de transparencia.",
+       "texto": "La de transparencia",
        "correcta": false,
        "explicacion": "Esa es contar el papel de la IA, no elegir la herramienta."
       },
       {
-       "texto": "Ninguna: eso es Delegación de tareas.",
+       "texto": "Ninguna: eso es Delegación",
        "correcta": false,
        "explicacion": "La Delegación reparte el trabajo. Aquí la duda es de privacidad y ética: Diligencia."
       }
@@ -242,22 +242,22 @@
      "pregunta": "Entregas una propuesta con esta nota: «Las secciones 2 y 3 las redactó una IA y yo las revisé». ¿Qué Diligencia es la nota?",
      "opciones": [
       {
-       "texto": "La de transparencia: cuentas el papel de la IA a quien debe saberlo.",
+       "texto": "La de transparencia",
        "correcta": true,
-       "explicacion": "La nota les dice a los demás qué hizo la IA: eso es ser transparente."
+       "explicacion": "La nota les cuenta a los demás qué hizo la IA: eso es ser transparente."
       },
       {
-       "texto": "La de creación.",
+       "texto": "La de creación",
        "correcta": false,
        "explicacion": "La de creación fue antes: elegir la IA y los datos."
       },
       {
-       "texto": "La de implementación.",
+       "texto": "La de implementación",
        "correcta": false,
        "explicacion": "Implementación es comprobar el contenido y responder de él. La nota en sí es transparencia."
       },
       {
-       "texto": "Ninguna: eso es Descripción.",
+       "texto": "Ninguna: eso es Descripción",
        "correcta": false,
        "explicacion": "Descripción es lo que le pides a la IA, no lo que les cuentas a las personas."
       }
@@ -270,22 +270,22 @@
      "pregunta": "¿Cuál de las tres Diligencias se decide ANTES de escribir el primer prompt?",
      "opciones": [
       {
-       "texto": "La de creación.",
+       "texto": "La de creación",
        "correcta": true,
        "explicacion": "Qué IA usar y con qué datos se decide antes de escribirle nada."
       },
       {
-       "texto": "La de implementación.",
+       "texto": "La de implementación",
        "correcta": false,
        "explicacion": "Esa es al entregar: verificar y responder."
       },
       {
-       "texto": "La de transparencia.",
+       "texto": "La de transparencia",
        "correcta": false,
        "explicacion": "Esa es al contar qué hizo la IA."
       },
       {
-       "texto": "Ninguna: la Diligencia siempre va al final.",
+       "texto": "Ninguna: la Diligencia siempre va al final",
        "correcta": false,
        "explicacion": "Una parte va al principio: elegir bien la IA y los datos que le das."
       }
@@ -298,22 +298,22 @@
      "pregunta": "Claude «olvida» lo que le dijiste al principio de un chat muy largo. ¿Qué límite es?",
      "opciones": [
       {
-       "texto": "La ventana de contexto.",
+       "texto": "La ventana de contexto",
        "correcta": true,
        "explicacion": "La ventana es la memoria de trabajo del chat: cuando se llena, lo más antiguo se sale."
       },
       {
-       "texto": "La fecha de corte.",
+       "texto": "La fecha de corte",
        "correcta": false,
        "explicacion": "Esa es sobre lo nuevo del mundo, no sobre tu chat."
       },
       {
-       "texto": "Una alucinación.",
+       "texto": "Una alucinación",
        "correcta": false,
        "explicacion": "Olvidar no es inventar."
       },
       {
-       "texto": "La tokenización.",
+       "texto": "La tokenización",
        "correcta": false,
        "explicacion": "Esa trata de cómo trocea el texto, no de olvidar."
       }
@@ -326,22 +326,22 @@
      "pregunta": "Claude no sabe que un examen cambió la semana pasada. ¿Qué límite es?",
      "opciones": [
       {
-       "texto": "La fecha de corte del conocimiento.",
+       "texto": "La fecha de corte",
        "correcta": true,
        "explicacion": "El modelo no sabe nada posterior a su entrenamiento, salvo que busque en la web."
       },
       {
-       "texto": "La ventana de contexto.",
+       "texto": "La ventana de contexto",
        "correcta": false,
        "explicacion": "Esa es lo que olvida dentro del chat."
       },
       {
-       "texto": "Una alucinación.",
+       "texto": "Una alucinación",
        "correcta": false,
        "explicacion": "No inventa nada: simplemente no lo sabe."
       },
       {
-       "texto": "El no determinismo.",
+       "texto": "El no determinismo",
        "correcta": false,
        "explicacion": "Eso es que la respuesta varíe de una vez a otra."
       }
@@ -354,22 +354,22 @@
      "pregunta": "Claude cuenta mal las «r» de «ferrocarril» o se equivoca con números muy largos. ¿Cuál es la causa principal?",
      "opciones": [
       {
-       "texto": "La tokenización: ve trozos de palabra, no letras ni cifras sueltas.",
+       "texto": "La tokenización",
        "correcta": true,
-       "explicacion": "El modelo lee tokens, no letras: contar o calcular carácter a carácter no es lo suyo."
+       "explicacion": "El modelo ve trozos de palabra (tokens), no letras ni cifras sueltas: por eso cuenta y calcula mal."
       },
       {
-       "texto": "Una alucinación.",
+       "texto": "Una alucinación",
        "correcta": false,
        "explicacion": "Lo parece, pero la raíz es que no ve las letras una a una."
       },
       {
-       "texto": "La ventana de contexto está llena.",
+       "texto": "La ventana de contexto",
        "correcta": false,
        "explicacion": "La frase es corta: la ventana no tiene nada que ver."
       },
       {
-       "texto": "La fecha de corte.",
+       "texto": "La fecha de corte",
        "correcta": false,
        "explicacion": "Contar letras no depende de noticias nuevas."
       }
@@ -382,22 +382,22 @@
      "pregunta": "Claude te da, con total seguridad, un cmdlet de PowerShell que no existe. ¿Qué es?",
      "opciones": [
       {
-       "texto": "Una alucinación: inventa algo creíble y lo afirma con confianza.",
+       "texto": "Una alucinación",
        "correcta": true,
-       "explicacion": "Genera por patrones: puede salirle un nombre creíble que nunca existió."
+       "explicacion": "Inventa algo creíble y lo afirma con seguridad: genera por patrones, no consulta un catálogo."
       },
       {
-       "texto": "La fecha de corte.",
+       "texto": "La fecha de corte",
        "correcta": false,
        "explicacion": "No es que le falte lo nuevo: se lo inventó."
       },
       {
-       "texto": "La tokenización.",
+       "texto": "La tokenización",
        "correcta": false,
        "explicacion": "No es un problema de letras ni de cifras."
       },
       {
-       "texto": "La ventana de contexto.",
+       "texto": "La ventana de contexto",
        "correcta": false,
        "explicacion": "No olvidó nada del chat: lo generó mal."
       }
@@ -410,22 +410,22 @@
      "pregunta": "En IA generativa, ¿qué es un token?",
      "opciones": [
       {
-       "texto": "Un trozo de texto (una palabra o parte de ella) que el modelo procesa.",
+       "texto": "Un trozo de texto que procesa el modelo",
        "correcta": true,
-       "explicacion": "El modelo trocea el texto en tokens y trabaja con ellos, no con letras."
+       "explicacion": "El modelo trocea el texto en tokens (una palabra o parte de ella) y trabaja con ellos, no con letras."
       },
       {
-       "texto": "Una credencial de acceso, como un token OAuth.",
+       "texto": "Una credencial de acceso, como un token OAuth",
        "correcta": false,
        "explicacion": "Eso es en identidad (SC-300). En un modelo de lenguaje es un trozo de texto."
       },
       {
-       "texto": "Una criptomoneda.",
+       "texto": "Una moneda digital, como en las criptomonedas",
        "correcta": false,
        "explicacion": "Nada que ver con cripto."
       },
       {
-       "texto": "Un código de un solo uso para MFA.",
+       "texto": "Un código de un solo uso, como los de MFA",
        "correcta": false,
        "explicacion": "Tampoco: eso es una contraseña de un solo uso."
       }
@@ -438,22 +438,22 @@
      "pregunta": "En el curso, ¿qué significa «Deployment Diligence»?",
      "opciones": [
       {
-       "texto": "Responder de lo que usas o compartes hecho con IA: lo verificas y lo firmas tú.",
+       "texto": "Responder de lo que entregas hecho con IA",
        "correcta": true,
-       "explicacion": "En el curso, deployment es poner en circulación tu resultado: lo verificas y lo firmas."
+       "explicacion": "En el curso, deployment es poner en circulación tu resultado: lo verificas y lo firmas tú."
       },
       {
-       "texto": "Desplegar el modelo en un servidor de producción.",
+       "texto": "Desplegar el modelo en un servidor",
        "correcta": false,
        "explicacion": "Ese es el deployment de IT. Aquí es poner en circulación tu resultado."
       },
       {
-       "texto": "Instalar y configurar la IA en la empresa.",
+       "texto": "Instalar y configurar la IA en la empresa",
        "correcta": false,
        "explicacion": "Elegir y preparar la herramienta se parece más a la Diligencia de creación."
       },
       {
-       "texto": "Avisar de que usaste IA.",
+       "texto": "Avisar a los demás de que usaste IA",
        "correcta": false,
        "explicacion": "Eso es la Diligencia de transparencia."
       }
@@ -466,22 +466,22 @@
      "pregunta": "«Dar contexto» en un prompt y «ventana de contexto»: ¿son lo mismo?",
      "opciones": [
       {
-       "texto": "No: dar contexto es información que aportas tú; la ventana es el límite de memoria de trabajo del modelo.",
+       "texto": "No: uno es información que aportas tú; la otra, un límite del modelo",
        "correcta": true,
        "explicacion": "Lo que escribes para situar a la IA es contexto; lo que el modelo puede tener presente a la vez es la ventana."
       },
       {
-       "texto": "Sí, son sinónimos.",
+       "texto": "Sí: son dos formas de llamar a la memoria de la conversación",
        "correcta": false,
        "explicacion": "Uno es una técnica de prompting; el otro, un límite técnico."
       },
       {
-       "texto": "Dar contexto amplía la ventana.",
+       "texto": "No: dar contexto es lo que amplía la ventana del modelo",
        "correcta": false,
        "explicacion": "Al revés: la va llenando."
       },
       {
-       "texto": "La ventana es el contexto que te da la IA.",
+       "texto": "No: uno es el contexto que das tú; la otra, el que te devuelve la IA",
        "correcta": false,
        "explicacion": "La ventana contiene lo tuyo y lo suyo: es un límite, no algo que te da."
       }
@@ -494,22 +494,22 @@
      "pregunta": "Producto, proceso y desempeño aparecen en dos de las 4D. ¿En cuáles?",
      "opciones": [
       {
-       "texto": "En Descripción (los pides) y en Discernimiento (los evalúas).",
+       "texto": "En Descripción y en Discernimiento",
        "correcta": true,
-       "explicacion": "Los mismos tres nombres sirven para pedir (Descripción) y para evaluar (Discernimiento)."
+       "explicacion": "Mismos nombres, dirección opuesta: en Descripción los pides y en Discernimiento los evalúas."
       },
       {
-       "texto": "En Delegación y Diligencia.",
+       "texto": "En Delegación y en Diligencia",
        "correcta": false,
        "explicacion": "Delegación: problema, plataforma, tarea. Diligencia: creación, transparencia, implementación."
       },
       {
-       "texto": "Solo en Descripción.",
+       "texto": "En Descripción y en Delegación",
        "correcta": false,
-       "explicacion": "También en Discernimiento, para evaluar lo mismo que pediste."
+       "explicacion": "La Delegación tiene problema, plataforma y tarea. La pareja de la Descripción es el Discernimiento."
       },
       {
-       "texto": "En Discernimiento y Diligencia.",
+       "texto": "En Discernimiento y en Diligencia",
        "correcta": false,
        "explicacion": "La Diligencia tiene creación, transparencia e implementación."
       }
@@ -522,22 +522,22 @@
      "pregunta": "Mientras trabajas con Claude notas que su resumen se saltó un punto clave y le pides que lo corrija. ¿Qué competencia usas?",
      "opciones": [
       {
-       "texto": "Discernimiento: evalúas el resultado y das feedback.",
+       "texto": "Discernimiento",
        "correcta": true,
-       "explicacion": "Evaluar lo que te da la IA y pedirle que lo mejore es discernimiento."
+       "explicacion": "Evaluar lo que te da la IA mientras trabajas, y pedirle que lo mejore, es discernimiento."
       },
       {
-       "texto": "Diligencia de implementación.",
+       "texto": "Diligencia de implementación",
        "correcta": false,
        "explicacion": "Esa llega al entregar a otros: verificar y responder. Aquí todavía estás trabajando."
       },
       {
-       "texto": "Diligencia de transparencia.",
+       "texto": "Diligencia de transparencia",
        "correcta": false,
        "explicacion": "Esa es contar el papel de la IA."
       },
       {
-       "texto": "Delegación.",
+       "texto": "Delegación",
        "correcta": false,
        "explicacion": "Delegar es repartir el trabajo antes de empezar. Aquí ya estás evaluando."
       }
@@ -569,7 +569,7 @@
      "Discernimiento: ¿cómo evalúo lo que me da?",
      "Diligencia: ¿cómo lo hago de forma responsable?"
     ],
-    "analogia": "Es como pasar de tener un coche a saber conducir: el coche (la IA) es el mismo para todos, la diferencia la marca el conductor.",
+    "analogia": "Es como pasar de tener un carro a saber manejar: el carro (la IA) es el mismo para todos, la diferencia la marca el conductor.",
     "ejemplo": "Un cron que cada lunes manda el mismo prompt 'resume mis correos' es automatización con horario. Si despierta a un agente con 'gestiona mis correos' (decide qué archivar y qué responder), es agencia con horario. Esta conversación conmigo es aumentación.",
     "trampas": [
      "Confundir las 4 cualidades (efectiva, eficiente, ética, segura) con las 4D.",
@@ -643,7 +643,7 @@
     {
      "id": "aif-d1-f10",
      "concepto": "Aumentación: ¿en qué consiste?",
-     "explicacion": "Tú y la IA colaboráis como socios de pensamiento y creación. Va bien cuando la solución no es obvia.",
+     "explicacion": "Tú y la IA colaboran como socios de pensamiento y creación. Va bien cuando la solución no es obvia.",
      "ejemplo": "Esta misma conversación sobre cómo estudiar: tú propones, yo respondo, tú corriges. Eso es aumentación (tu \"colaboración\")."
     },
     {
@@ -686,7 +686,7 @@
      "id": "aif-d1-f17",
      "concepto": "¿En qué se apoya el Discernimiento?",
      "explicacion": "En tu experiencia en el dominio y el juicio crítico para separar lo útil de lo que no.",
-     "ejemplo": "Si Claude te dice que el examen SC-300 se aprueba con 800, lo cazas porque sabes que es 700/1000. Sin ese saber, te lo creerías."
+     "ejemplo": "Si Claude te dice que el examen SC-300 se aprueba con 800, lo detectas porque sabes que es 700/1000. Sin ese saber, te lo creerías."
     },
     {
      "id": "aif-d1-f18",
@@ -761,22 +761,22 @@
      "pregunta": "¿Qué es la fluidez en IA?",
      "opciones": [
       {
-       "texto": "Interactuar con la IA de forma efectiva, eficiente, ética y segura.",
+       "texto": "Interactuar con la IA de forma efectiva, eficiente, ética y segura",
        "correcta": true,
-       "explicacion": "Correcto: Interactuar con la IA de forma efectiva, eficiente, ética y segura."
+       "explicacion": "Es la definición del curso: dos cualidades de rendimiento (efectiva, eficiente) y dos de responsabilidad (ética, segura)."
       },
       {
-       "texto": "Saber escribir los mejores prompts del momento",
+       "texto": "Dominar los prompts que mejor funcionan en cada modelo nuevo",
        "correcta": false,
        "explicacion": "Los prompts son una técnica que caduca; la fluidez es una forma de trabajar."
       },
       {
-       "texto": "Conocer cómo funcionan los transformers por dentro",
+       "texto": "Entender cómo funcionan por dentro los modelos y sus transformers",
        "correcta": false,
        "explicacion": "Saber cómo funciona por dentro ayuda, pero la fluidez trata de colaborar, no de la tecnología."
       },
       {
-       "texto": "Usar la IA para automatizar el máximo de tareas",
+       "texto": "Usar la IA para automatizar el máximo posible de tus tareas diarias",
        "correcta": false,
        "explicacion": "Automatizar al máximo no es la meta; a veces lo mejor es colaborar o hacerlo tú."
       }
@@ -789,9 +789,9 @@
      "pregunta": "Las 4 cualidades de la fluidez son…",
      "opciones": [
       {
-       "texto": "Efectiva, eficiente, ética y segura.",
+       "texto": "Efectiva, eficiente, ética y segura",
        "correcta": true,
-       "explicacion": "Correcto: Efectiva, eficiente, ética y segura."
+       "explicacion": "Efectiva y eficiente: que funcione y sin perder tiempo. Ética y segura: honesta y cuidando la privacidad, la tuya y la de otros."
       },
       {
        "texto": "Efectiva, eficiente, ética y rápida",
@@ -817,14 +817,14 @@
      "pregunta": "¿Cuáles son las 4D?",
      "opciones": [
       {
-       "texto": "Delegación, Descripción, Discernimiento y Diligencia.",
+       "texto": "Delegación, Descripción, Discernimiento y Diligencia",
        "correcta": true,
-       "explicacion": "Correcto: Delegación, Descripción, Discernimiento y Diligencia."
+       "explicacion": "Repartir el trabajo, comunicarte, evaluar y responder: las cuatro destrezas que pones tú."
       },
       {
-       "texto": "Diseño, Datos, Decisión y Despliegue",
+       "texto": "Delegación, Descripción, Documentación y Despliegue",
        "correcta": false,
-       "explicacion": "Inventado: ninguna de esas palabras es una D del curso."
+       "explicacion": "Documentación y Despliegue no son D del curso: faltan Discernimiento y Diligencia."
       },
       {
        "texto": "Delegación, Datos, Discernimiento y Disciplina",
@@ -845,9 +845,9 @@
      "pregunta": "¿Qué pregunta responde la Delegación?",
      "opciones": [
       {
-       "texto": "¿Cuándo debe hacer el trabajo el humano y cuándo la IA?",
+       "texto": "¿Qué trabajo hago yo y cuál hace la IA?",
        "correcta": true,
-       "explicacion": "Correcto: ¿Cuándo debe hacer el trabajo el humano y cuándo la IA?"
+       "explicacion": "Delegar es repartir: decides qué haces tú, qué hace la IA y qué hacen juntos."
       },
       {
        "texto": "¿Cómo me comunico claramente con la IA?",
@@ -860,7 +860,7 @@
        "explicacion": "Esa es la pregunta del Discernimiento."
       },
       {
-       "texto": "¿Cómo aseguro un uso responsable?",
+       "texto": "¿Cómo aseguro un uso responsable de la IA?",
        "correcta": false,
        "explicacion": "Esa es la pregunta de la Diligencia."
       }
@@ -873,24 +873,24 @@
      "pregunta": "¿Qué pregunta responde la Diligencia?",
      "opciones": [
       {
-       "texto": "¿Cómo asegurar que la interacción con la IA sea responsable, transparente y rendible de cuentas?",
+       "texto": "¿Cómo aseguro que mi uso de la IA sea responsable y transparente?",
        "correcta": true,
-       "explicacion": "Correcto: ¿Cómo asegurar que la interacción con la IA sea responsable, transparente y rendible de cuentas?"
+       "explicacion": "La Diligencia es hacerte responsable: equidad, datos sensibles, transparencia y responder por el resultado."
       },
       {
-       "texto": "¿Qué trabajo hago yo y cuál la IA?",
+       "texto": "¿Cómo reparto el trabajo entre la IA y yo para que salga bien?",
        "correcta": false,
        "explicacion": "Esa pregunta es de la Delegación."
       },
       {
-       "texto": "¿Cómo doy contexto a la IA?",
+       "texto": "¿Cómo le explico a la IA lo que necesito y con qué contexto?",
        "correcta": false,
        "explicacion": "Eso es Descripción (comunicarte con la IA)."
       },
       {
-       "texto": "¿Cómo detecto alucinaciones?",
+       "texto": "¿Cómo compruebo si lo que me dio la IA es correcto y me sirve?",
        "correcta": false,
-       "explicacion": "Detectar alucinaciones es Discernimiento (evaluar el resultado)."
+       "explicacion": "Evaluar el resultado es Discernimiento."
       }
      ],
      "ejemplo": "Usas Claude para filtrar CVs de candidatos de un cliente: ¿hay sesgo contra nombres extranjeros?, ¿avisas al cliente de que usaste IA? Eso es Diligencia.",
@@ -901,22 +901,22 @@
      "pregunta": "¿Por qué el curso enseña competencias y no trucos de prompts?",
      "opciones": [
       {
-       "texto": "Porque los trucos caducan con cada modelo nuevo; las competencias son duraderas.",
+       "texto": "Porque los trucos caducan con cada modelo y las competencias duran",
        "correcta": true,
-       "explicacion": "Correcto: Porque los trucos caducan con cada modelo nuevo; las competencias son duraderas."
+       "explicacion": "Un truco sirve para un modelo; saber delegar, describir, evaluar y responder sirve con cualquiera."
       },
       {
-       "texto": "Porque los prompts ya no sirven en los modelos modernos",
+       "texto": "Porque en los modelos modernos los prompts ya no cambian el resultado",
        "correcta": false,
        "explicacion": "Los prompts siguen sirviendo; lo que pasa es que los trucos concretos caducan."
       },
       {
-       "texto": "Porque la ingeniería de prompts está prohibida en el examen",
+       "texto": "Porque la ingeniería de prompts está prohibida en el examen final",
        "correcta": false,
        "explicacion": "Inventado: no hay ninguna prohibición."
       },
       {
-       "texto": "Porque Claude no responde bien a prompts largos",
+       "texto": "Porque Claude responde peor cuanto más largo y detallado es el prompt",
        "correcta": false,
        "explicacion": "Claude responde bien a prompts largos; el motivo es que los trucos caducan."
       }
@@ -929,22 +929,22 @@
      "pregunta": "¿Quién creó el AI Fluency Framework?",
      "opciones": [
       {
-       "texto": "Los profesores Rick Dakan (Ringling College) y Joseph Feller (University College Cork), con Anthropic.",
+       "texto": "Los profesores Rick Dakan y Joseph Feller, con Anthropic",
        "correcta": true,
-       "explicacion": "Correcto: Los profesores Rick Dakan (Ringling College) y Joseph Feller (University College Cork), con Anthropic."
+       "explicacion": "Dakan es de Ringling College y Feller de la universidad de Cork, en Irlanda. Lo desarrollaron con Anthropic."
       },
       {
-       "texto": "El equipo de investigación de OpenAI",
+       "texto": "El equipo de investigación de OpenAI, con dos universidades",
        "correcta": false,
        "explicacion": "OpenAI no tiene nada que ver con este marco."
       },
       {
-       "texto": "Microsoft Learn y Anthropic",
+       "texto": "El equipo de Microsoft Learn, en colaboración con Anthropic",
        "correcta": false,
        "explicacion": "Microsoft no participa; es Anthropic con dos universidades."
       },
       {
-       "texto": "Drew Bent y Maggie Vo en solitario",
+       "texto": "Drew Bent y Maggie Vo, de Anthropic, sin ayuda de universidades",
        "correcta": false,
        "explicacion": "Drew y Maggie son de Anthropic y ayudaron, pero el marco es de Dakan y Feller."
       }
@@ -957,9 +957,9 @@
      "pregunta": "Los tres modos de interactuar con la IA son…",
      "opciones": [
       {
-       "texto": "Automatización, Aumentación y Agencia.",
+       "texto": "Automatización, Aumentación y Agencia",
        "correcta": true,
-       "explicacion": "Correcto: Automatización, Aumentación y Agencia."
+       "explicacion": "Las 3 A: la IA ejecuta (automatización), colaboran (aumentación) o actúa por ti (agencia)."
       },
       {
        "texto": "Automatización, Asistencia y Análisis",
@@ -985,22 +985,22 @@
      "pregunta": "Automatización: ¿en qué consiste?",
      "opciones": [
       {
-       "texto": "La IA ejecuta una tarea concreta según tus instrucciones (resumir, redactar un correo). Va bien cuando el resultado está claro.",
+       "texto": "La IA ejecuta una tarea concreta siguiendo tus instrucciones",
        "correcta": true,
-       "explicacion": "Correcto: La IA ejecuta una tarea concreta según tus instrucciones (resumir, redactar un correo). Va bien cuando el resultado está claro."
+       "explicacion": "Tú decides qué y cómo; ella lo hace. Va bien cuando el resultado está claro: resumir, redactar un correo."
       },
       {
-       "texto": "Tú y la IA colaboráis como socios de pensamiento",
+       "texto": "Tú y la IA piensan juntos, como socios, en cada turno",
        "correcta": false,
        "explicacion": "Eso es Aumentación (colaborar)."
       },
       {
-       "texto": "La IA actúa sola en tu nombre de forma continua",
+       "texto": "La IA actúa por su cuenta en tu nombre y decide los pasos",
        "correcta": false,
        "explicacion": "Eso es Agencia (actuar sola en tu nombre)."
       },
       {
-       "texto": "La IA aprende de tus datos para reentrenarse",
+       "texto": "La IA aprende de tus datos y se reentrena con cada tarea",
        "correcta": false,
        "explicacion": "Eso no es ningún modo; los modelos no se reentrenan con tu conversación."
       }
@@ -1013,12 +1013,12 @@
      "pregunta": "Aumentación: ¿en qué consiste?",
      "opciones": [
       {
-       "texto": "Tú y la IA colaboráis como socios de pensamiento y creación. Va bien cuando la solución no es obvia.",
+       "texto": "Tú y la IA colaboran como socios para pensar y crear",
        "correcta": true,
-       "explicacion": "Correcto: Tú y la IA colaboráis como socios de pensamiento y creación. Va bien cuando la solución no es obvia."
+       "explicacion": "Hay ida y vuelta: propones, responde, corriges. Va bien cuando la solución no es obvia."
       },
       {
-       "texto": "La IA ejecuta una tarea cerrada",
+       "texto": "La IA ejecuta una tarea cerrada siguiendo tus instrucciones",
        "correcta": false,
        "explicacion": "Eso es Automatización (tarea cerrada)."
       },
@@ -1028,7 +1028,7 @@
        "explicacion": "Eso es Agencia."
       },
       {
-       "texto": "Aumentar la ventana de contexto",
+       "texto": "Se amplía la ventana de contexto para que la IA recuerde más",
        "correcta": false,
        "explicacion": "Inventado: \"aumentar\" se refiere a aumentar tu pensamiento, no la ventana."
       }
@@ -1041,22 +1041,22 @@
      "pregunta": "Agencia: ¿en qué consiste?",
      "opciones": [
       {
-       "texto": "La IA actúa de forma independiente en tu nombre; tú defines su conocimiento y patrones de comportamiento.",
+       "texto": "La IA actúa por su cuenta en tu nombre para llegar a una meta",
        "correcta": true,
-       "explicacion": "Correcto: La IA actúa de forma independiente en tu nombre; tú defines su conocimiento y patrones de comportamiento."
+       "explicacion": "Tú defines la meta, lo que debe saber y cómo debe comportarse; los pasos los decide ella."
       },
       {
-       "texto": "La IA ejecuta una sola tarea que le pides",
+       "texto": "La IA ejecuta una sola tarea con los pasos que tú le fijaste",
        "correcta": false,
        "explicacion": "Eso es Automatización."
       },
       {
-       "texto": "Colaborar en una lluvia de ideas",
+       "texto": "Tú y la IA colaboran turno a turno en una lluvia de ideas",
        "correcta": false,
        "explicacion": "Eso es Aumentación."
       },
       {
-       "texto": "Que la IA te dé su opinión personal",
+       "texto": "La IA te da su opinión personal sobre lo que le consultas",
        "correcta": false,
        "explicacion": "Inventado: agencia significa que actúa en tu nombre, no que opine."
       }
@@ -1069,9 +1069,9 @@
      "pregunta": "En el modo agencia (la IA actúa sola en tu nombre), según el curso dejas de ser “guionista” para ser…",
      "opciones": [
       {
-       "texto": "Director: estableces la visión y el comportamiento, no cada acción.",
+       "texto": "Director",
        "correcta": true,
-       "explicacion": "Correcto: Director: estableces la visión y el comportamiento, no cada acción."
+       "explicacion": "El director marca la visión y cómo debe comportarse la IA; ya no escribe cada acción, como hacía el guionista."
       },
       {
        "texto": "Editor",
@@ -1097,22 +1097,22 @@
      "pregunta": "De los 3 modos de trabajar con la IA (automatización, aumentación y agencia), ¿cuál es el mejor?",
      "opciones": [
       {
-       "texto": "Ninguno: sirven para cosas distintas y se pueden combinar en un mismo proyecto.",
+       "texto": "Ninguno: cada uno sirve para algo y se pueden combinar",
        "correcta": true,
-       "explicacion": "Correcto: Ninguno: sirven para cosas distintas y se pueden combinar en un mismo proyecto."
+       "explicacion": "El curso lo dice claro: ningún modo es mejor. Eliges según la tarea y puedes mezclarlos en un mismo proyecto."
       },
       {
-       "texto": "La agencia, porque es la más avanzada",
+       "texto": "La agencia, porque es el modo más avanzado de los tres",
        "correcta": false,
        "explicacion": "Más avanzado no es mejor: cada modo sirve para una situación."
       },
       {
-       "texto": "La automatización, porque es la más segura",
+       "texto": "La automatización, porque es el modo más seguro",
        "correcta": false,
        "explicacion": "No hay modo \"más seguro\" por definición."
       },
       {
-       "texto": "La aumentación, siempre",
+       "texto": "La aumentación, porque colaborar siempre da más",
        "correcta": false,
        "explicacion": "La aumentación brilla cuando la solución no es obvia, no siempre."
       }
@@ -1125,9 +1125,9 @@
      "pregunta": "Una IA que clasifica sola tus correos entrantes por urgencia y redacta respuestas, ¿qué modo de interacción es?",
      "opciones": [
       {
-       "texto": "Agencia.",
+       "texto": "Agencia",
        "correcta": true,
-       "explicacion": "Correcto: Agencia."
+       "explicacion": "Trabaja sola y de forma continua en tu nombre: ella decide qué correo es urgente y qué responder."
       },
       {
        "texto": "Automatización",
@@ -1153,22 +1153,22 @@
      "pregunta": "Según la lección de las 4D, para delegar bien necesitas 3 cosas. ¿Cuáles?",
      "opciones": [
       {
-       "texto": "Entender tu objetivo y problema, saber qué hace bien y mal la IA, y repartir el trabajo con cuidado.",
+       "texto": "Entender tu objetivo, conocer bien a la IA y repartir el trabajo",
        "correcta": true,
-       "explicacion": "Correcto: Entender tu objetivo y problema, saber qué hace bien y mal la IA, y repartir el trabajo con cuidado."
+       "explicacion": "Primero el problema, luego lo que la IA hace bien y mal, y luego el reparto con cuidado."
       },
       {
-       "texto": "Prompt, contexto y ejemplos",
+       "texto": "Escribir un buen prompt, dar contexto y mostrar ejemplos del resultado",
        "correcta": false,
        "explicacion": "Prompt, contexto y ejemplos son herramientas de Descripción."
       },
       {
-       "texto": "Privacidad, seguridad y transparencia",
+       "texto": "Cuidar la privacidad, verificar los datos y avisar de que usaste IA",
        "correcta": false,
        "explicacion": "Eso suena a Diligencia."
       },
       {
-       "texto": "Velocidad, precisión y creatividad",
+       "texto": "Elegir el modelo más rápido, el más preciso y el más creativo",
        "correcta": false,
        "explicacion": "Inventado: no son los elementos de la Delegación."
       }
@@ -1181,22 +1181,22 @@
      "pregunta": "¿Qué cubre una buena Descripción?",
      "opciones": [
       {
-       "texto": "Qué quieres y el formato, cómo debe abordarlo la IA, el contexto necesario, y el tono y estilo de la interacción.",
+       "texto": "El resultado y su formato, cómo abordarlo, el contexto y el tono",
        "correcta": true,
-       "explicacion": "Correcto: Qué quieres y el formato, cómo debe abordarlo la IA, el contexto necesario, y el tono y estilo de la interacción."
+       "explicacion": "Una buena Descripción dice qué quieres, cómo debe trabajar la IA y cómo debe comportarse contigo."
       },
       {
-       "texto": "Solo el resultado final",
+       "texto": "Solo el resultado final: del cómo ya se encarga la IA",
        "correcta": false,
        "explicacion": "La Descripción cubre más que el resultado: también el cómo y el tono."
       },
       {
-       "texto": "Solo el rol que debe adoptar la IA",
+       "texto": "Solo el rol que debe adoptar la IA, porque de ahí sale todo lo demás",
        "correcta": false,
        "explicacion": "El rol es solo una parte (tono y estilo)."
       },
       {
-       "texto": "Los datos personales del usuario",
+       "texto": "Tus datos personales, para que la IA te conozca mejor",
        "correcta": false,
        "explicacion": "Nunca hace falta dar datos personales; eso iría contra la Diligencia."
       }
@@ -1209,9 +1209,9 @@
      "pregunta": "¿En qué se apoya el Discernimiento?",
      "opciones": [
       {
-       "texto": "En tu experiencia en el dominio y el juicio crítico para separar lo útil de lo que no.",
+       "texto": "En tu experiencia en el tema y tu juicio crítico",
        "correcta": true,
-       "explicacion": "Correcto: En tu experiencia en el dominio y el juicio crítico para separar lo útil de lo que no."
+       "explicacion": "Sin saber del tema no puedes separar lo útil de lo que solo suena bien."
       },
       {
        "texto": "En la confianza en el modelo más reciente",
@@ -1219,17 +1219,17 @@
        "explicacion": "Confiar en el modelo es justo lo contrario del Discernimiento."
       },
       {
-       "texto": "En la temperatura del modelo",
+       "texto": "En bajar la temperatura del modelo para que no varíe",
        "correcta": false,
        "explicacion": "La temperatura es un ajuste técnico, no una forma de evaluar."
       },
       {
-       "texto": "En pedir siempre tres respuestas",
+       "texto": "En pedir siempre tres respuestas y quedarte con la mejor",
        "correcta": false,
        "explicacion": "Pedir varias respuestas ayuda, pero la base es tu experiencia."
       }
      ],
-     "ejemplo": "Si Claude te dice que el examen SC-300 se aprueba con 800, lo cazas porque sabes que es 700/1000. Sin ese saber, te lo creerías.",
+     "ejemplo": "Si Claude te dice que el examen SC-300 se aprueba con 800, lo detectas porque sabes que es 700/1000. Sin ese saber, te lo creerías.",
      "trampa": false
     },
     {
@@ -1237,22 +1237,22 @@
      "pregunta": "¿Qué es el ciclo Descripción-Discernimiento?",
      "opciones": [
       {
-       "texto": "Describir lo que necesitas, evaluar lo que obtienes, refinar y repetir. Es la mayor parte de las interacciones.",
+       "texto": "Describir, evaluar lo que sale, refinar y repetir",
        "correcta": true,
-       "explicacion": "Correcto: Describir lo que necesitas, evaluar lo que obtienes, refinar y repetir. Es la mayor parte de las interacciones."
+       "explicacion": "Es el bucle de casi todas las interacciones: pides, miras con ojo crítico, ajustas y vuelves a pedir."
       },
       {
-       "texto": "Delegar y luego verificar al final del proyecto",
+       "texto": "Delegar todo y verificar una sola vez, al final del proyecto",
        "correcta": false,
        "explicacion": "Verificar solo al final pierde el ciclo: se evalúa y refina en cada paso."
       },
       {
-       "texto": "Pedir a la IA que se evalúe a sí misma",
+       "texto": "Pedir a la IA que describa y evalúe ella misma su respuesta",
        "correcta": false,
        "explicacion": "Evaluar es tu trabajo, no el de la IA."
       },
       {
-       "texto": "Alternar entre dos modelos distintos",
+       "texto": "Alternar entre dos modelos para comparar sus respuestas",
        "correcta": false,
        "explicacion": "Inventado: el ciclo es con una sola IA y contigo."
       }
@@ -1265,9 +1265,9 @@
      "pregunta": "¿A qué cualidades sirve sobre todo la Diligencia?",
      "opciones": [
       {
-       "texto": "A que sea ética y segura. (Las otras 3D sirven sobre todo a efectiva y eficiente.)",
+       "texto": "A que sea ética y segura",
        "correcta": true,
-       "explicacion": "Correcto: A que sea ética y segura. (Las otras 3D sirven sobre todo a efectiva y eficiente.)"
+       "explicacion": "Las otras tres D sirven sobre todo a efectiva y eficiente; la Diligencia cubre lo ético y lo seguro."
       },
       {
        "texto": "A que sea efectiva y eficiente",
@@ -1275,14 +1275,14 @@
        "explicacion": "Efectiva y eficiente son el terreno de las otras 3D."
       },
       {
-       "texto": "A que sea rápida",
+       "texto": "A que sea rápida y barata",
        "correcta": false,
-       "explicacion": "\"Rápida\" no es una cualidad del marco."
+       "explicacion": "Ni rápida ni barata son cualidades del marco."
       },
       {
-       "texto": "A que sea creativa",
+       "texto": "A que sea creativa y original",
        "correcta": false,
-       "explicacion": "\"Creativa\" no es una cualidad del marco."
+       "explicacion": "Ni creativa ni original son cualidades del marco."
       }
      ],
      "ejemplo": "Antes de pegar en Claude la exportación de usuarios de un cliente, te preguntas si puedes hacerlo: eso es ético y seguro, terreno de la Diligencia.",
@@ -1293,22 +1293,22 @@
      "pregunta": "Trampa 1: una tarea de la IA tiene 15 pasos encadenados. ¿Eso la convierte en agencia?",
      "opciones": [
       {
-       "texto": "No. No cuenta el número de pasos, sino quién los decidió. Si los fijaste tú, es automatización, aunque sean 15.",
+       "texto": "No: cuenta quién decidió los pasos, no cuántos son",
        "correcta": true,
-       "explicacion": "Correcto: No. No cuenta el número de pasos, sino quién los decidió. Si los fijaste tú, es automatización, aunque sean 15."
+       "explicacion": "Si los 15 pasos los fijaste tú, es automatización. Agencia sería que la IA eligiera la ruta."
       },
       {
-       "texto": "Sí, a partir de varios pasos ya es agencia",
+       "texto": "Sí: a partir de varios pasos encadenados ya es agencia",
        "correcta": false,
        "explicacion": "El número de pasos no importa: un script de 100 pasos fijos sigue siendo automatización."
       },
       {
-       "texto": "Sí, si tarda más de unos minutos",
+       "texto": "Sí, siempre que tarde más de unos minutos en acabar",
        "correcta": false,
        "explicacion": "La duración no cambia quién decide."
       },
       {
-       "texto": "Solo si la lanza un cron",
+       "texto": "Solo si la lanza un cron sin que tú estés delante",
        "correcta": false,
        "explicacion": "El cron solo dice cuándo, no quién decide."
       }
@@ -1321,22 +1321,22 @@
      "pregunta": "Trampa 2: escribes solo “ponte al día” y la IA hace un montón de cosas. ¿Es agencia porque el prompt es corto?",
      "opciones": [
       {
-       "texto": "No. Un prompt corto puede disparar una rutina ya definida. Corto no significa autónomo.",
+       "texto": "No: un prompt corto puede disparar una rutina ya escrita",
        "correcta": true,
-       "explicacion": "Correcto: No. Un prompt corto puede disparar una rutina ya definida. Corto no significa autónomo."
+       "explicacion": "Corto no significa autónomo: los pasos ya estaban definidos en la rutina y el prompt solo la activa."
       },
       {
-       "texto": "Sí, porque la IA hace casi todo sola",
+       "texto": "Sí, porque con dos palabras la IA lo hace casi todo sola",
        "correcta": false,
        "explicacion": "Que haga mucho no importa si sigue un guion que tú escribiste antes."
       },
       {
-       "texto": "Sí, porque no le diste instrucciones detalladas",
+       "texto": "Sí, porque no le diste instrucciones detalladas en el chat",
        "correcta": false,
        "explicacion": "Las instrucciones detalladas ya estaban en la skill; el prompt solo la activa."
       },
       {
-       "texto": "Es aumentación porque se lo pediste tú",
+       "texto": "No: es aumentación, porque la tarea se la pediste tú",
        "correcta": false,
        "explicacion": "No hay ida y vuelta pensando juntos: la IA ejecuta y entrega."
       }
@@ -1349,22 +1349,22 @@
      "pregunta": "Trampa 3: la IA elige sola qué etiqueta ponerle a cada correo. ¿Eso ya es agencia?",
      "opciones": [
       {
-       "texto": "No. Una decisión pequeña dentro de un plan fijo no es agencia. Agencia es cambiar el plan para llegar a la meta.",
+       "texto": "No: decide algo pequeño dentro de un plan que fijaste tú",
        "correcta": true,
-       "explicacion": "Correcto: No. Una decisión pequeña dentro de un plan fijo no es agencia. Agencia es cambiar el plan para llegar a la meta."
+       "explicacion": "Agencia es cambiar el plan para llegar a la meta. Elegir etiqueta según tus reglas es ejecutar."
       },
       {
-       "texto": "Sí, toda decisión de la IA es agencia",
+       "texto": "Sí: cualquier decisión que tome la IA sola ya es agencia",
        "correcta": false,
        "explicacion": "Decidir dentro de unas reglas que tú pusiste es ejecutar, no dirigir."
       },
       {
-       "texto": "Sí, porque clasificar requiere inteligencia",
+       "texto": "Sí, porque para clasificar correos hace falta inteligencia",
        "correcta": false,
        "explicacion": "Clasificar es la tarea que tú definiste; no cambia la ruta."
       },
       {
-       "texto": "Es aumentación",
+       "texto": "No: es aumentación, porque trabaja con tus correos",
        "correcta": false,
        "explicacion": "No hay conversación contigo, así que no es aumentación."
       }
@@ -1377,22 +1377,22 @@
      "pregunta": "Trampa 4: ¿cómo distingues aumentación de automatización?",
      "opciones": [
       {
-       "texto": "Si hay ida y vuelta pensando juntos, es aumentación. Si la IA hace la tarea y te la entrega, es automatización.",
+       "texto": "Por si hay ida y vuelta pensando juntos o solo te entrega la tarea",
        "correcta": true,
-       "explicacion": "Correcto: Si hay ida y vuelta pensando juntos, es aumentación. Si la IA hace la tarea y te la entrega, es automatización."
+       "explicacion": "Ida y vuelta pensando juntos es aumentación. Si la IA hace la tarea y te la entrega, es automatización."
       },
       {
-       "texto": "Por la cantidad de texto que genera",
+       "texto": "Por la cantidad de texto que genera la IA en cada respuesta",
        "correcta": false,
        "explicacion": "La longitud no importa."
       },
       {
-       "texto": "Por si usas el chat o la API",
+       "texto": "Por la herramienta: el chat es aumentación y la API, automatización",
        "correcta": false,
        "explicacion": "Con el chat también se automatiza (“resume esto”) y con la API se puede colaborar."
       },
       {
-       "texto": "Por si la tarea es creativa o técnica",
+       "texto": "Por la tarea: creativa es aumentación y técnica, automatización",
        "correcta": false,
        "explicacion": "Una tarea técnica puede ser aumentación (diseñar una arquitectura juntos)."
       }
@@ -1402,25 +1402,25 @@
     },
     {
      "id": "aif-d1-q24",
-     "pregunta": "Trampa 5: prueba rápida para detectar agencia. Algo sale mal a mitad del camino, ¿qué hace la IA?",
+     "pregunta": "Trampa 5: prueba rápida para detectar agencia. Algo sale mal a mitad del camino. ¿Qué hace la IA si de verdad es agencia?",
      "opciones": [
       {
-       "texto": "Si busca otra ruta por su cuenta para llegar a la meta, es agencia. Si se detiene o falla, es automatización.",
+       "texto": "Busca otra ruta por su cuenta para llegar a la meta",
        "correcta": true,
-       "explicacion": "Correcto: Si busca otra ruta por su cuenta para llegar a la meta, es agencia. Si se detiene o falla, es automatización."
+       "explicacion": "Si se detiene o falla, era automatización. Agencia es encontrar otro camino sin que se lo digas."
       },
       {
-       "texto": "Si muestra un error, es agencia",
+       "texto": "Muestra el error y se detiene hasta nuevo aviso",
        "correcta": false,
        "explicacion": "Mostrar un error y parar es lo típico de una automatización."
       },
       {
-       "texto": "Si te pregunta qué hacer, es agencia",
+       "texto": "Te pregunta qué hacer y espera tu respuesta",
        "correcta": false,
        "explicacion": "Preguntarte y esperar es volver a aumentación: decides tú."
       },
       {
-       "texto": "Si reintenta el mismo paso, es agencia",
+       "texto": "Reintenta el mismo paso varias veces seguidas",
        "correcta": false,
        "explicacion": "Reintentar lo mismo sigue el guion; no cambia la ruta."
       }
@@ -1433,22 +1433,22 @@
      "pregunta": "Trampa 6: tu rutina tiene un momento en que la IA improvisa. ¿Toda la rutina pasa a ser agencia?",
      "opciones": [
       {
-       "texto": "No. Es un espectro: cuenta el diseño. Puede ser una automatización con momentos de agencia.",
+       "texto": "No: puede ser una automatización con momentos de agencia",
        "correcta": true,
-       "explicacion": "Correcto: No. Es un espectro: cuenta el diseño. Puede ser una automatización con momentos de agencia."
+       "explicacion": "Es un espectro, no casillas cerradas: lo que cuenta es cómo diseñaste la rutina."
       },
       {
-       "texto": "Sí, con un solo momento ya es agencia",
+       "texto": "Sí: con un solo momento de improvisación ya es agencia",
        "correcta": false,
        "explicacion": "Un momento de agencia no cambia el diseño del conjunto."
       },
       {
-       "texto": "No, la IA nunca improvisa en una automatización",
+       "texto": "No: en una automatización la IA nunca llega a improvisar",
        "correcta": false,
        "explicacion": "Sí puede pasar; por eso es un espectro y no casillas cerradas."
       },
       {
-       "texto": "Depende del modelo que uses",
+       "texto": "Depende del modelo: los más capaces la vuelven agencia",
        "correcta": false,
        "explicacion": "El modelo no cambia cómo diseñaste la rutina."
       }
@@ -1461,22 +1461,22 @@
      "pregunta": "Trampa 7: “Crea una empresa que facture X”, y la IA planifica y ejecuta, aunque te pida confirmación al inicio. ¿Qué modo es?",
      "opciones": [
       {
-       "texto": "Agencia. Tú das la meta; la IA decide el plan y los pasos. Pedir una confirmación al inicio no lo cambia.",
+       "texto": "Agencia: tú das la meta y la IA decide el plan",
        "correcta": true,
-       "explicacion": "Correcto: Agencia. Tú das la meta; la IA decide el plan y los pasos. Pedir una confirmación al inicio no lo cambia."
+       "explicacion": "Quien decide el plan y los pasos es la IA. Una confirmación al inicio no cambia eso."
       },
       {
-       "texto": "Aumentación, porque te pidió confirmación",
+       "texto": "Aumentación: te pidió confirmación antes de empezar",
        "correcta": false,
        "explicacion": "Una confirmación puntual no es pensar juntos en cada turno."
       },
       {
-       "texto": "Automatización, porque tú se lo pediste",
+       "texto": "Automatización: la tarea se la pediste tú",
        "correcta": false,
        "explicacion": "Pedirlo tú no la hace automatización: lo que cuenta es quién decide los pasos."
       },
       {
-       "texto": "Ninguno de los tres",
+       "texto": "Ninguno de los tres: es un caso aparte",
        "correcta": false,
        "explicacion": "Es el ejemplo de manual de agencia."
       }
@@ -1489,22 +1489,22 @@
      "pregunta": "Repaso de trampas: ¿cuál de estas SÍ es una señal de agencia?",
      "opciones": [
       {
-       "texto": "Que la IA cambie el plan por su cuenta para alcanzar la meta.",
+       "texto": "Que la IA cambie el plan por su cuenta para llegar a la meta",
        "correcta": true,
-       "explicacion": "Correcto: Que la IA cambie el plan por su cuenta para alcanzar la meta."
+       "explicacion": "La señal es quién cambia la ruta cuando hace falta. Si es la IA, hay agencia."
       },
       {
-       "texto": "Que el proceso tenga muchos pasos",
+       "texto": "Que el proceso tenga muchos pasos encadenados y tarde bastante",
        "correcta": false,
        "explicacion": "Trampa 1: los pasos los pudiste decidir tú."
       },
       {
-       "texto": "Que el prompt sea muy corto",
+       "texto": "Que el prompt sea muy corto y la IA haga muchas cosas con él",
        "correcta": false,
        "explicacion": "Trampa 2: un prompt corto puede disparar una rutina fija."
       },
       {
-       "texto": "Que la IA elija una etiqueta o una palabra",
+       "texto": "Que la IA elija por su cuenta una etiqueta o una palabra",
        "correcta": false,
        "explicacion": "Trampa 3: una decisión pequeña dentro del plan no es agencia."
       }
@@ -1517,22 +1517,22 @@
      "pregunta": "Truco: ¿qué separa de verdad la automatización, la aumentación y la agencia?",
      "opciones": [
       {
-       "texto": "¿Quién decide el siguiente paso? Tú una vez y pasos fijos = automatización. Tú en cada turno = aumentación. La IA = agencia.",
+       "texto": "Quién decide el siguiente paso",
        "correcta": true,
-       "explicacion": "Correcto: ¿Quién decide el siguiente paso? Tú una vez y pasos fijos = automatización. Tú en cada turno = aumentación. La IA = agencia."
+       "explicacion": "Tú una vez y con pasos fijos: automatización. Tú en cada turno: aumentación. La IA: agencia."
       },
       {
-       "texto": "Cada cuánto se ejecuta (si hay un cron o no)",
+       "texto": "Cada cuánto se ejecuta la tarea",
        "correcta": false,
        "explicacion": "Un cron solo dice cuándo se ejecuta; puede disparar cualquiera de los tres modos."
       },
       {
-       "texto": "La herramienta que uses (chat, Claude Code, API)",
+       "texto": "Qué herramienta usas para pedirla",
        "correcta": false,
        "explicacion": "La misma herramienta sirve para los tres modos."
       },
       {
-       "texto": "El tamaño del modelo",
+       "texto": "Qué tamaño tiene el modelo",
        "correcta": false,
        "explicacion": "El tamaño del modelo no cambia quién tiene el control."
       }
@@ -1584,7 +1584,7 @@
      "id": "aif-d2-f01",
      "concepto": "¿Qué diferencia a la IA generativa de la tradicional?",
      "explicacion": "La generativa crea contenido nuevo; la tradicional analiza o clasifica (spam o no spam).",
-     "ejemplo": "Un filtro antispam clasifica (tradicional). Claude escribiendo tu respuesta a un cliente enfadado crea algo nuevo (generativa)."
+     "ejemplo": "Un filtro antispam clasifica (tradicional). Claude escribiendo tu respuesta a un cliente molesto crea algo nuevo (generativa)."
     },
     {
      "id": "aif-d2-f02",
@@ -1701,27 +1701,27 @@
      "pregunta": "¿Qué diferencia a la IA generativa de la tradicional?",
      "opciones": [
       {
-       "texto": "La generativa crea contenido nuevo; la tradicional analiza o clasifica (spam o no spam).",
+       "texto": "La generativa crea contenido nuevo; la tradicional analiza o clasifica",
        "correcta": true,
-       "explicacion": "Correcto: La generativa crea contenido nuevo; la tradicional analiza o clasifica (spam o no spam)."
+       "explicacion": "Un filtro de spam clasifica (tradicional); escribir un correo nuevo es generar."
       },
       {
-       "texto": "La generativa es más rápida",
+       "texto": "La generativa responde más rápido; la tradicional es más lenta",
        "correcta": false,
        "explicacion": "La velocidad no es la diferencia clave; lo es crear vs. clasificar."
       },
       {
-       "texto": "La tradicional usa redes neuronales y la generativa no",
+       "texto": "La tradicional usa redes neuronales; la generativa ya no las necesita",
        "correcta": false,
        "explicacion": "Ambas pueden usar redes neuronales."
       },
       {
-       "texto": "La generativa no necesita datos de entrenamiento",
+       "texto": "La generativa no necesita datos de entrenamiento; la tradicional sí",
        "correcta": false,
        "explicacion": "La generativa necesita muchísimos datos."
       }
      ],
-     "ejemplo": "Un filtro antispam clasifica (tradicional). Claude escribiendo tu respuesta a un cliente enfadado crea algo nuevo (generativa).",
+     "ejemplo": "Un filtro antispam clasifica (tradicional). Claude escribiendo tu respuesta a un cliente molesto crea algo nuevo (generativa).",
      "trampa": false
     },
     {
@@ -1729,9 +1729,9 @@
      "pregunta": "¿Por qué un LLM es “grande”?",
      "opciones": [
       {
-       "texto": "Por sus miles de millones de parámetros.",
+       "texto": "Por sus miles de millones de parámetros",
        "correcta": true,
-       "explicacion": "Correcto: Por sus miles de millones de parámetros."
+       "explicacion": "Los parámetros se parecen a conexiones sinápticas: son la capacidad del modelo."
       },
       {
        "texto": "Por el tamaño de su ventana de contexto",
@@ -1739,12 +1739,12 @@
        "explicacion": "La ventana de contexto es otra cosa (memoria de trabajo)."
       },
       {
-       "texto": "Porque ocupa mucho disco",
+       "texto": "Por el espacio que ocupa en los servidores",
        "correcta": false,
        "explicacion": "No se refiere al espacio en disco."
       },
       {
-       "texto": "Porque responde textos largos",
+       "texto": "Por lo largas que pueden ser sus respuestas",
        "correcta": false,
        "explicacion": "El largo de las respuestas no define el tamaño del modelo."
       }
@@ -1757,22 +1757,22 @@
      "pregunta": "Los tres avances que hicieron posible la IA generativa son…",
      "opciones": [
       {
-       "texto": "Arquitectura transformer (2017), explosión de datos digitales y potencia de cómputo (GPU/TPU).",
+       "texto": "El transformer, los datos digitales y la potencia de cómputo",
        "correcta": true,
-       "explicacion": "Correcto: Arquitectura transformer (2017), explosión de datos digitales y potencia de cómputo (GPU/TPU)."
+       "explicacion": "El transformer (2017) mantiene las relaciones en textos largos; los datos le dan de qué aprender; las GPU y TPU, con qué entrenar."
       },
       {
-       "texto": "Internet, smartphones y la nube",
+       "texto": "El internet de banda ancha, los smartphones y la nube",
        "correcta": false,
        "explicacion": "Internet ayudó a generar datos, pero no son los tres avances del curso."
       },
       {
-       "texto": "Transformer, blockchain y 5G",
+       "texto": "La arquitectura transformer, el blockchain y las redes 5G",
        "correcta": false,
        "explicacion": "Blockchain y 5G no tienen nada que ver."
       },
       {
-       "texto": "Más programadores, más dinero y más usuarios",
+       "texto": "Más programadores, más inversión y más usuarios conectados",
        "correcta": false,
        "explicacion": "Inventado: los avances son técnicos, no de dinero ni personas."
       }
@@ -1785,22 +1785,22 @@
      "pregunta": "¿Qué son las leyes de escalado?",
      "opciones": [
       {
-       "texto": "Al crecer modelo, datos y cómputo, el rendimiento mejora de forma predecible.",
+       "texto": "Más modelo, datos y cómputo dan una mejora predecible",
        "correcta": true,
-       "explicacion": "Correcto: Al crecer modelo, datos y cómputo, el rendimiento mejora de forma predecible."
+       "explicacion": "Es un hallazgo empírico: al crecer las tres cosas el modelo mejora, y además aparecen capacidades nuevas."
       },
       {
-       "texto": "Normas legales sobre el tamaño de los modelos",
+       "texto": "Normas legales que limitan el tamaño de los modelos",
        "correcta": false,
        "explicacion": "No son leyes legales, son hallazgos empíricos."
       },
       {
-       "texto": "Límites de uso por usuario",
+       "texto": "Límites de uso que crecen con tu plan de suscripción",
        "correcta": false,
        "explicacion": "No tienen que ver con cuotas de uso."
       },
       {
-       "texto": "Reglas para escalar servidores en la nube",
+       "texto": "Reglas para escalar servidores en la nube según la carga",
        "correcta": false,
        "explicacion": "No es escalar servidores, es escalar modelo, datos y cómputo."
       }
@@ -1813,22 +1813,22 @@
      "pregunta": "¿Qué son las capacidades emergentes?",
      "opciones": [
       {
-       "texto": "Habilidades que nadie programó y aparecen con la escala, como razonar paso a paso.",
+       "texto": "Habilidades que nadie programó y que aparecen con la escala",
        "correcta": true,
-       "explicacion": "Correcto: Habilidades que nadie programó y aparecen con la escala, como razonar paso a paso."
+       "explicacion": "Por ejemplo razonar paso a paso o adaptarse con poca instrucción: nadie las programó."
       },
       {
-       "texto": "Funciones beta que salen antes de tiempo",
+       "texto": "Funciones en beta que se publican antes de estar terminadas",
        "correcta": false,
        "explicacion": "No son funciones beta, aparecen solas con la escala."
       },
       {
-       "texto": "Errores que aparecen al escalar",
+       "texto": "Errores nuevos que aparecen cuando el modelo crece mucho",
        "correcta": false,
        "explicacion": "Son capacidades nuevas, no errores."
       },
       {
-       "texto": "Capacidades añadidas con fine-tuning",
+       "texto": "Habilidades que se añaden a propósito durante el fine-tuning",
        "correcta": false,
        "explicacion": "Si se añaden con fine-tuning, alguien las programó; las emergentes no."
       }
@@ -1841,9 +1841,9 @@
      "pregunta": "Las 2 etapas del entrenamiento son…",
      "opciones": [
       {
-       "texto": "Preentrenamiento (predecir lo que viene a continuación) y fine-tuning (seguir instrucciones, ser útil y evitar daño).",
+       "texto": "Preentrenamiento y fine-tuning",
        "correcta": true,
-       "explicacion": "Correcto: Preentrenamiento (predecir lo que viene a continuación) y fine-tuning (seguir instrucciones, ser útil y evitar daño)."
+       "explicacion": "Preentrenamiento: predecir lo que sigue en miles de millones de textos. Fine-tuning: seguir instrucciones, ser útil y evitar daño."
       },
       {
        "texto": "Entrenamiento y despliegue",
@@ -1869,9 +1869,9 @@
      "pregunta": "¿Qué técnica usa recompensas y penalizaciones en el fine-tuning?",
      "opciones": [
       {
-       "texto": "El aprendizaje por refuerzo (junto con retroalimentación humana).",
+       "texto": "El aprendizaje por refuerzo",
        "correcta": true,
-       "explicacion": "Correcto: El aprendizaje por refuerzo (junto con retroalimentación humana)."
+       "explicacion": "Con retroalimentación humana se refuerzan las respuestas útiles y honestas y se penalizan las dañinas."
       },
       {
        "texto": "El few-shot prompting",
@@ -1884,7 +1884,7 @@
        "explicacion": "RAG conecta con fuentes externas al usarlo."
       },
       {
-       "texto": "La temperatura",
+       "texto": "El ajuste de temperatura",
        "correcta": false,
        "explicacion": "La temperatura controla la aleatoriedad al responder."
       }
@@ -1894,25 +1894,25 @@
     },
     {
      "id": "aif-d2-q08",
-     "pregunta": "Cuando respondes a Claude, ¿busca la respuesta en una base de datos?",
+     "pregunta": "Cuando Claude te responde, ¿busca la respuesta en una base de datos?",
      "opciones": [
       {
-       "texto": "No. Genera texto nuevo que continúa estadísticamente tu prompt.",
+       "texto": "No: genera texto nuevo que continúa tu prompt",
        "correcta": true,
-       "explicacion": "Correcto: No. Genera texto nuevo que continúa estadísticamente tu prompt."
+       "explicacion": "Un LLM predice lo que viene a continuación; no recupera respuestas guardadas. Por eso puede equivocarse con seguridad."
       },
       {
-       "texto": "Sí, en una base de datos de respuestas",
+       "texto": "Sí: en una base de datos de respuestas ya escritas",
        "correcta": false,
        "explicacion": "Genera texto nuevo; no hay base de datos de respuestas."
       },
       {
-       "texto": "Sí, siempre busca en internet primero",
+       "texto": "Sí: siempre busca primero en internet y luego resume",
        "correcta": false,
        "explicacion": "Solo busca en internet si tiene esa herramienta."
       },
       {
-       "texto": "Solo para preguntas factuales",
+       "texto": "Solo cuando la pregunta es sobre hechos o datos",
        "correcta": false,
        "explicacion": "Ni siquiera para lo factual: por eso puede alucinar."
       }
@@ -1925,22 +1925,22 @@
      "pregunta": "¿Qué es la ventana de contexto?",
      "opciones": [
       {
-       "texto": "La memoria de trabajo de la IA: tus prompts, sus respuestas y lo compartido. Lo que no cabe, no lo usa.",
+       "texto": "La memoria de trabajo de la IA en esta conversación",
        "correcta": true,
-       "explicacion": "Correcto: La memoria de trabajo de la IA: tus prompts, sus respuestas y lo compartido. Lo que no cabe, no lo usa."
+       "explicacion": "Incluye tus prompts, sus respuestas y lo que compartes. Lo que no cabe, no lo puede usar."
       },
       {
-       "texto": "El historial de todas tus conversaciones",
+       "texto": "El historial completo de todas tus conversaciones",
        "correcta": false,
        "explicacion": "Es solo la conversación actual, no todo tu historial."
       },
       {
-       "texto": "El tamaño de la pantalla del chat",
+       "texto": "El espacio de la pantalla donde se muestra el chat",
        "correcta": false,
        "explicacion": "No tiene que ver con la pantalla."
       },
       {
-       "texto": "Los datos con los que fue entrenada",
+       "texto": "El conjunto de datos con los que fue entrenada",
        "correcta": false,
        "explicacion": "Los datos de entrenamiento son otra cosa; la ventana es lo que ve ahora."
       }
@@ -1953,22 +1953,22 @@
      "pregunta": "¿Qué es el aprendizaje en contexto?",
      "opciones": [
       {
-       "texto": "Que el modelo se adapta a una tarea nueva con instrucciones o ejemplos del prompt, sin reentrenar.",
+       "texto": "Que se adapta a la tarea con lo que le das en el prompt",
        "correcta": true,
-       "explicacion": "Correcto: Que el modelo se adapta a una tarea nueva con instrucciones o ejemplos del prompt, sin reentrenar."
+       "explicacion": "Le bastan tus instrucciones o ejemplos, sin reentrenar. Vale solo para esa conversación."
       },
       {
-       "texto": "Que aprende de cada conversación para siempre",
+       "texto": "Que aprende de cada conversación y lo recuerda para siempre",
        "correcta": false,
        "explicacion": "No aprende para siempre: al cerrar el chat se pierde."
       },
       {
-       "texto": "Que se reentrena cada noche",
+       "texto": "Que se reentrena cada noche con lo que le escribiste ese día",
        "correcta": false,
        "explicacion": "No se reentrena cada noche."
       },
       {
-       "texto": "Que lee la ventana de contexto de otros usuarios",
+       "texto": "Que aprende leyendo la ventana de contexto de otros usuarios",
        "correcta": false,
        "explicacion": "Jamás ve conversaciones de otros usuarios."
       }
@@ -1981,22 +1981,22 @@
      "pregunta": "¿Qué es la fecha de corte de conocimiento?",
      "opciones": [
       {
-       "texto": "El punto tras el cual el modelo no sabe nada de forma innata, como alguien en un retiro sin internet.",
+       "texto": "El punto a partir del cual el modelo ya no sabe nada del mundo",
        "correcta": true,
-       "explicacion": "Correcto: El punto tras el cual el modelo no sabe nada de forma innata, como alguien en un retiro sin internet."
+       "explicacion": "Lo posterior a su entrenamiento no lo conoce, como alguien que vuelve de un retiro sin internet. Solución: búsqueda web."
       },
       {
-       "texto": "La fecha en que caduca tu suscripción",
+       "texto": "La fecha en la que caduca tu suscripción y pierdes el acceso",
        "correcta": false,
        "explicacion": "Nada que ver con tu suscripción."
       },
       {
-       "texto": "El límite de mensajes por día",
+       "texto": "El momento del día en que se agotan tus mensajes",
        "correcta": false,
        "explicacion": "Eso son límites de uso."
       },
       {
-       "texto": "La fecha en que se borra la conversación",
+       "texto": "La fecha en la que se borra el historial de la conversación",
        "correcta": false,
        "explicacion": "No se borra nada; es lo que el modelo no conoce."
       }
@@ -2009,22 +2009,22 @@
      "pregunta": "¿Qué es una alucinación?",
      "opciones": [
       {
-       "texto": "Cuando la IA afirma con confianza algo plausible pero falso.",
+       "texto": "Cuando la IA afirma con seguridad algo creíble pero falso",
        "correcta": true,
-       "explicacion": "Correcto: Cuando la IA afirma con confianza algo plausible pero falso."
+       "explicacion": "Genera por patrones, no recupera documentos: puede salirle algo que suena bien y no existe."
       },
       {
-       "texto": "Cuando la IA se niega a responder",
+       "texto": "Cuando la IA se niega a responder una pregunta legítima",
        "correcta": false,
        "explicacion": "Negarse no es alucinar."
       },
       {
-       "texto": "Cuando la IA genera imágenes",
+       "texto": "Cuando la IA genera imágenes que no le habías pedido",
        "correcta": false,
        "explicacion": "Generar imágenes no es alucinar."
       },
       {
-       "texto": "Cuando el modelo se queda sin contexto",
+       "texto": "Cuando el modelo se queda sin contexto y olvida el principio",
        "correcta": false,
        "explicacion": "Quedarse sin contexto hace que olvide, no que invente con confianza."
       }
@@ -2037,22 +2037,22 @@
      "pregunta": "¿Por qué alucina un LLM y un buscador no?",
      "opciones": [
       {
-       "texto": "El buscador recupera documentos existentes; el LLM genera por patrones estadísticos.",
+       "texto": "Porque el LLM genera por patrones y el buscador recupera documentos",
        "correcta": true,
-       "explicacion": "Correcto: El buscador recupera documentos existentes; el LLM genera por patrones estadísticos."
+       "explicacion": "Recuperar algo que ya existe no inventa; generar algo nuevo sí puede inventar."
       },
       {
-       "texto": "Porque el buscador usa más datos",
+       "texto": "Porque el buscador tiene más datos y más recientes que el LLM",
        "correcta": false,
        "explicacion": "No es por cantidad de datos, es por generar vs. recuperar."
       },
       {
-       "texto": "Porque los LLM no tienen internet",
+       "texto": "Porque el LLM no tiene internet y el buscador sí lo tiene",
        "correcta": false,
        "explicacion": "Algunos tienen búsqueda web y aun así pueden alucinar."
       },
       {
-       "texto": "Porque los buscadores usan IA más moderna",
+       "texto": "Porque el buscador usa una IA más moderna y precisa que el LLM",
        "correcta": false,
        "explicacion": "No es cuestión de modernidad."
       }
@@ -2065,22 +2065,22 @@
      "pregunta": "¿Qué pasa cuando se supera la ventana de contexto?",
      "opciones": [
       {
-       "texto": "La IA olvida lo que queda fuera, normalmente lo más antiguo primero (primero en entrar, primero en salir).",
+       "texto": "La IA olvida lo que queda fuera, normalmente lo más antiguo",
        "correcta": true,
-       "explicacion": "Correcto: La IA olvida lo que queda fuera, normalmente lo más antiguo primero (primero en entrar, primero en salir)."
+       "explicacion": "Primero en entrar, primero en salir: por eso conviene resumir y abrir un chat nuevo."
       },
       {
-       "texto": "El modelo se reinicia",
+       "texto": "El modelo se reinicia y la conversación empieza de cero",
        "correcta": false,
        "explicacion": "No se reinicia, solo olvida lo más antiguo."
       },
       {
-       "texto": "Se guarda automáticamente en memoria a largo plazo",
+       "texto": "Lo que sobra se guarda solo en una memoria a largo plazo",
        "correcta": false,
        "explicacion": "No hay memoria a largo plazo automática."
       },
       {
-       "texto": "Responde más lento pero lo recuerda todo",
+       "texto": "La IA responde más lento, pero lo sigue recordando todo",
        "correcta": false,
        "explicacion": "No lo recuerda todo: lo que sale de la ventana se pierde."
       }
@@ -2093,22 +2093,22 @@
      "pregunta": "“No determinista” significa…",
      "opciones": [
       {
-       "texto": "La misma pregunta puede dar respuestas distintas.",
+       "texto": "Que la misma pregunta puede dar respuestas distintas",
        "correcta": true,
-       "explicacion": "Correcto: La misma pregunta puede dar respuestas distintas."
+       "explicacion": "Bueno para una lluvia de ideas; cuidado cuando necesitas consistencia. Se regula con la temperatura."
       },
       {
-       "texto": "Que no tiene opiniones",
+       "texto": "Que el modelo no tiene opiniones propias sobre nada",
        "correcta": false,
        "explicacion": "No tiene que ver con opiniones."
       },
       {
-       "texto": "Que no puede tomar decisiones",
+       "texto": "Que el modelo no puede tomar decisiones por sí mismo",
        "correcta": false,
        "explicacion": "Sí puede decidir; no determinista es que varía."
       },
       {
-       "texto": "Que no sigue instrucciones",
+       "texto": "Que el modelo no siempre sigue tus instrucciones",
        "correcta": false,
        "explicacion": "Sí sigue instrucciones; solo que varía la redacción."
       }
@@ -2121,9 +2121,9 @@
      "pregunta": "¿Qué ajuste controla cuánto varían las respuestas de un modelo (su aleatoriedad)?",
      "opciones": [
       {
-       "texto": "La temperatura.",
+       "texto": "La temperatura",
        "correcta": true,
-       "explicacion": "Correcto: La temperatura."
+       "explicacion": "Temperatura baja: respuestas más parecidas entre sí. Alta: más variadas."
       },
       {
        "texto": "La ventana de contexto",
@@ -2149,22 +2149,22 @@
      "pregunta": "¿Qué mejora el razonamiento complejo de varios pasos?",
      "opciones": [
       {
-       "texto": "Los modelos de razonamiento o pensamiento extendido, que piensan paso a paso.",
+       "texto": "Usar un modelo de razonamiento o pensamiento extendido",
        "correcta": true,
-       "explicacion": "Correcto: Los modelos de razonamiento o pensamiento extendido, que piensan paso a paso."
+       "explicacion": "Esos modelos piensan paso a paso antes de responder; ahí flojeaban los anteriores (matemáticas, lógica)."
       },
       {
-       "texto": "Subir la temperatura",
+       "texto": "Subir la temperatura para que explore más caminos posibles",
        "correcta": false,
        "explicacion": "Subir la temperatura añade azar, no razonamiento."
       },
       {
-       "texto": "Acortar el prompt",
+       "texto": "Acortar el prompt para que no se distraiga",
        "correcta": false,
        "explicacion": "Acortar el prompt quita contexto."
       },
       {
-       "texto": "Usar solo automatización",
+       "texto": "Usar solo automatización, sin ida y vuelta",
        "correcta": false,
        "explicacion": "La automatización es un modo, no mejora el razonamiento."
       }
@@ -2177,22 +2177,22 @@
      "pregunta": "¿Qué es RAG?",
      "opciones": [
       {
-       "texto": "Generación aumentada por recuperación: conecta el modelo con fuentes de conocimiento externas.",
+       "texto": "Conectar el modelo con fuentes externas para que responda con ellas",
        "correcta": true,
-       "explicacion": "Correcto: Generación aumentada por recuperación: conecta el modelo con fuentes de conocimiento externas."
+       "explicacion": "RAG es generación aumentada por recuperación: primero recupera de tus fuentes y luego genera."
       },
       {
-       "texto": "Un tipo de alucinación",
+       "texto": "Un tipo de alucinación que aparece en respuestas muy largas",
        "correcta": false,
        "explicacion": "RAG es una solución a las alucinaciones, no una alucinación."
       },
       {
-       "texto": "Un modo de agencia",
+       "texto": "Un modo de agencia en el que el modelo actúa con herramientas",
        "correcta": false,
        "explicacion": "La agencia es un modo de interactuar."
       },
       {
-       "texto": "Una técnica de few-shot",
+       "texto": "Una técnica de prompting que consiste en darle varios ejemplos",
        "correcta": false,
        "explicacion": "Few-shot es dar ejemplos en el prompt."
       }
@@ -2205,22 +2205,22 @@
      "pregunta": "¿Qué aporta el humano frente a la IA?",
      "opciones": [
       {
-       "texto": "Pensamiento crítico, juicio, creatividad y supervisión ética. La IA aporta velocidad, escala, patrones y volumen.",
+       "texto": "Pensamiento crítico, juicio, creatividad y supervisión ética",
        "correcta": true,
-       "explicacion": "Correcto: Pensamiento crítico, juicio, creatividad y supervisión ética. La IA aporta velocidad, escala, patrones y volumen."
+       "explicacion": "Son fortalezas complementarias: la IA pone velocidad, escala y patrones; tú, el criterio."
       },
       {
-       "texto": "Velocidad y escala",
+       "texto": "Velocidad, escala y trabajo sin descanso",
        "correcta": false,
        "explicacion": "Velocidad y escala es lo que aporta la IA."
       },
       {
-       "texto": "Memoria ilimitada",
+       "texto": "Memoria ilimitada de todo lo que ha leído",
        "correcta": false,
        "explicacion": "La IA tampoco tiene memoria ilimitada; nadie la tiene."
       },
       {
-       "texto": "Reconocimiento de patrones en grandes datos",
+       "texto": "Reconocimiento de patrones en volúmenes enormes de información",
        "correcta": false,
        "explicacion": "El reconocimiento de patrones es fuerte de la IA."
       }
@@ -2322,9 +2322,9 @@
      "pregunta": "Los 3 elementos de la Delegación son…",
      "opciones": [
       {
-       "texto": "Conciencia del problema, conciencia de la plataforma y delegación de tareas.",
+       "texto": "Problema, plataforma y tarea",
        "correcta": true,
-       "explicacion": "Correcto: Conciencia del problema, conciencia de la plataforma y delegación de tareas."
+       "explicacion": "Con su nombre completo: conciencia del problema, conciencia de la plataforma y delegación de tareas."
       },
       {
        "texto": "Producto, proceso y desempeño",
@@ -2350,22 +2350,22 @@
      "pregunta": "Conciencia del problema es…",
      "opciones": [
       {
-       "texto": "Definir objetivos y el trabajo necesario antes de meter la IA.",
+       "texto": "Definir tus objetivos y el trabajo antes de meter la IA",
        "correcta": true,
-       "explicacion": "Correcto: Definir objetivos y el trabajo necesario antes de meter la IA."
+       "explicacion": "Primero qué quieres lograr y cómo se ve el éxito; la IA entra después."
       },
       {
-       "texto": "Conocer las fortalezas de cada IA",
+       "texto": "Conocer las fortalezas y los límites de cada IA",
        "correcta": false,
        "explicacion": "Eso es conciencia de la plataforma."
       },
       {
-       "texto": "Repartir tareas entre humano e IA",
+       "texto": "Repartir las tareas entre tú, la IA y los agentes",
        "correcta": false,
        "explicacion": "Eso es delegación de tareas."
       },
       {
-       "texto": "Detectar errores en la respuesta",
+       "texto": "Detectar los errores en lo que te responde la IA",
        "correcta": false,
        "explicacion": "Eso es Discernimiento."
       }
@@ -2378,22 +2378,22 @@
      "pregunta": "Conciencia de la plataforma es…",
      "opciones": [
       {
-       "texto": "Conocer los sistemas de IA disponibles y sus fortalezas y límites.",
+       "texto": "Conocer las IA disponibles, con sus fortalezas y límites",
        "correcta": true,
-       "explicacion": "Correcto: Conocer los sistemas de IA disponibles y sus fortalezas y límites."
+       "explicacion": "Cada sistema tiene lo suyo: velocidad o profundidad, precisión o creatividad. Se aprende probando."
       },
       {
-       "texto": "Saber qué sistema operativo usas",
+       "texto": "Saber qué sistema operativo, navegador y dispositivo utilizas",
        "correcta": false,
        "explicacion": "No es el sistema operativo, es conocer las IA disponibles."
       },
       {
-       "texto": "Definir tus objetivos",
+       "texto": "Definir tus objetivos y cómo se ve el éxito",
        "correcta": false,
        "explicacion": "Eso es conciencia del problema."
       },
       {
-       "texto": "Ser transparente sobre el uso de IA",
+       "texto": "Ser transparente sobre qué plataforma de IA usaste",
        "correcta": false,
        "explicacion": "Eso es Diligencia de transparencia."
       }
@@ -2406,22 +2406,22 @@
      "pregunta": "Delegación de tareas es…",
      "opciones": [
       {
-       "texto": "Repartir estratégicamente el trabajo: automatizar, colaborar, reservar al humano o dejar a agentes.",
+       "texto": "Repartir con estrategia el trabajo entre tú, la IA y los agentes",
        "correcta": true,
-       "explicacion": "Correcto: Repartir estratégicamente el trabajo: automatizar, colaborar, reservar al humano o dejar a agentes."
+       "explicacion": "Decides qué automatizar, en qué colaborar, qué dejar a agentes y qué te reservas porque pide tu juicio."
       },
       {
-       "texto": "Delegar todo lo posible a la IA",
+       "texto": "Pasarle a la IA todo el trabajo que sea capaz de hacer",
        "correcta": false,
        "explicacion": "Delegar todo no es la meta."
       },
       {
-       "texto": "Pedir a la IA que reparta el trabajo sola",
+       "texto": "Pedirle a la IA que decida por su cuenta cómo se reparte el trabajo",
        "correcta": false,
        "explicacion": "Repartir es tu decisión estratégica, no de la IA."
       },
       {
-       "texto": "Asignar tareas a colegas humanos",
+       "texto": "Asignar las tareas entre los colegas humanos de tu equipo",
        "correcta": false,
        "explicacion": "El curso trata del reparto humano-IA."
       }
@@ -2434,22 +2434,22 @@
      "pregunta": "“Los mejores colaboradores de IA son…”",
      "opciones": [
       {
-       "texto": "Expertos en su campo primero y delegadores de IA después.",
+       "texto": "Expertos en su campo primero y delegadores de IA después",
        "correcta": true,
-       "explicacion": "Correcto: Expertos en su campo primero y delegadores de IA después."
+       "explicacion": "Sin dominar tu campo no sabes qué delegar ni cómo juzgar lo que vuelve."
       },
       {
-       "texto": "Programadores primero",
+       "texto": "Programadores primero y usuarios de IA después",
        "correcta": false,
        "explicacion": "Programar no es requisito."
       },
       {
-       "texto": "Expertos en prompts primero",
+       "texto": "Expertos en prompts primero y en su campo después",
        "correcta": false,
        "explicacion": "Los prompts vienen después de dominar tu campo."
       },
       {
-       "texto": "Los que más automatizan",
+       "texto": "Los que más tareas automatizan y menos hacen a mano",
        "correcta": false,
        "explicacion": "Automatizar más no te hace mejor colaborador."
       }
@@ -2462,22 +2462,22 @@
      "pregunta": "Los tipos de trabajo a identificar al delegar son…",
      "opciones": [
       {
-       "texto": "Simple pero lento · incertidumbre (compañero de pensamiento) · ignorancia (faltan datos) · juicio crítico.",
+       "texto": "Simple pero lento, incertidumbre, ignorancia y juicio crítico",
        "correcta": true,
-       "explicacion": "Correcto: Simple pero lento · incertidumbre (compañero de pensamiento) · ignorancia (faltan datos) · juicio crítico."
+       "explicacion": "Lento: lo automatizas. Incertidumbre: la IA como compañera de pensamiento. Ignorancia: faltan datos. Juicio crítico: te lo reservas."
       },
       {
-       "texto": "Fácil, medio y difícil",
+       "texto": "Fácil, intermedio, difícil y muy difícil para la IA",
        "correcta": false,
        "explicacion": "Inventado: la clasificación es por tipo de pensamiento, no por dificultad."
       },
       {
-       "texto": "Urgente e importante",
+       "texto": "Urgente e importante, solo urgente, solo importante y descartable",
        "correcta": false,
        "explicacion": "Esa es la matriz de Eisenhower, no el curso."
       },
       {
-       "texto": "Creativo y repetitivo",
+       "texto": "Creativo, repetitivo, técnico y administrativo",
        "correcta": false,
        "explicacion": "Inventado: no es la clasificación del curso."
       }
@@ -2490,22 +2490,22 @@
      "pregunta": "El curso te pide elegir un proyecto propio para practicar. ¿Cómo debe ser?",
      "opciones": [
       {
-       "texto": "Mediano, de varios pasos, unos 60 minutos, y que te interese de verdad.",
+       "texto": "Mediano, de varios pasos y de una hora más o menos",
        "correcta": true,
-       "explicacion": "Correcto: Mediano, de varios pasos, unos 60 minutos, y que te interese de verdad."
+       "explicacion": "Y que te interese de verdad: lo vas a retomar en las lecciones de Descripción, Discernimiento y Diligencia."
       },
       {
-       "texto": "Grande, de una semana",
+       "texto": "Grande, de muchas fases y de una semana más o menos",
        "correcta": false,
        "explicacion": "Muy grande: el curso pide unos 60 minutos."
       },
       {
-       "texto": "Una sola tarea de 5 minutos",
+       "texto": "Pequeño, de una sola tarea y de cinco minutos",
        "correcta": false,
        "explicacion": "Muy pequeño: debe tener varios pasos."
       },
       {
-       "texto": "Uno que elija Claude por ti",
+       "texto": "El que elija Claude por ti, del tamaño que sea",
        "correcta": false,
        "explicacion": "Lo eliges tú y debe interesarte."
       }
@@ -2518,22 +2518,22 @@
      "pregunta": "En el ejercicio del curso, ¿para qué guardas el plan de proyecto con tus decisiones de delegación?",
      "opciones": [
       {
-       "texto": "Para reutilizarlo al practicar Descripción, Discernimiento y Diligencia.",
+       "texto": "Para reutilizarlo al practicar las otras tres D",
        "correcta": true,
-       "explicacion": "Correcto: Para reutilizarlo al practicar Descripción, Discernimiento y Diligencia."
+       "explicacion": "El mismo plan se retoma en Descripción, Discernimiento y Diligencia."
       },
       {
-       "texto": "Para enviarlo a Anthropic",
+       "texto": "Para enviarlo a Anthropic al terminar el curso",
        "correcta": false,
        "explicacion": "No se envía a nadie."
       },
       {
-       "texto": "Para el certificado",
+       "texto": "Para adjuntarlo al pedir el certificado final",
        "correcta": false,
        "explicacion": "El certificado sale del cuestionario final."
       },
       {
-       "texto": "Para entrenar el modelo",
+       "texto": "Para que el modelo se entrene con tus decisiones",
        "correcta": false,
        "explicacion": "Tu plan no entrena ningún modelo."
       }
@@ -2609,7 +2609,7 @@
      "id": "aif-d4-f05",
      "concepto": "La idea central del curso (“si te llevas una sola cosa”) es…",
      "explicacion": "La IA no es una base de datos ni una máquina expendedora: es un sistema interactivo que se comporta distinto según el contexto.",
-     "ejemplo": "No le pides a Claude \"dame la respuesta del examen\" como a una máquina de café: le explicas tu contexto y conversáis."
+     "ejemplo": "No le pides a Claude \"dame la respuesta del examen\" como a una máquina de café: le explicas tu contexto y conversan."
     },
     {
      "id": "aif-d4-f06",
@@ -2657,7 +2657,7 @@
      "id": "aif-d4-f13",
      "concepto": "Si una conversación con la IA se ha desviado mucho, ¿qué conviene hacer?",
      "explicacion": "Empezar una conversación nueva.",
-     "ejemplo": "Si el chat se lió entre SC-300 y la web de tu empresa, abre un chat nuevo solo para una cosa."
+     "ejemplo": "Si el chat se enredó entre SC-300 y la web de tu empresa, abre un chat nuevo solo para una cosa."
     },
     {
      "id": "aif-d4-f14",
@@ -2678,9 +2678,9 @@
      "pregunta": "Los 3 tipos de Descripción son…",
      "opciones": [
       {
-       "texto": "Descripción de producto, de proceso y de desempeño.",
+       "texto": "Producto, proceso y desempeño",
        "correcta": true,
-       "explicacion": "Correcto: Descripción de producto, de proceso y de desempeño."
+       "explicacion": "Producto: qué quieres. Proceso: cómo debe trabajar. Desempeño: cómo debe comportarse contigo."
       },
       {
        "texto": "Creación, transparencia e implementación",
@@ -2706,22 +2706,22 @@
      "pregunta": "Descripción del producto = …",
      "opciones": [
       {
-       "texto": "Qué quieres: contexto, tarea, formato, audiencia y estilo.",
+       "texto": "Qué resultado quieres: tarea, formato, audiencia y estilo",
        "correcta": true,
-       "explicacion": "Correcto: Qué quieres: contexto, tarea, formato, audiencia y estilo."
+       "explicacion": "El producto es el qué: los requisitos explícitos del resultado."
       },
       {
-       "texto": "Cómo debe trabajar la IA",
+       "texto": "Cómo debe trabajar la IA: guía general, pasos o ejemplos",
        "correcta": false,
        "explicacion": "Eso es Descripción del proceso."
       },
       {
-       "texto": "Cómo debe comportarse en la conversación",
+       "texto": "Cómo debe comportarse contigo: concisa, crítica, exploradora",
        "correcta": false,
        "explicacion": "Eso es Descripción del desempeño."
       },
       {
-       "texto": "Qué IA vas a usar",
+       "texto": "Qué IA vas a usar: la más rápida o la más profunda",
        "correcta": false,
        "explicacion": "Elegir la IA es Delegación (conciencia de la plataforma)."
       }
@@ -2734,22 +2734,22 @@
      "pregunta": "Descripción del proceso = …",
      "opciones": [
       {
-       "texto": "Cómo debe abordar el trabajo la IA: guía general, pasos o ejemplos.",
+       "texto": "Cómo debe trabajar la IA: guía general, pasos o ejemplos",
        "correcta": true,
-       "explicacion": "Correcto: Cómo debe abordar el trabajo la IA: guía general, pasos o ejemplos."
+       "explicacion": "El proceso es cómo trabaja: un manual (orientación general), una receta (pasos) o una demostración (ejemplos)."
       },
       {
-       "texto": "Qué resultado quieres",
+       "texto": "Qué resultado quieres: tarea, formato, audiencia y estilo",
        "correcta": false,
        "explicacion": "Eso es Descripción del producto."
       },
       {
-       "texto": "Cómo evalúas el resultado",
+       "texto": "Cómo vas a evaluar lo que te entregue: precisión y coherencia",
        "correcta": false,
        "explicacion": "Eso es Discernimiento."
       },
       {
-       "texto": "Si la IA debe ser concisa o detallada",
+       "texto": "Cómo debe comportarse contigo: concisa, crítica, exploradora",
        "correcta": false,
        "explicacion": "Eso es Descripción del desempeño."
       }
@@ -2762,24 +2762,24 @@
      "pregunta": "Descripción del desempeño = …",
      "opciones": [
       {
-       "texto": "Cómo se comporta la IA en la interacción: ¿explorar o converger?, ¿cuestionarme o seguirme?, ¿concisa o detallada?",
+       "texto": "Cómo debe comportarse contigo: concisa, crítica, exploradora",
        "correcta": true,
-       "explicacion": "Correcto: Cómo se comporta la IA en la interacción: ¿explorar o converger?, ¿cuestionarme o seguirme?, ¿concisa o detallada?"
+       "explicacion": "El desempeño es cómo interactúa contigo: explorar o converger, cuestionarte o seguirte, breve o detallada."
       },
       {
-       "texto": "El formato del resultado",
+       "texto": "Qué resultado quieres: tarea, formato, audiencia y estilo",
        "correcta": false,
-       "explicacion": "El formato es Descripción del producto."
+       "explicacion": "Eso es Descripción del producto."
       },
       {
-       "texto": "La velocidad de respuesta",
+       "texto": "Cuánto debe tardar la IA en darte cada respuesta",
        "correcta": false,
        "explicacion": "La velocidad no se describe."
       },
       {
-       "texto": "Los pasos que sigue",
+       "texto": "Cómo debe trabajar la IA: guía general, pasos o ejemplos",
        "correcta": false,
-       "explicacion": "Los pasos son Descripción del proceso."
+       "explicacion": "Eso es Descripción del proceso."
       }
      ],
      "ejemplo": "\"Sé breve, en voseo, y si algo no está claro pregúntame antes de seguir\": eso es desempeño.",
@@ -2790,27 +2790,27 @@
      "pregunta": "La idea central del curso (“si te llevas una sola cosa”) es…",
      "opciones": [
       {
-       "texto": "La IA no es una base de datos ni una máquina expendedora: es un sistema interactivo que se comporta distinto según el contexto.",
+       "texto": "La IA no es una máquina expendedora: se comporta según el contexto",
        "correcta": true,
-       "explicacion": "Correcto: La IA no es una base de datos ni una máquina expendedora: es un sistema interactivo que se comporta distinto según el contexto."
+       "explicacion": "Tampoco es una base de datos: es un sistema interactivo que responde distinto según lo que le des, como una persona."
       },
       {
-       "texto": "Usa siempre el modelo más nuevo",
+       "texto": "Usa siempre el modelo más nuevo: es el que menos se equivoca",
        "correcta": false,
        "explicacion": "No se trata de usar el más nuevo."
       },
       {
-       "texto": "Verifica siempre las fuentes",
+       "texto": "Verifica siempre las fuentes: la IA puede inventar datos",
        "correcta": false,
        "explicacion": "Verificar es importante (Discernimiento), pero no es \"la\" idea central."
       },
       {
-       "texto": "Delega todo lo que puedas",
+       "texto": "Delega todo lo que puedas: la IA trabaja más rápido que tú",
        "correcta": false,
        "explicacion": "Delegarlo todo contradice el curso."
       }
      ],
-     "ejemplo": "No le pides a Claude \"dame la respuesta del examen\" como a una máquina de café: le explicas tu contexto y conversáis.",
+     "ejemplo": "No le pides a Claude \"dame la respuesta del examen\" como a una máquina de café: le explicas tu contexto y conversan.",
      "trampa": false
     },
     {
@@ -2818,22 +2818,22 @@
      "pregunta": "Las 6 técnicas de prompting son…",
      "opciones": [
       {
-       "texto": "Contexto · ejemplos · restricciones de salida · dividir en pasos · pensar primero · rol o tono.",
+       "texto": "Contexto, ejemplos, restricciones, pasos, pensar y rol",
        "correcta": true,
-       "explicacion": "Correcto: Contexto · ejemplos · restricciones de salida · dividir en pasos · pensar primero · rol o tono."
+       "explicacion": "Dar contexto, mostrar ejemplos, fijar restricciones de salida, dividir en pasos, pedir que piense primero y definir rol o tono."
       },
       {
-       "texto": "Contexto, temperatura, RAG, few-shot, agencia, rol",
+       "texto": "Contexto, temperatura, RAG, few-shot, agencia y rol",
        "correcta": false,
        "explicacion": "Temperatura, RAG y agencia no son técnicas de prompting."
       },
       {
-       "texto": "Producto, proceso, desempeño, ejemplos, pasos, tono",
+       "texto": "Producto, proceso, desempeño, ejemplos, pasos y tono de voz",
        "correcta": false,
        "explicacion": "Producto, proceso y desempeño son los tipos de Descripción."
       },
       {
-       "texto": "Claridad, brevedad, emojis, formato, rol, idioma",
+       "texto": "Claridad, brevedad, emojis, formato, rol e idioma",
        "correcta": false,
        "explicacion": "Los emojis y la brevedad no están en la lista."
       }
@@ -2846,9 +2846,9 @@
      "pregunta": "Dar contexto incluye qué quieres, por qué lo quieres y…",
      "opciones": [
       {
-       "texto": "Quién eres (tu situación y nivel de conocimiento).",
+       "texto": "Quién eres",
        "correcta": true,
-       "explicacion": "Correcto: Quién eres (tu situación y nivel de conocimiento)."
+       "explicacion": "Tu situación y tu nivel: con eso la IA ajusta la respuesta a ti."
       },
       {
        "texto": "Qué modelo usas",
@@ -2874,12 +2874,12 @@
      "pregunta": "¿Cómo se llama dar ejemplos del resultado deseado?",
      "opciones": [
       {
-       "texto": "Few-shot (o n-shot) prompting.",
+       "texto": "Few-shot prompting",
        "correcta": true,
-       "explicacion": "Correcto: Few-shot (o n-shot) prompting."
+       "explicacion": "También se llama n-shot. Mostrar es mejor que contar."
       },
       {
-       "texto": "Chain of thought",
+       "texto": "Chain of thought prompting",
        "correcta": false,
        "explicacion": "Chain of thought es dividir en pasos."
       },
@@ -2889,7 +2889,7 @@
        "explicacion": "Inventado: no existe \"zero-shot fine-tuning\" en el curso."
       },
       {
-       "texto": "RAG",
+       "texto": "Generación aumentada (RAG)",
        "correcta": false,
        "explicacion": "RAG es conectar con fuentes externas."
       }
@@ -2902,22 +2902,22 @@
      "pregunta": "¿Qué hay que hacer antes de dar ejemplos?",
      "opciones": [
       {
-       "texto": "Probar primero sin ejemplos; y si los das, que sean variados.",
+       "texto": "Probar primero sin ejemplos",
        "correcta": true,
-       "explicacion": "Correcto: Probar primero sin ejemplos; y si los das, que sean variados."
+       "explicacion": "Si sin ejemplos ya sale bien, te los ahorras. Y si los das, que sean variados para cubrir distintos casos."
       },
       {
-       "texto": "Subir la temperatura",
+       "texto": "Subir antes la temperatura",
        "correcta": false,
        "explicacion": "La temperatura no tiene que ver con los ejemplos."
       },
       {
-       "texto": "Pedir a la IA que invente ejemplos",
+       "texto": "Pedir a la IA que los invente",
        "correcta": false,
        "explicacion": "Los ejemplos deben mostrar lo que tú quieres."
       },
       {
-       "texto": "Darle siempre un único ejemplo perfecto",
+       "texto": "Buscar un único ejemplo perfecto",
        "correcta": false,
        "explicacion": "Un único ejemplo limita: mejor varios y variados."
       }
@@ -2930,9 +2930,9 @@
      "pregunta": "¿Cómo se llama la técnica de prompting de dividir una tarea en pasos?",
      "opciones": [
       {
-       "texto": "Chain of thought prompting.",
+       "texto": "Chain of thought prompting",
        "correcta": true,
-       "explicacion": "Correcto: Chain of thought prompting."
+       "explicacion": "Cadena de pensamiento: enumeras los pasos. Ayuda más cuanto más depende la tarea de tu experiencia."
       },
       {
        "texto": "Few-shot prompting",
@@ -2940,14 +2940,14 @@
        "explicacion": "Few-shot es dar ejemplos."
       },
       {
-       "texto": "Fine-tuning",
+       "texto": "Fine-tuning supervisado",
        "correcta": false,
        "explicacion": "Fine-tuning es entrenamiento del modelo."
       },
       {
-       "texto": "Agencia",
+       "texto": "Generación aumentada por recuperación",
        "correcta": false,
-       "explicacion": "La agencia es un modo de interactuar."
+       "explicacion": "Eso es RAG: conectar el modelo con fuentes externas, no ordenar los pasos."
       }
      ],
      "ejemplo": "\"Revisa este script: 1) qué hace, 2) qué riesgos tiene, 3) cómo lo mejorarías.\" Eso es chain of thought.",
@@ -2958,22 +2958,22 @@
      "pregunta": "“Pídele que piense primero”: ¿cuándo debe pensar?",
      "opciones": [
       {
-       "texto": "Antes de responder, no después. Además te deja ver dónde se desvía.",
+       "texto": "Antes de responder, para que pensar guíe la respuesta",
        "correcta": true,
-       "explicacion": "Correcto: Antes de responder, no después. Además te deja ver dónde se desvía."
+       "explicacion": "Pensar después solo justifica. Antes, mejora el resultado y te deja ver dónde se desvía."
       },
       {
-       "texto": "Después de responder, para justificar",
+       "texto": "Después de responder, para que justifique lo que dijo",
        "correcta": false,
        "explicacion": "Pensar después solo justifica; no mejora el resultado."
       },
       {
-       "texto": "Solo si la respuesta es mala",
+       "texto": "Solo cuando la primera respuesta haya salido mal",
        "correcta": false,
        "explicacion": "Debe pensar antes, siempre que la tarea lo merezca."
       },
       {
-       "texto": "Nunca, los modelos modernos ya lo hacen siempre",
+       "texto": "Nunca: los modelos modernos ya lo hacen siempre solos",
        "correcta": false,
        "explicacion": "Los modelos de razonamiento lo hacen, pero no todos."
       }
@@ -2986,22 +2986,22 @@
      "pregunta": "¿Cuál es el “arma secreta” del prompting?",
      "opciones": [
       {
-       "texto": "Pedirle a la IA que mejore o escriba tu prompt.",
+       "texto": "Pedirle a la IA que mejore tu prompt",
        "correcta": true,
-       "explicacion": "Correcto: Pedirle a la IA que mejore o escriba tu prompt."
+       "explicacion": "O que lo escriba ella: la IA sabe qué necesita para ayudarte, así que pregúntale cómo pedírselo."
       },
       {
-       "texto": "Escribir en inglés",
+       "texto": "Escribir siempre el prompt en inglés",
        "correcta": false,
        "explicacion": "El idioma no es la clave."
       },
       {
-       "texto": "Usar mayúsculas para lo importante",
+       "texto": "Poner en mayúsculas lo que más te importa",
        "correcta": false,
        "explicacion": "Las mayúsculas no son una técnica del curso."
       },
       {
-       "texto": "Repetir la pregunta tres veces",
+       "texto": "Repetir la misma pregunta tres veces seguidas",
        "correcta": false,
        "explicacion": "Repetir no aporta información nueva."
       }
@@ -3014,9 +3014,9 @@
      "pregunta": "Si una conversación con la IA se ha desviado mucho, ¿qué conviene hacer?",
      "opciones": [
       {
-       "texto": "Empezar una conversación nueva.",
+       "texto": "Empezar una conversación nueva",
        "correcta": true,
-       "explicacion": "Correcto: Empezar una conversación nueva."
+       "explicacion": "Un contexto contaminado se arrastra; un chat limpio con un buen resumen rinde más."
       },
       {
        "texto": "Insistir hasta que lo entienda",
@@ -3029,12 +3029,12 @@
        "explicacion": "La temperatura añade azar."
       },
       {
-       "texto": "Escribir más largo",
+       "texto": "Escribir mensajes más largos",
        "correcta": false,
        "explicacion": "Más largo no arregla un contexto contaminado."
       }
      ],
-     "ejemplo": "Si el chat se lió entre SC-300 y la web de tu empresa, abre un chat nuevo solo para una cosa.",
+     "ejemplo": "Si el chat se enredó entre SC-300 y la web de tu empresa, abre un chat nuevo solo para una cosa.",
      "trampa": false
     },
     {
@@ -3042,22 +3042,22 @@
      "pregunta": "¿Cuál de estos es un error común al escribir prompts?",
      "opciones": [
       {
-       "texto": "Asumir que lee la mente · mezclar tareas no relacionadas · ser vago sobre el éxito · no dar feedback.",
+       "texto": "Asumir que la IA te lee la mente",
        "correcta": true,
-       "explicacion": "Correcto: Asumir que lee la mente · mezclar tareas no relacionadas · ser vago sobre el éxito · no dar feedback."
+       "explicacion": "Los cuatro errores del curso: asumir que lee la mente, mezclar tareas no relacionadas, ser vago sobre el éxito y no dar feedback."
       },
       {
-       "texto": "Dar demasiado contexto",
+       "texto": "Darle mucho contexto sobre ti",
        "correcta": false,
        "explicacion": "Dar contexto es bueno, no un error."
       },
       {
-       "texto": "Usar ejemplos variados",
+       "texto": "Mostrarle ejemplos variados",
        "correcta": false,
        "explicacion": "Los ejemplos variados son una buena práctica."
       },
       {
-       "texto": "Pedir el nivel de confianza",
+       "texto": "Pedirle su nivel de confianza",
        "correcta": false,
        "explicacion": "Pedir el nivel de confianza es una buena práctica."
       }
@@ -3067,25 +3067,25 @@
     },
     {
      "id": "aif-d4-q15",
-     "pregunta": "¿Cómo compruebas la seguridad de una respuesta factual?",
+     "pregunta": "Según el curso, ¿qué puedes pedirle a la IA para saber cuánto fiarte de un dato que te dio?",
      "opciones": [
       {
-       "texto": "Preguntando: “¿Qué tan seguro estás de esta respuesta?”",
+       "texto": "Su nivel de confianza: «¿qué tan seguro estás?»",
        "correcta": true,
-       "explicacion": "Correcto: Preguntando: “¿Qué tan seguro estás de esta respuesta?”"
+       "explicacion": "Si duda, toca verificar en la fuente oficial. No sustituye a tu discernimiento, pero te dice dónde mirar."
       },
       {
-       "texto": "Pidiendo la misma respuesta en otro idioma",
+       "texto": "La misma respuesta, pero en otro idioma",
        "correcta": false,
        "explicacion": "El idioma no verifica nada."
       },
       {
-       "texto": "Bajando la temperatura a cero",
+       "texto": "La misma respuesta con la temperatura puesta a cero",
        "correcta": false,
        "explicacion": "La temperatura no mide la confianza."
       },
       {
-       "texto": "Pidiéndola más larga",
+       "texto": "Una versión más larga y con más detalle",
        "correcta": false,
        "explicacion": "Más largo no es más fiable."
       }
@@ -3105,7 +3105,7 @@
     "Lección 11"
    ],
    "leccion": {
-    "gancho": "El profe dijo con total seguridad 'el examen es con Prometric'. Tú sabías que era Pearson VUE. ¿Qué te permitió cazarlo?",
+    "gancho": "El profe dijo con total seguridad 'el examen es con Prometric'. Tú sabías que era Pearson VUE. ¿Qué te permitió detectarlo?",
     "resumen": "Discernir es tu control de calidad sobre lo que hace la IA. Se apoya en lo que tú sabes del tema: solo detectas el error si sabes cómo debería estar bien. Es el espejo de la Descripción, con tres tipos. Producto: ¿el resultado es preciso, útil y adecuado? Proceso: ¿cómo llegó? (lógica, pasos, razonamiento circular). Desempeño: ¿cómo interactúa contigo? (comunicación, respuesta al feedback). Describir y discernir forman un ciclo: describir, evaluar, refinar, y al final integrar tu juicio y asumir la responsabilidad.",
     "puntos": [
      "Discernimiento = control de calidad.",
@@ -3194,9 +3194,9 @@
      "pregunta": "Los 3 tipos de Discernimiento son…",
      "opciones": [
       {
-       "texto": "Discernimiento de producto, de proceso y de desempeño.",
+       "texto": "Producto, proceso y desempeño",
        "correcta": true,
-       "explicacion": "Correcto: Discernimiento de producto, de proceso y de desempeño."
+       "explicacion": "Los mismos tres nombres que en la Descripción: allí los pides, aquí los evalúas."
       },
       {
        "texto": "Creación, transparencia e implementación",
@@ -3222,22 +3222,22 @@
      "pregunta": "Discernimiento de producto evalúa…",
      "opciones": [
       {
-       "texto": "El resultado: ¿preciso?, ¿apropiado?, ¿coherente?, ¿cumple requisitos?, ¿aporta valor?",
+       "texto": "El resultado: si es preciso, coherente y cumple lo pedido",
        "correcta": true,
-       "explicacion": "Correcto: El resultado: ¿preciso?, ¿apropiado?, ¿coherente?, ¿cumple requisitos?, ¿aporta valor?"
+       "explicacion": "Producto es lo que te entrega: precisión, adecuación a la audiencia, coherencia, requisitos y valor."
       },
       {
-       "texto": "Cómo llegó la IA al resultado",
+       "texto": "El camino: si razonó bien y no se atascó en un detalle",
        "correcta": false,
        "explicacion": "Eso es discernimiento de proceso."
       },
       {
-       "texto": "Cómo interactúa contigo",
+       "texto": "La interacción: si te comunica de forma útil y eficiente",
        "correcta": false,
        "explicacion": "Eso es discernimiento de desempeño."
       },
       {
-       "texto": "Qué IA elegiste",
+       "texto": "La herramienta: si elegiste la IA adecuada para la tarea",
        "correcta": false,
        "explicacion": "Elegir la IA es Delegación o Diligencia de creación."
       }
@@ -3250,9 +3250,9 @@
      "pregunta": "La IA reinserta ideas que ya rechazaste. ¿Qué tipo de discernimiento lo detecta?",
      "opciones": [
       {
-       "texto": "Discernimiento de proceso.",
+       "texto": "Discernimiento de proceso",
        "correcta": true,
-       "explicacion": "Correcto: Discernimiento de proceso."
+       "explicacion": "Falla el camino (razonamiento circular, lapsos de atención), no el resultado final ni el trato contigo."
       },
       {
        "texto": "Discernimiento de producto",
@@ -3278,9 +3278,9 @@
      "pregunta": "La IA hace demasiadas preguntas cuando querías respuestas concisas. ¿Qué tipo de discernimiento?",
      "opciones": [
       {
-       "texto": "Discernimiento de desempeño.",
+       "texto": "Discernimiento de desempeño",
        "correcta": true,
-       "explicacion": "Correcto: Discernimiento de desempeño."
+       "explicacion": "Lo que falla es cómo interactúa contigo, no su razonamiento ni el resultado."
       },
       {
        "texto": "Discernimiento de proceso",
@@ -3306,24 +3306,24 @@
      "pregunta": "En el Discernimiento, ¿qué diferencia hay entre evaluar el proceso y evaluar el desempeño?",
      "opciones": [
       {
-       "texto": "Proceso = el trabajo que hace la IA. Desempeño = cómo interactúa contigo mientras lo hace.",
+       "texto": "Proceso es cómo trabaja la IA; desempeño, cómo interactúa contigo",
        "correcta": true,
-       "explicacion": "Correcto: Proceso = el trabajo que hace la IA. Desempeño = cómo interactúa contigo mientras lo hace."
+       "explicacion": "Proceso: el razonamiento y los pasos. Desempeño: el trato contigo mientras trabaja."
       },
       {
-       "texto": "Son sinónimos",
+       "texto": "Ninguna: son dos nombres para la misma evaluación",
        "correcta": false,
        "explicacion": "No son lo mismo: el trabajo vs. la interacción."
       },
       {
-       "texto": "Proceso es el resultado y desempeño la velocidad",
+       "texto": "Proceso es el resultado final; desempeño, la velocidad de respuesta",
        "correcta": false,
        "explicacion": "Inventado: el resultado es el producto."
       },
       {
-       "texto": "Desempeño es la precisión de los datos",
+       "texto": "Proceso es el formato; desempeño, la precisión de los datos",
        "correcta": false,
-       "explicacion": "La precisión de los datos es producto."
+       "explicacion": "El formato y la precisión de los datos son producto."
       }
      ],
      "ejemplo": "Proceso: si el razonamiento sobre licencias es correcto. Desempeño: si te lo explica de forma que lo entiendes en clase.",
@@ -3334,22 +3334,22 @@
      "pregunta": "La retroalimentación efectiva incluye…",
      "opciones": [
       {
-       "texto": "Qué falla, por qué es un problema, una sugerencia concreta y revisar instrucciones o ejemplos.",
+       "texto": "Qué falla, por qué es un problema y una sugerencia concreta",
        "correcta": true,
-       "explicacion": "Correcto: Qué falla, por qué es un problema, una sugerencia concreta y revisar instrucciones o ejemplos."
+       "explicacion": "Y, si hace falta, revisar tus instrucciones o ejemplos: así la IA sabe qué cambiar y por qué."
       },
       {
-       "texto": "Solo decir “está mal, repítelo”",
+       "texto": "Decir que está mal y pedir que lo repita hasta que salga",
        "correcta": false,
        "explicacion": "Decir \"está mal\" no le da información para mejorar."
       },
       {
-       "texto": "Cambiar de IA siempre",
+       "texto": "Cambiar de IA en cuanto la primera respuesta no convence",
        "correcta": false,
        "explicacion": "Cambiar de IA no siempre hace falta."
       },
       {
-       "texto": "Copiar la respuesta en otro chat",
+       "texto": "Copiar la respuesta en otro chat para que la corrija",
        "correcta": false,
        "explicacion": "Copiar a otro chat no explica qué falla."
       }
@@ -3362,12 +3362,12 @@
      "pregunta": "Si el discernimiento detecta un problema, la solución suele ser…",
      "opciones": [
       {
-       "texto": "Mejor Descripción. A veces, revisar la Delegación (herramienta o enfoque equivocados).",
+       "texto": "Mejorar la Descripción",
        "correcta": true,
-       "explicacion": "Correcto: Mejor Descripción. A veces, revisar la Delegación (herramienta o enfoque equivocados)."
+       "explicacion": "Casi siempre faltó explicar mejor. A veces toca revisar la Delegación: herramienta o enfoque equivocados."
       },
       {
-       "texto": "Siempre cambiar de modelo",
+       "texto": "Cambiar de modelo",
        "correcta": false,
        "explicacion": "Cambiar de modelo es la excepción, no la regla."
       },
@@ -3390,9 +3390,9 @@
      "pregunta": "En el ciclo Descripción-Discernimiento, ¿qué 4 pasos repites en cada tarea del proyecto?",
      "opciones": [
       {
-       "texto": "Describir → Discernir → Refinar → Integrar tu experiencia y juicio.",
+       "texto": "Describir → Discernir → Refinar → Integrar",
        "correcta": true,
-       "explicacion": "Correcto: Describir → Discernir → Refinar → Integrar tu experiencia y juicio."
+       "explicacion": "El cuarto paso es tuyo: integrar tu experiencia y tu juicio para decidir qué conservar, cambiar o descartar."
       },
       {
        "texto": "Delegar → Describir → Discernir → Diligencia",
@@ -3418,22 +3418,22 @@
      "pregunta": "Cuando trabajas con la IA en tu proyecto, ¿quién decide al final qué conservar o descartar?",
      "opciones": [
       {
-       "texto": "Tú, y asumes la responsabilidad del resultado.",
+       "texto": "Tú, que respondes del resultado",
        "correcta": true,
-       "explicacion": "Correcto: Tú, y asumes la responsabilidad del resultado."
+       "explicacion": "La IA propone; decidir y asumir la responsabilidad es tu parte."
       },
       {
-       "texto": "La IA",
+       "texto": "La IA, que hizo el trabajo",
        "correcta": false,
        "explicacion": "La IA propone; tú decides."
       },
       {
-       "texto": "Quien revise el proyecto",
+       "texto": "Quien revise después el proyecto",
        "correcta": false,
        "explicacion": "Quien revise opina, pero la responsabilidad es tuya."
       },
       {
-       "texto": "El modelo con más confianza",
+       "texto": "El modelo que muestre más confianza",
        "correcta": false,
        "explicacion": "La confianza del modelo no decide nada."
       }
@@ -3463,7 +3463,7 @@
      "Declaración de diligencia: qué IA, cómo contribuyó, cómo revisaste.",
      "Lema: efectivo y eficiente, ético y seguro."
     ],
-    "analogia": "Como conducir: no solo llegas de A a B, también respetas las reglas y a los demás, y la multa es tuya, no del coche.",
+    "analogia": "Como manejar: no solo llegas de A a B, también respetas las reglas y a los demás, y la multa es tuya, no del carro.",
     "ejemplo": "Nunca pegas en Claude contraseñas, códigos MFA ni datos personales de clientes (diligencia de creación). Si un cliente de IT Fixe & Go recibe un informe hecho con IA, se lo dices (transparencia) y lo revisas antes (implementación).",
     "trampas": [
      "Creer que la responsabilidad es del proveedor de IA.",
@@ -3519,8 +3519,8 @@
     {
      "id": "aif-d6-f07",
      "concepto": "¿Qué analogía usa el curso para explicar la Diligencia?",
-     "explicacion": "Conducir un coche: no solo llegar de A a B, también seguridad, reglas y los demás.",
-     "ejemplo": "Ir rápido con un script en producción sin probarlo es como conducir sin mirar: llegas antes, pero arriesgas a otros."
+     "explicacion": "Manejar un carro: no solo llegar de A a B, también seguridad, reglas y los demás.",
+     "ejemplo": "Ir rápido con un script en producción sin probarlo es como manejar sin mirar: llegas antes, pero arriesgas a otros."
     },
     {
      "id": "aif-d6-f08",
@@ -3547,9 +3547,9 @@
      "pregunta": "Los 3 tipos de Diligencia son…",
      "opciones": [
       {
-       "texto": "Diligencia de creación, de transparencia y de implementación.",
+       "texto": "Creación, transparencia e implementación",
        "correcta": true,
-       "explicacion": "Correcto: Diligencia de creación, de transparencia y de implementación."
+       "explicacion": "En orden de tiempo: antes de usar la IA (creación), al contarlo (transparencia) y al entregar (implementación)."
       },
       {
        "texto": "Producto, proceso y desempeño",
@@ -3562,7 +3562,7 @@
        "explicacion": "Esos son los elementos de la Delegación."
       },
       {
-       "texto": "Privacidad, seguridad y equidad",
+       "texto": "Verificación, transparencia y responsabilidad",
        "correcta": false,
        "explicacion": "Suenan bien, pero no son los 3 tipos del curso."
       }
@@ -3575,22 +3575,22 @@
      "pregunta": "Diligencia de creación = …",
      "opciones": [
       {
-       "texto": "Elegir con criterio qué sistemas usas y cómo (datos, privacidad, políticas de la organización).",
+       "texto": "Elegir con criterio qué IA usas y qué datos le das",
        "correcta": true,
-       "explicacion": "Correcto: Elegir con criterio qué sistemas usas y cómo (datos, privacidad, políticas de la organización)."
+       "explicacion": "Va antes de empezar: cómo se entrenó, de quién son los datos que le das, quién accede y si tu organización lo permite."
       },
       {
-       "texto": "Contar quién hizo qué",
+       "texto": "Contar a quien deba saberlo qué parte hizo la IA",
        "correcta": false,
        "explicacion": "Eso es Diligencia de transparencia."
       },
       {
-       "texto": "Verificar antes de publicar",
+       "texto": "Verificar el resultado y responder de él al entregarlo",
        "correcta": false,
        "explicacion": "Eso es Diligencia de implementación."
       },
       {
-       "texto": "Crear contenido original",
+       "texto": "Crear contenido original sin copiar el de otras personas",
        "correcta": false,
        "explicacion": "Inventado: no se trata de crear contenido original."
       }
@@ -3603,9 +3603,9 @@
      "pregunta": "Antes de meter datos sensibles de la empresa en una IA, ¿qué tipo de diligencia aplicas?",
      "opciones": [
       {
-       "texto": "Diligencia de creación (verificar protección de datos y si tu organización lo permite).",
+       "texto": "Diligencia de creación",
        "correcta": true,
-       "explicacion": "Correcto: Diligencia de creación (verificar protección de datos y si tu organización lo permite)."
+       "explicacion": "Pasa antes de usar la IA: compruebas la protección de datos y si tu organización lo permite."
       },
       {
        "texto": "Diligencia de transparencia",
@@ -3631,24 +3631,24 @@
      "pregunta": "Diligencia de transparencia = …",
      "opciones": [
       {
-       "texto": "Ser abierto y preciso sobre el papel de la IA con quien necesita saberlo.",
+       "texto": "Contar a quien deba saberlo qué parte hizo la IA",
        "correcta": true,
-       "explicacion": "Correcto: Ser abierto y preciso sobre el papel de la IA con quien necesita saberlo."
+       "explicacion": "Las personas tienen derecho a saber cuándo la IA influyó en algo que les afecta: quién, cómo, cuándo y con qué detalle."
       },
       {
-       "texto": "Publicar siempre tus prompts",
+       "texto": "Publicar siempre los prompts que usaste, completos",
        "correcta": false,
        "explicacion": "No hace falta publicar los prompts."
       },
       {
-       "texto": "Elegir una IA de código abierto",
+       "texto": "Elegir con criterio qué IA usas y qué datos le das",
        "correcta": false,
-       "explicacion": "El código abierto no es el tema."
+       "explicacion": "Eso es Diligencia de creación."
       },
       {
-       "texto": "Verificar los hechos",
+       "texto": "Verificar el resultado y responder de él al entregarlo",
        "correcta": false,
-       "explicacion": "Verificar es Diligencia de implementación."
+       "explicacion": "Eso es Diligencia de implementación."
       }
      ],
      "ejemplo": "Si entregas a un cliente una documentación hecha con Claude, le dices qué partes generó la IA.",
@@ -3659,24 +3659,24 @@
      "pregunta": "Diligencia de implementación = …",
      "opciones": [
       {
-       "texto": "Tú, no la IA, respondes de lo que publicas: verificar hechos, sesgos, precisión y derechos de uso.",
+       "texto": "Verificar el resultado y responder de él al entregarlo",
        "correcta": true,
-       "explicacion": "Correcto: Tú, no la IA, respondes de lo que publicas: verificar hechos, sesgos, precisión y derechos de uso."
+       "explicacion": "Tú, no la IA, respondes de lo que publicas: hechos, sesgos, precisión y derechos de uso."
       },
       {
-       "texto": "Instalar la IA en tu empresa",
+       "texto": "Instalar y configurar la IA en los equipos de la empresa",
        "correcta": false,
        "explicacion": "Instalar es despliegue técnico; aquí es responder de lo que publicas."
       },
       {
-       "texto": "Explicar qué partes hizo la IA",
+       "texto": "Contar a quien deba saberlo qué parte hizo la IA",
        "correcta": false,
-       "explicacion": "Explicar qué hizo la IA es transparencia."
+       "explicacion": "Eso es Diligencia de transparencia."
       },
       {
-       "texto": "Elegir el sistema adecuado",
+       "texto": "Elegir con criterio qué IA usas y qué datos le das",
        "correcta": false,
-       "explicacion": "Elegir el sistema es Diligencia de creación."
+       "explicacion": "Eso es Diligencia de creación."
       }
      ],
      "ejemplo": "Si un script de Claude borra buzones en el tenant de un cliente, el responsable eres tú, no Claude. Por eso lo pruebas antes en el lab.",
@@ -3687,9 +3687,9 @@
      "pregunta": "Un periodista verifica cada dato de un artículo redactado con IA antes de publicarlo. ¿Qué diligencia?",
      "opciones": [
       {
-       "texto": "Diligencia de implementación.",
+       "texto": "Diligencia de implementación",
        "correcta": true,
-       "explicacion": "Correcto: Diligencia de implementación."
+       "explicacion": "Pasa al entregar: quien publica responde, con los mismos estándares que si lo hubiera escrito solo."
       },
       {
        "texto": "Diligencia de creación",
@@ -3715,12 +3715,12 @@
      "pregunta": "¿Qué analogía usa el curso para explicar la Diligencia?",
      "opciones": [
       {
-       "texto": "Conducir un coche: no solo llegar de A a B, también seguridad, reglas y los demás.",
+       "texto": "Manejar un carro",
        "correcta": true,
-       "explicacion": "Correcto: Conducir un coche: no solo llegar de A a B, también seguridad, reglas y los demás."
+       "explicacion": "No basta con llegar de A a B: también cuentan la seguridad, las reglas y los demás."
       },
       {
-       "texto": "Cocinar con receta",
+       "texto": "Cocinar con una receta",
        "correcta": false,
        "explicacion": "Cocinar con receta es la analogía de la Descripción."
       },
@@ -3730,12 +3730,12 @@
        "explicacion": "Director es la analogía de la Agencia."
       },
       {
-       "texto": "Un bibliotecario",
+       "texto": "Ordenar una biblioteca",
        "correcta": false,
        "explicacion": "Inventado: no es una analogía del curso."
       }
      ],
-     "ejemplo": "Ir rápido con un script en producción sin probarlo es como conducir sin mirar: llegas antes, pero arriesgas a otros.",
+     "ejemplo": "Ir rápido con un script en producción sin probarlo es como manejar sin mirar: llegas antes, pero arriesgas a otros.",
      "trampa": false
     },
     {
@@ -3743,22 +3743,22 @@
      "pregunta": "¿Qué es una declaración de diligencia?",
      "opciones": [
       {
-       "texto": "Un reconocimiento transparente del papel de la IA en tu trabajo + tu compromiso de responsabilidad por el resultado.",
+       "texto": "Una nota que dice qué hizo la IA y que tú respondes del resultado",
        "correcta": true,
-       "explicacion": "Correcto: Un reconocimiento transparente del papel de la IA en tu trabajo + tu compromiso de responsabilidad por el resultado."
+       "explicacion": "Dice qué IA usaste, cómo contribuyó, cómo lo revisaste y que asumes la responsabilidad. Va en un pie de página, un apéndice o los metadatos."
       },
       {
-       "texto": "Un contrato con Anthropic",
+       "texto": "Un contrato con Anthropic sobre el uso que haces del modelo",
        "correcta": false,
        "explicacion": "No es un contrato."
       },
       {
-       "texto": "Una lista de prompts usados",
+       "texto": "Una lista con todos los prompts que usaste en el trabajo",
        "correcta": false,
        "explicacion": "No es una lista de prompts."
       },
       {
-       "texto": "Una licencia de uso del modelo",
+       "texto": "Una licencia que te permite publicar lo que genera el modelo",
        "correcta": false,
        "explicacion": "No es una licencia."
       }
@@ -3773,20 +3773,20 @@
       {
        "texto": "“Sé efectivo y eficiente. Sé ético y seguro.”",
        "correcta": true,
-       "explicacion": "Correcto: “Sé efectivo y eficiente. Sé ético y seguro.”"
+       "explicacion": "Resume las cuatro cualidades: efectivo y eficiente (las tres primeras D), ético y seguro (la Diligencia)."
       },
       {
-       "texto": "“Delega todo lo que puedas”",
+       "texto": "“Delega todo lo que puedas. Revisa solo al final.”",
        "correcta": false,
        "explicacion": "Contradice el curso: no se trata de delegar todo."
       },
       {
-       "texto": "“Confía en la IA”",
+       "texto": "“Confía en la IA. Ella sabe más que tú.”",
        "correcta": false,
        "explicacion": "Confiar a ciegas va contra el Discernimiento."
       },
       {
-       "texto": "“El mejor prompt gana”",
+       "texto": "“El mejor prompt gana. El resto es ruido.”",
        "correcta": false,
        "explicacion": "El curso dice que los prompts caducan."
       }
@@ -3799,22 +3799,22 @@
      "pregunta": "Según la conclusión del curso, la IA es tan útil y segura como…",
      "opciones": [
       {
-       "texto": "Nosotros le permitamos ser.",
+       "texto": "Nosotros le permitamos ser",
        "correcta": true,
-       "explicacion": "Correcto: Nosotros le permitamos ser."
+       "explicacion": "La IA no es una bala de plata: depende de cómo la usemos nosotros."
       },
       {
-       "texto": "El modelo más reciente",
+       "texto": "El modelo más reciente lo sea",
        "correcta": false,
        "explicacion": "No depende del modelo más reciente."
       },
       {
-       "texto": "Su número de parámetros",
+       "texto": "Su número de parámetros permita",
        "correcta": false,
        "explicacion": "Los parámetros no la hacen segura."
       },
       {
-       "texto": "Su ventana de contexto",
+       "texto": "Su ventana de contexto alcance",
        "correcta": false,
        "explicacion": "La ventana no la hace segura: depende de ti."
       }

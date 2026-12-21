@@ -4652,276 +4652,248 @@
      "t": "En AI Fluency, ¿qué son la automatización, la aumentación y la agencia?"
     },
     {
-     "h": "fa59c262fc84197e",
-     "t": "Los tres modos de trabajar con la IA."
+     "h": "29b2b978da0687d4",
+     "t": "Los tres modos de trabajar con la IA"
     },
     {
-     "h": "f1afe2043fcd65c8",
-     "t": "Tres de las 4D."
+     "h": "6f63209b9fb42937",
+     "t": "Tres de las cuatro D del marco"
     },
     {
-     "h": "2232eee37acbb97f",
-     "t": "Las tres sub-competencias de la Delegación."
+     "h": "cd9eef5f45d0fa13",
+     "t": "Las tres sub-competencias de la Delegación"
     },
     {
-     "h": "28fa3624a4ebb188",
-     "t": "Los tres tipos de Diligencia."
+     "h": "b7d057e203c706b6",
+     "t": "Los tres tipos de Diligencia"
     },
     {
      "h": "d376ef1496e06ca8",
      "t": "Usas Claude Code en modo agencia para ordenar un repositorio. ¿Qué pasa con las 4D?"
     },
     {
-     "h": "d8a38dc47728b720",
-     "t": "Siguen aplicando: las 4D valen en los tres modos."
+     "h": "941ee5823e782d4e",
+     "t": "Siguen aplicando: las 4D valen en los tres modos"
     },
     {
-     "h": "8949d8e5becfc6e9",
-     "t": "Ya no hacen falta: en agencia decide la IA."
+     "h": "51df26895794f0d5",
+     "t": "Ya no hacen falta: en agencia decide la IA"
     },
     {
-     "h": "e4af7947b37c30c3",
-     "t": "Solo aplica la Delegación."
+     "h": "84a5dd7c654e5f58",
+     "t": "Solo aplica la Delegación: lo demás lo hace la IA"
     },
     {
-     "h": "4d583fde80518b4a",
-     "t": "Las sustituyen las 3 A."
+     "h": "ea518c42d3111e96",
+     "t": "Las sustituyen las 3 A: son la versión avanzada"
     },
     {
      "h": "3210375e06499822",
      "t": "Justo antes de enviar a un cliente un informe hecho con IA, compruebas cada dato. ¿Qué Diligencia es?"
     },
     {
-     "h": "def79a6e902543d2",
-     "t": "La de implementación (deployment): al entregar, respondes tú."
+     "h": "229cdca516f6a6c9",
+     "t": "La de implementación"
     },
     {
-     "h": "0cc4728e6109d32a",
-     "t": "La de creación."
+     "h": "1de713d4844e37d0",
+     "t": "La de creación"
     },
     {
-     "h": "1ec5f00a6c729c56",
-     "t": "La de transparencia."
+     "h": "8db2fe202559f6ac",
+     "t": "La de transparencia"
     },
     {
-     "h": "de99437df5e33451",
-     "t": "Ninguna: eso es Discernimiento."
+     "h": "7de510819f87e31d",
+     "t": "Ninguna: eso es Discernimiento"
     },
     {
      "h": "5918b2f4d4bdd658",
      "t": "Antes de empezar, decides qué IA usar y si puedes pegarle los datos de un cliente. ¿Qué Diligencia es?"
     },
     {
-     "h": "1fc744e2a440a73e",
-     "t": "La de creación: antes, eliges el sistema y cómo lo usas."
-    },
-    {
-     "h": "07ef2ed171d7088d",
-     "t": "La de implementación."
-    },
-    {
-     "h": "8dcf31899de033ed",
-     "t": "Ninguna: eso es Delegación de tareas."
+     "h": "61fbe782e3027e46",
+     "t": "Ninguna: eso es Delegación"
     },
     {
      "h": "cae593a14e8aa9f5",
      "t": "Entregas una propuesta con esta nota: «Las secciones 2 y 3 las redactó una IA y yo las revisé». ¿Qué Diligencia es la nota?"
     },
     {
-     "h": "6e9e6601cf2f05f5",
-     "t": "La de transparencia: cuentas el papel de la IA a quien debe saberlo."
-    },
-    {
-     "h": "af99674c3e21a8a0",
-     "t": "Ninguna: eso es Descripción."
+     "h": "bfa1bb2a4bda61ce",
+     "t": "Ninguna: eso es Descripción"
     },
     {
      "h": "a39e42c9f576cf45",
      "t": "¿Cuál de las tres Diligencias se decide ANTES de escribir el primer prompt?"
     },
     {
-     "h": "a16808d4ed8fe438",
-     "t": "Ninguna: la Diligencia siempre va al final."
+     "h": "a185a8724d38aa86",
+     "t": "Ninguna: la Diligencia siempre va al final"
     },
     {
      "h": "39c69e8ad59112b6",
      "t": "Claude «olvida» lo que le dijiste al principio de un chat muy largo. ¿Qué límite es?"
     },
     {
-     "h": "e7747f964db281fa",
-     "t": "La ventana de contexto."
+     "h": "e2d517fc57169840",
+     "t": "La ventana de contexto"
     },
     {
-     "h": "f6b568096a4f8abd",
-     "t": "La fecha de corte."
+     "h": "d1f4615d04d01959",
+     "t": "La fecha de corte"
     },
     {
-     "h": "3d67e4f22ea69686",
-     "t": "Una alucinación."
+     "h": "642fe6a8f1b3d13c",
+     "t": "Una alucinación"
     },
     {
-     "h": "e55baa21410318f5",
-     "t": "La tokenización."
+     "h": "b8ccc5d57b524231",
+     "t": "La tokenización"
     },
     {
      "h": "1810e7c014fc1654",
      "t": "Claude no sabe que un examen cambió la semana pasada. ¿Qué límite es?"
     },
     {
-     "h": "173763892ffd3c85",
-     "t": "La fecha de corte del conocimiento."
-    },
-    {
-     "h": "272bff0731f88ec3",
-     "t": "El no determinismo."
+     "h": "42a54513b9199327",
+     "t": "El no determinismo"
     },
     {
      "h": "e62f4b733b0dfdc7",
      "t": "Claude cuenta mal las «r» de «ferrocarril» o se equivoca con números muy largos. ¿Cuál es la causa principal?"
     },
     {
-     "h": "3ff51fef539e9553",
-     "t": "La tokenización: ve trozos de palabra, no letras ni cifras sueltas."
-    },
-    {
-     "h": "a5c5d0646deab9c8",
-     "t": "La ventana de contexto está llena."
-    },
-    {
      "h": "cd80211524aec331",
      "t": "Claude te da, con total seguridad, un cmdlet de PowerShell que no existe. ¿Qué es?"
-    },
-    {
-     "h": "63483ade5c24191a",
-     "t": "Una alucinación: inventa algo creíble y lo afirma con confianza."
     },
     {
      "h": "adc808ae619ff902",
      "t": "En IA generativa, ¿qué es un token?"
     },
     {
-     "h": "b783cc06921ba212",
-     "t": "Un trozo de texto (una palabra o parte de ella) que el modelo procesa."
+     "h": "d25854469d94caea",
+     "t": "Un trozo de texto que procesa el modelo"
     },
     {
-     "h": "5b20e0557934caf9",
-     "t": "Una credencial de acceso, como un token OAuth."
+     "h": "354a675945062105",
+     "t": "Una credencial de acceso, como un token OAuth"
     },
     {
-     "h": "95382f02efc82096",
-     "t": "Una criptomoneda."
+     "h": "47b2f44ae536aae6",
+     "t": "Una moneda digital, como en las criptomonedas"
     },
     {
-     "h": "2e74a44e135dc91a",
-     "t": "Un código de un solo uso para MFA."
+     "h": "cf69d5a12cc0bd9d",
+     "t": "Un código de un solo uso, como los de MFA"
     },
     {
      "h": "e2694ab128b841d5",
      "t": "En el curso, ¿qué significa «Deployment Diligence»?"
     },
     {
-     "h": "f9a7036869817424",
-     "t": "Responder de lo que usas o compartes hecho con IA: lo verificas y lo firmas tú."
+     "h": "1764303a9a29b0ee",
+     "t": "Responder de lo que entregas hecho con IA"
     },
     {
-     "h": "b4fe9da3c37e53f7",
-     "t": "Desplegar el modelo en un servidor de producción."
+     "h": "6005af1107e53625",
+     "t": "Desplegar el modelo en un servidor"
     },
     {
-     "h": "d0b57fce823f7c42",
-     "t": "Instalar y configurar la IA en la empresa."
+     "h": "1b5f19945dd12968",
+     "t": "Instalar y configurar la IA en la empresa"
     },
     {
-     "h": "27e11c4081876244",
-     "t": "Avisar de que usaste IA."
+     "h": "5398e08c63edfed8",
+     "t": "Avisar a los demás de que usaste IA"
     },
     {
      "h": "e5f6c02d137d99b9",
      "t": "«Dar contexto» en un prompt y «ventana de contexto»: ¿son lo mismo?"
     },
     {
-     "h": "9fbe6bdccc7c8a00",
-     "t": "No: dar contexto es información que aportas tú; la ventana es el límite de memoria de trabajo del modelo."
+     "h": "7c5cac8dcc994a71",
+     "t": "No: uno es información que aportas tú; la otra, un límite del modelo"
     },
     {
-     "h": "0f407c126808b136",
-     "t": "Sí, son sinónimos."
+     "h": "1c802795a72c6be9",
+     "t": "Sí: son dos formas de llamar a la memoria de la conversación"
     },
     {
-     "h": "cee8d74b0fdb0547",
-     "t": "Dar contexto amplía la ventana."
+     "h": "75fb95d181e9c0ed",
+     "t": "No: dar contexto es lo que amplía la ventana del modelo"
     },
     {
-     "h": "7514bcda25b54bb6",
-     "t": "La ventana es el contexto que te da la IA."
+     "h": "a22568fb16a08cdf",
+     "t": "No: uno es el contexto que das tú; la otra, el que te devuelve la IA"
     },
     {
      "h": "17d26861900d4195",
      "t": "Producto, proceso y desempeño aparecen en dos de las 4D. ¿En cuáles?"
     },
     {
-     "h": "f0938f036d3b09bf",
-     "t": "En Descripción (los pides) y en Discernimiento (los evalúas)."
+     "h": "b2c2861b74d7fde7",
+     "t": "En Descripción y en Discernimiento"
     },
     {
-     "h": "4fbdb448fc838814",
-     "t": "En Delegación y Diligencia."
+     "h": "f49f52f54ba344d9",
+     "t": "En Delegación y en Diligencia"
     },
     {
-     "h": "190588038fab6447",
-     "t": "Solo en Descripción."
+     "h": "0ed119648e9d6398",
+     "t": "En Descripción y en Delegación"
     },
     {
-     "h": "07a5922fb4a070d3",
-     "t": "En Discernimiento y Diligencia."
+     "h": "c3029e924476c5ce",
+     "t": "En Discernimiento y en Diligencia"
     },
     {
      "h": "919561fadee4daf6",
      "t": "Mientras trabajas con Claude notas que su resumen se saltó un punto clave y le pides que lo corrija. ¿Qué competencia usas?"
     },
     {
-     "h": "a4e3cd8567b13aa1",
-     "t": "Discernimiento: evalúas el resultado y das feedback."
+     "h": "731b53fae954e1ce",
+     "t": "Discernimiento"
     },
     {
-     "h": "db492cd388ffbd0f",
-     "t": "Diligencia de implementación."
+     "h": "34ca2fef4aa608c3",
+     "t": "Diligencia de implementación"
     },
     {
-     "h": "b6f856c05fbb610c",
-     "t": "Diligencia de transparencia."
+     "h": "5c67866e9be73e0a",
+     "t": "Diligencia de transparencia"
     },
     {
-     "h": "b9f3f88fd066b0fb",
-     "t": "Delegación."
+     "h": "76e17abb39d8779f",
+     "t": "Delegación"
     },
     {
      "h": "e1c432e89f9c4e0c",
      "t": "¿Qué es la fluidez en IA?"
     },
     {
-     "h": "20bd42386cc9ca9c",
-     "t": "Interactuar con la IA de forma efectiva, eficiente, ética y segura."
+     "h": "0a4df7c6c410fefa",
+     "t": "Interactuar con la IA de forma efectiva, eficiente, ética y segura"
     },
     {
-     "h": "a7385457728218f3",
-     "t": "Saber escribir los mejores prompts del momento"
+     "h": "c876bcacb705de28",
+     "t": "Dominar los prompts que mejor funcionan en cada modelo nuevo"
     },
     {
-     "h": "5f0e82e9262349f5",
-     "t": "Conocer cómo funcionan los transformers por dentro"
+     "h": "5cb94c5e1e13689a",
+     "t": "Entender cómo funcionan por dentro los modelos y sus transformers"
     },
     {
-     "h": "6116e4c4d9b58ab0",
-     "t": "Usar la IA para automatizar el máximo de tareas"
+     "h": "4d387a6d924dfe69",
+     "t": "Usar la IA para automatizar el máximo posible de tus tareas diarias"
     },
     {
      "h": "c043da5f2f31826b",
      "t": "Las 4 cualidades de la fluidez son…"
     },
     {
-     "h": "dd774133eff1507f",
-     "t": "Efectiva, eficiente, ética y segura."
+     "h": "0e9a05cf1bc57f13",
+     "t": "Efectiva, eficiente, ética y segura"
     },
     {
      "h": "e2209a4c26e45c68",
@@ -4940,12 +4912,8 @@
      "t": "¿Cuáles son las 4D?"
     },
     {
-     "h": "708b44f64d6f5a0a",
-     "t": "Delegación, Descripción, Discernimiento y Diligencia."
-    },
-    {
-     "h": "660a5d7d4b778199",
-     "t": "Diseño, Datos, Decisión y Despliegue"
+     "h": "c632717d4946f701",
+     "t": "Delegación, Descripción, Documentación y Despliegue"
     },
     {
      "h": "2e05d6642f288888",
@@ -4960,8 +4928,8 @@
      "t": "¿Qué pregunta responde la Delegación?"
     },
     {
-     "h": "31c6eadf3c5b0d2b",
-     "t": "¿Cuándo debe hacer el trabajo el humano y cuándo la IA?"
+     "h": "87be026e99461602",
+     "t": "¿Qué trabajo hago yo y cuál hace la IA?"
     },
     {
      "h": "ce9a72eeb491ddaa",
@@ -4972,76 +4940,76 @@
      "t": "¿Cómo evalúo lo que me da la IA?"
     },
     {
-     "h": "733def3a12aa6b3e",
-     "t": "¿Cómo aseguro un uso responsable?"
+     "h": "4eb77e88040e54e4",
+     "t": "¿Cómo aseguro un uso responsable de la IA?"
     },
     {
      "h": "e2413237bc2ae00b",
      "t": "¿Qué pregunta responde la Diligencia?"
     },
     {
-     "h": "0a021dc9e0594a5d",
-     "t": "¿Cómo asegurar que la interacción con la IA sea responsable, transparente y rendible de cuentas?"
+     "h": "35cf533f78f74103",
+     "t": "¿Cómo aseguro que mi uso de la IA sea responsable y transparente?"
     },
     {
-     "h": "bfb4e8790624982d",
-     "t": "¿Qué trabajo hago yo y cuál la IA?"
+     "h": "fc88c73e4b10050a",
+     "t": "¿Cómo reparto el trabajo entre la IA y yo para que salga bien?"
     },
     {
-     "h": "1d00300436263890",
-     "t": "¿Cómo doy contexto a la IA?"
+     "h": "6bce6e38ae4bfb9c",
+     "t": "¿Cómo le explico a la IA lo que necesito y con qué contexto?"
     },
     {
-     "h": "4ff5b0b2d5f930fe",
-     "t": "¿Cómo detecto alucinaciones?"
+     "h": "542cc082953d4db6",
+     "t": "¿Cómo compruebo si lo que me dio la IA es correcto y me sirve?"
     },
     {
      "h": "641c23883a1eb9a4",
      "t": "¿Por qué el curso enseña competencias y no trucos de prompts?"
     },
     {
-     "h": "4902ba43cdd44fdf",
-     "t": "Porque los trucos caducan con cada modelo nuevo; las competencias son duraderas."
+     "h": "725ca109340a673d",
+     "t": "Porque los trucos caducan con cada modelo y las competencias duran"
     },
     {
-     "h": "bb202b0558b4a151",
-     "t": "Porque los prompts ya no sirven en los modelos modernos"
+     "h": "a029dbd3b3acf61f",
+     "t": "Porque en los modelos modernos los prompts ya no cambian el resultado"
     },
     {
-     "h": "28add504207f43c8",
-     "t": "Porque la ingeniería de prompts está prohibida en el examen"
+     "h": "a06766643e1aff20",
+     "t": "Porque la ingeniería de prompts está prohibida en el examen final"
     },
     {
-     "h": "14d9b58249abd00e",
-     "t": "Porque Claude no responde bien a prompts largos"
+     "h": "671e8e5c9b9994b8",
+     "t": "Porque Claude responde peor cuanto más largo y detallado es el prompt"
     },
     {
      "h": "1eded0530618fd27",
      "t": "¿Quién creó el AI Fluency Framework?"
     },
     {
-     "h": "4431153c58ada278",
-     "t": "Los profesores Rick Dakan (Ringling College) y Joseph Feller (University College Cork), con Anthropic."
+     "h": "0c9476695d2cdc25",
+     "t": "Los profesores Rick Dakan y Joseph Feller, con Anthropic"
     },
     {
-     "h": "c373e743d89364d7",
-     "t": "El equipo de investigación de OpenAI"
+     "h": "cea39a93952e914f",
+     "t": "El equipo de investigación de OpenAI, con dos universidades"
     },
     {
-     "h": "301b5f4e68965ce2",
-     "t": "Microsoft Learn y Anthropic"
+     "h": "9eb0c4484123ecfc",
+     "t": "El equipo de Microsoft Learn, en colaboración con Anthropic"
     },
     {
-     "h": "ee376483f69c52ff",
-     "t": "Drew Bent y Maggie Vo en solitario"
+     "h": "4d82a970350428f4",
+     "t": "Drew Bent y Maggie Vo, de Anthropic, sin ayuda de universidades"
     },
     {
      "h": "6e4f13a17e463f5d",
      "t": "Los tres modos de interactuar con la IA son…"
     },
     {
-     "h": "51f9c18aba25eede",
-     "t": "Automatización, Aumentación y Agencia."
+     "h": "7bb8d6a0da322034",
+     "t": "Automatización, Aumentación y Agencia"
     },
     {
      "h": "2036b502e02f9e2e",
@@ -5060,68 +5028,68 @@
      "t": "Automatización: ¿en qué consiste?"
     },
     {
-     "h": "3148d7350c592149",
-     "t": "La IA ejecuta una tarea concreta según tus instrucciones (resumir, redactar un correo). Va bien cuando el resultado está claro."
+     "h": "f7034a871d6c10f3",
+     "t": "La IA ejecuta una tarea concreta siguiendo tus instrucciones"
     },
     {
-     "h": "8459ec204239228c",
-     "t": "Tú y la IA colaboráis como socios de pensamiento"
+     "h": "794e6dd114750445",
+     "t": "Tú y la IA piensan juntos, como socios, en cada turno"
     },
     {
-     "h": "3e1e97833b1a58cf",
-     "t": "La IA actúa sola en tu nombre de forma continua"
+     "h": "61a7b329afca5705",
+     "t": "La IA actúa por su cuenta en tu nombre y decide los pasos"
     },
     {
-     "h": "86025991bc7b9825",
-     "t": "La IA aprende de tus datos para reentrenarse"
+     "h": "aff192e8b1311d5c",
+     "t": "La IA aprende de tus datos y se reentrena con cada tarea"
     },
     {
      "h": "abdcc345ef222eb1",
      "t": "Aumentación: ¿en qué consiste?"
     },
     {
-     "h": "d6b4b2f52ec5d3a9",
-     "t": "Tú y la IA colaboráis como socios de pensamiento y creación. Va bien cuando la solución no es obvia."
+     "h": "1fcbe13237c89956",
+     "t": "Tú y la IA colaboran como socios para pensar y crear"
     },
     {
-     "h": "0d2884620503cd6e",
-     "t": "La IA ejecuta una tarea cerrada"
+     "h": "2aac704474045370",
+     "t": "La IA ejecuta una tarea cerrada siguiendo tus instrucciones"
     },
     {
      "h": "42d2fe7cb2a52148",
      "t": "La IA trabaja de forma independiente en tu nombre"
     },
     {
-     "h": "29502aed21c4d7b1",
-     "t": "Aumentar la ventana de contexto"
+     "h": "6711e8c8a0683284",
+     "t": "Se amplía la ventana de contexto para que la IA recuerde más"
     },
     {
      "h": "6556e728c882f8d4",
      "t": "Agencia: ¿en qué consiste?"
     },
     {
-     "h": "85ba3a8ba9cd2cff",
-     "t": "La IA actúa de forma independiente en tu nombre; tú defines su conocimiento y patrones de comportamiento."
+     "h": "60e5fc195c1bf9e5",
+     "t": "La IA actúa por su cuenta en tu nombre para llegar a una meta"
     },
     {
-     "h": "04d471729c735e8e",
-     "t": "La IA ejecuta una sola tarea que le pides"
+     "h": "56d2d31a3ead1e6e",
+     "t": "La IA ejecuta una sola tarea con los pasos que tú le fijaste"
     },
     {
-     "h": "606bd3119ea9aca5",
-     "t": "Colaborar en una lluvia de ideas"
+     "h": "4f5bb53745dae7cb",
+     "t": "Tú y la IA colaboran turno a turno en una lluvia de ideas"
     },
     {
-     "h": "4130e04b5f21a31f",
-     "t": "Que la IA te dé su opinión personal"
+     "h": "a25e79973076ef43",
+     "t": "La IA te da su opinión personal sobre lo que le consultas"
     },
     {
      "h": "c86839238e6338e7",
      "t": "En el modo agencia (la IA actúa sola en tu nombre), según el curso dejas de ser “guionista” para ser…"
     },
     {
-     "h": "7303a307d6828473",
-     "t": "Director: estableces la visión y el comportamiento, no cada acción."
+     "h": "cd68e6419a00530d",
+     "t": "Director"
     },
     {
      "h": "4968bf98ee323c74",
@@ -5140,28 +5108,28 @@
      "t": "De los 3 modos de trabajar con la IA (automatización, aumentación y agencia), ¿cuál es el mejor?"
     },
     {
-     "h": "5cd251cdd82f0239",
-     "t": "Ninguno: sirven para cosas distintas y se pueden combinar en un mismo proyecto."
+     "h": "a380770d02dd2b79",
+     "t": "Ninguno: cada uno sirve para algo y se pueden combinar"
     },
     {
-     "h": "50dce0dfb9f612cb",
-     "t": "La agencia, porque es la más avanzada"
+     "h": "82062825d57b5b09",
+     "t": "La agencia, porque es el modo más avanzado de los tres"
     },
     {
-     "h": "36b457872db51f13",
-     "t": "La automatización, porque es la más segura"
+     "h": "532952aeb282afea",
+     "t": "La automatización, porque es el modo más seguro"
     },
     {
-     "h": "36198340bf669a8c",
-     "t": "La aumentación, siempre"
+     "h": "07813f1e99c300fa",
+     "t": "La aumentación, porque colaborar siempre da más"
     },
     {
      "h": "701c2a287d4a6214",
      "t": "Una IA que clasifica sola tus correos entrantes por urgencia y redacta respuestas, ¿qué modo de interacción es?"
     },
     {
-     "h": "e4bf74856e1a5861",
-     "t": "Agencia."
+     "h": "e4eae0a97137734d",
+     "t": "Agencia"
     },
     {
      "h": "290bfddedfa8ffba",
@@ -5180,388 +5148,388 @@
      "t": "Según la lección de las 4D, para delegar bien necesitas 3 cosas. ¿Cuáles?"
     },
     {
-     "h": "53af2e4d387a7bd1",
-     "t": "Entender tu objetivo y problema, saber qué hace bien y mal la IA, y repartir el trabajo con cuidado."
+     "h": "61df700000ee6b84",
+     "t": "Entender tu objetivo, conocer bien a la IA y repartir el trabajo"
     },
     {
-     "h": "d35e1e3fd51088fb",
-     "t": "Prompt, contexto y ejemplos"
+     "h": "fc0258acb9104480",
+     "t": "Escribir un buen prompt, dar contexto y mostrar ejemplos del resultado"
     },
     {
-     "h": "0bdd3940cf2212ec",
-     "t": "Privacidad, seguridad y transparencia"
+     "h": "35bb66ff2c65451b",
+     "t": "Cuidar la privacidad, verificar los datos y avisar de que usaste IA"
     },
     {
-     "h": "886d3adcf0acf900",
-     "t": "Velocidad, precisión y creatividad"
+     "h": "aec0717d780f8539",
+     "t": "Elegir el modelo más rápido, el más preciso y el más creativo"
     },
     {
      "h": "d785ad3d09759d59",
      "t": "¿Qué cubre una buena Descripción?"
     },
     {
-     "h": "7d81e08cb7f52df0",
-     "t": "Qué quieres y el formato, cómo debe abordarlo la IA, el contexto necesario, y el tono y estilo de la interacción."
+     "h": "b620bbb20eb4a0ae",
+     "t": "El resultado y su formato, cómo abordarlo, el contexto y el tono"
     },
     {
-     "h": "8766f54a464f8b16",
-     "t": "Solo el resultado final"
+     "h": "3aa0e48cdf240248",
+     "t": "Solo el resultado final: del cómo ya se encarga la IA"
     },
     {
-     "h": "f32de27156549fbd",
-     "t": "Solo el rol que debe adoptar la IA"
+     "h": "1ccd3786cbfa7712",
+     "t": "Solo el rol que debe adoptar la IA, porque de ahí sale todo lo demás"
     },
     {
-     "h": "c513d4d7e268e86b",
-     "t": "Los datos personales del usuario"
+     "h": "20c59b2f4b8cfaab",
+     "t": "Tus datos personales, para que la IA te conozca mejor"
     },
     {
      "h": "c01bb83c97a98460",
      "t": "¿En qué se apoya el Discernimiento?"
     },
     {
-     "h": "8fb9c2f339e8156f",
-     "t": "En tu experiencia en el dominio y el juicio crítico para separar lo útil de lo que no."
+     "h": "4eda5854251f3d60",
+     "t": "En tu experiencia en el tema y tu juicio crítico"
     },
     {
      "h": "cf3c3ea13b0f75fd",
      "t": "En la confianza en el modelo más reciente"
     },
     {
-     "h": "f3b2bb3cf7292db0",
-     "t": "En la temperatura del modelo"
+     "h": "f17dea086ce44d74",
+     "t": "En bajar la temperatura del modelo para que no varíe"
     },
     {
-     "h": "b00e6646142fada2",
-     "t": "En pedir siempre tres respuestas"
+     "h": "f4e5fd426465ca7e",
+     "t": "En pedir siempre tres respuestas y quedarte con la mejor"
     },
     {
      "h": "db728a8259aeac96",
      "t": "¿Qué es el ciclo Descripción-Discernimiento?"
     },
     {
-     "h": "9939758aa524db7e",
-     "t": "Describir lo que necesitas, evaluar lo que obtienes, refinar y repetir. Es la mayor parte de las interacciones."
+     "h": "1dd7682e12d71252",
+     "t": "Describir, evaluar lo que sale, refinar y repetir"
     },
     {
-     "h": "9fbcc8b0e1b3bcbc",
-     "t": "Delegar y luego verificar al final del proyecto"
+     "h": "362b8758e878a214",
+     "t": "Delegar todo y verificar una sola vez, al final del proyecto"
     },
     {
-     "h": "c78269e5614726d9",
-     "t": "Pedir a la IA que se evalúe a sí misma"
+     "h": "7f0459cbd06542af",
+     "t": "Pedir a la IA que describa y evalúe ella misma su respuesta"
     },
     {
-     "h": "6f8ab4b6bd43b442",
-     "t": "Alternar entre dos modelos distintos"
+     "h": "0fff1d1014e60a24",
+     "t": "Alternar entre dos modelos para comparar sus respuestas"
     },
     {
      "h": "f147fd3131ac6355",
      "t": "¿A qué cualidades sirve sobre todo la Diligencia?"
     },
     {
-     "h": "7f43ac85cd920a69",
-     "t": "A que sea ética y segura. (Las otras 3D sirven sobre todo a efectiva y eficiente.)"
+     "h": "9870ae83511b18c7",
+     "t": "A que sea ética y segura"
     },
     {
      "h": "14a322fafc818786",
      "t": "A que sea efectiva y eficiente"
     },
     {
-     "h": "70fbe6c8f0076244",
-     "t": "A que sea rápida"
+     "h": "9fb3d426deda663a",
+     "t": "A que sea rápida y barata"
     },
     {
-     "h": "407a0f33e1d610e7",
-     "t": "A que sea creativa"
+     "h": "62f4e5ff1b9474db",
+     "t": "A que sea creativa y original"
     },
     {
      "h": "c359e418129021c4",
      "t": "Trampa 1: una tarea de la IA tiene 15 pasos encadenados. ¿Eso la convierte en agencia?"
     },
     {
-     "h": "08b0e815370318a9",
-     "t": "No. No cuenta el número de pasos, sino quién los decidió. Si los fijaste tú, es automatización, aunque sean 15."
+     "h": "06884b2a94e704a6",
+     "t": "No: cuenta quién decidió los pasos, no cuántos son"
     },
     {
-     "h": "06f88920fc4a15cc",
-     "t": "Sí, a partir de varios pasos ya es agencia"
+     "h": "1bd95c637debcca7",
+     "t": "Sí: a partir de varios pasos encadenados ya es agencia"
     },
     {
-     "h": "f8ab3bedf25f8981",
-     "t": "Sí, si tarda más de unos minutos"
+     "h": "7486dac2dee5c42e",
+     "t": "Sí, siempre que tarde más de unos minutos en acabar"
     },
     {
-     "h": "66cadffe6eb7bcea",
-     "t": "Solo si la lanza un cron"
+     "h": "2480bb2ce8eee488",
+     "t": "Solo si la lanza un cron sin que tú estés delante"
     },
     {
      "h": "ca24b99a888b7ede",
      "t": "Trampa 2: escribes solo “ponte al día” y la IA hace un montón de cosas. ¿Es agencia porque el prompt es corto?"
     },
     {
-     "h": "282dd64a6b440eae",
-     "t": "No. Un prompt corto puede disparar una rutina ya definida. Corto no significa autónomo."
+     "h": "43252c6715885823",
+     "t": "No: un prompt corto puede disparar una rutina ya escrita"
     },
     {
-     "h": "9202e4070e91c733",
-     "t": "Sí, porque la IA hace casi todo sola"
+     "h": "21f5597277597a9e",
+     "t": "Sí, porque con dos palabras la IA lo hace casi todo sola"
     },
     {
-     "h": "35de77f7618dc65b",
-     "t": "Sí, porque no le diste instrucciones detalladas"
+     "h": "6c7ec78be1813cbf",
+     "t": "Sí, porque no le diste instrucciones detalladas en el chat"
     },
     {
-     "h": "11e69d2cd0cf2b30",
-     "t": "Es aumentación porque se lo pediste tú"
+     "h": "9dad41cd312bace1",
+     "t": "No: es aumentación, porque la tarea se la pediste tú"
     },
     {
      "h": "742b8a0f3b2446db",
      "t": "Trampa 3: la IA elige sola qué etiqueta ponerle a cada correo. ¿Eso ya es agencia?"
     },
     {
-     "h": "3ab503eda9b2ff09",
-     "t": "No. Una decisión pequeña dentro de un plan fijo no es agencia. Agencia es cambiar el plan para llegar a la meta."
+     "h": "61116765608e5d71",
+     "t": "No: decide algo pequeño dentro de un plan que fijaste tú"
     },
     {
-     "h": "b2b57ddf3d2a7723",
-     "t": "Sí, toda decisión de la IA es agencia"
+     "h": "43208c24e8977ec0",
+     "t": "Sí: cualquier decisión que tome la IA sola ya es agencia"
     },
     {
-     "h": "bcba5731e7afa9f5",
-     "t": "Sí, porque clasificar requiere inteligencia"
+     "h": "e4fa2111b3bebc5d",
+     "t": "Sí, porque para clasificar correos hace falta inteligencia"
     },
     {
-     "h": "58f218385265ea64",
-     "t": "Es aumentación"
+     "h": "da42b067e6c788eb",
+     "t": "No: es aumentación, porque trabaja con tus correos"
     },
     {
      "h": "b099ef7baba6e27f",
      "t": "Trampa 4: ¿cómo distingues aumentación de automatización?"
     },
     {
-     "h": "33a8d65129ff775d",
-     "t": "Si hay ida y vuelta pensando juntos, es aumentación. Si la IA hace la tarea y te la entrega, es automatización."
+     "h": "d7353ee83aa9cf04",
+     "t": "Por si hay ida y vuelta pensando juntos o solo te entrega la tarea"
     },
     {
-     "h": "6076f0cb1f77db37",
-     "t": "Por la cantidad de texto que genera"
+     "h": "07b173580c2f9734",
+     "t": "Por la cantidad de texto que genera la IA en cada respuesta"
     },
     {
-     "h": "b1aa6e61ce78687d",
-     "t": "Por si usas el chat o la API"
+     "h": "3cdc325c952aacd0",
+     "t": "Por la herramienta: el chat es aumentación y la API, automatización"
     },
     {
-     "h": "c33d475c6a40c598",
-     "t": "Por si la tarea es creativa o técnica"
+     "h": "1a4cc172759afd76",
+     "t": "Por la tarea: creativa es aumentación y técnica, automatización"
     },
     {
-     "h": "08901d2c2200f090",
-     "t": "Trampa 5: prueba rápida para detectar agencia. Algo sale mal a mitad del camino, ¿qué hace la IA?"
+     "h": "371c27db709d0d37",
+     "t": "Trampa 5: prueba rápida para detectar agencia. Algo sale mal a mitad del camino. ¿Qué hace la IA si de verdad es agencia?"
     },
     {
-     "h": "5d138e40a85ed67c",
-     "t": "Si busca otra ruta por su cuenta para llegar a la meta, es agencia. Si se detiene o falla, es automatización."
+     "h": "16a9ccd6635cd90a",
+     "t": "Busca otra ruta por su cuenta para llegar a la meta"
     },
     {
-     "h": "ae2956d5e4cab531",
-     "t": "Si muestra un error, es agencia"
+     "h": "82b7de5ad1ad2b06",
+     "t": "Muestra el error y se detiene hasta nuevo aviso"
     },
     {
-     "h": "3acc36d507b82541",
-     "t": "Si te pregunta qué hacer, es agencia"
+     "h": "8646f26dc6b117b9",
+     "t": "Te pregunta qué hacer y espera tu respuesta"
     },
     {
-     "h": "f6cc76ae8396400a",
-     "t": "Si reintenta el mismo paso, es agencia"
+     "h": "8ddcb5ad9be70c51",
+     "t": "Reintenta el mismo paso varias veces seguidas"
     },
     {
      "h": "baae60a04f87f86c",
      "t": "Trampa 6: tu rutina tiene un momento en que la IA improvisa. ¿Toda la rutina pasa a ser agencia?"
     },
     {
-     "h": "de798224a8f464d8",
-     "t": "No. Es un espectro: cuenta el diseño. Puede ser una automatización con momentos de agencia."
+     "h": "27fe90ef96437003",
+     "t": "No: puede ser una automatización con momentos de agencia"
     },
     {
-     "h": "6a9b7649e22ee655",
-     "t": "Sí, con un solo momento ya es agencia"
+     "h": "af89a61226dd7a46",
+     "t": "Sí: con un solo momento de improvisación ya es agencia"
     },
     {
-     "h": "d22e8510ed62c5e4",
-     "t": "No, la IA nunca improvisa en una automatización"
+     "h": "c88df8a43f74f220",
+     "t": "No: en una automatización la IA nunca llega a improvisar"
     },
     {
-     "h": "fc4a415ea87bf4ba",
-     "t": "Depende del modelo que uses"
+     "h": "7a67f2a53a2a68a1",
+     "t": "Depende del modelo: los más capaces la vuelven agencia"
     },
     {
      "h": "a83e60660641877a",
      "t": "Trampa 7: “Crea una empresa que facture X”, y la IA planifica y ejecuta, aunque te pida confirmación al inicio. ¿Qué modo es?"
     },
     {
-     "h": "cb34277d6d683339",
-     "t": "Agencia. Tú das la meta; la IA decide el plan y los pasos. Pedir una confirmación al inicio no lo cambia."
+     "h": "aa5e4bfcb5025cb8",
+     "t": "Agencia: tú das la meta y la IA decide el plan"
     },
     {
-     "h": "bac74dde48533c62",
-     "t": "Aumentación, porque te pidió confirmación"
+     "h": "0453e698dc07a86c",
+     "t": "Aumentación: te pidió confirmación antes de empezar"
     },
     {
-     "h": "62354aea005617be",
-     "t": "Automatización, porque tú se lo pediste"
+     "h": "d76daffa9ed7f1f6",
+     "t": "Automatización: la tarea se la pediste tú"
     },
     {
-     "h": "03f9f8902ab5e28c",
-     "t": "Ninguno de los tres"
+     "h": "f3dc4526fa57425a",
+     "t": "Ninguno de los tres: es un caso aparte"
     },
     {
      "h": "561ce236e81e8b6a",
      "t": "Repaso de trampas: ¿cuál de estas SÍ es una señal de agencia?"
     },
     {
-     "h": "2b7ea85fe5eb5bcb",
-     "t": "Que la IA cambie el plan por su cuenta para alcanzar la meta."
+     "h": "89940915fde6cda1",
+     "t": "Que la IA cambie el plan por su cuenta para llegar a la meta"
     },
     {
-     "h": "53620f2a1ef639e6",
-     "t": "Que el proceso tenga muchos pasos"
+     "h": "5c51b16a93f0efa6",
+     "t": "Que el proceso tenga muchos pasos encadenados y tarde bastante"
     },
     {
-     "h": "bdff980883480d9c",
-     "t": "Que el prompt sea muy corto"
+     "h": "7d72e953cd4ba1e7",
+     "t": "Que el prompt sea muy corto y la IA haga muchas cosas con él"
     },
     {
-     "h": "59d7675c2e6935f8",
-     "t": "Que la IA elija una etiqueta o una palabra"
+     "h": "45933447da76b613",
+     "t": "Que la IA elija por su cuenta una etiqueta o una palabra"
     },
     {
      "h": "c6e3f97de80bab19",
      "t": "Truco: ¿qué separa de verdad la automatización, la aumentación y la agencia?"
     },
     {
-     "h": "4cabe4ae78a3d152",
-     "t": "¿Quién decide el siguiente paso? Tú una vez y pasos fijos = automatización. Tú en cada turno = aumentación. La IA = agencia."
+     "h": "44ca16779453c14b",
+     "t": "Quién decide el siguiente paso"
     },
     {
-     "h": "0d9318ea394137c6",
-     "t": "Cada cuánto se ejecuta (si hay un cron o no)"
+     "h": "62b141f46bebd130",
+     "t": "Cada cuánto se ejecuta la tarea"
     },
     {
-     "h": "015df65589317349",
-     "t": "La herramienta que uses (chat, Claude Code, API)"
+     "h": "ee93519c78e0bb38",
+     "t": "Qué herramienta usas para pedirla"
     },
     {
-     "h": "34ed23fb077c9287",
-     "t": "El tamaño del modelo"
+     "h": "008fb58305d274e7",
+     "t": "Qué tamaño tiene el modelo"
     },
     {
      "h": "e4b93b61f590299d",
      "t": "¿Qué diferencia a la IA generativa de la tradicional?"
     },
     {
-     "h": "2d3fbe206f1686a4",
-     "t": "La generativa crea contenido nuevo; la tradicional analiza o clasifica (spam o no spam)."
+     "h": "43b8d3777bc25003",
+     "t": "La generativa crea contenido nuevo; la tradicional analiza o clasifica"
     },
     {
-     "h": "0acab1022e963d56",
-     "t": "La generativa es más rápida"
+     "h": "b9ebd8b250e67666",
+     "t": "La generativa responde más rápido; la tradicional es más lenta"
     },
     {
-     "h": "c24a3b0d51991bf9",
-     "t": "La tradicional usa redes neuronales y la generativa no"
+     "h": "9ba8a36d788c65a1",
+     "t": "La tradicional usa redes neuronales; la generativa ya no las necesita"
     },
     {
-     "h": "9ed35ede2a7abf72",
-     "t": "La generativa no necesita datos de entrenamiento"
+     "h": "2e4c32d1e42052ed",
+     "t": "La generativa no necesita datos de entrenamiento; la tradicional sí"
     },
     {
      "h": "f72b69a2a444662e",
      "t": "¿Por qué un LLM es “grande”?"
     },
     {
-     "h": "7188a42f4fa3eb6b",
-     "t": "Por sus miles de millones de parámetros."
+     "h": "d0fbe45bf902a32f",
+     "t": "Por sus miles de millones de parámetros"
     },
     {
      "h": "e7e585e66392711a",
      "t": "Por el tamaño de su ventana de contexto"
     },
     {
-     "h": "5824293d6c8a34c1",
-     "t": "Porque ocupa mucho disco"
+     "h": "3c0e857b6faa3ddf",
+     "t": "Por el espacio que ocupa en los servidores"
     },
     {
-     "h": "592cf804af5faae0",
-     "t": "Porque responde textos largos"
+     "h": "271110e150d99c9d",
+     "t": "Por lo largas que pueden ser sus respuestas"
     },
     {
      "h": "9e41920db7672f39",
      "t": "Los tres avances que hicieron posible la IA generativa son…"
     },
     {
-     "h": "07eb272d74a389b9",
-     "t": "Arquitectura transformer (2017), explosión de datos digitales y potencia de cómputo (GPU/TPU)."
+     "h": "be2f44f067f40504",
+     "t": "El transformer, los datos digitales y la potencia de cómputo"
     },
     {
-     "h": "94692e6680a272c2",
-     "t": "Internet, smartphones y la nube"
+     "h": "749a5017534833eb",
+     "t": "El internet de banda ancha, los smartphones y la nube"
     },
     {
-     "h": "0a96c1d79a65ca6b",
-     "t": "Transformer, blockchain y 5G"
+     "h": "0daf7054445582d8",
+     "t": "La arquitectura transformer, el blockchain y las redes 5G"
     },
     {
-     "h": "f1f13638e04b0e34",
-     "t": "Más programadores, más dinero y más usuarios"
+     "h": "bae78e8cfcd9bf90",
+     "t": "Más programadores, más inversión y más usuarios conectados"
     },
     {
      "h": "0aca31aaf726dd3e",
      "t": "¿Qué son las leyes de escalado?"
     },
     {
-     "h": "02e06186ca79c28a",
-     "t": "Al crecer modelo, datos y cómputo, el rendimiento mejora de forma predecible."
+     "h": "95fe8aeb31a7a41f",
+     "t": "Más modelo, datos y cómputo dan una mejora predecible"
     },
     {
-     "h": "e8ade888f5c81af4",
-     "t": "Normas legales sobre el tamaño de los modelos"
+     "h": "ad18830880c02efc",
+     "t": "Normas legales que limitan el tamaño de los modelos"
     },
     {
-     "h": "fcbfa0ca50c14f56",
-     "t": "Límites de uso por usuario"
+     "h": "88bf9c54e14719f0",
+     "t": "Límites de uso que crecen con tu plan de suscripción"
     },
     {
-     "h": "be2b01ea18df5826",
-     "t": "Reglas para escalar servidores en la nube"
+     "h": "21262401c32c07ed",
+     "t": "Reglas para escalar servidores en la nube según la carga"
     },
     {
      "h": "842d28c450396bb0",
      "t": "¿Qué son las capacidades emergentes?"
     },
     {
-     "h": "57618bb1eb5bee0d",
-     "t": "Habilidades que nadie programó y aparecen con la escala, como razonar paso a paso."
+     "h": "0b7bcda4973b4f98",
+     "t": "Habilidades que nadie programó y que aparecen con la escala"
     },
     {
-     "h": "0b9b29a1ec8b5e6d",
-     "t": "Funciones beta que salen antes de tiempo"
+     "h": "ac1c1b42fe695176",
+     "t": "Funciones en beta que se publican antes de estar terminadas"
     },
     {
-     "h": "92c34019858eb39d",
-     "t": "Errores que aparecen al escalar"
+     "h": "1ddf9c14aedcc720",
+     "t": "Errores nuevos que aparecen cuando el modelo crece mucho"
     },
     {
-     "h": "cacd0ba24489a726",
-     "t": "Capacidades añadidas con fine-tuning"
+     "h": "7d9b618ad679ebe6",
+     "t": "Habilidades que se añaden a propósito durante el fine-tuning"
     },
     {
      "h": "c282556155954e75",
      "t": "Las 2 etapas del entrenamiento son…"
     },
     {
-     "h": "73165a3182956085",
-     "t": "Preentrenamiento (predecir lo que viene a continuación) y fine-tuning (seguir instrucciones, ser útil y evitar daño)."
+     "h": "eeaf23468b357152",
+     "t": "Preentrenamiento y fine-tuning"
     },
     {
      "h": "457d63c245c388a6",
@@ -5580,8 +5548,8 @@
      "t": "¿Qué técnica usa recompensas y penalizaciones en el fine-tuning?"
     },
     {
-     "h": "8d1c70cc4ba0bc08",
-     "t": "El aprendizaje por refuerzo (junto con retroalimentación humana)."
+     "h": "5c34ab58cd2dc5f4",
+     "t": "El aprendizaje por refuerzo"
     },
     {
      "h": "95e966734f977117",
@@ -5592,180 +5560,176 @@
      "t": "La generación aumentada por recuperación"
     },
     {
-     "h": "d56a5e2cd9b15f60",
-     "t": "La temperatura"
+     "h": "83407f813a8046e5",
+     "t": "El ajuste de temperatura"
     },
     {
-     "h": "eca1e356cfe62162",
-     "t": "Cuando respondes a Claude, ¿busca la respuesta en una base de datos?"
+     "h": "c9fc8f917fb3cfed",
+     "t": "Cuando Claude te responde, ¿busca la respuesta en una base de datos?"
     },
     {
-     "h": "b11d6d22933b319e",
-     "t": "No. Genera texto nuevo que continúa estadísticamente tu prompt."
+     "h": "2d2be01422c08d80",
+     "t": "No: genera texto nuevo que continúa tu prompt"
     },
     {
-     "h": "5463076a6bc522b6",
-     "t": "Sí, en una base de datos de respuestas"
+     "h": "5e160196ad1ec402",
+     "t": "Sí: en una base de datos de respuestas ya escritas"
     },
     {
-     "h": "2d9967f7c35e67f3",
-     "t": "Sí, siempre busca en internet primero"
+     "h": "fb14fdf90953070d",
+     "t": "Sí: siempre busca primero en internet y luego resume"
     },
     {
-     "h": "d6a7388f5d97f49b",
-     "t": "Solo para preguntas factuales"
+     "h": "bef589ec6ce04450",
+     "t": "Solo cuando la pregunta es sobre hechos o datos"
     },
     {
      "h": "546fc6b25ccd916e",
      "t": "¿Qué es la ventana de contexto?"
     },
     {
-     "h": "3683f41a99060396",
-     "t": "La memoria de trabajo de la IA: tus prompts, sus respuestas y lo compartido. Lo que no cabe, no lo usa."
+     "h": "07ea5dd57cd61879",
+     "t": "La memoria de trabajo de la IA en esta conversación"
     },
     {
-     "h": "e3edce791a33764d",
-     "t": "El historial de todas tus conversaciones"
+     "h": "f97fbc0655ab4982",
+     "t": "El historial completo de todas tus conversaciones"
     },
     {
-     "h": "7cbed80c2aa84848",
-     "t": "El tamaño de la pantalla del chat"
+     "h": "08b0a0b369dd29a7",
+     "t": "El espacio de la pantalla donde se muestra el chat"
     },
     {
-     "h": "7105cb4bead7ef5f",
-     "t": "Los datos con los que fue entrenada"
+     "h": "317a36a184b119c5",
+     "t": "El conjunto de datos con los que fue entrenada"
     },
     {
      "h": "b16082ee8c5df0aa",
      "t": "¿Qué es el aprendizaje en contexto?"
     },
     {
-     "h": "48787371c66bd1cd",
-     "t": "Que el modelo se adapta a una tarea nueva con instrucciones o ejemplos del prompt, sin reentrenar."
+     "h": "8d6534af74c56c9b",
+     "t": "Que se adapta a la tarea con lo que le das en el prompt"
     },
     {
-     "h": "f19fb1775dabf873",
-     "t": "Que aprende de cada conversación para siempre"
+     "h": "32fb6d5c96421ec0",
+     "t": "Que aprende de cada conversación y lo recuerda para siempre"
     },
     {
-     "h": "c59d9e94f1ab5928",
-     "t": "Que se reentrena cada noche"
+     "h": "732f2dd6e29f3b72",
+     "t": "Que se reentrena cada noche con lo que le escribiste ese día"
     },
     {
-     "h": "6b18b3ce084acaa2",
-     "t": "Que lee la ventana de contexto de otros usuarios"
+     "h": "8dfa130b90c4fe87",
+     "t": "Que aprende leyendo la ventana de contexto de otros usuarios"
     },
     {
      "h": "4099fcef30b9ba9b",
      "t": "¿Qué es la fecha de corte de conocimiento?"
     },
     {
-     "h": "50f592f35574e8e7",
-     "t": "El punto tras el cual el modelo no sabe nada de forma innata, como alguien en un retiro sin internet."
+     "h": "1637cf081bb8e24c",
+     "t": "El punto a partir del cual el modelo ya no sabe nada del mundo"
     },
     {
-     "h": "d96adf40bb80e58c",
-     "t": "La fecha en que caduca tu suscripción"
+     "h": "fc03a4f7d2e07cc3",
+     "t": "La fecha en la que caduca tu suscripción y pierdes el acceso"
     },
     {
-     "h": "cfee4beef685214a",
-     "t": "El límite de mensajes por día"
+     "h": "0dbe055fc6cdf083",
+     "t": "El momento del día en que se agotan tus mensajes"
     },
     {
-     "h": "d8dfd1d53aed9d21",
-     "t": "La fecha en que se borra la conversación"
+     "h": "4d963113f8593bf7",
+     "t": "La fecha en la que se borra el historial de la conversación"
     },
     {
      "h": "19955c7e0796509a",
      "t": "¿Qué es una alucinación?"
     },
     {
-     "h": "e082b0f28147adb6",
-     "t": "Cuando la IA afirma con confianza algo plausible pero falso."
+     "h": "ec698679b82f3075",
+     "t": "Cuando la IA afirma con seguridad algo creíble pero falso"
     },
     {
-     "h": "e8dc8895d5515951",
-     "t": "Cuando la IA se niega a responder"
+     "h": "3544a666ef3b3b3a",
+     "t": "Cuando la IA se niega a responder una pregunta legítima"
     },
     {
-     "h": "60979d20258d2e04",
-     "t": "Cuando la IA genera imágenes"
+     "h": "61946a0d46648ee1",
+     "t": "Cuando la IA genera imágenes que no le habías pedido"
     },
     {
-     "h": "85268b2246b8396e",
-     "t": "Cuando el modelo se queda sin contexto"
+     "h": "0b66fd4c3841ef60",
+     "t": "Cuando el modelo se queda sin contexto y olvida el principio"
     },
     {
      "h": "e069b283f48d38cf",
      "t": "¿Por qué alucina un LLM y un buscador no?"
     },
     {
-     "h": "8b7cc4ad8ec06f81",
-     "t": "El buscador recupera documentos existentes; el LLM genera por patrones estadísticos."
+     "h": "af56fbc5abf9e831",
+     "t": "Porque el LLM genera por patrones y el buscador recupera documentos"
     },
     {
-     "h": "be8ae1533f6cc2e7",
-     "t": "Porque el buscador usa más datos"
+     "h": "5c0abad7d8f017bb",
+     "t": "Porque el buscador tiene más datos y más recientes que el LLM"
     },
     {
-     "h": "f283ec65c2370729",
-     "t": "Porque los LLM no tienen internet"
+     "h": "06ec171ace6eba66",
+     "t": "Porque el LLM no tiene internet y el buscador sí lo tiene"
     },
     {
-     "h": "ddb0698785cec38b",
-     "t": "Porque los buscadores usan IA más moderna"
+     "h": "d0c9345d1ca8d051",
+     "t": "Porque el buscador usa una IA más moderna y precisa que el LLM"
     },
     {
      "h": "d8f82133be2d8507",
      "t": "¿Qué pasa cuando se supera la ventana de contexto?"
     },
     {
-     "h": "082bc7402c9747a4",
-     "t": "La IA olvida lo que queda fuera, normalmente lo más antiguo primero (primero en entrar, primero en salir)."
+     "h": "b1e5360895aec114",
+     "t": "La IA olvida lo que queda fuera, normalmente lo más antiguo"
     },
     {
-     "h": "d921be523437a576",
-     "t": "El modelo se reinicia"
+     "h": "46f2312069d3e07c",
+     "t": "El modelo se reinicia y la conversación empieza de cero"
     },
     {
-     "h": "2063cc48e4a25f5c",
-     "t": "Se guarda automáticamente en memoria a largo plazo"
+     "h": "2bd74af07fffad44",
+     "t": "Lo que sobra se guarda solo en una memoria a largo plazo"
     },
     {
-     "h": "0ab05c6bb7a7198f",
-     "t": "Responde más lento pero lo recuerda todo"
+     "h": "b08df3e552b90e49",
+     "t": "La IA responde más lento, pero lo sigue recordando todo"
     },
     {
      "h": "f753644fec0c9e6b",
      "t": "“No determinista” significa…"
     },
     {
-     "h": "e51358295cf994e5",
-     "t": "La misma pregunta puede dar respuestas distintas."
+     "h": "c08dbdbede410b3a",
+     "t": "Que la misma pregunta puede dar respuestas distintas"
     },
     {
-     "h": "aaeb9c18a86d1ecc",
-     "t": "Que no tiene opiniones"
+     "h": "c57dd4fcb42ce6a0",
+     "t": "Que el modelo no tiene opiniones propias sobre nada"
     },
     {
-     "h": "9e42ca1f5ebcb6c3",
-     "t": "Que no puede tomar decisiones"
+     "h": "ecfebd157e780f39",
+     "t": "Que el modelo no puede tomar decisiones por sí mismo"
     },
     {
-     "h": "769b1b99300c4b1d",
-     "t": "Que no sigue instrucciones"
+     "h": "aca0e181e9edab25",
+     "t": "Que el modelo no siempre sigue tus instrucciones"
     },
     {
      "h": "c6a2e12f044d7023",
      "t": "¿Qué ajuste controla cuánto varían las respuestas de un modelo (su aleatoriedad)?"
     },
     {
-     "h": "f871fd26f4f0619a",
-     "t": "La temperatura."
-    },
-    {
-     "h": "e2d517fc57169840",
-     "t": "La ventana de contexto"
+     "h": "d56a5e2cd9b15f60",
+     "t": "La temperatura"
     },
     {
      "h": "80ec220c3d19dac0",
@@ -5780,68 +5744,68 @@
      "t": "¿Qué mejora el razonamiento complejo de varios pasos?"
     },
     {
-     "h": "7367a41209ed3676",
-     "t": "Los modelos de razonamiento o pensamiento extendido, que piensan paso a paso."
+     "h": "0eb8191bec062587",
+     "t": "Usar un modelo de razonamiento o pensamiento extendido"
     },
     {
-     "h": "2a14448f5e2e8e1b",
-     "t": "Subir la temperatura"
+     "h": "c93f1a44fcc9d940",
+     "t": "Subir la temperatura para que explore más caminos posibles"
     },
     {
-     "h": "22afaf5620157e2a",
-     "t": "Acortar el prompt"
+     "h": "aefb789c3fbf29c8",
+     "t": "Acortar el prompt para que no se distraiga"
     },
     {
-     "h": "8cd16c24306d9e60",
-     "t": "Usar solo automatización"
+     "h": "4833b0303ef173a4",
+     "t": "Usar solo automatización, sin ida y vuelta"
     },
     {
      "h": "ebb4f52f59f336f3",
      "t": "¿Qué es RAG?"
     },
     {
-     "h": "c3e5a1d988bb0d25",
-     "t": "Generación aumentada por recuperación: conecta el modelo con fuentes de conocimiento externas."
+     "h": "18dcc6a735378be3",
+     "t": "Conectar el modelo con fuentes externas para que responda con ellas"
     },
     {
-     "h": "64a5c21ed9fce04a",
-     "t": "Un tipo de alucinación"
+     "h": "fdf2eb572b27c4fb",
+     "t": "Un tipo de alucinación que aparece en respuestas muy largas"
     },
     {
-     "h": "f85b877037681b54",
-     "t": "Un modo de agencia"
+     "h": "919c85218380f0ed",
+     "t": "Un modo de agencia en el que el modelo actúa con herramientas"
     },
     {
-     "h": "d57d69bbcf3e0027",
-     "t": "Una técnica de few-shot"
+     "h": "4590daa91881baed",
+     "t": "Una técnica de prompting que consiste en darle varios ejemplos"
     },
     {
      "h": "7d5fc8d7644285e3",
      "t": "¿Qué aporta el humano frente a la IA?"
     },
     {
-     "h": "aad8665cdd774158",
-     "t": "Pensamiento crítico, juicio, creatividad y supervisión ética. La IA aporta velocidad, escala, patrones y volumen."
+     "h": "845fb03bb103b7a7",
+     "t": "Pensamiento crítico, juicio, creatividad y supervisión ética"
     },
     {
-     "h": "5c0bb7e00010d094",
-     "t": "Velocidad y escala"
+     "h": "d0fd66992cb06065",
+     "t": "Velocidad, escala y trabajo sin descanso"
     },
     {
-     "h": "e20bafcf622b51fb",
-     "t": "Memoria ilimitada"
+     "h": "fbbe2b5588a097a1",
+     "t": "Memoria ilimitada de todo lo que ha leído"
     },
     {
-     "h": "b5a2406e46c6b452",
-     "t": "Reconocimiento de patrones en grandes datos"
+     "h": "bf7c2d0970d215bd",
+     "t": "Reconocimiento de patrones en volúmenes enormes de información"
     },
     {
      "h": "6ab743ec38412f58",
      "t": "Los 3 elementos de la Delegación son…"
     },
     {
-     "h": "86c9ab25af0ad931",
-     "t": "Conciencia del problema, conciencia de la plataforma y delegación de tareas."
+     "h": "a6a7414c0b1cb810",
+     "t": "Problema, plataforma y tarea"
     },
     {
      "h": "53da01d9e1533a9d",
@@ -5860,264 +5824,232 @@
      "t": "Conciencia del problema es…"
     },
     {
-     "h": "416cd771d06319ed",
-     "t": "Definir objetivos y el trabajo necesario antes de meter la IA."
+     "h": "e3a766da28b78776",
+     "t": "Definir tus objetivos y el trabajo antes de meter la IA"
     },
     {
-     "h": "c9680863076b7b6f",
-     "t": "Conocer las fortalezas de cada IA"
+     "h": "32b427e2454da15e",
+     "t": "Conocer las fortalezas y los límites de cada IA"
     },
     {
-     "h": "de714c8571d64f29",
-     "t": "Repartir tareas entre humano e IA"
+     "h": "489f98687cc94874",
+     "t": "Repartir las tareas entre tú, la IA y los agentes"
     },
     {
-     "h": "518eede744e3d66b",
-     "t": "Detectar errores en la respuesta"
+     "h": "d2202ac2f5164ebe",
+     "t": "Detectar los errores en lo que te responde la IA"
     },
     {
      "h": "4bec028eddf817ea",
      "t": "Conciencia de la plataforma es…"
     },
     {
-     "h": "ddd2a8b22b74f3de",
-     "t": "Conocer los sistemas de IA disponibles y sus fortalezas y límites."
+     "h": "85862191d10cca25",
+     "t": "Conocer las IA disponibles, con sus fortalezas y límites"
     },
     {
-     "h": "00a6bbd98be19645",
-     "t": "Saber qué sistema operativo usas"
+     "h": "34204159c7f8b4ed",
+     "t": "Saber qué sistema operativo, navegador y dispositivo utilizas"
     },
     {
-     "h": "cc6bc3c1410216cd",
-     "t": "Definir tus objetivos"
+     "h": "ab792f4d66831b91",
+     "t": "Definir tus objetivos y cómo se ve el éxito"
     },
     {
-     "h": "78962506797608d2",
-     "t": "Ser transparente sobre el uso de IA"
+     "h": "bc70bef65134f89a",
+     "t": "Ser transparente sobre qué plataforma de IA usaste"
     },
     {
      "h": "893e7e14492e5c28",
      "t": "Delegación de tareas es…"
     },
     {
-     "h": "0a4106c887c610ac",
-     "t": "Repartir estratégicamente el trabajo: automatizar, colaborar, reservar al humano o dejar a agentes."
+     "h": "ebbc4ea9fd838f85",
+     "t": "Repartir con estrategia el trabajo entre tú, la IA y los agentes"
     },
     {
-     "h": "aadbf26ee21b4b72",
-     "t": "Delegar todo lo posible a la IA"
+     "h": "54c1a170ee7000cc",
+     "t": "Pasarle a la IA todo el trabajo que sea capaz de hacer"
     },
     {
-     "h": "59f2b540534e9f14",
-     "t": "Pedir a la IA que reparta el trabajo sola"
+     "h": "4550310494858d70",
+     "t": "Pedirle a la IA que decida por su cuenta cómo se reparte el trabajo"
     },
     {
-     "h": "0cc22346103d8c02",
-     "t": "Asignar tareas a colegas humanos"
+     "h": "5aa729ba1e9694be",
+     "t": "Asignar las tareas entre los colegas humanos de tu equipo"
     },
     {
      "h": "4126e5f24f6fe076",
      "t": "“Los mejores colaboradores de IA son…”"
     },
     {
-     "h": "1508b66b3d10f37f",
-     "t": "Expertos en su campo primero y delegadores de IA después."
+     "h": "5ceedee797032813",
+     "t": "Expertos en su campo primero y delegadores de IA después"
     },
     {
-     "h": "0be697ef305dc253",
-     "t": "Programadores primero"
+     "h": "a62e728e80e9503a",
+     "t": "Programadores primero y usuarios de IA después"
     },
     {
-     "h": "4ebf3e89dd226c9d",
-     "t": "Expertos en prompts primero"
+     "h": "5b3d1df7d47f2133",
+     "t": "Expertos en prompts primero y en su campo después"
     },
     {
-     "h": "18e4052fb62a49b3",
-     "t": "Los que más automatizan"
+     "h": "9c2d436980ae7f15",
+     "t": "Los que más tareas automatizan y menos hacen a mano"
     },
     {
      "h": "3b73edea27b7d186",
      "t": "Los tipos de trabajo a identificar al delegar son…"
     },
     {
-     "h": "6bd55a2a8154d6d6",
-     "t": "Simple pero lento · incertidumbre (compañero de pensamiento) · ignorancia (faltan datos) · juicio crítico."
+     "h": "f4924b7bc646314f",
+     "t": "Simple pero lento, incertidumbre, ignorancia y juicio crítico"
     },
     {
-     "h": "ab444951ea76aa7d",
-     "t": "Fácil, medio y difícil"
+     "h": "ae869472ab17cfee",
+     "t": "Fácil, intermedio, difícil y muy difícil para la IA"
     },
     {
-     "h": "0d2ef4297e81589d",
-     "t": "Urgente e importante"
+     "h": "7c4498b772bb5e03",
+     "t": "Urgente e importante, solo urgente, solo importante y descartable"
     },
     {
-     "h": "dcc7e186b7515a1a",
-     "t": "Creativo y repetitivo"
+     "h": "c973a67ae9f6446e",
+     "t": "Creativo, repetitivo, técnico y administrativo"
     },
     {
      "h": "2ec97e64a1c65660",
      "t": "El curso te pide elegir un proyecto propio para practicar. ¿Cómo debe ser?"
     },
     {
-     "h": "d9138b7454fffad8",
-     "t": "Mediano, de varios pasos, unos 60 minutos, y que te interese de verdad."
+     "h": "ed9deef8d9ca9c1c",
+     "t": "Mediano, de varios pasos y de una hora más o menos"
     },
     {
-     "h": "2b88efb8a1193b1c",
-     "t": "Grande, de una semana"
+     "h": "55421dbc212f4750",
+     "t": "Grande, de muchas fases y de una semana más o menos"
     },
     {
-     "h": "ff623cb6b48a7eea",
-     "t": "Una sola tarea de 5 minutos"
+     "h": "5117bb58bd5df48c",
+     "t": "Pequeño, de una sola tarea y de cinco minutos"
     },
     {
-     "h": "ef65ab75a9f45ee1",
-     "t": "Uno que elija Claude por ti"
+     "h": "d1cb02ab8ea45acf",
+     "t": "El que elija Claude por ti, del tamaño que sea"
     },
     {
      "h": "93879447a3b1fa7b",
      "t": "En el ejercicio del curso, ¿para qué guardas el plan de proyecto con tus decisiones de delegación?"
     },
     {
-     "h": "8ed554f82f60efcc",
-     "t": "Para reutilizarlo al practicar Descripción, Discernimiento y Diligencia."
+     "h": "6ade1d820148c656",
+     "t": "Para reutilizarlo al practicar las otras tres D"
     },
     {
-     "h": "7cc94196341d7cea",
-     "t": "Para enviarlo a Anthropic"
+     "h": "ac65765887a6a10c",
+     "t": "Para enviarlo a Anthropic al terminar el curso"
     },
     {
-     "h": "e586e5253e8ba161",
-     "t": "Para el certificado"
+     "h": "473cea04f8b44028",
+     "t": "Para adjuntarlo al pedir el certificado final"
     },
     {
-     "h": "0b12b8fd063d5f11",
-     "t": "Para entrenar el modelo"
+     "h": "8ab79bca8260678e",
+     "t": "Para que el modelo se entrene con tus decisiones"
     },
     {
      "h": "4224611eed20feea",
      "t": "Los 3 tipos de Descripción son…"
     },
     {
-     "h": "4af64d0cfad8d388",
-     "t": "Descripción de producto, de proceso y de desempeño."
-    },
-    {
      "h": "56fbd5aca39b0e98",
      "t": "Contexto, ejemplos y restricciones"
-    },
-    {
-     "h": "a6a7414c0b1cb810",
-     "t": "Problema, plataforma y tarea"
     },
     {
      "h": "d2810d6f7b74093b",
      "t": "Descripción del producto = …"
     },
     {
-     "h": "3094dd5a43f33f6e",
-     "t": "Qué quieres: contexto, tarea, formato, audiencia y estilo."
+     "h": "1f535e11c33bc3d5",
+     "t": "Qué resultado quieres: tarea, formato, audiencia y estilo"
     },
     {
-     "h": "19aff67c730e02d0",
-     "t": "Cómo debe trabajar la IA"
+     "h": "4c74833765f0cfe3",
+     "t": "Cómo debe trabajar la IA: guía general, pasos o ejemplos"
     },
     {
-     "h": "d3e9b2baaff13a3e",
-     "t": "Cómo debe comportarse en la conversación"
+     "h": "a04c7635b8b4fc31",
+     "t": "Cómo debe comportarse contigo: concisa, crítica, exploradora"
     },
     {
-     "h": "ba88aec549634e61",
-     "t": "Qué IA vas a usar"
+     "h": "ad656fadf7248c71",
+     "t": "Qué IA vas a usar: la más rápida o la más profunda"
     },
     {
      "h": "54e2f4025e52d56e",
      "t": "Descripción del proceso = …"
     },
     {
-     "h": "5d392b1bb87d2997",
-     "t": "Cómo debe abordar el trabajo la IA: guía general, pasos o ejemplos."
-    },
-    {
-     "h": "16411ee814f26eb4",
-     "t": "Qué resultado quieres"
-    },
-    {
-     "h": "3ce9ae597626abfd",
-     "t": "Cómo evalúas el resultado"
-    },
-    {
-     "h": "8fcd52efe193c52b",
-     "t": "Si la IA debe ser concisa o detallada"
+     "h": "040bc6c2003826fe",
+     "t": "Cómo vas a evaluar lo que te entregue: precisión y coherencia"
     },
     {
      "h": "7b8bba210236a395",
      "t": "Descripción del desempeño = …"
     },
     {
-     "h": "2a46efab11860547",
-     "t": "Cómo se comporta la IA en la interacción: ¿explorar o converger?, ¿cuestionarme o seguirme?, ¿concisa o detallada?"
-    },
-    {
-     "h": "ba7f432497f97f18",
-     "t": "El formato del resultado"
-    },
-    {
-     "h": "b3420d00a2f7f83c",
-     "t": "La velocidad de respuesta"
-    },
-    {
-     "h": "87e0eda1966c10cd",
-     "t": "Los pasos que sigue"
+     "h": "06348e6f9c280873",
+     "t": "Cuánto debe tardar la IA en darte cada respuesta"
     },
     {
      "h": "7bfbda50ca57641c",
      "t": "La idea central del curso (“si te llevas una sola cosa”) es…"
     },
     {
-     "h": "4f362ba91073d72d",
-     "t": "La IA no es una base de datos ni una máquina expendedora: es un sistema interactivo que se comporta distinto según el contexto."
+     "h": "3ef2bca3d6e1b577",
+     "t": "La IA no es una máquina expendedora: se comporta según el contexto"
     },
     {
-     "h": "11d1390dc2417f29",
-     "t": "Usa siempre el modelo más nuevo"
+     "h": "5c00c634ee6a5670",
+     "t": "Usa siempre el modelo más nuevo: es el que menos se equivoca"
     },
     {
-     "h": "94c79a1954ad3cdd",
-     "t": "Verifica siempre las fuentes"
+     "h": "f41e80213c8962e5",
+     "t": "Verifica siempre las fuentes: la IA puede inventar datos"
     },
     {
-     "h": "43883d9dea3d5c99",
-     "t": "Delega todo lo que puedas"
+     "h": "730de769d3b5911d",
+     "t": "Delega todo lo que puedas: la IA trabaja más rápido que tú"
     },
     {
      "h": "a26ac56f9bc4c24b",
      "t": "Las 6 técnicas de prompting son…"
     },
     {
-     "h": "d69782a64f82f512",
-     "t": "Contexto · ejemplos · restricciones de salida · dividir en pasos · pensar primero · rol o tono."
+     "h": "8f2cadd29feccf06",
+     "t": "Contexto, ejemplos, restricciones, pasos, pensar y rol"
     },
     {
-     "h": "0fe47c27430bc92b",
-     "t": "Contexto, temperatura, RAG, few-shot, agencia, rol"
+     "h": "e9231e14db5be940",
+     "t": "Contexto, temperatura, RAG, few-shot, agencia y rol"
     },
     {
-     "h": "4ee20a550f15a561",
-     "t": "Producto, proceso, desempeño, ejemplos, pasos, tono"
+     "h": "0cc8e2e602d7ab2a",
+     "t": "Producto, proceso, desempeño, ejemplos, pasos y tono de voz"
     },
     {
-     "h": "eb73240723c051b3",
-     "t": "Claridad, brevedad, emojis, formato, rol, idioma"
+     "h": "d01526e2ece3fc36",
+     "t": "Claridad, brevedad, emojis, formato, rol e idioma"
     },
     {
      "h": "a761d15ae65567b6",
      "t": "Dar contexto incluye qué quieres, por qué lo quieres y…"
     },
     {
-     "h": "1039b67eb772b38a",
-     "t": "Quién eres (tu situación y nivel de conocimiento)."
+     "h": "05c01c6b9bb43707",
+     "t": "Quién eres"
     },
     {
      "h": "16da658d66e28a81",
@@ -6136,160 +6068,156 @@
      "t": "¿Cómo se llama dar ejemplos del resultado deseado?"
     },
     {
-     "h": "7bc25d87b59fd4db",
-     "t": "Few-shot (o n-shot) prompting."
+     "h": "0f1eec9efa41d67a",
+     "t": "Few-shot prompting"
     },
     {
-     "h": "2cbbb9363ec4709a",
-     "t": "Chain of thought"
+     "h": "0c152598fa8e154c",
+     "t": "Chain of thought prompting"
     },
     {
      "h": "6e1dcd203150f194",
      "t": "Zero-shot fine-tuning"
     },
     {
-     "h": "96d94341c521e73d",
-     "t": "RAG"
+     "h": "fa0fb3508f943fc4",
+     "t": "Generación aumentada (RAG)"
     },
     {
      "h": "0f67a77f4811c423",
      "t": "¿Qué hay que hacer antes de dar ejemplos?"
     },
     {
-     "h": "725712a569795969",
-     "t": "Probar primero sin ejemplos; y si los das, que sean variados."
+     "h": "c997849e7f6832da",
+     "t": "Probar primero sin ejemplos"
     },
     {
-     "h": "862c2e566ba69a62",
-     "t": "Pedir a la IA que invente ejemplos"
+     "h": "4f82cebc2baddf88",
+     "t": "Subir antes la temperatura"
     },
     {
-     "h": "5d9bcf915ceb9375",
-     "t": "Darle siempre un único ejemplo perfecto"
+     "h": "aff3f2d5774af0a1",
+     "t": "Pedir a la IA que los invente"
+    },
+    {
+     "h": "310310f2f2781366",
+     "t": "Buscar un único ejemplo perfecto"
     },
     {
      "h": "a18bf51b4e3111ff",
      "t": "¿Cómo se llama la técnica de prompting de dividir una tarea en pasos?"
     },
     {
-     "h": "bb4a5d82613843f6",
-     "t": "Chain of thought prompting."
+     "h": "5138dd76e0f50ff2",
+     "t": "Fine-tuning supervisado"
     },
     {
-     "h": "0f1eec9efa41d67a",
-     "t": "Few-shot prompting"
-    },
-    {
-     "h": "4fc64319e33aeb2d",
-     "t": "Fine-tuning"
-    },
-    {
-     "h": "e4eae0a97137734d",
-     "t": "Agencia"
+     "h": "9b2dfc1129132f1d",
+     "t": "Generación aumentada por recuperación"
     },
     {
      "h": "e3cfcdc18fdd6a2d",
      "t": "“Pídele que piense primero”: ¿cuándo debe pensar?"
     },
     {
-     "h": "a3056eaeafeb353a",
-     "t": "Antes de responder, no después. Además te deja ver dónde se desvía."
+     "h": "176e39bd908977b9",
+     "t": "Antes de responder, para que pensar guíe la respuesta"
     },
     {
-     "h": "8c6e79c6fcb7bb4a",
-     "t": "Después de responder, para justificar"
+     "h": "9848ddb63fe3b422",
+     "t": "Después de responder, para que justifique lo que dijo"
     },
     {
-     "h": "20a52ec6096a7442",
-     "t": "Solo si la respuesta es mala"
+     "h": "dabb4ae02d127c0c",
+     "t": "Solo cuando la primera respuesta haya salido mal"
     },
     {
-     "h": "cbd4978fbf41db83",
-     "t": "Nunca, los modelos modernos ya lo hacen siempre"
+     "h": "69ecc4317272b2c5",
+     "t": "Nunca: los modelos modernos ya lo hacen siempre solos"
     },
     {
      "h": "c475e1b84e0c8144",
      "t": "¿Cuál es el “arma secreta” del prompting?"
     },
     {
-     "h": "fb271e98eab005d4",
-     "t": "Pedirle a la IA que mejore o escriba tu prompt."
+     "h": "b40213eab7ce869e",
+     "t": "Pedirle a la IA que mejore tu prompt"
     },
     {
-     "h": "c8e2a2ba22b5d776",
-     "t": "Escribir en inglés"
+     "h": "5f69e39cb7c7df30",
+     "t": "Escribir siempre el prompt en inglés"
     },
     {
-     "h": "aef5dc6b2778e9e7",
-     "t": "Usar mayúsculas para lo importante"
+     "h": "bf645396b925a182",
+     "t": "Poner en mayúsculas lo que más te importa"
     },
     {
-     "h": "43d79cb314105e17",
-     "t": "Repetir la pregunta tres veces"
+     "h": "fc334c1b3b616757",
+     "t": "Repetir la misma pregunta tres veces seguidas"
     },
     {
      "h": "be9a87cdb074a041",
      "t": "Si una conversación con la IA se ha desviado mucho, ¿qué conviene hacer?"
     },
     {
-     "h": "0b2cfebd306a7fc1",
-     "t": "Empezar una conversación nueva."
+     "h": "141470411bc681ad",
+     "t": "Empezar una conversación nueva"
     },
     {
      "h": "5a26342b535746a7",
      "t": "Insistir hasta que lo entienda"
     },
     {
-     "h": "14c878610c2a18bd",
-     "t": "Escribir más largo"
+     "h": "2a14448f5e2e8e1b",
+     "t": "Subir la temperatura"
+    },
+    {
+     "h": "db128ab472d15848",
+     "t": "Escribir mensajes más largos"
     },
     {
      "h": "301136a6ea371fb2",
      "t": "¿Cuál de estos es un error común al escribir prompts?"
     },
     {
-     "h": "b9fd8a1ffe388e0b",
-     "t": "Asumir que lee la mente · mezclar tareas no relacionadas · ser vago sobre el éxito · no dar feedback."
+     "h": "dfd6e081a9160735",
+     "t": "Asumir que la IA te lee la mente"
     },
     {
-     "h": "ac484277cacd3583",
-     "t": "Dar demasiado contexto"
+     "h": "74c5602907e2960d",
+     "t": "Darle mucho contexto sobre ti"
     },
     {
-     "h": "773a53243f13c750",
-     "t": "Usar ejemplos variados"
+     "h": "e36d807af7fdb466",
+     "t": "Mostrarle ejemplos variados"
     },
     {
-     "h": "f8f48626047954aa",
-     "t": "Pedir el nivel de confianza"
+     "h": "4dae13268ce696ca",
+     "t": "Pedirle su nivel de confianza"
     },
     {
-     "h": "92be416bb987dadf",
-     "t": "¿Cómo compruebas la seguridad de una respuesta factual?"
+     "h": "a9462e1ac227fd4e",
+     "t": "Según el curso, ¿qué puedes pedirle a la IA para saber cuánto fiarte de un dato que te dio?"
     },
     {
-     "h": "cc18cd82bb90905e",
-     "t": "Preguntando: “¿Qué tan seguro estás de esta respuesta?”"
+     "h": "564717123e574716",
+     "t": "Su nivel de confianza: «¿qué tan seguro estás?»"
     },
     {
-     "h": "b5320a6f1edb1abb",
-     "t": "Pidiendo la misma respuesta en otro idioma"
+     "h": "555aa57bd35c8c4f",
+     "t": "La misma respuesta, pero en otro idioma"
     },
     {
-     "h": "9f7550b9caffceb5",
-     "t": "Bajando la temperatura a cero"
+     "h": "f3eafcb882d6db0c",
+     "t": "La misma respuesta con la temperatura puesta a cero"
     },
     {
-     "h": "3ed98152557f826e",
-     "t": "Pidiéndola más larga"
+     "h": "0128877bb5ca3ec7",
+     "t": "Una versión más larga y con más detalle"
     },
     {
      "h": "1884d62312eb1bdf",
      "t": "Los 3 tipos de Discernimiento son…"
-    },
-    {
-     "h": "bd2b6aa1159692dd",
-     "t": "Discernimiento de producto, de proceso y de desempeño."
     },
     {
      "h": "6a4dcada3eaeb2c6",
@@ -6300,28 +6228,28 @@
      "t": "Discernimiento de producto evalúa…"
     },
     {
-     "h": "b325c1afbc5db35b",
-     "t": "El resultado: ¿preciso?, ¿apropiado?, ¿coherente?, ¿cumple requisitos?, ¿aporta valor?"
+     "h": "9e408b48e30015b4",
+     "t": "El resultado: si es preciso, coherente y cumple lo pedido"
     },
     {
-     "h": "351323774771ebc3",
-     "t": "Cómo llegó la IA al resultado"
+     "h": "fc6f0e1e939bebda",
+     "t": "El camino: si razonó bien y no se atascó en un detalle"
     },
     {
-     "h": "b53cd8cf7a948913",
-     "t": "Cómo interactúa contigo"
+     "h": "da450f8392a7e60f",
+     "t": "La interacción: si te comunica de forma útil y eficiente"
     },
     {
-     "h": "9deaee5360d93497",
-     "t": "Qué IA elegiste"
+     "h": "fcb1ce0f71599053",
+     "t": "La herramienta: si elegiste la IA adecuada para la tarea"
     },
     {
      "h": "523784a3e470de67",
      "t": "La IA reinserta ideas que ya rechazaste. ¿Qué tipo de discernimiento lo detecta?"
     },
     {
-     "h": "d4fd1d06f80956fa",
-     "t": "Discernimiento de proceso."
+     "h": "1e9e2a8c584a5740",
+     "t": "Discernimiento de proceso"
     },
     {
      "h": "442ee9ff3ed3114b",
@@ -6332,20 +6260,8 @@
      "t": "Discernimiento de desempeño"
     },
     {
-     "h": "5c67866e9be73e0a",
-     "t": "Diligencia de transparencia"
-    },
-    {
      "h": "36c8745394c071a7",
      "t": "La IA hace demasiadas preguntas cuando querías respuestas concisas. ¿Qué tipo de discernimiento?"
-    },
-    {
-     "h": "7a24f77dc77081f9",
-     "t": "Discernimiento de desempeño."
-    },
-    {
-     "h": "1e9e2a8c584a5740",
-     "t": "Discernimiento de proceso"
     },
     {
      "h": "2b5d9424953229b8",
@@ -6356,52 +6272,52 @@
      "t": "En el Discernimiento, ¿qué diferencia hay entre evaluar el proceso y evaluar el desempeño?"
     },
     {
-     "h": "227da780fe4aae6c",
-     "t": "Proceso = el trabajo que hace la IA. Desempeño = cómo interactúa contigo mientras lo hace."
+     "h": "a1843a46de96873a",
+     "t": "Proceso es cómo trabaja la IA; desempeño, cómo interactúa contigo"
     },
     {
-     "h": "63d416ab4ecd711f",
-     "t": "Son sinónimos"
+     "h": "0ed5767fd014b1fb",
+     "t": "Ninguna: son dos nombres para la misma evaluación"
     },
     {
-     "h": "84698c25b072b5e9",
-     "t": "Proceso es el resultado y desempeño la velocidad"
+     "h": "4ad03726d1c857ba",
+     "t": "Proceso es el resultado final; desempeño, la velocidad de respuesta"
     },
     {
-     "h": "a13518bb6056bb77",
-     "t": "Desempeño es la precisión de los datos"
+     "h": "e06cf81edc99e36a",
+     "t": "Proceso es el formato; desempeño, la precisión de los datos"
     },
     {
      "h": "0d9467376344040b",
      "t": "La retroalimentación efectiva incluye…"
     },
     {
-     "h": "e74415968002efd2",
-     "t": "Qué falla, por qué es un problema, una sugerencia concreta y revisar instrucciones o ejemplos."
+     "h": "1328570fe020628b",
+     "t": "Qué falla, por qué es un problema y una sugerencia concreta"
     },
     {
-     "h": "5546c1d59e9c9359",
-     "t": "Solo decir “está mal, repítelo”"
+     "h": "1ccc49131e5896d7",
+     "t": "Decir que está mal y pedir que lo repita hasta que salga"
     },
     {
-     "h": "98fadef61b0081ba",
-     "t": "Cambiar de IA siempre"
+     "h": "98ac5fd95283c4f5",
+     "t": "Cambiar de IA en cuanto la primera respuesta no convence"
     },
     {
-     "h": "ec4cb57d304edae1",
-     "t": "Copiar la respuesta en otro chat"
+     "h": "57fe68b74fbc1de3",
+     "t": "Copiar la respuesta en otro chat para que la corrija"
     },
     {
      "h": "12823f66db57fdd2",
      "t": "Si el discernimiento detecta un problema, la solución suele ser…"
     },
     {
-     "h": "6a0e44c47cfbc878",
-     "t": "Mejor Descripción. A veces, revisar la Delegación (herramienta o enfoque equivocados)."
+     "h": "64486a70cb2583a4",
+     "t": "Mejorar la Descripción"
     },
     {
-     "h": "f1c225220b5374b6",
-     "t": "Siempre cambiar de modelo"
+     "h": "c3502ef177891bf5",
+     "t": "Cambiar de modelo"
     },
     {
      "h": "51f95a65f0fb73c9",
@@ -6412,8 +6328,8 @@
      "t": "En el ciclo Descripción-Discernimiento, ¿qué 4 pasos repites en cada tarea del proyecto?"
     },
     {
-     "h": "8898bbee0ae8b1fa",
-     "t": "Describir → Discernir → Refinar → Integrar tu experiencia y juicio."
+     "h": "ae4b5374c48512e0",
+     "t": "Describir → Discernir → Refinar → Integrar"
     },
     {
      "h": "2665ef1e144e0762",
@@ -6432,152 +6348,116 @@
      "t": "Cuando trabajas con la IA en tu proyecto, ¿quién decide al final qué conservar o descartar?"
     },
     {
-     "h": "101e4cb0f21f86a4",
-     "t": "Tú, y asumes la responsabilidad del resultado."
+     "h": "516ae1827c873216",
+     "t": "Tú, que respondes del resultado"
     },
     {
-     "h": "8fb0de98c5d1a1f4",
-     "t": "La IA"
+     "h": "36e049cb8ab75637",
+     "t": "La IA, que hizo el trabajo"
     },
     {
-     "h": "58fc62ef7b17de03",
-     "t": "Quien revise el proyecto"
+     "h": "ca9480cd8cb7bab1",
+     "t": "Quien revise después el proyecto"
     },
     {
-     "h": "35ae41a98fc45465",
-     "t": "El modelo con más confianza"
+     "h": "c4a688bfeccca993",
+     "t": "El modelo que muestre más confianza"
     },
     {
      "h": "cf3c754156d2e955",
      "t": "Los 3 tipos de Diligencia son…"
     },
     {
-     "h": "6565d118a0dbb2bc",
-     "t": "Diligencia de creación, de transparencia y de implementación."
-    },
-    {
-     "h": "fc15c180d67eb31c",
-     "t": "Privacidad, seguridad y equidad"
+     "h": "0848987003631824",
+     "t": "Verificación, transparencia y responsabilidad"
     },
     {
      "h": "0e85afc5bf694749",
      "t": "Diligencia de creación = …"
     },
     {
-     "h": "07600e9c1dd78500",
-     "t": "Elegir con criterio qué sistemas usas y cómo (datos, privacidad, políticas de la organización)."
+     "h": "57c6d0c962fb6235",
+     "t": "Elegir con criterio qué IA usas y qué datos le das"
     },
     {
-     "h": "44098e6167c56d35",
-     "t": "Contar quién hizo qué"
+     "h": "6c7ba1aa5249a2e6",
+     "t": "Contar a quien deba saberlo qué parte hizo la IA"
     },
     {
-     "h": "d8b47d4024aabf54",
-     "t": "Verificar antes de publicar"
+     "h": "150ba3eef31c28ca",
+     "t": "Verificar el resultado y responder de él al entregarlo"
     },
     {
-     "h": "f2ab09feb3c4c212",
-     "t": "Crear contenido original"
+     "h": "0222cdbe15d3a052",
+     "t": "Crear contenido original sin copiar el de otras personas"
     },
     {
      "h": "03d52f4879fe3fa4",
      "t": "Antes de meter datos sensibles de la empresa en una IA, ¿qué tipo de diligencia aplicas?"
     },
     {
-     "h": "ac4c2c61e5cffd9d",
-     "t": "Diligencia de creación (verificar protección de datos y si tu organización lo permite)."
-    },
-    {
-     "h": "34ca2fef4aa608c3",
-     "t": "Diligencia de implementación"
+     "h": "fe726caa9c705b86",
+     "t": "Diligencia de creación"
     },
     {
      "h": "1f09edc983950dbd",
      "t": "Diligencia de transparencia = …"
     },
     {
-     "h": "0cd4ca294c760bd5",
-     "t": "Ser abierto y preciso sobre el papel de la IA con quien necesita saberlo."
-    },
-    {
-     "h": "818346572313ea33",
-     "t": "Publicar siempre tus prompts"
-    },
-    {
-     "h": "67ac7896d6d80452",
-     "t": "Elegir una IA de código abierto"
-    },
-    {
-     "h": "836bdb9606981572",
-     "t": "Verificar los hechos"
+     "h": "c604eccb76ba7a3f",
+     "t": "Publicar siempre los prompts que usaste, completos"
     },
     {
      "h": "e325677cc2dd26b8",
      "t": "Diligencia de implementación = …"
     },
     {
-     "h": "3117414b11b760df",
-     "t": "Tú, no la IA, respondes de lo que publicas: verificar hechos, sesgos, precisión y derechos de uso."
-    },
-    {
-     "h": "2cfdf495cef18ea9",
-     "t": "Instalar la IA en tu empresa"
-    },
-    {
-     "h": "bf18b6778c16d563",
-     "t": "Explicar qué partes hizo la IA"
-    },
-    {
-     "h": "640338964acd3c1a",
-     "t": "Elegir el sistema adecuado"
+     "h": "a8d3518977da4bad",
+     "t": "Instalar y configurar la IA en los equipos de la empresa"
     },
     {
      "h": "5e4714b7b72d28b3",
      "t": "Un periodista verifica cada dato de un artículo redactado con IA antes de publicarlo. ¿Qué diligencia?"
     },
     {
-     "h": "fe726caa9c705b86",
-     "t": "Diligencia de creación"
-    },
-    {
      "h": "b0329d221c771f86",
      "t": "¿Qué analogía usa el curso para explicar la Diligencia?"
     },
     {
-     "h": "379d7f3e55c58dd2",
-     "t": "Conducir un coche: no solo llegar de A a B, también seguridad, reglas y los demás."
+     "h": "156e28c392c83e57",
+     "t": "Manejar un carro"
     },
     {
-     "h": "442a7a2ac0ded546",
-     "t": "Cocinar con receta"
+     "h": "1edbd7cc6bf8b298",
+     "t": "Cocinar con una receta"
     },
     {
      "h": "39e9cb3b5226aaff",
      "t": "Dirigir una película"
     },
     {
-     "h": "c9cba6b86d4c8994",
-     "t": "Un bibliotecario"
+     "h": "82ce90b68e2d2ca2",
+     "t": "Ordenar una biblioteca"
     },
     {
      "h": "6f5ee7bd0c81e0f1",
      "t": "¿Qué es una declaración de diligencia?"
     },
     {
-     "h": "2767b977c47fdd3b",
-     "t": "Un reconocimiento transparente del papel de la IA en tu trabajo + tu compromiso de responsabilidad por el resultado."
+     "h": "5c7fc61e4ab0b0ba",
+     "t": "Una nota que dice qué hizo la IA y que tú respondes del resultado"
     },
     {
-     "h": "773b0e3add99780e",
-     "t": "Un contrato con Anthropic"
+     "h": "ebd7a269f7a01325",
+     "t": "Un contrato con Anthropic sobre el uso que haces del modelo"
     },
     {
-     "h": "f10c9ae54b0559e9",
-     "t": "Una lista de prompts usados"
+     "h": "d52b0db1c5eaddcd",
+     "t": "Una lista con todos los prompts que usaste en el trabajo"
     },
     {
-     "h": "1ac4cdb6f554f15a",
-     "t": "Una licencia de uso del modelo"
+     "h": "c9324e041f7f6cb8",
+     "t": "Una licencia que te permite publicar lo que genera el modelo"
     },
     {
      "h": "2a98e8c4de3a6758",
@@ -6588,36 +6468,36 @@
      "t": "“Sé efectivo y eficiente. Sé ético y seguro.”"
     },
     {
-     "h": "8e485f7a2f9a9a1e",
-     "t": "“Delega todo lo que puedas”"
+     "h": "2fd29cc44bf256f0",
+     "t": "“Delega todo lo que puedas. Revisa solo al final.”"
     },
     {
-     "h": "50e7388b909d16f7",
-     "t": "“Confía en la IA”"
+     "h": "c497c196d58cf64a",
+     "t": "“Confía en la IA. Ella sabe más que tú.”"
     },
     {
-     "h": "bafc3463f2b090cf",
-     "t": "“El mejor prompt gana”"
+     "h": "4b077838ad0dc024",
+     "t": "“El mejor prompt gana. El resto es ruido.”"
     },
     {
      "h": "aca09859cb4b1cbd",
      "t": "Según la conclusión del curso, la IA es tan útil y segura como…"
     },
     {
-     "h": "541b26522f3347f6",
-     "t": "Nosotros le permitamos ser."
+     "h": "7695fb883788214c",
+     "t": "Nosotros le permitamos ser"
     },
     {
-     "h": "97887f5fbc795c83",
-     "t": "El modelo más reciente"
+     "h": "9e482c2bbcc9f23f",
+     "t": "El modelo más reciente lo sea"
     },
     {
-     "h": "b4e9fa7b65c91557",
-     "t": "Su número de parámetros"
+     "h": "ab1d3c91414720a5",
+     "t": "Su número de parámetros permita"
     },
     {
-     "h": "487ebfbfd2cf3fe3",
-     "t": "Su ventana de contexto"
+     "h": "4712fa2abbea04ee",
+     "t": "Su ventana de contexto alcance"
     }
    ]
   },
@@ -6681,8 +6561,8 @@
      "t": "El número de preguntas difíciles"
     },
     {
-     "h": "140376f0aa946644",
-     "t": "Las notificaciones del móvil"
+     "h": "2eb8b2eafc5dffae",
+     "t": "Las notificaciones del celular"
     },
     {
      "h": "d8ee58146d35cff8",
@@ -6885,8 +6765,8 @@
      "t": "Abandonar ese tema"
     },
     {
-     "h": "b38f1a554f675ed9",
-     "t": "Terminas de ver un vídeo de 40 min y 'lo entendiste todo'. ¿Qué es lo más probable?"
+     "h": "e558da0ed155b142",
+     "t": "Terminas de ver un video de 40 min y 'lo entendiste todo'. ¿Qué es lo más probable?"
     },
     {
      "h": "4c0e52c804a2732c",
@@ -6901,8 +6781,8 @@
      "t": "Que ya no necesitas repasarlo"
     },
     {
-     "h": "379cc0e1deb6cd45",
-     "t": "Que el vídeo era fácil"
+     "h": "77a2ea38b4b5bd94",
+     "t": "Que el video era fácil"
     },
     {
      "h": "8cd27e53b74388b7",
@@ -9804,8 +9684,8 @@
      "t": "Premium block blob con hierarchical namespace habilitado"
     },
     {
-     "h": "fafd03dba03a8537",
-     "t": "Migras una app de ingeniería: servidores Linux montan los datos por NFSv3 y estaciones Windows acceden a los mismos ficheros por SMB. La app requiere latencia submilisegundo. ¿Qué almacenamiento eliges?"
+     "h": "2d5af975b857d511",
+     "t": "Migras una app de ingeniería: servidores Linux montan los datos por NFSv3 y estaciones Windows acceden a los mismos archivos por SMB. La app requiere latencia submilisegundo. ¿Qué almacenamiento eliges?"
     },
     {
      "h": "68a5503ec92ff422",
@@ -9844,8 +9724,8 @@
      "t": "Resource lock CanNotDelete en la cuenta y soft delete de blobs"
     },
     {
-     "h": "ba7835a51c176e39",
-     "t": "Cada noche debes copiar tablas de un SQL Server on-premises y ficheros de un share interno a ADLS Gen2, sin abrir puertos entrantes en el firewall corporativo y con la menor programación posible. ¿Qué diseño usas?"
+     "h": "af0ea437246d28bb",
+     "t": "Cada noche debes copiar tablas de un SQL Server on-premises y archivos de un share interno a ADLS Gen2, sin abrir puertos entrantes en el firewall corporativo y con la menor programación posible. ¿Qué diseño usas?"
     },
     {
      "h": "b62edc6bef539717",
@@ -9932,8 +9812,8 @@
      "t": "Azure Stream Analytics con ventanas de agregación"
     },
     {
-     "h": "62a1b75615c293ca",
-     "t": "Event Hubs Capture y consultas sobre los ficheros Avro"
+     "h": "ab76d5b8ddfafc3c",
+     "t": "Event Hubs Capture y consultas sobre los archivos Avro"
     },
     {
      "h": "7c6566cfa0be15eb",
@@ -10672,8 +10552,8 @@
      "t": "Cada mensaje de una cola de Service Bus debe procesarlo una imagen de contenedor existente, con binarios nativos, que tarda hasta 90 minutos. Sin mensajes no debe haber cómputo facturado; se necesitan reintentos y hasta 50 ejecuciones en paralelo con el mínimo esfuerzo operativo. ¿Qué recomiendas?"
     },
     {
-     "h": "a8d78f64389d9f90",
-     "t": "Azure Functions en Flex Consumption con trigger de Service Bus y 50 instancias máx."
+     "h": "fed0b0e56079f271",
+     "t": "Azure Functions en Flex Consumption con trigger de Service Bus y 50 instancias como máximo"
     },
     {
      "h": "22e5df46bce2034a",
@@ -11068,8 +10948,8 @@
      "t": "Evaluación de Azure SQL en Azure Migrate y replicación de las VMs de Oracle"
     },
     {
-     "h": "db64b04e0202456a",
-     "t": "Una productora tiene 400 TB de vídeo terminado (solo lectura) en un NAS. Su enlace a internet es de 300 Mbps y el negocio ya usa el 60 %; no hay ExpressRoute. Los datos deben estar en Blob Storage en 5 semanas. ¿Qué recomiendas?"
+     "h": "47a5045fa56fdde3",
+     "t": "Una productora tiene 400 TB de video terminado (solo lectura) en un NAS. Su enlace a internet es de 300 Mbps y el negocio ya usa el 60 %; no hay ExpressRoute. Los datos deben estar en Blob Storage en 5 semanas. ¿Qué recomiendas?"
     },
     {
      "h": "0b174d631a3f860f",
@@ -11088,8 +10968,8 @@
      "t": "Azure Storage Mover con un agente on-prem y jobs programados hacia el contenedor Blob"
     },
     {
-     "h": "71fd68d013973334",
-     "t": "Tres oficinas tienen un servidor de ficheros Windows cada una (25 TB en total, ACL NTFS). Los usuarios exigen velocidad LAN en los ficheros de uso frecuente, los servidores deben seguir sirviendo durante la migración y se quiere una copia central en Azure Files reduciendo disco local. ¿Qué recomiendas?"
+     "h": "354fb868d335139c",
+     "t": "Tres oficinas tienen un servidor de archivos Windows cada una (25 TB en total, ACL NTFS). Los usuarios exigen velocidad LAN en los archivos de uso frecuente, los servidores deben seguir sirviendo durante la migración y se quiere una copia central en Azure Files reduciendo disco local. ¿Qué recomiendas?"
     },
     {
      "h": "679316e12e903c95",
@@ -12930,12 +12810,12 @@
      "t": "Cifrado SMB sobre el recurso compartido"
     },
     {
-     "h": "5d48e4bb9877f137",
-     "t": "Hay que impedir que los usuarios guarden archivos de vídeo en el servidor de archivos, y avisar al responsable cuando lo intenten. ¿Qué configuras?"
+     "h": "c072b894eab15700",
+     "t": "Hay que impedir que los usuarios guarden archivos de video en el servidor de archivos, y avisar al responsable cuando lo intenten. ¿Qué configuras?"
     },
     {
-     "h": "b1b7c149d23fe3bd",
-     "t": "Un file screen de FSRM sobre el grupo de archivos de vídeo, con notificación por correo"
+     "h": "03f10c866079903a",
+     "t": "Un file screen de FSRM sobre el grupo de archivos de video, con notificación por correo"
     },
     {
      "h": "22caaaf08a78415c",
@@ -12978,8 +12858,8 @@
      "t": "Un repositorio de copias de seguridad virtualizado o un almacén de VDI"
     },
     {
-     "h": "f2675e7f4af64483",
-     "t": "Un volumen con vídeo ya comprimido"
+     "h": "47ec71feec47472a",
+     "t": "Un volumen con video ya comprimido"
     },
     {
      "h": "1536f8de25d561ea",

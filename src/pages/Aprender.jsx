@@ -238,7 +238,7 @@ export default function Aprender() {
             key={p.id}
             data={p}
             conXp={false}
-            nota="Calentamiento: adivina o pulsa «No sé». Probar antes ayuda a recordar; no cuenta."
+            nota="Calentamiento: adivina o toca «No sé». Probar antes ayuda a recordar; no cuenta."
             textoSiguiente={paso + 1 < pretest.length ? 'Siguiente' : 'Ir a la lección'}
             onResuelto={() => {
               if (paso + 1 < pretest.length) setPaso(paso + 1)

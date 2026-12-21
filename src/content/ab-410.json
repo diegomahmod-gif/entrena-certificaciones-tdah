@@ -444,7 +444,7 @@
         "Probar con Monitor"
       ],
       "leccion": {
-        "gancho": "¿Por qué la misma tabla de clientes puede dar una app rígida tipo CRM en 5 minutos o una app de móvil con cámara y GPS hecha a tu gusto?",
+        "gancho": "¿Por qué la misma tabla de clientes puede dar una app rígida tipo CRM en 5 minutos o una app de celular con cámara y GPS hecha a tu gusto?",
         "resumen": "Power Apps tiene dos formas de hacer apps. La app basada en modelo parte de los datos de Dataverse: tú eliges tablas, formularios, vistas, gráficos y paneles, y la interfaz se arma sola, responsiva y consistente. La app de lienzo parte de una pantalla en blanco: tú colocas cada control donde quieres y escribes fórmulas Power Fx, como en Excel. En lienzo puedes conectar SharePoint, Excel, Dataverse y cientos de conectores. Para guardar datos se usa un formulario con SubmitForm, y lo que pasa después (limpiar, navegar) va en OnSuccess. Las variables guardan estados: Set para toda la app, UpdateContext para una pantalla, Collect para tablas en memoria. Ahora además puedes describir una página en lenguaje natural y la IA genera una página generativa dentro de la app basada en modelo.",
         "puntos": [
           "Basada en modelo = diseño a partir de los datos de Dataverse; lienzo = diseño libre píxel a píxel.",
@@ -457,7 +457,7 @@
           "Monitor muestra en vivo lo que hace la app (llamadas a datos, errores, tiempos) para depurar."
         ],
         "analogia": "La app basada en modelo es un piso amueblado: eliges qué muebles van en cada cuarto y ya funciona. La app de lienzo es un piso vacío: decides dónde va cada enchufe, pero también tienes que instalarlo tú.",
-        "ejemplo": "En el lab hiciste las dos: AppDataverseDM-Nov03 (basada en modelo, creada desde la tabla) y AppSolicitudesNov05DM (lienzo, con formulario oculto, slider, toggle, desplegables en cascada y OnSuccess que limpia todo y navega a Listado). Para IT Fixe & Go, una app basada en modelo sirve para el back office de tickets y una de lienzo para que el técnico en la calle saque foto del equipo y firme en el móvil.",
+        "ejemplo": "En el lab hiciste las dos: AppDataverseDM-Nov03 (basada en modelo, creada desde la tabla) y AppSolicitudesNov05DM (lienzo, con formulario oculto, slider, toggle, desplegables en cascada y OnSuccess que limpia todo y navega a Listado). Para IT Fixe & Go, una app basada en modelo sirve para el back office de tickets y una de lienzo para que el técnico en la calle saque foto del equipo y firme en el celular.",
         "trampas": [
           "Poner SubmitForm y Navigate en el mismo botón: si falla el guardado, la app navega igual.",
           "Creer que UpdateContext se lee desde cualquier pantalla: es solo de su pantalla.",
@@ -868,7 +868,7 @@
           "id": "ab410-d2-e01",
           "situacion": "Los técnicos de IT Fixe & Go van a casa de clientes en Ginebra y necesitan registrar la intervención: descripción, foto del equipo, firma del cliente y ubicación. La oficina revisa todo en un back office.",
           "pregunta": "¿Qué tipo de app usas para cada parte y cómo garantizas que no se pierdan datos al enviar?",
-          "respuestaEsperada": "App de lienzo para el móvil (Agregar imagen o Cámara, Entrada manuscrita para la firma, Location para GPS) con un formulario que envía con SubmitForm, y Reset, NewForm y Navigate en OnSuccess. Para la oficina, una app basada en modelo sobre las mismas tablas de Dataverse, con vistas y paneles.",
+          "respuestaEsperada": "App de lienzo para el celular (Agregar imagen o Cámara, Entrada manuscrita para la firma, Location para GPS) con un formulario que envía con SubmitForm, y Reset, NewForm y Navigate en OnSuccess. Para la oficina, una app basada en modelo sobre las mismas tablas de Dataverse, con vistas y paneles.",
           "razonamiento": "La de lienzo da control total del diseño y de los controles del dispositivo; la basada en modelo da listas, formularios y seguridad sin diseñar pantallas. OnSuccess asegura que solo se limpia y navega si el registro se guardó."
         },
         {
@@ -894,7 +894,7 @@
         "Probar y solucionar problemas con el historial de ejecuciones"
       ],
       "leccion": {
-        "gancho": "¿Qué tienen en común un recordatorio diario a las 10:00, un botón en el móvil y un correo que llega solo cuando se crea un cliente? Los tres son flujos, pero arrancan de forma distinta.",
+        "gancho": "¿Qué tienen en común un recordatorio diario a las 10:00, un botón en el celular y un correo que llega solo cuando se crea un cliente? Los tres son flujos, pero arrancan de forma distinta.",
         "resumen": "Un flujo de nube es una receta: un desencadenador (lo que lo arranca) y una serie de acciones. Hay tres tipos según cómo arrancan: automatizado (un evento, como una fila nueva), instantáneo (un botón o una llamada) y programado (una recurrencia). El flujo de escritorio es otra cosa: RPA que maneja pantallas en un PC. Cada acción usa un conector (SharePoint, Dataverse, Teams, Outlook, Aprobaciones) y cada conector usa una conexión con la cuenta de alguien. Con condiciones decides caminos, con 'Aplicar a cada uno' recorres listas y con Finalizar terminas el flujo con un estado. Las aprobaciones pausan el flujo hasta que una persona responde. Y cuando algo falla, el historial de ejecuciones te muestra paso a paso qué entró y qué salió.",
         "puntos": [
           "Automatizado = evento; instantáneo = botón o llamada; programado = recurrencia; escritorio = RPA.",

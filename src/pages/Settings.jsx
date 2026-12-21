@@ -111,7 +111,7 @@ export default function Settings() {
         </p>
         {pideMenosMovimiento && estado.ajustes.lluvia == null && (
           <p className="caja-aviso mt-3 text-sm">
-            Tu sistema pide menos movimiento, así que la lluvia está quieta. Pulsa "Viva" si la quieres animada.
+            Tu sistema pide menos movimiento, así que la lluvia está quieta. Toca "Viva" si la quieres animada.
           </p>
         )}
       </section>
@@ -323,7 +323,7 @@ export default function Settings() {
           }`}
           onClick={resetear}
         >
-          {confirmandoReset ? '¿Seguro? Pulsa otra vez para borrar todo' : 'Reiniciar todo el progreso'}
+          {confirmandoReset ? '¿Seguro? Toca otra vez para borrar todo' : 'Reiniciar todo el progreso'}
         </button>
         {confirmandoReset && (
           <button className="enlace-discreto ml-3" onClick={() => setConfirmandoReset(false)}>

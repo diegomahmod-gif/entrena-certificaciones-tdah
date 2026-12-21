@@ -334,7 +334,7 @@ export default function Rafaga() {
         </div>
 
         <p className="mt-4 hidden text-center font-mono text-xs text-fosforo-300 lg:block">
-          Teclas 1 a {opciones.length} para responder sin ratón
+          Teclas 1 a {opciones.length} para responder sin mouse
         </p>
       </div>
     )
@@ -354,7 +354,7 @@ export default function Rafaga() {
         {resumen.esRecord && <p className="etiqueta mb-1 !text-ambar">Récord nuevo</p>}
         <p className="font-mono text-6xl font-bold tabular-nums text-fosforo-50">{resumen.puntuacion}</p>
         <p className="mt-1 text-sm text-fosforo-300">
-          {resumen.aciertos} aciertos · {resumen.fallos} fallos · mejor combo {resumen.maxCombo}
+          {resumen.aciertos} aciertos · {resumen.fallos} errores · mejor combo {resumen.maxCombo}
         </p>
         <p className="mt-3 font-mono text-lg font-bold tabular-nums text-fosforo-100">
           Rating {resumen.rating}{' '}

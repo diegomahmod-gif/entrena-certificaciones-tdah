@@ -466,7 +466,7 @@
         },
         {
           "id": "pl300-d3-s02",
-          "situacion": "El director comercial revisa el report desde el móvil en visitas a clientes y se queja de que 'no se ve nada'.",
+          "situacion": "El director comercial revisa el report desde el celular en visitas a clientes y se queja de que 'no se ve nada'.",
           "pregunta": "¿Qué harías para darle una buena experiencia móvil sin duplicar el report?",
           "respuestaEsperada": "Crear el mobile layout de las páginas clave reordenando los visuales existentes en vertical, priorizando KPIs y visuales simples arriba, ajustar tamaños de fuente y probar en la app de Power BI Mobile.",
           "razonamiento": "El mobile layout reutiliza los mismos visuales del report: cero duplicación de lógica y una vista optimizada para pantalla estrecha."

@@ -1020,7 +1020,7 @@
         },
         {
           "id": "az305-d1-s04",
-          "situacion": "Un grupo industrial de 12.000 empleados sincroniza su bosque AD con Entra Connect Sync y password hash sync, con los PCs Windows en hybrid join. Acaba de comprar una empresa de 3.000 usuarios cuyo bosque AD no tiene conectividad con el principal. Hay aplicaciones web on-premises con Kerberos y servidores de ficheros SMB a los que los técnicos remotos entran por VPN. Tienen Microsoft 365 E3 (Entra ID P1) y quieren MFA resistente a phishing para los administradores.",
+          "situacion": "Un grupo industrial de 12.000 empleados sincroniza su bosque AD con Entra Connect Sync y password hash sync, con los PCs Windows en hybrid join. Acaba de comprar una empresa de 3.000 usuarios cuyo bosque AD no tiene conectividad con el principal. Hay aplicaciones web on-premises con Kerberos y servidores de archivos SMB a los que los técnicos remotos entran por VPN. Tienen Microsoft 365 E3 (Entra ID P1) y quieren MFA resistente a phishing para los administradores.",
           "pregunta": "¿Qué diseño de identidad híbrida y de acceso a recursos on-premises recomiendas?",
           "respuestaEsperada": "Mantener Connect Sync con PHS para el bosque principal, necesario mientras haya hybrid join de dispositivos, y añadir Microsoft Entra Cloud Sync con al menos dos agentes en el bosque adquirido, también con PHS. Conditional Access: MFA para todos, bloqueo de legacy authentication, authentication strength resistente a phishing (FIDO2 o passkeys, Windows Hello for Business, certificate-based authentication) para roles de administración y dos cuentas break-glass excluidas y monitorizadas. Publicar las apps web Kerberos con Entra application proxy y KCD, y sustituir la VPN de los técnicos por Entra Private Access para SMB y RDP (licencia Private Access o Entra Suite y cliente Global Secure Access). Private network connectors en grupos por ubicación, con al menos dos conectores por grupo.",
           "razonamiento": "Cloud Sync es la única herramienta que sincroniza un bosque desconectado y puede coexistir con Connect Sync para otro bosque; Connect Sync sigue haciendo falta por la sincronización de dispositivos para hybrid join; conviene planificar la transición a Cloud Sync que Microsoft inició en 2026 cuando cubra ese requisito. PHS es la opción más simple y resiliente; PTA solo tendría sentido si la normativa prohibiera hashes en la nube. Con P1, Conditional Access supera a security defaults y a per-user MFA porque admite exclusiones, condiciones y authentication strengths. Application proxy cubre las apps web sin cliente; Private Access cubre protocolos no web con acceso por aplicación y Conditional Access, algo que la VPN no ofrece."
@@ -1076,7 +1076,7 @@
         {
           "id": "az305-d2-f02",
           "concepto": "Azure Cosmos DB",
-          "explicacion": "Base NoSQL gestionada y distribuida globalmente, con latencia de milisegundos, cinco niveles de consistencia y capacidad en RU/s (manual, autoscale o serverless). Úsala para apps globales con esquema flexible y acceso por clave a gran escala: catálogo, perfiles, carrito, telemetría IoT o estado de juegos. No es la opción para transacciones y joins entre muchas entidades o informes ad hoc sobre datos operacionales (usa Azure SQL, o Mirroring hacia Microsoft Fabric para analítica), ni para guardar ficheros grandes (usa Blob Storage)."
+          "explicacion": "Base NoSQL gestionada y distribuida globalmente, con latencia de milisegundos, cinco niveles de consistencia y capacidad en RU/s (manual, autoscale o serverless). Úsala para apps globales con esquema flexible y acceso por clave a gran escala: catálogo, perfiles, carrito, telemetría IoT o estado de juegos. No es la opción para transacciones y joins entre muchas entidades o informes ad hoc sobre datos operacionales (usa Azure SQL, o Mirroring hacia Microsoft Fabric para analítica), ni para guardar archivos grandes (usa Blob Storage)."
         },
         {
           "id": "az305-d2-f03",
@@ -1176,7 +1176,7 @@
         {
           "id": "az305-d2-f22",
           "concepto": "ADLS Gen2 vs Blob estándar",
-          "explicacion": "ADLS Gen2 es Blob Storage con hierarchical namespace: directorios reales con rename y delete atómicos, ACL POSIX por carpeta y fichero y endpoint dfs para Spark y Hadoop. Úsalo para data lakes y analítica (Databricks, Synapse, shortcuts de OneLake). No lo actives para backups, imágenes o apps que solo manejan objetos: no aporta nada, no se puede desactivar y algunas features no están disponibles (blob versioning, point-in-time restore, object replication)."
+          "explicacion": "ADLS Gen2 es Blob Storage con hierarchical namespace: directorios reales con rename y delete atómicos, ACL POSIX por carpeta y archivo y endpoint dfs para Spark y Hadoop. Úsalo para data lakes y analítica (Databricks, Synapse, shortcuts de OneLake). No lo actives para backups, imágenes o apps que solo manejan objetos: no aporta nada, no se puede desactivar y algunas features no están disponibles (blob versioning, point-in-time restore, object replication)."
         },
         {
           "id": "az305-d2-f23",
@@ -1831,7 +1831,7 @@
         },
         {
           "id": "az305-d2-q25",
-          "pregunta": "Migras una app de ingeniería: servidores Linux montan los datos por NFSv3 y estaciones Windows acceden a los mismos ficheros por SMB. La app requiere latencia submilisegundo. ¿Qué almacenamiento eliges?",
+          "pregunta": "Migras una app de ingeniería: servidores Linux montan los datos por NFSv3 y estaciones Windows acceden a los mismos archivos por SMB. La app requiere latencia submilisegundo. ¿Qué almacenamiento eliges?",
           "opciones": [
             {
               "texto": "Azure NetApp Files con volúmenes dual-protocol",
@@ -1883,7 +1883,7 @@
         },
         {
           "id": "az305-d2-q27",
-          "pregunta": "Cada noche debes copiar tablas de un SQL Server on-premises y ficheros de un share interno a ADLS Gen2, sin abrir puertos entrantes en el firewall corporativo y con la menor programación posible. ¿Qué diseño usas?",
+          "pregunta": "Cada noche debes copiar tablas de un SQL Server on-premises y archivos de un share interno a ADLS Gen2, sin abrir puertos entrantes en el firewall corporativo y con la menor programación posible. ¿Qué diseño usas?",
           "opciones": [
             {
               "texto": "Azure Data Factory solo con el Azure integration runtime",
@@ -1898,7 +1898,7 @@
             {
               "texto": "Event Hubs con Capture hacia ADLS Gen2",
               "correcta": false,
-              "explicacion": "Captura flujos de eventos; no extrae tablas ni ficheros de sistemas on-premises."
+              "explicacion": "Captura flujos de eventos; no extrae tablas ni archivos de sistemas on-premises."
             },
             {
               "texto": "Azure Data Factory con un self-hosted integration runtime on-premises",
@@ -1995,9 +1995,9 @@
               "explicacion": "Procesa ventanas sobre el flujo, pero no guarda un histórico consultable de forma ad hoc."
             },
             {
-              "texto": "Event Hubs Capture y consultas sobre los ficheros Avro",
+              "texto": "Event Hubs Capture y consultas sobre los archivos Avro",
               "correcta": false,
-              "explicacion": "Guarda el bruto barato, pero consultar miles de millones de eventos en ficheros no responde en segundos."
+              "explicacion": "Guarda el bruto barato, pero consultar miles de millones de eventos en archivos no responde en segundos."
             },
             {
               "texto": "Azure Data Explorer con consultas KQL",
@@ -2076,7 +2076,7 @@
         },
         {
           "id": "az305-d2-s06",
-          "situacion": "Una productora audiovisual guarda: masters de vídeo (petabytes, casi nunca consultados pasados 6 meses, obligación legal de conservarlos 10 años sin alteración y de sobrevivir a un desastre regional); proxies y miniaturas que se regeneran desde los masters; y proyectos activos que editan 200 estaciones Windows por SMB y un render farm Linux por NFSv3 sobre los mismos ficheros, con latencia muy baja. El presupuesto es ajustado.",
+          "situacion": "Una productora audiovisual guarda: masters de video (petabytes, casi nunca consultados pasados 6 meses, obligación legal de conservarlos 10 años sin alteración y de sobrevivir a un desastre regional); proxies y miniaturas que se regeneran desde los masters; y proyectos activos que editan 200 estaciones Windows por SMB y un render farm Linux por NFSv3 sobre los mismos archivos, con latencia muy baja. El presupuesto es ajustado.",
           "pregunta": "¿Qué servicios, tiers, redundancia y protección de datos propones para cada tipo de dato?",
           "respuestaEsperada": "Masters: cuenta GPv2 GRS con lifecycle management (Hot al ingerir, Cool a los 30 días y Archive a los 180) y time-based retention policy locked de 10 años a nivel de contenedor, más legal hold si hay litigios; soft delete de contenedores y blobs y un lock en la cuenta. Proxies y miniaturas: cuenta GPv2 LRS en Hot/Cool, detrás de Front Door o CDN si se sirven a clientes. Proyectos activos: Azure NetApp Files con volúmenes dual-protocol (SMB y NFSv3) en nivel Premium o Ultra según rendimiento, con snapshots.",
           "razonamiento": "GRS protege ante un desastre regional y, a diferencia de ZRS o GZRS, admite Archive, el tier más barato para datos que casi nunca se leen y aceptan rehidratar en horas. La política WORM bloqueada garantiza la inalterabilidad; soft delete o versioning no bastan porque se pueden desactivar. Los derivados regenerables no justifican geo-redundancia. Azure Files no ofrece NFSv3 ni dual-protocol y Blob NFS no da SMB: Azure NetApp Files es la única opción con ambos protocolos sobre el mismo volumen y latencia submilisegundo. Ojo con early deletion: no mandar a Archive nada que pueda borrarse o reescribirse antes de 180 días."
@@ -3403,7 +3403,7 @@
           "pregunta": "Cada mensaje de una cola de Service Bus debe procesarlo una imagen de contenedor existente, con binarios nativos, que tarda hasta 90 minutos. Sin mensajes no debe haber cómputo facturado; se necesitan reintentos y hasta 50 ejecuciones en paralelo con el mínimo esfuerzo operativo. ¿Qué recomiendas?",
           "opciones": [
             {
-              "texto": "Azure Functions en Flex Consumption con trigger de Service Bus y 50 instancias máx.",
+              "texto": "Azure Functions en Flex Consumption con trigger de Service Bus y 50 instancias como máximo",
               "correcta": false,
               "explicacion": "Flex Consumption solo admite despliegue de código, no contenedores, así que no puede ejecutar la imagen existente."
             },
@@ -3920,7 +3920,7 @@
         },
         {
           "id": "az305-d4-q25",
-          "pregunta": "Una productora tiene 400 TB de vídeo terminado (solo lectura) en un NAS. Su enlace a internet es de 300 Mbps y el negocio ya usa el 60 %; no hay ExpressRoute. Los datos deben estar en Blob Storage en 5 semanas. ¿Qué recomiendas?",
+          "pregunta": "Una productora tiene 400 TB de video terminado (solo lectura) en un NAS. Su enlace a internet es de 300 Mbps y el negocio ya usa el 60 %; no hay ExpressRoute. Los datos deben estar en Blob Storage en 5 semanas. ¿Qué recomiendas?",
           "opciones": [
             {
               "texto": "AzCopy en paralelo por internet, limitado con --cap-mbps para no afectar al horario laboral",
@@ -3946,7 +3946,7 @@
         },
         {
           "id": "az305-d4-q26",
-          "pregunta": "Tres oficinas tienen un servidor de ficheros Windows cada una (25 TB en total, ACL NTFS). Los usuarios exigen velocidad LAN en los ficheros de uso frecuente, los servidores deben seguir sirviendo durante la migración y se quiere una copia central en Azure Files reduciendo disco local. ¿Qué recomiendas?",
+          "pregunta": "Tres oficinas tienen un servidor de archivos Windows cada una (25 TB en total, ACL NTFS). Los usuarios exigen velocidad LAN en los archivos de uso frecuente, los servidores deben seguir sirviendo durante la migración y se quiere una copia central en Azure Files reduciendo disco local. ¿Qué recomiendas?",
           "opciones": [
             {
               "texto": "Azure File Sync con cloud tiering en cada servidor, sincronizando con Azure Files",
