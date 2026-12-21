@@ -1,4 +1,11 @@
-# Entrena Certificaciones (TDAH-friendly)
+# Estudio (antes Entrena Certificaciones, TDAH-friendly)
+
+App de estudio general de Diego: certificaciones Microsoft (SC-300, AB-410, AZ-305, AZ-104, AZ-900, PL-300, AZ-800, AZ-500), cursos de IA (AI Fluency de Anthropic Academy) y "Aprender a aprender".
+
+Modos: **Misión del día** (la app decide), **Aprender** (pre-test de 2 → lección con analogía, ejemplo de tu mundo y trampas → "explícalo tú" por texto o voz con comprobación de ideas clave → quiz de 5 con umbral 80 %), **Reel** (pregunta grande, 3 opciones, 8 s, voz), **Ráfaga** (60 s, Elo) y **Repasar** (Leitner). Todas las preguntas tienen "No sé", "Por qué no" y, cuando existe, "Ver un ejemplo". Instalable como PWA y usable sin conexión. Build con rutas relativas (`base: './'`): la carpeta `dist/` se puede subir tal cual a GitHub Pages, a Infomaniak o a cualquier hosting estático.
+
+Los cursos nuevos usan el campo opcional `leccion` por dominio (`gancho`, `resumen`, `puntos`, `analogia`, `ejemplo`, `trampas`, `explicaloTu`, `claves`) y `ejemplo`/`trampa` por pregunta. Los cursos sin `leccion` siguen funcionando: el modo Aprender arma la lección con sus flashcards.
+
 
 Web app estática de entrenamiento para certificaciones Microsoft (PL-300, AZ-900, AZ-104, AZ-305, AZ-500, AZ-800), diseñada para un usuario con TDAH: sesiones cortas, un item por pantalla, feedback inmediato, repetición espaciada (Leitner) y gamificación sana.
 
@@ -79,7 +86,7 @@ El workflow `.github/workflows/deploy.yml` corre en cada push a `main`: instala,
 
 Activación (una sola vez): **Settings → Pages → Source: GitHub Actions**.
 
-Importante: `vite.config.js` tiene `base: '/entrena-certificaciones-tdah/'`. Si renombras el repo, actualiza ese valor o la web saldrá en blanco.
+`vite.config.js` usa `base: './'`, así que renombrar el repo o cambiar de hosting no rompe la web.
 
 ## Nota de honestidad
 

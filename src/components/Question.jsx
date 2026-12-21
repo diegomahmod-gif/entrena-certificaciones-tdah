@@ -1,5 +1,6 @@
-// Pregunta MCQ: opciones barajadas, feedback inmediato al elegir (explicación
-// de la opción elegida Y de la correcta, en tono neutro), luego "Siguiente".
+// Pregunta MCQ: opciones barajadas + "No sé" siempre. Feedback inmediato:
+// por qué es correcta la buena y POR QUÉ NO la que elegiste. Botón "Ver un
+// ejemplo" con un caso del mundo de Diego cuando el contenido lo trae.
 import { useMemo, useState } from 'react'
 
 function barajar(lista) {
@@ -11,10 +12,13 @@ function barajar(lista) {
   return copia
 }
 
-export default function Question({ data, onResuelto }) {
+export const NO_SE = { texto: 'No sé', correcta: false, noSe: true }
+
+export default function Question({ data, onResuelto, textoSiguiente = 'Siguiente' }) {
   // Baraja una vez por item para que la correcta no esté siempre en la misma posición.
   const opciones = useMemo(() => barajar(data.opciones), [data.id])
   const [elegida, setElegida] = useState(null)
+  const [verEjemplo, setVerEjemplo] = useState(false)
 
   const correcta = opciones.find((o) => o.correcta)
   const respondida = elegida !== null
@@ -32,6 +36,11 @@ export default function Question({ data, onResuelto }) {
 
   return (
     <div>
+      {data.trampa && (
+        <p className="mb-2 inline-block rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">
+          ⚠️ Pregunta trampa
+        </p>
+      )}
       <h2 className="mb-5 text-lg font-semibold leading-snug">{data.pregunta}</h2>
 
       {!respondida ? (
@@ -45,6 +54,12 @@ export default function Question({ data, onResuelto }) {
               {opcion.texto}
             </button>
           ))}
+          <button
+            className="rounded-xl border-2 border-dashed border-slate-300 p-3 text-left text-sm text-slate-500 hover:border-slate-400 dark:border-slate-600 dark:text-slate-400"
+            onClick={() => setElegida(NO_SE)}
+          >
+            🤷 No sé
+          </button>
         </div>
       ) : (
         <div>
@@ -63,20 +78,34 @@ export default function Question({ data, onResuelto }) {
             <p
               className={`font-medium ${acerto ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-700 dark:text-slate-200'}`}
             >
-              {acerto ? 'Correcto.' : 'Esta vez no era esa opción. Así se entiende mejor:'}
+              {acerto
+                ? 'Correcto.'
+                : elegida.noSe
+                  ? 'Bien hecho en decir "No sé": adivinar te enseña a confiar en lo que no sabes. Aquí va:'
+                  : 'Esta vez no era esa opción. Así se entiende mejor:'}
             </p>
-            {!acerto && (
+            {!acerto && !elegida.noSe && (
               <p className="rounded-lg bg-rose-50 p-3 dark:bg-rose-900/20">
-                <span className="font-semibold">Tu elección:</span> {elegida.explicacion}
+                <span className="font-semibold">Por qué no:</span> {elegida.explicacion}
               </p>
             )}
             <p className="rounded-lg bg-emerald-50 p-3 dark:bg-emerald-900/20">
               <span className="font-semibold">La correcta:</span> {correcta.explicacion}
             </p>
+            {data.ejemplo &&
+              (verEjemplo ? (
+                <p className="rounded-lg bg-sky-50 p-3 dark:bg-sky-900/20">
+                  <span className="font-semibold">Ejemplo de tu mundo:</span> {data.ejemplo}
+                </p>
+              ) : (
+                <button className="enlace-discreto" onClick={() => setVerEjemplo(true)}>
+                  💡 Ver un ejemplo
+                </button>
+              ))}
           </div>
 
           <button className="btn-primario" onClick={() => onResuelto(acerto ? 'bien' : 'mal')}>
-            Siguiente
+            {textoSiguiente}
           </button>
         </div>
       )}

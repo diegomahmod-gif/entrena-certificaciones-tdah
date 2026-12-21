@@ -41,6 +41,11 @@ export default function Flashcard({ data, onResuelto }) {
           <p className="mb-6 rounded-xl bg-slate-100 p-4 text-base leading-relaxed dark:bg-slate-700/60">
             {data.explicacion}
           </p>
+          {data.ejemplo && (
+            <p className="mb-6 rounded-xl bg-sky-50 p-4 text-sm leading-relaxed dark:bg-sky-900/20">
+              <span className="font-semibold">Ejemplo de tu mundo:</span> {data.ejemplo}
+            </p>
+          )}
           <p className="mb-2 text-sm text-slate-500 dark:text-slate-400">¿Lo sabías?</p>
           <BotonesAutoevaluacion onGrado={onResuelto} />
         </div>

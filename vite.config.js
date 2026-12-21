@@ -2,8 +2,9 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 export default defineConfig({
-  // Obligatorio para GitHub Pages de proyecto: sin esto la web sale en blanco.
-  base: '/entrena-certificaciones-tdah/',
+  // Rutas relativas: la misma build funciona en GitHub Pages
+  // (/entrena-certificaciones-tdah/), en una subcarpeta de Infomaniak o en la raíz.
+  base: './',
   plugins: [react()],
   build: {
     rollupOptions: {

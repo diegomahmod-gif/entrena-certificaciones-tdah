@@ -7,6 +7,9 @@ import Session from './pages/Session.jsx'
 import Rafaga from './pages/Rafaga.jsx'
 import Progress from './pages/Progress.jsx'
 import Settings from './pages/Settings.jsx'
+import Aprender from './pages/Aprender.jsx'
+import Reel from './pages/Reel.jsx'
+import Metodo from './pages/Metodo.jsx'
 import Pomodoro from './components/Pomodoro.jsx'
 import StreakBadge from './components/StreakBadge.jsx'
 
@@ -53,7 +56,9 @@ export default function App() {
   const codigoActivo = estado.examenActivo ?? obtenerIndice().examenes[0]?.codigo
   const examenActivo = carga.examenes.find((e) => e.meta.codigo === codigoActivo)
   const enItem =
-    (vista === 'sesion' && estado.sesion && !estado.sesion.terminada) || vista === 'rafaga'
+    (vista === 'sesion' && estado.sesion && !estado.sesion.terminada) ||
+    vista === 'rafaga' ||
+    vista === 'reel'
 
   const contexto = {
     estado,
@@ -66,7 +71,7 @@ export default function App() {
 
   const navBoton = (id, etiqueta) => (
     <button
-      className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+      className={`whitespace-nowrap rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors ${
         vista === id
           ? 'bg-slate-200 text-slate-900 dark:bg-slate-700 dark:text-white'
           : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
@@ -82,24 +87,30 @@ export default function App() {
     <EstadoContexto.Provider value={contexto}>
       <div className="flex min-h-screen flex-col">
         <header className="border-b border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
-          <div className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-4 py-3">
+          <div className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-4 pt-3">
             <button
-              className="text-base font-bold text-slate-900 dark:text-white"
+              className="text-lg font-black text-slate-900 dark:text-white"
               onClick={() => setVista('inicio')}
             >
-              Entrena<span className="text-sky-500">Cert</span>
+              Estu<span className="text-sky-500">dio</span>
             </button>
-            <nav className="flex items-center gap-1" aria-label="Navegación principal">
-              {navBoton('inicio', 'Inicio')}
-              {navBoton('rafaga', 'Ráfaga')}
-              {navBoton('progreso', 'Progreso')}
-              {navBoton('ajustes', 'Ajustes')}
-            </nav>
             <div className="flex items-center gap-3">
               <StreakBadge racha={estado.racha} />
               <Pomodoro ocultarContador={enItem} />
             </div>
           </div>
+          <nav
+            className="mx-auto flex max-w-3xl items-center gap-1 overflow-x-auto px-3 py-2"
+            aria-label="Navegación principal"
+          >
+            {navBoton('inicio', '🏠 Inicio')}
+            {navBoton('aprender', '📖 Aprender')}
+            {navBoton('reel', '🎬 Reel')}
+            {navBoton('rafaga', '⚡ Ráfaga')}
+            {navBoton('progreso', '📈 Progreso')}
+            {navBoton('metodo', '🧠 Mi método')}
+            {navBoton('ajustes', '⚙️')}
+          </nav>
         </header>
 
         <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6">
@@ -108,6 +119,9 @@ export default function App() {
           {vista === 'rafaga' && <Rafaga />}
           {vista === 'progreso' && <Progress />}
           {vista === 'ajustes' && <Settings />}
+          {vista === 'aprender' && <Aprender key={examenActivo?.meta?.codigo} />}
+          {vista === 'reel' && <Reel key={examenActivo?.meta?.codigo} />}
+          {vista === 'metodo' && <Metodo />}
         </main>
 
         <footer className="border-t border-slate-200 px-4 py-4 text-center text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400">
@@ -115,8 +129,7 @@ export default function App() {
             {examenActivo?.datos?.notaLegal}
           </p>
           <p className="mx-auto mt-2 max-w-2xl font-medium">
-            Esta app entrena conocimiento y razonamiento; no reemplaza los labs reales de
-            Azure/Power BI.
+            Esta app entrena conocimiento y razonamiento; no reemplaza los labs reales.
           </p>
         </footer>
       </div>

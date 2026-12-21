@@ -1,0 +1,677 @@
+{
+ "examen": "APRENDER",
+ "nombre": "Aprender a aprender (tu manual de usuario)",
+ "certificacion": "Tu propio sistema de estudio",
+ "area": "Aprender",
+ "estado": "activo",
+ "cobertura": "completa",
+ "notaLegal": "Basado en investigación sobre aprendizaje (recuperación activa, espaciado, intercalado, elaboración) y en el diseño de esta app. No es un diagnóstico.",
+ "dominios": [
+  {
+   "id": "apr-d1",
+   "dominio": "Cómo se enciende tu foco",
+   "ponderacion": "",
+   "subtemas": [
+    "Interés, novedad, reto, urgencia",
+    "Dopamina y anticipación",
+    "Coste de arranque"
+   ],
+   "leccion": {
+    "gancho": "¿Por qué puedes pasar 4 horas seguidas en un juego y no 10 minutos leyendo sobre Conditional Access?",
+    "resumen": "Tu atención no se enciende por importancia ni por deber: se enciende por interés, novedad, reto y urgencia. La dopamina no se dispara tanto con la recompensa como con la anticipación de una recompensa incierta. Por eso un premio fijo aburre en días y un reto con riesgo engancha. El cuello de botella casi nunca es aguantar, es empezar: cuanto menor el coste de arranque, más veces estudias. La app está hecha para eso: un botón, 60 segundos, algo que perder.",
+    "puntos": [
+     "Las 4 palancas: interés, novedad, reto, urgencia.",
+     "'Es importante para mi futuro' casi no activa nada.",
+     "La dopamina vive en la anticipación de lo incierto.",
+     "Un premio predecible deja de motivar en pocos días.",
+     "El problema principal es iniciar, no persistir.",
+     "Sesiones cortas caben en los huecos reales del día."
+    ],
+    "analogia": "Tu foco es como un motor diésel viejo: cuesta arrancarlo, pero una vez caliente tira horas. Lo que hay que reducir es el esfuerzo de la llave.",
+    "ejemplo": "El sábado en clase SC-300, cazar errores del profe te tuvo 4 horas atento: había reto (¿lo pillo?), novedad y urgencia (preguntar antes de que cambie de tema).",
+    "trampas": [
+     "Creer que falta disciplina cuando falta diseño.",
+     "Hacer sesiones largas 'para compensar' en vez de cortas y frecuentes.",
+     "Confundir dopamina con serotonina u oxitocina."
+    ],
+    "explicaloTu": "Explica con tus palabras por qué te enganchas a un juego y qué tendría que tener una sesión de estudio para engancharte igual.",
+    "claves": [
+     "interes",
+     "novedad",
+     "reto",
+     "urgencia",
+     "arranc"
+    ]
+   },
+   "flashcards": [
+    {
+     "id": "apr-d1-f01",
+     "concepto": "Las 4 palancas que encienden tu atención",
+     "explicacion": "Interés, novedad, reto y urgencia."
+    },
+    {
+     "id": "apr-d1-f02",
+     "concepto": "¿Cuándo se dispara más la dopamina?",
+     "explicacion": "Con la anticipación de una recompensa incierta, no con el premio fijo."
+    },
+    {
+     "id": "apr-d1-f03",
+     "concepto": "El verdadero cuello de botella",
+     "explicacion": "Empezar. Bajar el coste de arranque vale más que alargar la sesión."
+    }
+   ],
+   "preguntas": [
+    {
+     "id": "apr-d1-q01",
+     "pregunta": "¿Qué activa de verdad la atención de un cerebro que se aburre fácil?",
+     "opciones": [
+      {
+       "texto": "Interés, novedad, reto y urgencia",
+       "correcta": true,
+       "explicacion": "Son las cuatro palancas; con dos a cero, ninguna app engancha."
+      },
+      {
+       "texto": "La importancia de la tarea para el futuro",
+       "correcta": false,
+       "explicacion": "Saber que algo es importante casi no enciende el foco; por eso postergas lo importante."
+      },
+      {
+       "texto": "Las consecuencias a largo plazo",
+       "correcta": false,
+       "explicacion": "Lo lejano no genera señal hoy."
+      },
+      {
+       "texto": "La fuerza de voluntad",
+       "correcta": false,
+       "explicacion": "La voluntad se agota; el diseño de la tarea es lo que funciona."
+      }
+     ],
+     "trampa": false
+    },
+    {
+     "id": "apr-d1-q02",
+     "pregunta": "¿Por qué un premio fijo (+10 XP siempre) deja de motivar?",
+     "opciones": [
+      {
+       "texto": "Porque el cerebro lo predice y deja de anticiparlo",
+       "correcta": true,
+       "explicacion": "La señal está en lo incierto; lo predecible se habitúa."
+      },
+      {
+       "texto": "Porque 10 XP es poco",
+       "correcta": false,
+       "explicacion": "El tamaño importa menos que la incertidumbre."
+      },
+      {
+       "texto": "Porque los puntos no sirven para nada",
+       "correcta": false,
+       "explicacion": "Los puntos funcionan si hay incertidumbre y riesgo."
+      },
+      {
+       "texto": "Porque se olvida el número",
+       "correcta": false,
+       "explicacion": "No es memoria, es habituación."
+      }
+     ],
+     "trampa": false
+    },
+    {
+     "id": "apr-d1-q03",
+     "pregunta": "Para estudiar más a menudo, ¿qué conviene reducir primero?",
+     "opciones": [
+      {
+       "texto": "El coste de arrancar una sesión",
+       "correcta": true,
+       "explicacion": "Un botón y 60 segundos: arrancar es lo más difícil."
+      },
+      {
+       "texto": "La duración de las pausas",
+       "correcta": false,
+       "explicacion": "Las pausas no son el problema principal."
+      },
+      {
+       "texto": "El número de preguntas difíciles",
+       "correcta": false,
+       "explicacion": "La dificultad bien medida engancha."
+      },
+      {
+       "texto": "Las notificaciones del móvil",
+       "correcta": false,
+       "explicacion": "Ayuda, pero no ataca el problema de iniciar."
+      }
+     ],
+     "trampa": false
+    },
+    {
+     "id": "apr-d1-q04",
+     "pregunta": "¿Qué neurotransmisores gobiernan sobre todo la motivación y el foco?",
+     "opciones": [
+      {
+       "texto": "Dopamina y noradrenalina",
+       "correcta": true,
+       "explicacion": "Son las del sistema de recompensa y alerta."
+      },
+      {
+       "texto": "Serotonina y oxitocina",
+       "correcta": false,
+       "explicacion": "Serotonina va de ánimo y oxitocina de vínculo."
+      },
+      {
+       "texto": "Melatonina y cortisol",
+       "correcta": false,
+       "explicacion": "Regulan sueño y estrés, no el enganche."
+      },
+      {
+       "texto": "Endorfinas solamente",
+       "correcta": false,
+       "explicacion": "Tienen que ver con dolor y bienestar, no con anticipar."
+      }
+     ],
+     "trampa": true
+    },
+    {
+     "id": "apr-d1-q05",
+     "pregunta": "¿Dónde gana una app de estudio a la tentación de distraerse?",
+     "opciones": [
+      {
+       "texto": "En los huecos de 3 a 5 minutos (bus, cola, antes de jugar)",
+       "correcta": true,
+       "explicacion": "Ahí el rival es el scroll, y al scroll sí se le gana."
+      },
+      {
+       "texto": "En la tarde libre de 2 horas",
+       "correcta": false,
+       "explicacion": "Esa franja la gana el juego; pelearla solo da culpa."
+      },
+      {
+       "texto": "De madrugada",
+       "correcta": false,
+       "explicacion": "Dormir mal empeora la memoria."
+      },
+      {
+       "texto": "Durante la clase",
+       "correcta": false,
+       "explicacion": "En clase toca la clase."
+      }
+     ],
+     "trampa": false
+    }
+   ],
+   "escenarios": []
+  },
+  {
+   "id": "apr-d2",
+   "dominio": "Técnicas que la ciencia respalda",
+   "ponderacion": "",
+   "subtemas": [
+    "Recuperación activa",
+    "Espaciado",
+    "Intercalado",
+    "Elaboración y Feynman",
+    "Pre-test"
+   ],
+   "leccion": {
+    "gancho": "Releer tus notas te da sensación de que lo sabes. ¿Y si esa sensación fuera una trampa?",
+    "resumen": "Las técnicas con más evidencia son simples. Recuperación activa: sacar la información de la cabeza (test, tarjeta, explicar) fija mucho más que releer. Espaciado: repasar con intervalos crecientes vence al olvido. Intercalado: mezclar temas parecidos te obliga a distinguirlos, como en el examen. Elaboración: explicar el porqué y conectar con lo que ya sabes (técnica Feynman: explícalo simple, detecta huecos, vuelve a la fuente). Pre-test: intentar responder antes de estudiar despierta curiosidad y mejora lo que aprendes después, siempre que sean pocas preguntas.",
+    "puntos": [
+     "Recuperar > releer.",
+     "Espaciar > concentrar todo en un día.",
+     "Intercalar temas parecidos al repasar.",
+     "Explicar con tus palabras revela lo que no entiendes.",
+     "Un pre-test corto (2-3 preguntas) prepara el cerebro.",
+     "Feedback inmediato con el porqué de cada error."
+    ],
+    "analogia": "La memoria es un camino en el bosque: no se marca mirándolo en el mapa, se marca caminándolo varias veces, con días entre cada paseo.",
+    "ejemplo": "Las cajas de Leitner de esta app son espaciado: lo que fallas vuelve hoy, lo que sabes vuelve en 1, 3, 7 y 21 días.",
+    "trampas": [
+     "Confundir familiaridad (me suena) con saberlo (lo puedo sacar sin ayuda).",
+     "Hacer un test de 80 preguntas de algo nunca visto: frustra.",
+     "Repasar justo después de estudiar y creer que ya está fijado."
+    ],
+    "explicaloTu": "Explícale a un compañero de SC-300 por qué hacer preguntas es mejor que releer las diapositivas.",
+    "claves": [
+     "recuper",
+     "espaci",
+     "releer",
+     "explic",
+     "olvid"
+    ]
+   },
+   "flashcards": [
+    {
+     "id": "apr-d2-f01",
+     "concepto": "Recuperación activa",
+     "explicacion": "Sacar la información de memoria (test, tarjeta, explicar) en vez de releerla."
+    },
+    {
+     "id": "apr-d2-f02",
+     "concepto": "Efecto espaciado",
+     "explicacion": "Repasar con intervalos crecientes retiene más que estudiar todo junto."
+    },
+    {
+     "id": "apr-d2-f03",
+     "concepto": "Técnica Feynman",
+     "explicacion": "Explicarlo simple, detectar huecos, volver a la fuente y simplificar otra vez."
+    },
+    {
+     "id": "apr-d2-f04",
+     "concepto": "Ilusión de competencia",
+     "explicacion": "Creer que sabes algo porque te resulta familiar al releerlo."
+    }
+   ],
+   "preguntas": [
+    {
+     "id": "apr-d2-q01",
+     "pregunta": "¿Qué fija más un concepto en la memoria a largo plazo?",
+     "opciones": [
+      {
+       "texto": "Intentar recordarlo sin mirar y luego comprobar",
+       "correcta": true,
+       "explicacion": "Es la recuperación activa: el esfuerzo de sacar la información la fortalece."
+      },
+      {
+       "texto": "Releer el resumen tres veces",
+       "correcta": false,
+       "explicacion": "Da familiaridad, no recuerdo; es la ilusión de competencia."
+      },
+      {
+       "texto": "Subrayar los puntos clave",
+       "correcta": false,
+       "explicacion": "Subrayar es pasivo; casi no mejora la retención."
+      },
+      {
+       "texto": "Copiar las notas a limpio",
+       "correcta": false,
+       "explicacion": "Copiar ocupa tiempo sin obligarte a recordar."
+      }
+     ],
+     "trampa": false
+    },
+    {
+     "id": "apr-d2-q02",
+     "pregunta": "Tienes 3 horas para un tema. ¿Qué reparto retiene más?",
+     "opciones": [
+      {
+       "texto": "1 hora hoy, 1 dentro de 2 días, 1 a la semana siguiente",
+       "correcta": true,
+       "explicacion": "Es el efecto espaciado: el olvido parcial entre sesiones obliga a reconstruir y fija más."
+      },
+      {
+       "texto": "3 horas seguidas hoy",
+       "correcta": false,
+       "explicacion": "El atracón da sensación de dominio que se evapora."
+      },
+      {
+       "texto": "3 horas la noche antes del examen",
+       "correcta": false,
+       "explicacion": "Funciona para mañana, no para un mes."
+      },
+      {
+       "texto": "30 minutos cada hora del mismo día",
+       "correcta": false,
+       "explicacion": "Sigue siendo el mismo día: poco espaciado."
+      }
+     ],
+     "trampa": false
+    },
+    {
+     "id": "apr-d2-q03",
+     "pregunta": "¿Cuándo ayuda un test sobre algo que aún no has estudiado?",
+     "opciones": [
+      {
+       "texto": "Cuando son 2 o 3 preguntas antes de la lección",
+       "correcta": true,
+       "explicacion": "El pre-test corto despierta curiosidad y prepara; uno largo solo frustra."
+      },
+      {
+       "texto": "Nunca, solo genera frustración",
+       "correcta": false,
+       "explicacion": "Un pre-test corto sí ayuda, con evidencia."
+      },
+      {
+       "texto": "Cuando son 80 preguntas seguidas",
+       "correcta": false,
+       "explicacion": "Demasiado: la sensación de fracaso te haría abandonar."
+      },
+      {
+       "texto": "Solo si aciertas la mayoría",
+       "correcta": false,
+       "explicacion": "El beneficio aparece aunque falles."
+      }
+     ],
+     "trampa": true
+    },
+    {
+     "id": "apr-d2-q04",
+     "pregunta": "Al repasar SC-300, ¿por qué conviene mezclar PIM, Access Reviews y Entitlement Management?",
+     "opciones": [
+      {
+       "texto": "Porque te obliga a distinguir conceptos parecidos, como en el examen",
+       "correcta": true,
+       "explicacion": "Es el intercalado: entrenas la decisión de cuál aplica."
+      },
+      {
+       "texto": "Porque así se termina antes",
+       "correcta": false,
+       "explicacion": "No es más rápido; es más eficaz."
+      },
+      {
+       "texto": "Porque Microsoft los evalúa juntos en una sola pregunta",
+       "correcta": false,
+       "explicacion": "No necesariamente; el motivo es discriminar entre ellos."
+      },
+      {
+       "texto": "Porque son el mismo servicio",
+       "correcta": false,
+       "explicacion": "Son servicios distintos de Identity Governance."
+      }
+     ],
+     "trampa": false
+    },
+    {
+     "id": "apr-d2-q05",
+     "pregunta": "Explicas Conditional Access a un amigo que no es de IT y te trabas en 'condiciones'. ¿Qué te dice eso?",
+     "opciones": [
+      {
+       "texto": "Que ahí tienes un hueco que repasar",
+       "correcta": true,
+       "explicacion": "Es la técnica Feynman: el atasco señala lo que no entiendes."
+      },
+      {
+       "texto": "Que el tema es demasiado difícil para ti",
+       "correcta": false,
+       "explicacion": "No: te dice exactamente dónde mirar."
+      },
+      {
+       "texto": "Que tu amigo no presta atención",
+       "correcta": false,
+       "explicacion": "El atasco es tuyo, y es información útil."
+      },
+      {
+       "texto": "Que hay que releer todo el módulo",
+       "correcta": false,
+       "explicacion": "Solo hay que volver al hueco concreto."
+      }
+     ],
+     "trampa": false
+    }
+   ],
+   "escenarios": []
+  },
+  {
+   "id": "apr-d3",
+   "dominio": "Tu sistema: el ciclo diario",
+   "ponderacion": "",
+   "subtemas": [
+    "Verificar ayer",
+    "Entender",
+    "Explicarlo tú",
+    "Aplicarlo",
+    "Una sola cosa al día"
+   ],
+   "leccion": {
+    "gancho": "¿Qué pasaría si cada día estudiaras solo una cosa, pero nunca la olvidaras?",
+    "resumen": "Tu sistema tiene cuatro pasos y unos 20 minutos. 1) Verificar ayer: un repaso rápido de lo de ayer; si no lo sabes, repites. 2) Entender: la app te explica el bloque nuevo con ejemplos de tu mundo antes de preguntarte nada. 3) Explicarlo tú: lo cuentas con tus palabras, por escrito o por voz, y la app comprueba las ideas clave. 4) Usarlo: quiz corto con umbral del 80 %, y si puedes, lo aplicas a algo real ese día. Regla de oro: una sola cosa al día y no avanzas hasta comprobar al día siguiente que la sabes.",
+    "puntos": [
+     "Verificar ayer → Entender → Explicarlo tú → Aplicar.",
+     "Una sola cosa nueva al día.",
+     "Umbral del 80 % para dar un tema por aprendido.",
+     "El repaso vencido va siempre primero.",
+     "Cerrar la sesión sabiendo qué toca mañana.",
+     "Ráfaga y Reel para los huecos del día."
+    ],
+    "analogia": "Como subir de nivel en un juego: no pasas al jefe siguiente sin haber superado el anterior, y cada día guardas la partida.",
+    "ejemplo": "Lunes aprendes PIM. Martes la app te hace 3 preguntas de PIM primero; si las aciertas, toca Access Reviews; si no, vuelves a PIM.",
+    "trampas": [
+     "Saltarse el paso de explicarlo tú porque 'ya lo entendí'.",
+     "Aprender tres temas el mismo día por entusiasmo.",
+     "Dejar el repaso para el fin de semana."
+    ],
+    "explicaloTu": "Describe los 4 pasos de tu sesión diaria y por qué existe cada uno.",
+    "claves": [
+     "ayer",
+     "entender",
+     "explic",
+     "aplic",
+     "80"
+    ]
+   },
+   "flashcards": [
+    {
+     "id": "apr-d3-f01",
+     "concepto": "Los 4 pasos de tu sesión",
+     "explicacion": "Verificar ayer, entender, explicarlo tú, aplicarlo."
+    },
+    {
+     "id": "apr-d3-f02",
+     "concepto": "Umbral para dar un tema por aprendido",
+     "explicacion": "80 % en el quiz de cierre."
+    },
+    {
+     "id": "apr-d3-f03",
+     "concepto": "Regla de oro",
+     "explicacion": "Una sola cosa nueva al día; no avanzas sin comprobarla al día siguiente."
+    }
+   ],
+   "preguntas": [
+    {
+     "id": "apr-d3-q01",
+     "pregunta": "¿Qué va primero en tu sesión diaria?",
+     "opciones": [
+      {
+       "texto": "Verificar lo de ayer",
+       "correcta": true,
+       "explicacion": "Si no lo verificas, construyes sobre arena."
+      },
+      {
+       "texto": "Aprender el tema nuevo",
+       "correcta": false,
+       "explicacion": "Lo nuevo va después de comprobar lo anterior."
+      },
+      {
+       "texto": "El quiz del tema nuevo",
+       "correcta": false,
+       "explicacion": "El quiz cierra, no abre."
+      },
+      {
+       "texto": "Ráfaga de 60 segundos",
+       "correcta": false,
+       "explicacion": "Ráfaga es para huecos sueltos, no sustituye la verificación."
+      }
+     ],
+     "trampa": false
+    },
+    {
+     "id": "apr-d3-q02",
+     "pregunta": "¿Por qué el paso 'Explicarlo tú' es el que más fija?",
+     "opciones": [
+      {
+       "texto": "Porque obliga a reconstruir la idea y revela los huecos",
+       "correcta": true,
+       "explicacion": "Explicar es recuperación + elaboración a la vez."
+      },
+      {
+       "texto": "Porque es el más largo",
+       "correcta": false,
+       "explicacion": "La duración no es la razón."
+      },
+      {
+       "texto": "Porque la app te da XP extra",
+       "correcta": false,
+       "explicacion": "El XP es secundario; el efecto es cognitivo."
+      },
+      {
+       "texto": "Porque así memorizas la frase exacta",
+       "correcta": false,
+       "explicacion": "No buscas memorizar frases, sino entender."
+      }
+     ],
+     "trampa": false
+    },
+    {
+     "id": "apr-d3-q03",
+     "pregunta": "Sacas 60 % en el quiz de cierre de un tema. ¿Qué toca?",
+     "opciones": [
+      {
+       "texto": "Repasarlo y repetir el quiz otro día",
+       "correcta": true,
+       "explicacion": "Por debajo del 80 % el tema sigue en rojo; el re-quiz va espaciado."
+      },
+      {
+       "texto": "Pasar al siguiente tema",
+       "correcta": false,
+       "explicacion": "Construirías sobre una base floja."
+      },
+      {
+       "texto": "Repetir el quiz ahora mismo hasta sacar 80 %",
+       "correcta": false,
+       "explicacion": "Al momento mides memoria inmediata, no aprendizaje."
+      },
+      {
+       "texto": "Abandonar ese tema",
+       "correcta": false,
+       "explicacion": "Es justo el que más falta te hace."
+      }
+     ],
+     "trampa": false
+    }
+   ],
+   "escenarios": []
+  },
+  {
+   "id": "apr-d4",
+   "dominio": "Trampas del estudiante (y cómo esquivarlas)",
+   "ponderacion": "",
+   "subtemas": [
+    "Ilusión de competencia",
+    "Maratones",
+    "Multitarea",
+    "Saltar de tema",
+    "Hiperfoco mal dirigido"
+   ],
+   "leccion": {
+    "gancho": "¿Cuántas veces has terminado un curso entero y a la semana no recordabas casi nada?",
+    "resumen": "Las trampas más comunes parecen estudio pero no lo son: releer y subrayar (dan familiaridad, no memoria), estudiar en maratón la víspera, hacer varias cosas a la vez, y saltar de tema en tema siguiendo la novedad. Tu hiperfoco es una fuerza enorme, pero si no lo diriges se va a lo más nuevo (un curso nuevo, una app nueva) en vez de a lo que toca. La solución no es reprimirlo: es darle a lo que toca las mismas palancas (reto, novedad, urgencia) y poner un tope a lo nuevo hasta terminar lo actual.",
+    "puntos": [
+     "Familiar no es sabido.",
+     "El maratón olvida rápido.",
+     "La multitarea divide la atención y la memoria.",
+     "La novedad tira; ponle tope a lo nuevo.",
+     "El hiperfoco se dirige, no se reprime.",
+     "Terminar una certificación vale más que empezar tres."
+    ],
+    "analogia": "El hiperfoco es un láser: si lo apuntas a la pared equivocada, la quema igual de rápido.",
+    "ejemplo": "AZ-900 y AZ-104 aprobados pero 'con poca retención': típico de estudiar para el examen sin repaso espaciado después.",
+    "trampas": [
+     "Abrir un curso nuevo cada vez que el actual se pone difícil.",
+     "Medir el estudio en horas en vez de en lo que recuerdas.",
+     "Creer que ver el vídeo equivale a haber aprendido."
+    ],
+    "explicaloTu": "Cuenta una vez en que tu hiperfoco se fue a algo nuevo en vez de a lo que tocaba, y qué regla te habría ayudado.",
+    "claves": [
+     "hiperfoco",
+     "novedad",
+     "tope",
+     "releer",
+     "maraton"
+    ]
+   },
+   "flashcards": [
+    {
+     "id": "apr-d4-f01",
+     "concepto": "Por qué releer engaña",
+     "explicacion": "Da familiaridad: reconoces el texto, pero no podrías sacarlo de memoria."
+    },
+    {
+     "id": "apr-d4-f02",
+     "concepto": "Qué hacer con el hiperfoco",
+     "explicacion": "Dirigirlo: dale a lo que toca reto, novedad y urgencia, y pon tope a lo nuevo."
+    }
+   ],
+   "preguntas": [
+    {
+     "id": "apr-d4-q01",
+     "pregunta": "Terminas de ver un vídeo de 40 min y 'lo entendiste todo'. ¿Qué es lo más probable?",
+     "opciones": [
+      {
+       "texto": "Que te resulte familiar, pero no podrías explicarlo sin mirar",
+       "correcta": true,
+       "explicacion": "Es la ilusión de competencia: comprobarlo con 3 preguntas lo desmiente o confirma."
+      },
+      {
+       "texto": "Que ya está aprendido",
+       "correcta": false,
+       "explicacion": "Entender al verlo no es poder recuperarlo después."
+      },
+      {
+       "texto": "Que ya no necesitas repasarlo",
+       "correcta": false,
+       "explicacion": "Sin repaso espaciado, en una semana queda poco."
+      },
+      {
+       "texto": "Que el vídeo era fácil",
+       "correcta": false,
+       "explicacion": "Puede ser, pero eso no garantiza memoria."
+      }
+     ],
+     "trampa": false
+    },
+    {
+     "id": "apr-d4-q02",
+     "pregunta": "A mitad de SC-300 descubres un curso nuevo de IA que te encanta. ¿Qué haces?",
+     "opciones": [
+      {
+       "texto": "Le pones un tope semanal corto y sigues con SC-300 como prioridad",
+       "correcta": true,
+       "explicacion": "Diriges el hiperfoco sin reprimirlo."
+      },
+      {
+       "texto": "Lo empiezas ya a tope y retomas SC-300 después",
+       "correcta": false,
+       "explicacion": "Típico: la novedad gana y lo importante queda a medias."
+      },
+      {
+       "texto": "Lo ignoras por completo",
+       "correcta": false,
+       "explicacion": "Reprimir el interés quema; mejor dosificarlo."
+      },
+      {
+       "texto": "Dejas SC-300",
+       "correcta": false,
+       "explicacion": "Faltan días para terminar el curso; sería perder lo invertido."
+      }
+     ],
+     "trampa": true
+    },
+    {
+     "id": "apr-d4-q03",
+     "pregunta": "¿Por qué estudiar con Teams, WhatsApp y YouTube abiertos rinde poco?",
+     "opciones": [
+      {
+       "texto": "Porque cada cambio de foco tiene un coste y fragmenta la memoria",
+       "correcta": true,
+       "explicacion": "La multitarea real no existe: alternas y pierdes en cada cambio."
+      },
+      {
+       "texto": "Porque gasta batería",
+       "correcta": false,
+       "explicacion": "No es la razón."
+      },
+      {
+       "texto": "Porque los profes lo prohíben",
+       "correcta": false,
+       "explicacion": "Irrelevante para la memoria."
+      },
+      {
+       "texto": "No pasa nada si son pocas pestañas",
+       "correcta": false,
+       "explicacion": "Incluso pocas interrupciones bajan la retención."
+      }
+     ],
+     "trampa": false
+    }
+   ],
+   "escenarios": []
+  }
+ ]
+}

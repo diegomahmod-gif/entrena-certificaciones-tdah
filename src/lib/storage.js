@@ -26,6 +26,10 @@ export function estadoInicial() {
     // Sesión en curso o null. Persistida para poder reanudar tras recargar.
     sesion: null,
     racha: { dias: 0, ultimoDia: null },
+    // { [codigo]: { [dominioId]: { estado, mejor, intentos, fecha, explicacion } } }
+    aprendizaje: {},
+    // Modo Reel: { mejorRacha, jugadas, voz }
+    reel: { mejorRacha: 0, jugadas: 0, voz: true },
   }
 }
 
@@ -41,6 +45,8 @@ export function migrar(crudo) {
       ajustes: { ...base.ajustes, ...(crudo.ajustes || {}) },
       racha: { ...base.racha, ...(crudo.racha || {}) },
       rafaga: { ...base.rafaga, ...(crudo.rafaga || {}) },
+      aprendizaje: { ...base.aprendizaje, ...(crudo.aprendizaje || {}) },
+      reel: { ...base.reel, ...(crudo.reel || {}) },
     }
   }
   // Versión desconocida (futura o corrupta): no arriesgamos, estado limpio.

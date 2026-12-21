@@ -1,45 +1,17 @@
 {
-  "version": "1.0.0",
-  "generadoEl": "2026-09-29",
+  "version": "2.0.0",
+  "generadoEl": "2026-12-21",
   "idiomaContenido": "es (términos técnicos en inglés)",
   "examenes": [
-    {
-      "codigo": "PL-300",
-      "archivo": "pl-300.json",
-      "prioridad": 1,
-      "cobertura": "completa"
-    },
-    {
-      "codigo": "AZ-900",
-      "archivo": "az-900.json",
-      "prioridad": 1,
-      "cobertura": "completa"
-    },
-    {
-      "codigo": "AZ-104",
-      "archivo": "az-104.json",
-      "prioridad": 2,
-      "cobertura": "completa"
-    },
-    {
-      "codigo": "AZ-305",
-      "archivo": "az-305.json",
-      "prioridad": 1,
-      "cobertura": "completa"
-    },
-    {
-      "codigo": "AZ-500",
-      "archivo": "az-500.json",
-      "prioridad": 2,
-      "cobertura": "muestra",
-      "aviso": "Se retira el 2026-08-31; sucesor SC-500"
-    },
-    {
-      "codigo": "AZ-800",
-      "archivo": "az-800.json",
-      "prioridad": 1,
-      "cobertura": "completa",
-      "aviso": "Se retira el 2026-09-30; sucesor AZ-802 (examen único que reemplaza a AZ-800 + AZ-801)"
-    }
+    { "codigo": "SC-300", "archivo": "sc-300.json", "area": "Microsoft", "prioridad": 1, "cobertura": "completa", "titulo": "Identity and Access Administrator" },
+    { "codigo": "AI-FLUENCY", "archivo": "ai-fluency.json", "area": "IA", "prioridad": 1, "cobertura": "completa", "titulo": "AI Fluency (Anthropic Academy)" },
+    { "codigo": "APRENDER", "archivo": "aprender.json", "area": "Aprender", "prioridad": 1, "cobertura": "completa", "titulo": "Aprender a aprender" },
+    { "codigo": "AB-410", "archivo": "ab-410.json", "area": "Microsoft", "prioridad": 1, "cobertura": "completa", "titulo": "Power Platform: apps inteligentes" },
+    { "codigo": "AZ-305", "archivo": "az-305.json", "area": "Microsoft", "prioridad": 1, "cobertura": "completa", "titulo": "Azure Solutions Architect" },
+    { "codigo": "AZ-104", "archivo": "az-104.json", "area": "Microsoft", "prioridad": 2, "cobertura": "completa", "titulo": "Azure Administrator" },
+    { "codigo": "AZ-900", "archivo": "az-900.json", "area": "Microsoft", "prioridad": 2, "cobertura": "completa", "titulo": "Azure Fundamentals" },
+    { "codigo": "PL-300", "archivo": "pl-300.json", "area": "Microsoft", "prioridad": 2, "cobertura": "completa", "titulo": "Power BI Data Analyst" },
+    { "codigo": "AZ-800", "archivo": "az-800.json", "area": "Microsoft", "prioridad": 3, "cobertura": "completa", "titulo": "Windows Server Hybrid", "aviso": "Se retiró el 2026-09-30; sucesor AZ-802" },
+    { "codigo": "AZ-500", "archivo": "az-500.json", "area": "Microsoft", "prioridad": 3, "cobertura": "muestra", "titulo": "Azure Security", "aviso": "Se retiró el 2026-08-31; sucesor SC-500" }
   ]
 }

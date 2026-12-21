@@ -31,7 +31,12 @@ export function progresoExamen(examen, leitner = {}) {
     sumaPesos += peso
     suma += peso * progresoDominio(dominio, leitner)
   }
-  if (sumaPesos === 0) return 0
+  if (sumaPesos === 0) {
+    // Cursos sin ponderación oficial (AI Fluency, Aprender): media simple.
+    const n = examen.dominios.length
+    if (n === 0) return 0
+    return Math.round(examen.dominios.reduce((a, d) => a + progresoDominio(d, leitner), 0) / n)
+  }
   return Math.round(suma / sumaPesos)
 }
 
