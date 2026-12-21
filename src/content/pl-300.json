@@ -78,9 +78,9 @@
           "pregunta": "El perfilado muestra 0% de errores, pero al cargar el modelo aparecen errores en la columna Precio. ¿Causa más probable?",
           "opciones": [
             { "texto": "El perfilado analiza por defecto solo las primeras 1000 filas", "correcta": true, "explicacion": "Los errores están más allá de la fila 1000. Cambiando el perfilado a 'entire data set' se detectan antes de cargar." },
-            { "texto": "Power BI no puede perfilar columnas numéricas", "correcta": false, "explicacion": "El perfilado funciona con cualquier tipo de columna." },
-            { "texto": "El privacy level bloquea el análisis", "correcta": false, "explicacion": "Los privacy levels afectan a la combinación de orígenes, no al perfilado local." },
-            { "texto": "Los errores solo existen en DirectQuery", "correcta": false, "explicacion": "Los errores de conversión ocurren precisamente al importar; DirectQuery no importa datos." }
+            { "texto": "Power BI no puede perfilar columnas numéricas como Precio", "correcta": false, "explicacion": "El perfilado funciona con cualquier tipo de columna." },
+            { "texto": "El privacy level del origen bloquea el análisis", "correcta": false, "explicacion": "Los privacy levels afectan a la combinación de orígenes, no al perfilado local." },
+            { "texto": "Los errores de conversión solo existen en DirectQuery", "correcta": false, "explicacion": "Los errores de conversión ocurren precisamente al importar; DirectQuery no importa datos." }
           ]
         },
         {
@@ -97,10 +97,10 @@
           "id": "pl300-d1-q06",
           "pregunta": "El refresh de una query sobre SQL Server tarda 40 minutos. Un paso temprano de 'Changed Type' rompe el query folding. ¿Qué haces?",
           "opciones": [
-            { "texto": "Mover o eliminar el paso que rompe el folding para que los filtros se ejecuten en SQL Server", "correcta": true, "explicacion": "Con el folding intacto, el servidor origen hace el trabajo pesado y solo viajan los datos ya filtrados." },
-            { "texto": "Aumentar el timeout de la query", "correcta": false, "explicacion": "No reduce el trabajo; solo permite esperar más por el mismo problema." },
-            { "texto": "Pasar el modelo a DirectQuery", "correcta": false, "explicacion": "Cambiar el modo por un problema de refresh es desproporcionado y trae otras limitaciones." },
-            { "texto": "Dividir la query en dos archivos .pbix", "correcta": false, "explicacion": "Fragmentar el modelo no soluciona que las transformaciones se ejecuten localmente." }
+            { "texto": "Mover o eliminar el paso que rompe el folding", "correcta": true, "explicacion": "Así los filtros vuelven a ejecutarse en SQL Server: con el folding intacto, el servidor origen hace el trabajo pesado y solo viajan los datos ya filtrados." },
+            { "texto": "Aumentar el timeout de la query a 60 minutos", "correcta": false, "explicacion": "No reduce el trabajo; solo permite esperar más por el mismo problema." },
+            { "texto": "Pasar todo el modelo a modo DirectQuery", "correcta": false, "explicacion": "Cambiar el modo por un problema de refresh es desproporcionado y trae otras limitaciones." },
+            { "texto": "Dividir la query en dos archivos .pbix separados", "correcta": false, "explicacion": "Fragmentar el modelo no soluciona que las transformaciones se ejecuten localmente." }
           ]
         },
         {
@@ -108,8 +108,8 @@
           "pregunta": "Al combinar una query de un Excel interno con una API pública, aparece el aviso 'Formula.Firewall'. ¿Qué configuración está implicada?",
           "opciones": [
             { "texto": "Los privacy levels de los orígenes", "correcta": true, "explicacion": "El firewall de datos impide combinar orígenes con niveles de privacidad incompatibles, evitando fugas hacia el origen público." },
-            { "texto": "El gateway de datos", "correcta": false, "explicacion": "El gateway media refreshes en el servicio, no genera este aviso en Desktop." },
-            { "texto": "Las credenciales caducadas", "correcta": false, "explicacion": "Credenciales inválidas dan error de autenticación, no de firewall." },
+            { "texto": "La configuración del gateway de datos", "correcta": false, "explicacion": "El gateway media refreshes en el servicio, no genera este aviso en Desktop." },
+            { "texto": "Las credenciales caducadas del origen", "correcta": false, "explicacion": "Credenciales inválidas dan error de autenticación, no de firewall." },
             { "texto": "La sensitivity label del archivo", "correcta": false, "explicacion": "Las etiquetas de sensibilidad protegen documentos, no controlan la combinación de queries." }
           ]
         },
@@ -117,17 +117,17 @@
           "id": "pl300-d1-q08",
           "pregunta": "¿Cuál de estas tablas es la mejor candidata a tabla de hechos en un modelo de ventas retail?",
           "opciones": [
-            { "texto": "Tickets de venta con fecha, tienda, producto, cantidad e importe", "correcta": true, "explicacion": "Registra eventos medibles con claves hacia dimensiones: la definición de tabla de hechos." },
-            { "texto": "Catálogo de productos con categoría y marca", "correcta": false, "explicacion": "Es descriptiva y de baja cardinalidad: una dimensión clásica." },
-            { "texto": "Lista de tiendas con dirección y región", "correcta": false, "explicacion": "También es una dimensión: atributos para filtrar, no eventos." },
-            { "texto": "Calendario con festivos", "correcta": false, "explicacion": "Es la dimensión de fecha, no contiene hechos del negocio." }
+            { "texto": "Tickets de venta con fecha, producto, cantidad e importe", "correcta": true, "explicacion": "Registra eventos medibles con claves hacia dimensiones: la definición de tabla de hechos." },
+            { "texto": "Catálogo de productos con categoría, marca y color", "correcta": false, "explicacion": "Es descriptiva y de baja cardinalidad: una dimensión clásica." },
+            { "texto": "Lista de tiendas con dirección, región y gerente", "correcta": false, "explicacion": "También es una dimensión: atributos para filtrar, no eventos." },
+            { "texto": "Calendario con días festivos, trimestres y semanas", "correcta": false, "explicacion": "Es la dimensión de fecha, no contiene hechos del negocio." }
           ]
         },
         {
           "id": "pl300-d1-q09",
           "pregunta": "Analistas de otro equipo deben construir reports sobre tu modelo publicado, sin duplicar datos ni lógica. ¿Qué les recomiendas?",
           "opciones": [
-            { "texto": "Conectarse al shared semantic model (live connection)", "correcta": true, "explicacion": "Reutilizan medidas, relaciones y datos gobernados: una sola versión de la verdad sin duplicación." },
+            { "texto": "Conectarse en vivo al shared semantic model", "correcta": true, "explicacion": "Con una live connection reutilizan medidas, relaciones y datos gobernados: una sola versión de la verdad sin duplicación." },
             { "texto": "Pedir el .pbix y guardarlo con otro nombre", "correcta": false, "explicacion": "Duplica modelo y datos, y las copias divergen con el tiempo." },
             { "texto": "Exportar los datos a Excel y reimportarlos", "correcta": false, "explicacion": "Pierden medidas, relaciones, seguridad y frescura de datos." },
             { "texto": "Recrear las queries de Power Query a mano", "correcta": false, "explicacion": "Duplica esfuerzo y garantiza inconsistencias futuras." }
@@ -137,10 +137,10 @@
           "id": "pl300-d1-q10",
           "pregunta": "Una columna importada como texto contiene '1.234,56' (formato europeo) y al convertirla a decimal da errores. ¿Mejor solución en Power Query?",
           "opciones": [
-            { "texto": "Usar 'Change Type with Locale' con la configuración regional correcta", "correcta": true, "explicacion": "La conversión con locale interpreta separadores de miles y decimales según la región de origen." },
-            { "texto": "Replace errors con 0", "correcta": false, "explicacion": "Oculta el problema corrompiendo los datos: los valores europeos se perderían." },
-            { "texto": "Eliminar las filas con error", "correcta": false, "explicacion": "Descarta datos válidos que solo estaban mal interpretados." },
-            { "texto": "Dejar la columna como texto", "correcta": false, "explicacion": "Impide agregaciones numéricas y análisis posteriores." }
+            { "texto": "Convertirla con 'Change Type with Locale'", "correcta": true, "explicacion": "Con la configuración regional correcta, la conversión interpreta los separadores de miles y decimales según la región de origen." },
+            { "texto": "Aplicar 'Replace Errors' con el valor 0", "correcta": false, "explicacion": "Oculta el problema corrompiendo los datos: los valores europeos se perderían." },
+            { "texto": "Aplicar 'Remove Errors' sobre la columna", "correcta": false, "explicacion": "Descarta datos válidos que solo estaban mal interpretados." },
+            { "texto": "Dejar la columna con tipo texto y no convertirla", "correcta": false, "explicacion": "Impide agregaciones numéricas y análisis posteriores." }
           ]
         }
       ],
@@ -214,39 +214,39 @@
           "pregunta": "Tu tabla de hechos tiene OrderDate y ShipDate hacia la dimensión Fecha; la relación activa es OrderDate. ¿Cómo calculas ventas por fecha de envío?",
           "opciones": [
             { "texto": "CALCULATE([Ventas], USERELATIONSHIP(Hechos[ShipDate], Fecha[Date]))", "correcta": true, "explicacion": "USERELATIONSHIP activa la relación inactiva solo durante esa medida: el patrón estándar de role-playing dimension." },
-            { "texto": "Crear una segunda tabla Fecha duplicada", "correcta": false, "explicacion": "Duplica el modelo innecesariamente; solo se justifica si necesitas filtrar por ambas fechas a la vez." },
-            { "texto": "Cambiar la relación activa cada vez", "correcta": false, "explicacion": "Alterar el modelo por consulta es inviable y rompe el resto de medidas." },
-            { "texto": "Usar CROSSFILTER con Both", "correcta": false, "explicacion": "CROSSFILTER cambia la dirección del filtro, no qué relación está activa." }
+            { "texto": "Crear una segunda tabla Fecha duplicada solo para los envíos", "correcta": false, "explicacion": "Duplica el modelo innecesariamente; solo se justifica si necesitas filtrar por ambas fechas a la vez." },
+            { "texto": "Cambiar la relación activa del modelo antes de cada consulta", "correcta": false, "explicacion": "Alterar el modelo por consulta es inviable y rompe el resto de medidas." },
+            { "texto": "CALCULATE([Ventas], CROSSFILTER(Hechos[ShipDate], Fecha[Date], Both))", "correcta": false, "explicacion": "CROSSFILTER cambia la dirección del filtro, no qué relación está activa." }
           ]
         },
         {
           "id": "pl300-d2-q03",
           "pregunta": "¿Qué hace CALCULATE([Total Ventas], ALL(Producto)) en una matriz por categoría de producto?",
           "opciones": [
-            { "texto": "Devuelve el total ignorando los filtros de Producto en cada fila", "correcta": true, "explicacion": "ALL(Producto) elimina los filtros de esa tabla del contexto: útil como denominador para % del total." },
+            { "texto": "Devuelve el total ignorando los filtros de Producto", "correcta": true, "explicacion": "ALL(Producto) elimina los filtros de esa tabla del contexto: útil como denominador para % del total." },
             { "texto": "Devuelve las ventas solo de la categoría actual", "correcta": false, "explicacion": "Eso lo hace la medida sin modificar; ALL elimina precisamente ese filtro." },
-            { "texto": "Da error porque ALL requiere una columna", "correcta": false, "explicacion": "ALL acepta tanto tablas como columnas." },
-            { "texto": "Suma solo los productos sin categoría", "correcta": false, "explicacion": "ALL no filtra por valores vacíos; quita filtros." }
+            { "texto": "Da error, porque ALL requiere una columna y no una tabla", "correcta": false, "explicacion": "ALL acepta tanto tablas como columnas." },
+            { "texto": "Suma solo los productos que no tienen categoría asignada", "correcta": false, "explicacion": "ALL no filtra por valores vacíos; quita filtros." }
           ]
         },
         {
           "id": "pl300-d2-q04",
           "pregunta": "Tus medidas TOTALYTD devuelven resultados erráticos. ¿Causa más típica?",
           "opciones": [
-            { "texto": "No existe una tabla de fechas continua marcada como date table", "correcta": true, "explicacion": "Time intelligence asume una tabla de fechas con una fila por día y marcada como tal; sin ella los cálculos temporales fallan." },
-            { "texto": "TOTALYTD solo funciona en DirectQuery", "correcta": false, "explicacion": "Funciona en Import y (con matices de rendimiento) en otros modos." },
-            { "texto": "Falta un calculation group", "correcta": false, "explicacion": "Los calculation groups son opcionales, no un requisito de time intelligence." },
-            { "texto": "La medida debe ser una columna calculada", "correcta": false, "explicacion": "Time intelligence se usa precisamente en medidas." }
+            { "texto": "Falta una tabla de fechas marcada como date table", "correcta": true, "explicacion": "Time intelligence asume una tabla de fechas con una fila por día y marcada como tal; sin ella los cálculos temporales fallan." },
+            { "texto": "TOTALYTD solo funciona bien en modo DirectQuery", "correcta": false, "explicacion": "Funciona en Import y (con matices de rendimiento) en otros modos." },
+            { "texto": "Falta un calculation group de time intelligence", "correcta": false, "explicacion": "Los calculation groups son opcionales, no un requisito de time intelligence." },
+            { "texto": "La medida debería ser una columna calculada del modelo", "correcta": false, "explicacion": "Time intelligence se usa precisamente en medidas." }
           ]
         },
         {
           "id": "pl300-d2-q05",
           "pregunta": "Modelas inventario diario por almacén. En la vista mensual, ¿qué valor debe mostrar el stock?",
           "opciones": [
-            { "texto": "El stock del último día del periodo (semi-aditivo)", "correcta": true, "explicacion": "El stock no se suma en el tiempo: el valor correcto del mes es el saldo a cierre, p. ej. CALCULATE(SUM(...), LASTDATE(Fecha[Date]))." },
+            { "texto": "El stock del último día del periodo", "correcta": true, "explicacion": "El stock es una medida semi-aditiva: no se suma en el tiempo. El valor correcto del mes es el saldo a cierre, p. ej. CALCULATE(SUM(...), LASTDATE(Fecha[Date]))." },
             { "texto": "La suma del stock de todos los días", "correcta": false, "explicacion": "Sumaría 30 veces el inventario: error clásico de medida aditiva mal aplicada." },
-            { "texto": "El promedio simple sin más análisis", "correcta": false, "explicacion": "Puede ser métrica secundaria, pero el estándar de negocio para 'stock del mes' es el cierre." },
-            { "texto": "El máximo del mes", "correcta": false, "explicacion": "El pico de stock no representa la posición a fin de mes." }
+            { "texto": "El promedio simple de los días del mes", "correcta": false, "explicacion": "Puede ser métrica secundaria, pero el estándar de negocio para 'stock del mes' es el cierre." },
+            { "texto": "El stock máximo registrado en el mes", "correcta": false, "explicacion": "El pico de stock no representa la posición a fin de mes." }
           ]
         },
         {
@@ -254,8 +254,8 @@
           "pregunta": "Tienes 40 medidas base y piden versión YTD, PY y YoY% de todas. ¿Qué evita crear 120 medidas nuevas?",
           "opciones": [
             { "texto": "Un calculation group con items YTD, PY y YoY%", "correcta": true, "explicacion": "Cada calculation item aplica su transformación a cualquier medida: 3 items sustituyen a 120 medidas." },
-            { "texto": "Quick measures para cada combinación", "correcta": false, "explicacion": "Generaría igualmente las 120 medidas, solo que más rápido de escribir." },
-            { "texto": "Una tabla calculada por variante", "correcta": false, "explicacion": "Las tablas calculadas no transforman medidas." },
+            { "texto": "Quick measures para cada combinación posible", "correcta": false, "explicacion": "Generaría igualmente las 120 medidas, solo que más rápido de escribir." },
+            { "texto": "Una tabla calculada por variante de tiempo", "correcta": false, "explicacion": "Las tablas calculadas no transforman medidas." },
             { "texto": "Bookmarks con distintas medidas visibles", "correcta": false, "explicacion": "Los bookmarks gestionan el estado visual del report, no crean cálculos." }
           ]
         },
@@ -263,20 +263,20 @@
           "id": "pl300-d2-q07",
           "pregunta": "Un report tarda 20 segundos en cargar una página. ¿Primer paso de diagnóstico correcto?",
           "opciones": [
-            { "texto": "Ejecutar Performance Analyzer y ordenar los visuales por duración", "correcta": true, "explicacion": "Identifica objetivamente si el cuello de botella es una consulta DAX, el render del visual u otra cosa, antes de tocar nada." },
+            { "texto": "Ejecutar Performance Analyzer en esa página", "correcta": true, "explicacion": "Ordenas los visuales por duración y así identificas objetivamente si el cuello de botella es una consulta DAX, el render del visual u otra cosa, antes de tocar nada." },
             { "texto": "Reescribir todas las medidas con variables", "correcta": false, "explicacion": "Optimizar a ciegas sin medir suele desperdiciar esfuerzo en el lugar equivocado." },
-            { "texto": "Pasar el modelo a DirectQuery", "correcta": false, "explicacion": "DirectQuery normalmente empeora la latencia visual; además no has diagnosticado la causa." },
-            { "texto": "Reducir el tamaño de página del report", "correcta": false, "explicacion": "El tamaño del lienzo no es la causa habitual de consultas lentas." }
+            { "texto": "Pasar el modelo completo a DirectQuery", "correcta": false, "explicacion": "DirectQuery normalmente empeora la latencia visual; además no has diagnosticado la causa." },
+            { "texto": "Reducir el tamaño de la página del report", "correcta": false, "explicacion": "El tamaño del lienzo no es la causa habitual de consultas lentas." }
           ]
         },
         {
           "id": "pl300-d2-q08",
           "pregunta": "¿Cuándo está justificada una relación muchos-a-muchos (*:*)?",
           "opciones": [
-            { "texto": "Con granularidades distintas legítimas, p. ej. presupuesto por categoría contra ventas por producto", "correcta": true, "explicacion": "Es el caso de diseño consciente donde *:* (o una tabla puente) es la solución correcta." },
-            { "texto": "Siempre, porque es más flexible", "correcta": false, "explicacion": "*:* elimina la garantía de unicidad, puede duplicar resultados y complica el filtrado; no es un default." },
-            { "texto": "Cuando la relación 1:* da error de duplicados y no quieres investigar", "correcta": false, "explicacion": "Cambiar a *:* para silenciar el error esconde un problema de calidad de datos en la clave." },
-            { "texto": "Solo en modelos DirectQuery", "correcta": false, "explicacion": "La cardinalidad no depende del modo de almacenamiento." }
+            { "texto": "Cuando las tablas tienen granularidades distintas legítimas", "correcta": true, "explicacion": "Por ejemplo, presupuesto por categoría contra ventas por producto: es el caso de diseño consciente donde *:* (o una tabla puente) es la solución correcta." },
+            { "texto": "Siempre que se pueda, porque es la cardinalidad más flexible", "correcta": false, "explicacion": "*:* elimina la garantía de unicidad, puede duplicar resultados y complica el filtrado; no es un default." },
+            { "texto": "Cuando 1:* da error de duplicados y no quieres investigar", "correcta": false, "explicacion": "Cambiar a *:* para silenciar el error esconde un problema de calidad de datos en la clave." },
+            { "texto": "Solo en modelos DirectQuery, nunca en modelos de importación", "correcta": false, "explicacion": "La cardinalidad no depende del modo de almacenamiento." }
           ]
         },
         {
@@ -285,7 +285,7 @@
           "opciones": [
             { "texto": "DISTINCTCOUNT(Ventas[ClienteID])", "correcta": true, "explicacion": "Cuenta valores únicos de la clave en el contexto de filtro actual: exactamente la semántica pedida." },
             { "texto": "COUNT(Ventas[ClienteID])", "correcta": false, "explicacion": "Cuenta filas con valor, incluyendo clientes repetidos." },
-            { "texto": "COUNTROWS(Clientes)", "correcta": false, "explicacion": "Cuenta clientes de la dimensión, hayan comprado o no." },
+            { "texto": "COUNTROWS(VALUES(Clientes[ClienteID]))", "correcta": false, "explicacion": "Cuenta clientes de la dimensión, hayan comprado o no." },
             { "texto": "SUM(Ventas[ClienteID])", "correcta": false, "explicacion": "Sumar IDs no tiene significado de negocio." }
           ]
         },
@@ -293,8 +293,8 @@
           "id": "pl300-d2-q10",
           "pregunta": "Tu modelo pesa demasiado y la columna DatetimeTransacción (precisión de segundos) es la de mayor cardinalidad. ¿Qué haces?",
           "opciones": [
-            { "texto": "Separarla en columna Fecha y columna Hora (o truncar la precisión)", "correcta": true, "explicacion": "Reducir la cardinalidad mejora drásticamente la compresión de VertiPaq: fecha y hora separadas tienen muchos menos valores únicos." },
-            { "texto": "Convertirla a texto", "correcta": false, "explicacion": "El texto no comprime mejor y pierdes la semántica temporal." },
+            { "texto": "Separarla en una columna Fecha y otra Hora", "correcta": true, "explicacion": "Reducir la cardinalidad mejora drásticamente la compresión de VertiPaq: fecha y hora separadas tienen muchos menos valores únicos. Truncar la precisión también ayuda." },
+            { "texto": "Convertirla a texto para que comprima mejor", "correcta": false, "explicacion": "El texto no comprime mejor y pierdes la semántica temporal." },
             { "texto": "Crear una columna calculada adicional con el año", "correcta": false, "explicacion": "Añadir columnas aumenta el tamaño; no reduce la columna problemática." },
             { "texto": "Ocultar la columna en la vista de report", "correcta": false, "explicacion": "Ocultar no libera memoria: la columna sigue almacenada." }
           ]
@@ -369,10 +369,10 @@
           "id": "pl300-d3-q02",
           "pregunta": "Ventas quiere que, al hacer clic en una tienda del mapa, pueda saltar a una página con el detalle completo de esa tienda. ¿Qué configuras?",
           "opciones": [
-            { "texto": "Drillthrough hacia la página de detalle con el campo Tienda", "correcta": true, "explicacion": "Drillthrough navega a una página filtrada automáticamente por el elemento seleccionado: exactamente el caso descrito." },
+            { "texto": "Un drillthrough con el campo Tienda", "correcta": true, "explicacion": "Drillthrough navega a una página filtrada automáticamente por el elemento seleccionado: exactamente el caso descrito." },
             { "texto": "Drill down en la jerarquía del mapa", "correcta": false, "explicacion": "Drill down profundiza niveles dentro del mismo visual, no navega a otra página." },
-            { "texto": "Un bookmark por tienda", "correcta": false, "explicacion": "Sería inviable de mantener (un bookmark por cada tienda) y no es dinámico." },
-            { "texto": "Un filtro de página manual", "correcta": false, "explicacion": "Exigiría que el usuario cambie el filtro a mano, perdiendo la navegación con un clic." }
+            { "texto": "Un bookmark por cada tienda del mapa", "correcta": false, "explicacion": "Sería inviable de mantener (un bookmark por cada tienda) y no es dinámico." },
+            { "texto": "Un filtro de página que el usuario cambia", "correcta": false, "explicacion": "Exigiría que el usuario cambie el filtro a mano, perdiendo la navegación con un clic." }
           ]
         },
         {
@@ -409,10 +409,10 @@
           "id": "pl300-d3-q06",
           "pregunta": "Un usuario con lector de pantalla no puede seguir el orden lógico del report. ¿Qué revisas primero?",
           "opciones": [
-            { "texto": "El tab order en el Selection pane y el alt text de los visuales", "correcta": true, "explicacion": "El orden de tabulación define la secuencia de lectura y el alt text describe cada visual: ambos son la base de accesibilidad." },
-            { "texto": "El tema de color del report", "correcta": false, "explicacion": "El contraste importa para baja visión, pero no resuelve el orden de lectura del lector de pantalla." },
-            { "texto": "El tamaño de página", "correcta": false, "explicacion": "No afecta a la navegación por teclado/lector." },
-            { "texto": "Los tooltips personalizados", "correcta": false, "explicacion": "Los tooltips al pasar el cursor no son el mecanismo primario de accesibilidad." }
+            { "texto": "El tab order en el Selection pane", "correcta": true, "explicacion": "El orden de tabulación define la secuencia de lectura y el alt text describe cada visual: ambos son la base de accesibilidad." },
+            { "texto": "El tema de color y el contraste del report", "correcta": false, "explicacion": "El contraste importa para baja visión, pero no resuelve el orden de lectura del lector de pantalla." },
+            { "texto": "El tamaño de página del report", "correcta": false, "explicacion": "No afecta a la navegación por teclado/lector." },
+            { "texto": "Los tooltips personalizados de cada visual", "correcta": false, "explicacion": "Los tooltips al pasar el cursor no son el mecanismo primario de accesibilidad." }
           ]
         },
         {
@@ -420,18 +420,18 @@
           "pregunta": "Quieres agrupar automáticamente puntos de venta con comportamiento similar en un scatter de margen vs volumen. ¿Qué función usas?",
           "opciones": [
             { "texto": "Clustering automático del visual", "correcta": true, "explicacion": "El clustering encuentra grupos de puntos similares sin definirlos a mano." },
-            { "texto": "Binning de la columna margen", "correcta": false, "explicacion": "El binning trocea una variable en rangos fijos; no agrupa por similitud multivariable." },
+            { "texto": "Binning de las columnas margen y volumen", "correcta": false, "explicacion": "El binning trocea una variable en rangos fijos; no agrupa por similitud multivariable." },
             { "texto": "Grouping manual de categorías", "correcta": false, "explicacion": "Agrupar a mano contradice el requisito de 'automáticamente'." },
-            { "texto": "Una jerarquía de fechas", "correcta": false, "explicacion": "No hay dimensión temporal en la pregunta." }
+            { "texto": "Una jerarquía de fechas en el eje", "correcta": false, "explicacion": "No hay dimensión temporal en la pregunta." }
           ]
         },
         {
           "id": "pl300-d3-q08",
           "pregunta": "Al seleccionar una categoría en el gráfico de barras, el gráfico de líneas se atenúa (highlight) pero el negocio prefiere que se filtre por completo. ¿Dónde lo cambias?",
           "opciones": [
-            { "texto": "Edit interactions, cambiando la interacción de highlight a filter", "correcta": true, "explicacion": "Edit interactions controla exactamente cómo reacciona cada visual a la selección en otro." },
-            { "texto": "En el panel Sync slicers", "correcta": false, "explicacion": "Sincroniza slicers entre páginas; no controla interacciones entre visuales." },
-            { "texto": "Con un bookmark", "correcta": false, "explicacion": "Los bookmarks capturan estados, no cambian el tipo de interacción." },
+            { "texto": "En Edit interactions, de highlight a filter", "correcta": true, "explicacion": "Edit interactions controla exactamente cómo reacciona cada visual a la selección en otro." },
+            { "texto": "En el panel Sync slicers de la página", "correcta": false, "explicacion": "Sincroniza slicers entre páginas; no controla interacciones entre visuales." },
+            { "texto": "Con un bookmark que guarde el estado filtrado", "correcta": false, "explicacion": "Los bookmarks capturan estados, no cambian el tipo de interacción." },
             { "texto": "Cambiando el visual de líneas por una tabla", "correcta": false, "explicacion": "Cambiar el visual no ajusta el comportamiento de interacción pedido." }
           ]
         },
@@ -450,9 +450,9 @@
           "pregunta": "Detectas valores anómalos en una serie diaria de pedidos y quieres resaltarlos con su explicación probable. ¿Qué funcionalidad aplicas?",
           "opciones": [
             { "texto": "Anomaly detection en el gráfico de líneas", "correcta": true, "explicacion": "La detección de anomalías marca outliers en la serie y sugiere posibles explicaciones basadas en los datos." },
-            { "texto": "Una reference line de media", "correcta": false, "explicacion": "Contextualiza el nivel medio pero no identifica ni explica anomalías." },
-            { "texto": "Un slicer de fechas", "correcta": false, "explicacion": "Filtra el periodo; no detecta nada." },
-            { "texto": "Formato de ejes logarítmico", "correcta": false, "explicacion": "Cambia la escala visual, no señala outliers." }
+            { "texto": "Una reference line con la media", "correcta": false, "explicacion": "Contextualiza el nivel medio pero no identifica ni explica anomalías." },
+            { "texto": "Un slicer de fechas para acotar el periodo", "correcta": false, "explicacion": "Filtra el periodo; no detecta nada." },
+            { "texto": "Un eje Y con escala logarítmica", "correcta": false, "explicacion": "Cambia la escala visual, no señala outliers." }
           ]
         }
       ],
@@ -514,10 +514,10 @@
           "id": "pl300-d4-q01",
           "pregunta": "300 usuarios de negocio deben consumir tus reports sin editar nada, con navegación curada. ¿Método de distribución correcto?",
           "opciones": [
-            { "texto": "Publicar una app del workspace con audiencia definida", "correcta": true, "explicacion": "La app es el mecanismo de distribución masiva de solo lectura, con contenido y navegación seleccionados." },
-            { "texto": "Añadir los 300 como Viewers del workspace", "correcta": false, "explicacion": "Funciona pero expone todo el workspace sin curación y complica la gestión frente a la app." },
-            { "texto": "Compartir cada report individualmente", "correcta": false, "explicacion": "Inmanejable a esa escala y sin experiencia de navegación unificada." },
-            { "texto": "Enviar el .pbix por correo", "correcta": false, "explicacion": "Pierde seguridad, gobernanza y actualización centralizada." }
+            { "texto": "Publicar una app del workspace con su audiencia", "correcta": true, "explicacion": "La app es el mecanismo de distribución masiva de solo lectura, con contenido y navegación seleccionados." },
+            { "texto": "Añadir a los 300 como Viewers del workspace", "correcta": false, "explicacion": "Funciona pero expone todo el workspace sin curación y complica la gestión frente a la app." },
+            { "texto": "Compartir cada report individualmente con los 300", "correcta": false, "explicacion": "Inmanejable a esa escala y sin experiencia de navegación unificada." },
+            { "texto": "Enviar el archivo .pbix por correo a los 300", "correcta": false, "explicacion": "Pierde seguridad, gobernanza y actualización centralizada." }
           ]
         },
         {
@@ -525,69 +525,69 @@
           "pregunta": "Un compañero debe crear sus propios reports sobre tu semantic model, sin poder modificar el modelo ni el workspace. ¿Qué le das?",
           "opciones": [
             { "texto": "Permiso Build sobre el semantic model", "correcta": true, "explicacion": "Build permite construir reports (y Analyze in Excel) sobre el modelo sin acceso de edición al workspace." },
-            { "texto": "Rol Admin del workspace", "correcta": false, "explicacion": "Concede control total: viola el mínimo privilegio." },
-            { "texto": "Rol Member del workspace", "correcta": false, "explicacion": "Permite editar y publicar contenido del workspace, más de lo necesario." },
-            { "texto": "Una suscripción por correo", "correcta": false, "explicacion": "Solo recibe instantáneas; no puede construir nada." }
+            { "texto": "Rol Admin en el workspace del modelo", "correcta": false, "explicacion": "Concede control total: viola el mínimo privilegio." },
+            { "texto": "Rol Member en el workspace del modelo", "correcta": false, "explicacion": "Permite editar y publicar contenido del workspace, más de lo necesario." },
+            { "texto": "Una suscripción por correo a tus reports", "correcta": false, "explicacion": "Solo recibe instantáneas; no puede construir nada." }
           ]
         },
         {
           "id": "pl300-d4-q03",
           "pregunta": "Tu semantic model se alimenta de un SQL Server local y el scheduled refresh falla desde el servicio. ¿Qué falta con mayor probabilidad?",
           "opciones": [
-            { "texto": "Un on-premises data gateway configurado con ese origen", "correcta": true, "explicacion": "El servicio no alcanza orígenes locales sin gateway: es el requisito clásico del refresh on-premises." },
-            { "texto": "Una capacity Premium", "correcta": false, "explicacion": "Premium afecta a frecuencia y características, no a la conectividad básica local." },
-            { "texto": "El permiso Build", "correcta": false, "explicacion": "Build controla quién construye reports, no el refresh." },
-            { "texto": "Una sensitivity label", "correcta": false, "explicacion": "Las etiquetas protegen contenido; no intervienen en el refresh." }
+            { "texto": "Un on-premises data gateway instalado", "correcta": true, "explicacion": "El servicio no alcanza orígenes locales sin un gateway configurado con ese origen: es el requisito clásico del refresh on-premises." },
+            { "texto": "Una capacity Premium para el workspace", "correcta": false, "explicacion": "Premium afecta a frecuencia y características, no a la conectividad básica local." },
+            { "texto": "El permiso Build sobre el semantic model", "correcta": false, "explicacion": "Build controla quién construye reports, no el refresh." },
+            { "texto": "Una sensitivity label en el modelo", "correcta": false, "explicacion": "Las etiquetas protegen contenido; no intervienen en el refresh." }
           ]
         },
         {
           "id": "pl300-d4-q04",
           "pregunta": "Cada country manager debe ver solo las ventas de su país en el mismo report. ¿Qué implementas?",
           "opciones": [
-            { "texto": "Row-level security con roles y mapeo por usuario/grupo", "correcta": true, "explicacion": "RLS filtra las filas por identidad del usuario: un solo report, datos segregados." },
-            { "texto": "Un report duplicado por país", "correcta": false, "explicacion": "Multiplica mantenimiento y no impide que un manager abra el report de otro país." },
-            { "texto": "Un slicer de país", "correcta": false, "explicacion": "El usuario puede cambiar el slicer y ver otros países: no es seguridad." },
-            { "texto": "Ocultar la columna país", "correcta": false, "explicacion": "Ocultar columnas no filtra filas ni protege datos." }
+            { "texto": "Row-level security (RLS) con roles", "correcta": true, "explicacion": "RLS filtra las filas por identidad del usuario, con roles a los que asignas usuarios o grupos: un solo report, datos segregados." },
+            { "texto": "Un report duplicado para cada país", "correcta": false, "explicacion": "Multiplica mantenimiento y no impide que un manager abra el report de otro país." },
+            { "texto": "Un slicer de país fijado en cada página", "correcta": false, "explicacion": "El usuario puede cambiar el slicer y ver otros países: no es seguridad." },
+            { "texto": "Ocultar la columna país en el modelo", "correcta": false, "explicacion": "Ocultar columnas no filtra filas ni protege datos." }
           ]
         },
         {
           "id": "pl300-d4-q05",
           "pregunta": "Definiste el rol RLS 'Iberia' en Desktop y publicaste. ¿Dónde asignas los usuarios al rol?",
           "opciones": [
-            { "texto": "En el servicio: Security del semantic model, idealmente con grupos", "correcta": true, "explicacion": "La membresía se gestiona en el servicio; usar grupos de seguridad simplifica el mantenimiento." },
-            { "texto": "En Desktop, dentro de Manage roles", "correcta": false, "explicacion": "Desktop define las reglas del rol, no su membresía." },
-            { "texto": "En el panel Sync slicers", "correcta": false, "explicacion": "No tiene relación con seguridad." },
-            { "texto": "En la configuración del gateway", "correcta": false, "explicacion": "El gateway gestiona conectividad, no roles RLS." }
+            { "texto": "En el servicio, en Security del semantic model", "correcta": true, "explicacion": "La membresía se gestiona en el servicio; usar grupos de seguridad simplifica el mantenimiento." },
+            { "texto": "En Power BI Desktop, dentro de Manage roles", "correcta": false, "explicacion": "Desktop define las reglas del rol, no su membresía." },
+            { "texto": "En el panel Sync slicers del report publicado", "correcta": false, "explicacion": "No tiene relación con seguridad." },
+            { "texto": "En la configuración del gateway, en el servicio", "correcta": false, "explicacion": "El gateway gestiona conectividad, no roles RLS." }
           ]
         },
         {
           "id": "pl300-d4-q06",
           "pregunta": "Operaciones quiere recibir un aviso cuando el stock disponible baje de 500 unidades. ¿Qué configuras?",
           "opciones": [
-            { "texto": "Un data alert sobre un tile (card/gauge/KPI) del dashboard", "correcta": true, "explicacion": "Las alertas de datos notifican al cruzar umbrales y se definen sobre tiles de dashboard compatibles." },
-            { "texto": "Una subscription diaria del report", "correcta": false, "explicacion": "Envía instantáneas programadas, no avisos condicionados por umbral." },
-            { "texto": "Conditional formatting en la matriz", "correcta": false, "explicacion": "Resalta visualmente pero no notifica a nadie." },
-            { "texto": "Un bookmark de stock bajo", "correcta": false, "explicacion": "Captura un estado del report; no monitorea valores." }
+            { "texto": "Un data alert sobre un tile del dashboard", "correcta": true, "explicacion": "Las alertas de datos notifican al cruzar umbrales y se definen sobre tiles de dashboard compatibles: card, gauge o KPI." },
+            { "texto": "Una subscription diaria del report por correo", "correcta": false, "explicacion": "Envía instantáneas programadas, no avisos condicionados por umbral." },
+            { "texto": "Conditional formatting en la matriz de stock", "correcta": false, "explicacion": "Resalta visualmente pero no notifica a nadie." },
+            { "texto": "Un bookmark con la vista de stock bajo", "correcta": false, "explicacion": "Captura un estado del report; no monitorea valores." }
           ]
         },
         {
           "id": "pl300-d4-q07",
           "pregunta": "Existen cuatro versiones de 'Ventas Corporativas' y los usuarios no saben cuál usar. ¿Qué mecanismo de gobernanza aplica?",
           "opciones": [
-            { "texto": "Certificar el semantic model oficial (endorsement Certified)", "correcta": true, "explicacion": "La certificación por revisores autorizados señala el contenido de confianza y lo prioriza en la búsqueda." },
-            { "texto": "Renombrar los otros con 'NO USAR'", "correcta": false, "explicacion": "Parche manual sin garantía ni visibilidad en el catálogo." },
+            { "texto": "Endorsement Certified en el semantic model oficial", "correcta": true, "explicacion": "La certificación por revisores autorizados señala el contenido de confianza y lo prioriza en la búsqueda." },
+            { "texto": "Renombrar los otros tres con el prefijo 'NO USAR'", "correcta": false, "explicacion": "Parche manual sin garantía ni visibilidad en el catálogo." },
             { "texto": "Poner sensitivity label Confidencial al oficial", "correcta": false, "explicacion": "Las etiquetas protegen información, no señalan calidad o confianza." },
-            { "texto": "Mover todo a un solo dashboard", "correcta": false, "explicacion": "No resuelve qué modelo es la fuente fiable." }
+            { "texto": "Juntar los cuatro modelos en un solo dashboard", "correcta": false, "explicacion": "No resuelve qué modelo es la fuente fiable." }
           ]
         },
         {
           "id": "pl300-d4-q08",
           "pregunta": "El report exportado a Excel debe conservar la clasificación 'Confidencial' y su protección. ¿Qué lo garantiza?",
           "opciones": [
-            { "texto": "Aplicar sensitivity labels de Microsoft Purview al item", "correcta": true, "explicacion": "Las etiquetas persisten en las exportaciones y aplican la protección definida por la organización." },
-            { "texto": "El endorsement Promoted", "correcta": false, "explicacion": "Señala contenido listo para usar; no protege exportaciones." },
-            { "texto": "RLS en el modelo", "correcta": false, "explicacion": "RLS filtra filas visibles, pero no clasifica ni protege el archivo exportado." },
-            { "texto": "Deshabilitar el export", "correcta": false, "explicacion": "Es una alternativa restrictiva, pero la pregunta pide conservar la clasificación al exportar." }
+            { "texto": "Una sensitivity label de Microsoft Purview", "correcta": true, "explicacion": "Las etiquetas persisten en las exportaciones y aplican la protección definida por la organización." },
+            { "texto": "El endorsement Promoted en el report", "correcta": false, "explicacion": "Señala contenido listo para usar; no protege exportaciones." },
+            { "texto": "Row-level security en el semantic model", "correcta": false, "explicacion": "RLS filtra filas visibles, pero no clasifica ni protege el archivo exportado." },
+            { "texto": "Deshabilitar la exportación en el tenant", "correcta": false, "explicacion": "Es una alternativa restrictiva, pero la pregunta pide conservar la clasificación al exportar." }
           ]
         },
         {

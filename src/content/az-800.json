@@ -56,18 +56,18 @@
           "id": "az800-d1-q01",
           "pregunta": "Una sucursal pequeña sin sala de servidores con llave necesita autenticación local rápida. ¿Qué despliegas?",
           "opciones": [
-            { "texto": "Un RODC con Password Replication Policy restrictiva", "correcta": true, "explicacion": "Es el caso de uso exacto del RODC: autenticación local sin exponer todas las contraseñas del dominio si roban el servidor." },
-            { "texto": "Un DC de escritura estándar", "correcta": false, "explicacion": "Un DC de escritura en un sitio inseguro expone toda la base de datos de AD, incluidas las credenciales." },
+            { "texto": "Un controlador de dominio de solo lectura (RODC)", "correcta": true, "explicacion": "Es el caso de uso exacto del RODC: autenticación local sin exponer todas las contraseñas del dominio si roban el servidor. Con una Password Replication Policy restrictiva solo guarda las credenciales que tú decides." },
+            { "texto": "Un controlador de dominio de escritura estándar", "correcta": false, "explicacion": "Un DC de escritura en un sitio inseguro expone toda la base de datos de AD, incluidas las credenciales." },
             { "texto": "Un servidor miembro con caché de credenciales", "correcta": false, "explicacion": "La caché de credenciales del cliente es limitada y no sustituye a un DC para servicios y aplicaciones." },
-            { "texto": "Microsoft Entra Domain Services", "correcta": false, "explicacion": "Entra Domain Services vive en Azure; no resuelve la latencia ni la autenticación local si cae el enlace." }
+            { "texto": "Microsoft Entra Domain Services en Azure", "correcta": false, "explicacion": "Entra Domain Services vive en Azure; no resuelve la latencia ni la autenticación local si cae el enlace." }
           ]
         },
         {
           "id": "az800-d1-q02",
           "pregunta": "El único DC que tenía el rol de Schema Master ha muerto de forma irrecuperable. ¿Qué haces?",
           "opciones": [
-            { "texto": "Incautar (seize) el rol en otro DC y hacer metadata cleanup del DC muerto", "correcta": true, "explicacion": "Con el titular muerto no cabe transferencia. Tras incautar, el DC antiguo nunca debe volver a la red y hay que limpiarlo de los metadatos de AD." },
-            { "texto": "Transferir el rol con Move-ADDirectoryServerOperationMasterRole sin -Force", "correcta": false, "explicacion": "La transferencia limpia requiere que el titular esté vivo y accesible." },
+            { "texto": "Incautar (seize) el rol en otro DC y limpiar los metadatos", "correcta": true, "explicacion": "Con el titular muerto no cabe transferencia. Tras incautar, el DC antiguo nunca debe volver a la red y hay que limpiarlo de los metadatos de AD (metadata cleanup)." },
+            { "texto": "Transferir el rol a otro DC, sin usar el parámetro -Force", "correcta": false, "explicacion": "La transferencia limpia (Move-ADDirectoryServerOperationMasterRole sin -Force) requiere que el titular esté vivo y accesible." },
             { "texto": "Esperar a que el KCC reasigne el rol automáticamente", "correcta": false, "explicacion": "Los roles FSMO nunca se reasignan solos: son de titularidad única y manual." },
             { "texto": "Promover un DC nuevo, que tomará el rol al unirse", "correcta": false, "explicacion": "Un DC nuevo no adquiere roles FSMO por el hecho de promocionarse." }
           ]
@@ -76,7 +76,7 @@
           "id": "az800-d1-q03",
           "pregunta": "Usuarios del bosque B deben acceder a un servidor de archivos del bosque A, pero solo a ese servidor. ¿Qué configuras?",
           "opciones": [
-            { "texto": "Forest trust con selective authentication y el permiso Allowed to authenticate en ese servidor", "correcta": true, "explicacion": "Selective authentication no da acceso general: hay que conceder explícitamente el permiso en cada recurso, que es justo lo pedido." },
+            { "texto": "Forest trust con selective authentication", "correcta": true, "explicacion": "Selective authentication no da acceso general: hay que conceder explícitamente el permiso Allowed to authenticate en cada recurso, aquí solo en ese servidor, que es justo lo pedido." },
             { "texto": "Forest trust con forest-wide authentication", "correcta": false, "explicacion": "Forest-wide authentication permite a los usuarios del otro bosque autenticarse contra cualquier recurso, más de lo necesario." },
             { "texto": "Un shortcut trust entre los dos bosques", "correcta": false, "explicacion": "Los shortcut trusts sirven para acortar rutas dentro de UN mismo bosque, no entre bosques distintos." },
             { "texto": "Sincronizar ambos bosques con Entra Connect Sync", "correcta": false, "explicacion": "La sincronización a la nube no concede acceso a recursos SMB on-premises del otro bosque." }
@@ -86,8 +86,8 @@
           "id": "az800-d1-q04",
           "pregunta": "La replicación entre la sede de Zúrich y la de Ginebra satura el enlace WAN en horario laboral. ¿Qué ajustas?",
           "opciones": [
-            { "texto": "El horario y el intervalo de replicación del site link entre ambos sitios", "correcta": true, "explicacion": "La replicación inter-site es programable: se puede restringir a horas valle y ampliar el intervalo. Además viaja comprimida." },
-            { "texto": "Convertir el DC de Ginebra en Global Catalog", "correcta": false, "explicacion": "Añadir el GC aumenta el volumen replicado, empeorando el problema." },
+            { "texto": "Cambiar el horario y el intervalo del site link", "correcta": true, "explicacion": "La replicación inter-site es programable: se puede restringir a horas valle y ampliar el intervalo. Además viaja comprimida." },
+            { "texto": "Convertir también el DC de Ginebra en Global Catalog", "correcta": false, "explicacion": "Añadir el GC aumenta el volumen replicado, empeorando el problema." },
             { "texto": "Poner los dos DCs en el mismo sitio de AD", "correcta": false, "explicacion": "En el mismo sitio la replicación pasa a ser por notificación, inmediata y sin comprimir: mucho peor para una WAN." },
             { "texto": "Bajar el tombstone lifetime a 60 días", "correcta": false, "explicacion": "El tombstone lifetime afecta a la retención de objetos borrados, no al consumo de ancho de banda." }
           ]
@@ -99,7 +99,7 @@
             { "texto": "Una gMSA", "correcta": true, "explicacion": "La gMSA es exactamente esto: identidad de dominio compartida por varios hosts con contraseña gestionada y rotada por AD." },
             { "texto": "Una sMSA", "correcta": false, "explicacion": "La sMSA solo puede usarse en un único servidor." },
             { "texto": "Una cuenta virtual NT SERVICE", "correcta": false, "explicacion": "La cuenta virtual es local al servidor y no ofrece una identidad de dominio compartida." },
-            { "texto": "Una cuenta de usuario con la contraseña anotada en el gestor de contraseñas", "correcta": false, "explicacion": "Funciona, pero deja la rotación en manos humanas: es el antipatrón que las gMSA vienen a eliminar." }
+            { "texto": "Una cuenta de usuario con la contraseña guardada en un gestor", "correcta": false, "explicacion": "Funciona, pero deja la rotación en manos humanas: es el antipatrón que las gMSA vienen a eliminar." }
           ]
         },
         {
@@ -118,8 +118,8 @@
           "opciones": [
             { "texto": "Microsoft Entra Cloud Sync con varios agentes ligeros", "correcta": true, "explicacion": "Cloud Sync está pensado para multi-forest y fusiones: configuración en la nube, agentes ligeros y alta disponibilidad sin servidores dedicados." },
             { "texto": "Entra Connect Sync con un servidor por bosque", "correcta": false, "explicacion": "Funciona, pero es la opción pesada; el requisito era el mínimo de infraestructura." },
-            { "texto": "Microsoft Entra Domain Services", "correcta": false, "explicacion": "Entra Domain Services proyecta un dominio gestionado hacia abajo, no sincroniza identidades locales hacia arriba." },
-            { "texto": "Un trust de bosque hacia Entra ID", "correcta": false, "explicacion": "No existen trusts de AD DS hacia Entra ID: son directorios de naturaleza distinta." }
+            { "texto": "Microsoft Entra Domain Services como dominio único", "correcta": false, "explicacion": "Entra Domain Services proyecta un dominio gestionado hacia abajo, no sincroniza identidades locales hacia arriba." },
+            { "texto": "Un trust de bosque desde cada bosque hacia Entra ID", "correcta": false, "explicacion": "No existen trusts de AD DS hacia Entra ID: son directorios de naturaleza distinta." }
           ]
         },
         {
@@ -228,9 +228,9 @@
           "id": "az800-d2-q01",
           "pregunta": "Un operador se conecta por PowerShell remoting al servidor SRV1 y desde ahí intenta leer un recurso compartido de SRV2. Falla con acceso denegado. ¿Cuál es la causa?",
           "opciones": [
-            { "texto": "El problema del segundo salto: las credenciales Kerberos no se reenvían", "correcta": true, "explicacion": "Es el comportamiento por defecto y deliberado: la sesión remota no puede reutilizar las credenciales para un tercer equipo." },
-            { "texto": "WinRM no está habilitado en SRV2", "correcta": false, "explicacion": "El acceso a un recurso compartido usa SMB, no WinRM." },
-            { "texto": "Falta abrir el puerto 5986 en SRV2", "correcta": false, "explicacion": "5986 es WinRM sobre HTTPS, no interviene en el acceso al recurso compartido." },
+            { "texto": "El segundo salto: las credenciales no se reenvían", "correcta": true, "explicacion": "Es el comportamiento por defecto y deliberado de Kerberos: la sesión remota no puede reutilizar las credenciales para un tercer equipo." },
+            { "texto": "WinRM no está habilitado en el servidor SRV2", "correcta": false, "explicacion": "El acceso a un recurso compartido usa SMB, no WinRM." },
+            { "texto": "Falta abrir el puerto 5986 en el firewall de SRV2", "correcta": false, "explicacion": "5986 es WinRM sobre HTTPS, no interviene en el acceso al recurso compartido." },
             { "texto": "El operador no es administrador local en SRV1", "correcta": false, "explicacion": "Si no lo fuera, ni siquiera habría podido abrir la sesión remota." }
           ]
         },
@@ -238,19 +238,19 @@
           "id": "az800-d2-q02",
           "pregunta": "¿Cuál es la forma recomendada de resolver ese problema del segundo salto?",
           "opciones": [
-            { "texto": "Resource-Based Kerberos Constrained Delegation, configurada en el servidor destino", "correcta": true, "explicacion": "Se configura desde el recurso destino, no requiere permisos de administrador de dominio y no expone credenciales en el servidor intermedio." },
-            { "texto": "Habilitar CredSSP en cliente y servidor", "correcta": false, "explicacion": "Funciona, pero envía las credenciales al servidor intermedio, lo que lo convierte en un riesgo si ese servidor está comprometido." },
+            { "texto": "Configurar Resource-Based Kerberos Constrained Delegation", "correcta": true, "explicacion": "Se configura desde el recurso destino, no requiere permisos de administrador de dominio y no expone credenciales en el servidor intermedio." },
+            { "texto": "Habilitar CredSSP en el cliente y en el servidor", "correcta": false, "explicacion": "Funciona, pero envía las credenciales al servidor intermedio, lo que lo convierte en un riesgo si ese servidor está comprometido." },
             { "texto": "Ejecutar la sesión con la cuenta Administrador del dominio", "correcta": false, "explicacion": "No resuelve el reenvío de credenciales y además concentra un riesgo enorme en la sesión." },
-            { "texto": "Cambiar la autenticación de WinRM a Basic", "correcta": false, "explicacion": "Basic transmite credenciales de forma insegura y no soluciona la delegación." }
+            { "texto": "Cambiar el método de autenticación de WinRM a Basic", "correcta": false, "explicacion": "Basic transmite credenciales de forma insegura y no soluciona la delegación." }
           ]
         },
         {
           "id": "az800-d2-q03",
           "pregunta": "Quieres que el servicio de soporte pueda reiniciar el servicio de impresión en los servidores, sin ser administradores ni poder hacer nada más. ¿Qué implementas?",
           "opciones": [
-            { "texto": "Una sesión JEA con un role capability que solo permita Restart-Service sobre el servicio Spooler", "correcta": true, "explicacion": "JEA existe exactamente para esto: acotar la superficie de una sesión remota a una lista blanca de comandos y parámetros." },
+            { "texto": "Crear una sesión JEA que solo permita reiniciar el Spooler", "correcta": true, "explicacion": "JEA existe exactamente para esto: un role capability acota la sesión remota a una lista blanca de comandos y parámetros, aquí solo Restart-Service sobre el servicio Spooler." },
             { "texto": "Añadirlos al grupo Administradores locales de cada servidor", "correcta": false, "explicacion": "Concede muchísimo más de lo necesario, que es lo contrario del principio de mínimo privilegio." },
-            { "texto": "Darles acceso RDP y una cuenta estándar", "correcta": false, "explicacion": "Una cuenta estándar no puede reiniciar servicios, y elevarla volvería al problema anterior." },
+            { "texto": "Darles acceso por RDP con una cuenta estándar del dominio", "correcta": false, "explicacion": "Una cuenta estándar no puede reiniciar servicios, y elevarla volvería al problema anterior." },
             { "texto": "Configurar RBKCD hacia los servidores de impresión", "correcta": false, "explicacion": "RBKCD resuelve la delegación de credenciales, no la limitación de comandos." }
           ]
         },
@@ -260,35 +260,35 @@
           "opciones": [
             { "texto": "El Connected Machine Agent de Azure Arc en cada servidor", "correcta": true, "explicacion": "Arc proyecta máquinas de fuera de Azure como recursos de ARM, habilitando Policy, RBAC, etiquetas, inventario y extensiones." },
             { "texto": "Una VPN site-to-site hacia una red virtual de Azure", "correcta": false, "explicacion": "La VPN da conectividad de red, pero no convierte los servidores en recursos gestionables desde ARM." },
-            { "texto": "El agente de Azure Monitor en cada servidor", "correcta": false, "explicacion": "Aporta telemetría, pero no gobernanza ni gestión mediante Azure Policy." },
-            { "texto": "Windows Admin Center en modo gateway", "correcta": false, "explicacion": "WAC administra los servidores pero no los representa como recursos de Azure para aplicarles políticas." }
+            { "texto": "El agente de Azure Monitor en cada servidor físico", "correcta": false, "explicacion": "Aporta telemetría, pero no gobernanza ni gestión mediante Azure Policy." },
+            { "texto": "Windows Admin Center en modo gateway en cada oficina", "correcta": false, "explicacion": "WAC administra los servidores pero no los representa como recursos de Azure para aplicarles políticas." }
           ]
         },
         {
           "id": "az800-d2-q05",
           "pregunta": "¿Qué requisito de red tiene el Connected Machine Agent de Azure Arc?",
           "opciones": [
-            { "texto": "Salida HTTPS por el puerto 443 hacia los endpoints de Azure, sin puertos entrantes", "correcta": true, "explicacion": "El agente inicia siempre la conexión hacia fuera, lo que evita abrir la red perimetral." },
-            { "texto": "Un túnel VPN site-to-site permanente", "correcta": false, "explicacion": "Arc no necesita VPN: funciona sobre Internet con salida HTTPS." },
-            { "texto": "Publicar el puerto 5985 hacia Internet", "correcta": false, "explicacion": "Exponer WinRM a Internet sería un riesgo grave y no es requisito de Arc." },
-            { "texto": "ExpressRoute con peering privado", "correcta": false, "explicacion": "Es una opción de conectividad válida en general, pero no un requisito del agente." }
+            { "texto": "Salida HTTPS por el puerto 443 hacia Azure", "correcta": true, "explicacion": "El agente inicia siempre la conexión hacia fuera, hacia los endpoints de Azure: no hace falta abrir puertos entrantes en la red perimetral." },
+            { "texto": "Un túnel VPN site-to-site permanente hacia Azure", "correcta": false, "explicacion": "Arc no necesita VPN: funciona sobre Internet con salida HTTPS." },
+            { "texto": "Entrada por el puerto 5985 desde Internet", "correcta": false, "explicacion": "Exponer WinRM a Internet sería un riesgo grave y no es requisito de Arc." },
+            { "texto": "Un circuito ExpressRoute con peering privado", "correcta": false, "explicacion": "Es una opción de conectividad válida en general, pero no un requisito del agente." }
           ]
         },
         {
           "id": "az800-d2-q06",
           "pregunta": "Necesitas parchear cada segundo martes de mes, en ventana nocturna, tanto VMs de Azure como servidores de la oficina conectados con Arc. ¿Qué usas?",
           "opciones": [
-            { "texto": "Azure Update Manager con una maintenance configuration programada", "correcta": true, "explicacion": "Update Manager cubre VMs de Azure y máquinas con Arc, y las maintenance configurations definen la ventana y el ámbito." },
-            { "texto": "WSUS con GPOs de Windows Update", "correcta": false, "explicacion": "Funcionaría on-premises, pero no ofrece una vista y una gestión unificada con las VMs de Azure." },
-            { "texto": "Azure Machine Configuration", "correcta": false, "explicacion": "Machine Configuration audita y corrige ajustes del sistema operativo, no gestiona actualizaciones." },
-            { "texto": "Extensiones de VM con Custom Script", "correcta": false, "explicacion": "Se podría improvisar, pero no aporta evaluación, cumplimiento ni programación nativa de parches." }
+            { "texto": "Azure Update Manager con una maintenance configuration", "correcta": true, "explicacion": "Update Manager cubre VMs de Azure y máquinas con Arc, y las maintenance configurations definen la ventana y el ámbito." },
+            { "texto": "WSUS con GPOs de Windows Update en todos los equipos", "correcta": false, "explicacion": "Funcionaría on-premises, pero no ofrece una vista y una gestión unificada con las VMs de Azure." },
+            { "texto": "Azure Machine Configuration con una asignación de Policy", "correcta": false, "explicacion": "Machine Configuration audita y corrige ajustes del sistema operativo, no gestiona actualizaciones." },
+            { "texto": "Extensiones de VM con Custom Script y una tarea programada", "correcta": false, "explicacion": "Se podría improvisar, pero no aporta evaluación, cumplimiento ni programación nativa de parches." }
           ]
         },
         {
           "id": "az800-d2-q07",
           "pregunta": "Un runbook de Azure Automation debe ejecutar un script contra un servidor de archivos que está en la oficina. ¿Qué necesitas?",
           "opciones": [
-            { "texto": "Registrar un Hybrid Runbook Worker en un servidor de la red local", "correcta": true, "explicacion": "El worker híbrido ejecuta el runbook desde dentro de la red, que es lo que permite alcanzar recursos on-premises." },
+            { "texto": "Registrar un Hybrid Runbook Worker en la red local", "correcta": true, "explicacion": "El worker híbrido se registra en un servidor de la red local y ejecuta el runbook desde dentro, que es lo que permite alcanzar recursos on-premises." },
             { "texto": "Nada especial: los runbooks acceden a cualquier destino", "correcta": false, "explicacion": "Por defecto se ejecutan en la nube de Azure y no alcanzan la red interna." },
             { "texto": "Habilitar CredSSP en el servidor de archivos", "correcta": false, "explicacion": "CredSSP trata la delegación de credenciales, no la conectividad desde Azure Automation." },
             { "texto": "Instalar Windows Admin Center en el servidor de archivos", "correcta": false, "explicacion": "WAC no es el mecanismo de ejecución de runbooks." }
@@ -298,10 +298,10 @@
           "id": "az800-d2-q08",
           "pregunta": "Quieres administrar por navegador un servidor Windows de la oficina desde el portal de Azure, sin abrir RDP a Internet. ¿Qué combinación resuelve el caso?",
           "opciones": [
-            { "texto": "Conectar el servidor con Azure Arc y usar Windows Admin Center en el portal de Azure", "correcta": true, "explicacion": "Es el escenario canónico de administración híbrida: Arc lo representa como recurso y WAC en Azure da la consola sin exponer puertos." },
+            { "texto": "Conectarlo con Azure Arc y usar Windows Admin Center en Azure", "correcta": true, "explicacion": "Es el escenario canónico de administración híbrida: Arc lo representa como recurso y WAC en Azure da la consola sin exponer puertos." },
             { "texto": "Publicar el puerto 3389 con una regla NAT en el firewall", "correcta": false, "explicacion": "Exponer RDP a Internet es exactamente lo que se pedía evitar." },
             { "texto": "Instalar Windows Admin Center en modo desktop en un portátil", "correcta": false, "explicacion": "No permite administrar desde el portal de Azure ni resuelve el acceso desde fuera de la red." },
-            { "texto": "Habilitar OpenSSH y abrir el puerto 22", "correcta": false, "explicacion": "Sigue exponiendo un puerto de administración a Internet y no es administración por navegador." }
+            { "texto": "Habilitar OpenSSH y abrir el puerto 22 en el firewall", "correcta": false, "explicacion": "Sigue exponiendo un puerto de administración a Internet y no es administración por navegador." }
           ]
         }
       ],
@@ -359,40 +359,40 @@
           "id": "az800-d3-q01",
           "pregunta": "Una VM Gen 1 debe pasar a usar Secure Boot y arrancar desde un disco de 3 TB. ¿Qué haces?",
           "opciones": [
-            { "texto": "Crear una VM de Generación 2 y migrar la carga, porque la generación no se puede cambiar", "correcta": true, "explicacion": "La generación se fija al crear la VM y es inmutable; Secure Boot y el arranque desde volúmenes grandes exigen Gen 2 con UEFI." },
+            { "texto": "Crear una VM de Generación 2 y migrar la carga", "correcta": true, "explicacion": "La generación se fija al crear la VM y es inmutable; Secure Boot y el arranque desde volúmenes grandes exigen Gen 2 con UEFI." },
             { "texto": "Convertir la VM a Gen 2 con Update-VMVersion", "correcta": false, "explicacion": "Update-VMVersion actualiza la versión de configuración de la VM, no su generación." },
             { "texto": "Activar Secure Boot en la configuración de la VM Gen 1", "correcta": false, "explicacion": "Secure Boot depende de UEFI, que Gen 1 no tiene." },
-            { "texto": "Sustituir el VHD por un VHDX y reiniciar", "correcta": false, "explicacion": "Cambiar el formato del disco no aporta firmware UEFI." }
+            { "texto": "Sustituir el VHD por un VHDX y reiniciar la VM", "correcta": false, "explicacion": "Cambiar el formato del disco no aporta firmware UEFI." }
           ]
         },
         {
           "id": "az800-d3-q02",
           "pregunta": "Quieres ejecutar contenedores con aislamiento Hyper-V dentro de una VM. ¿Qué debes configurar y qué deja de estar disponible?",
           "opciones": [
-            { "texto": "Activar la virtualización anidada, lo que impide usar memoria dinámica en esa VM", "correcta": true, "explicacion": "La virtualización anidada expone las extensiones del procesador al invitado y es incompatible con la memoria dinámica." },
-            { "texto": "Activar Enhanced Session Mode, lo que impide usar checkpoints", "correcta": false, "explicacion": "La sesión mejorada afecta a la experiencia de conexión, no a la capacidad de virtualizar dentro de la VM." },
-            { "texto": "Asignar una GPU por DDA, lo que impide la migración en vivo", "correcta": false, "explicacion": "DDA es cierto que rompe la migración en vivo, pero no tiene relación con ejecutar un hipervisor anidado." },
-            { "texto": "Cambiar a checkpoints estándar, lo que impide la consistencia de aplicación", "correcta": false, "explicacion": "El tipo de checkpoint no habilita la virtualización anidada." }
+            { "texto": "Activar virtualización anidada; pierdes la memoria dinámica", "correcta": true, "explicacion": "La virtualización anidada expone las extensiones del procesador al invitado y es incompatible con la memoria dinámica." },
+            { "texto": "Activar Enhanced Session Mode; pierdes los checkpoints", "correcta": false, "explicacion": "La sesión mejorada afecta a la experiencia de conexión, no a la capacidad de virtualizar dentro de la VM." },
+            { "texto": "Asignar una GPU por DDA; pierdes la migración en vivo", "correcta": false, "explicacion": "DDA es cierto que rompe la migración en vivo, pero no tiene relación con ejecutar un hipervisor anidado." },
+            { "texto": "Usar checkpoints estándar; pierdes consistencia de aplicación", "correcta": false, "explicacion": "El tipo de checkpoint no habilita la virtualización anidada." }
           ]
         },
         {
           "id": "az800-d3-q03",
           "pregunta": "Antes de aplicar una actualización a un controlador de dominio virtualizado quieres poder volver atrás. ¿Qué tipo de checkpoint usas y qué advertencia das?",
           "opciones": [
-            { "texto": "Checkpoint de producción, y advertir de que un checkpoint no sustituye a una copia de seguridad", "correcta": true, "explicacion": "El checkpoint de producción usa VSS y deja un estado consistente; revertir un DC con checkpoints estándar puede provocar problemas de replicación y de USN." },
+            { "texto": "Checkpoint de producción; no sustituye a una copia de seguridad", "correcta": true, "explicacion": "El checkpoint de producción usa VSS y deja un estado consistente; revertir un DC con checkpoints estándar puede provocar problemas de replicación y de USN." },
             { "texto": "Checkpoint estándar, para capturar también la memoria", "correcta": false, "explicacion": "Capturar la memoria de un DC y restaurarla puede generar inconsistencias de replicación." },
-            { "texto": "Un disco de diferenciación creado a mano", "correcta": false, "explicacion": "Es una solución artesanal y frágil frente a la funcionalidad nativa de checkpoints." },
-            { "texto": "Exportar la VM completa antes de actualizar", "correcta": false, "explicacion": "Es válido como copia, pero mucho más lento y no es lo que la pregunta pide sobre checkpoints." }
+            { "texto": "Un disco de diferenciación creado a mano antes del cambio", "correcta": false, "explicacion": "Es una solución artesanal y frágil frente a la funcionalidad nativa de checkpoints." },
+            { "texto": "Exportar la VM completa a otro disco antes de actualizar", "correcta": false, "explicacion": "Es válido como copia, pero mucho más lento y no es lo que la pregunta pide sobre checkpoints." }
           ]
         },
         {
           "id": "az800-d3-q04",
           "pregunta": "Una VM necesita el rendimiento íntegro de una tarjeta NVMe física. ¿Qué configuras y qué pierdes?",
           "opciones": [
-            { "texto": "Discrete Device Assignment, perdiendo migración en vivo y checkpoints en esa VM", "correcta": true, "explicacion": "DDA entrega el dispositivo PCIe completo a una VM, a costa de atarla a ese host físico." },
-            { "texto": "Particionado de GPU, perdiendo aislamiento", "correcta": false, "explicacion": "GPU-P se aplica a GPUs y reparte, no entrega un dispositivo completo." },
+            { "texto": "Discrete Device Assignment, sin migración en vivo", "correcta": true, "explicacion": "DDA entrega el dispositivo PCIe completo a una VM, a costa de atarla a ese host físico." },
+            { "texto": "Particionado de GPU (GPU-P), perdiendo aislamiento", "correcta": false, "explicacion": "GPU-P se aplica a GPUs y reparte, no entrega un dispositivo completo." },
             { "texto": "Un disco de paso a través con caché de escritura", "correcta": false, "explicacion": "Un disco pass-through da acceso al disco, no al dispositivo PCIe con su rendimiento nativo." },
-            { "texto": "SR-IOV en el adaptador de red", "correcta": false, "explicacion": "SR-IOV es una funcionalidad de red, no aplicable a una NVMe." }
+            { "texto": "SR-IOV en el adaptador de red de la VM", "correcta": false, "explicacion": "SR-IOV es una funcionalidad de red, no aplicable a una NVMe." }
           ]
         },
         {
@@ -400,18 +400,18 @@
           "pregunta": "La red de una VM quedó mal configurada tras un cambio y no responde por red, pero la VM está encendida. ¿Cómo entras a arreglarla?",
           "opciones": [
             { "texto": "PowerShell Direct desde el host, con Enter-PSSession -VMName", "correcta": true, "explicacion": "PowerShell Direct usa el VMBus y no necesita red en la VM, que es exactamente el caso." },
-            { "texto": "PowerShell remoting con Enter-PSSession -ComputerName", "correcta": false, "explicacion": "Requiere red funcional en la VM." },
-            { "texto": "Un checkpoint estándar y restaurarlo", "correcta": false, "explicacion": "Revertiría también cualquier otro cambio válido hecho desde entonces." },
-            { "texto": "Azure Bastion", "correcta": false, "explicacion": "Bastion es para VMs de Azure, no para una VM Hyper-V on-premises." }
+            { "texto": "PowerShell remoting desde el host, con Enter-PSSession -ComputerName", "correcta": false, "explicacion": "Requiere red funcional en la VM." },
+            { "texto": "Aplicando el último checkpoint estándar de la VM", "correcta": false, "explicacion": "Revertiría también cualquier otro cambio válido hecho desde entonces." },
+            { "texto": "Azure Bastion desde el portal de Azure", "correcta": false, "explicacion": "Bastion es para VMs de Azure, no para una VM Hyper-V on-premises." }
           ]
         },
         {
           "id": "az800-d3-q06",
           "pregunta": "El objetivo es que un administrador de virtualización deshonesto no pueda leer los datos de una VM crítica. ¿Qué implementas?",
           "opciones": [
-            { "texto": "Un guarded fabric con Host Guardian Service y shielded VMs con vTPM", "correcta": true, "explicacion": "La shielded VM cifra su disco con BitLocker y solo arranca en hosts atestados como sanos, con la consola bloqueada para el administrador del host." },
-            { "texto": "Habilitar Secure Boot en la VM", "correcta": false, "explicacion": "Secure Boot protege el arranque frente a código no firmado, pero no impide que el administrador del host lea el disco." },
-            { "texto": "Cifrar el VHDX con EFS en el host", "correcta": false, "explicacion": "El administrador del host podría acceder igualmente a las claves." },
+            { "texto": "Montar un guarded fabric con shielded VMs", "correcta": true, "explicacion": "La shielded VM cifra su disco con BitLocker (usa un vTPM) y solo arranca en hosts que el Host Guardian Service atesta como sanos, con la consola bloqueada para el administrador del host." },
+            { "texto": "Habilitar Secure Boot en la VM crítica", "correcta": false, "explicacion": "Secure Boot protege el arranque frente a código no firmado, pero no impide que el administrador del host lea el disco." },
+            { "texto": "Cifrar el archivo VHDX con EFS en el host", "correcta": false, "explicacion": "El administrador del host podría acceder igualmente a las claves." },
             { "texto": "Usar checkpoints de producción cifrados", "correcta": false, "explicacion": "Los checkpoints no proporcionan ese modelo de protección." }
           ]
         },
@@ -449,10 +449,10 @@
           "id": "az800-d3-q10",
           "pregunta": "Vas a agrupar dos adaptadores virtuales DENTRO de una VM invitada para tolerancia a fallos. ¿Qué requisito hay que cumplir?",
           "opciones": [
-            { "texto": "Activar la opción NIC Teaming en las características avanzadas de cada adaptador de red de la VM", "correcta": true, "explicacion": "Sin esa opción el equipo dentro del invitado no funcionará, aunque el host tenga redundancia." },
-            { "texto": "Habilitar SR-IOV en el conmutador virtual", "correcta": false, "explicacion": "SR-IOV mejora el rendimiento pero no es lo que habilita el teaming en el invitado." },
+            { "texto": "Activar NIC Teaming en cada adaptador de red de la VM", "correcta": true, "explicacion": "La opción está en las características avanzadas de cada adaptador de red de la VM, en el host. Sin ella el equipo dentro del invitado no funcionará, aunque el host tenga redundancia." },
+            { "texto": "Habilitar SR-IOV en el conmutador virtual del host", "correcta": false, "explicacion": "SR-IOV mejora el rendimiento pero no es lo que habilita el teaming en el invitado." },
             { "texto": "Configurar Switch Embedded Teaming dentro de la VM", "correcta": false, "explicacion": "SET es una tecnología del host, no del invitado." },
-            { "texto": "Asignar el mismo VLAN ID a los dos adaptadores", "correcta": false, "explicacion": "La VLAN no interviene en la habilitación del teaming en el invitado." }
+            { "texto": "Asignar el mismo VLAN ID a los dos adaptadores de la VM", "correcta": false, "explicacion": "La VLAN no interviene en la habilitación del teaming en el invitado." }
           ]
         }
       ],
@@ -516,10 +516,10 @@
           "id": "az800-d4-q01",
           "pregunta": "Se exige que solo los equipos unidos al dominio puedan registrar sus nombres en el DNS. ¿Qué configuras?",
           "opciones": [
-            { "texto": "Una zona integrada en AD DS con actualizaciones dinámicas seguras", "correcta": true, "explicacion": "La opción de actualizaciones dinámicas seguras solo está disponible en zonas integradas en AD, porque se apoya en ACLs de Active Directory." },
+            { "texto": "Una zona integrada en AD con actualizaciones dinámicas seguras", "correcta": true, "explicacion": "La opción de actualizaciones dinámicas seguras solo está disponible en zonas integradas en AD, porque se apoya en ACLs de Active Directory." },
             { "texto": "Una zona principal en archivo con actualizaciones dinámicas", "correcta": false, "explicacion": "Una zona en archivo solo ofrece actualizaciones dinámicas no seguras o ninguna." },
-            { "texto": "Una zona stub con transferencias restringidas", "correcta": false, "explicacion": "Una zona stub no aloja registros de clientes." },
-            { "texto": "Envejecimiento y borrado con intervalos de 7 días", "correcta": false, "explicacion": "El scavenging limpia registros obsoletos, no controla quién puede registrarse." }
+            { "texto": "Una zona stub con transferencias de zona restringidas", "correcta": false, "explicacion": "Una zona stub no aloja registros de clientes." },
+            { "texto": "Envejecimiento y borrado (scavenging) cada 7 días", "correcta": false, "explicacion": "El scavenging limpia registros obsoletos, no controla quién puede registrarse." }
           ]
         },
         {
@@ -527,8 +527,8 @@
           "pregunta": "Las consultas al dominio de un socio comercial deben ir a los DNS de ese socio, y el resto del tráfico seguir por el reenviador habitual. ¿Qué configuras?",
           "opciones": [
             { "texto": "Un reenviador condicional para el dominio del socio", "correcta": true, "explicacion": "El reenviador condicional se aplica solo al dominio indicado, dejando intacto el comportamiento general." },
-            { "texto": "Un reenviador general apuntando al DNS del socio", "correcta": false, "explicacion": "Enviaría también todo el tráfico de Internet al socio." },
-            { "texto": "Modificar los root hints", "correcta": false, "explicacion": "Los root hints solo entran en juego cuando no hay reenviadores y no permiten direccionar un dominio concreto." },
+            { "texto": "Un reenviador general que apunte a los DNS del socio", "correcta": false, "explicacion": "Enviaría también todo el tráfico de Internet al socio." },
+            { "texto": "Los root hints modificados con los DNS del socio", "correcta": false, "explicacion": "Los root hints solo entran en juego cuando no hay reenviadores y no permiten direccionar un dominio concreto." },
             { "texto": "Una zona secundaria del dominio del socio", "correcta": false, "explicacion": "Es posible, pero exige que el socio autorice transferencias de zona y replica todos sus datos: mucho más invasivo de lo necesario." }
           ]
         },
@@ -536,9 +536,9 @@
           "id": "az800-d4-q03",
           "pregunta": "Los usuarios internos y los externos deben recibir IPs distintas para www.contoso.com desde el mismo servidor DNS. ¿Qué usas?",
           "opciones": [
-            { "texto": "DNS policies con ámbitos de zona para split-brain", "correcta": true, "explicacion": "Las DNS policies permiten responder de forma distinta según el origen de la consulta, que es la definición de split-brain DNS." },
+            { "texto": "DNS policies con ámbitos de zona distintos", "correcta": true, "explicacion": "Las DNS policies permiten responder de forma distinta según el origen de la consulta, que es la definición de split-brain DNS." },
             { "texto": "Dos zonas secundarias con distinto maestro", "correcta": false, "explicacion": "No permite decidir la respuesta según quién pregunta." },
-            { "texto": "DNSSEC con NSEC3", "correcta": false, "explicacion": "DNSSEC garantiza integridad de la respuesta, no respuestas diferenciadas." },
+            { "texto": "DNSSEC con NSEC3 en la zona contoso.com", "correcta": false, "explicacion": "DNSSEC garantiza integridad de la respuesta, no respuestas diferenciadas." },
             { "texto": "Un reenviador condicional para contoso.com", "correcta": false, "explicacion": "No diferencia por cliente." }
           ]
         },
@@ -546,10 +546,10 @@
           "id": "az800-d4-q04",
           "pregunta": "Un cliente DHCP recibe un servidor DNS distinto al configurado en el ámbito. Hay una reserva para ese equipo. ¿Cuál es la causa más probable?",
           "opciones": [
-            { "texto": "Hay una opción definida a nivel de reserva, que tiene prioridad sobre la del ámbito", "correcta": true, "explicacion": "En la jerarquía de opciones DHCP gana siempre la más específica: reserva por encima de clase, ámbito y servidor." },
+            { "texto": "Hay una opción definida a nivel de reserva", "correcta": true, "explicacion": "En la jerarquía de opciones DHCP gana siempre la más específica: reserva por encima de clase, ámbito y servidor." },
             { "texto": "El servidor DHCP no está autorizado en AD", "correcta": false, "explicacion": "Si no estuviera autorizado no repartiría ninguna dirección." },
-            { "texto": "Falta el agente de retransmisión DHCP", "correcta": false, "explicacion": "Sin relay el cliente no obtendría dirección alguna en otra subred." },
-            { "texto": "El MCLT del failover está mal configurado", "correcta": false, "explicacion": "El MCLT afecta a la conmutación por error, no a qué opciones se entregan." }
+            { "texto": "Falta el agente de retransmisión DHCP en la subred", "correcta": false, "explicacion": "Sin relay el cliente no obtendría dirección alguna en otra subred." },
+            { "texto": "El MCLT del failover de DHCP está mal configurado", "correcta": false, "explicacion": "El MCLT afecta a la conmutación por error, no a qué opciones se entregan." }
           ]
         },
         {
@@ -586,20 +586,20 @@
           "id": "az800-d4-q08",
           "pregunta": "Las VMs de una red virtual de Azure deben resolver nombres del dominio interno de la oficina, y los equipos de la oficina deben resolver zonas privadas de Azure. ¿Qué despliegas?",
           "opciones": [
-            { "texto": "Azure DNS Private Resolver con endpoint de entrada y de salida más forwarding rulesets", "correcta": true, "explicacion": "Es el servicio gestionado diseñado exactamente para la resolución de nombres bidireccional en escenarios híbridos, sin mantener VMs de reenvío." },
-            { "texto": "Azure Public DNS con registros duplicados", "correcta": false, "explicacion": "Publicaría nombres internos en Internet, que es indeseable e incompleto." },
+            { "texto": "Azure DNS Private Resolver con endpoints de entrada y salida", "correcta": true, "explicacion": "Es el servicio gestionado diseñado exactamente para la resolución bidireccional en escenarios híbridos, sin mantener VMs de reenvío: el endpoint de entrada recibe las consultas de la oficina y el de salida, con un forwarding ruleset, reenvía hacia el DNS interno." },
+            { "texto": "Azure Public DNS con los registros internos duplicados", "correcta": false, "explicacion": "Publicaría nombres internos en Internet, que es indeseable e incompleto." },
             { "texto": "Dos VMs con el rol DNS haciendo de reenviadores en cada lado", "correcta": false, "explicacion": "Funciona, y era la práctica antigua, pero exige mantener servidores; el enunciado apunta al servicio gestionado." },
-            { "texto": "Una zona stub en cada lado", "correcta": false, "explicacion": "Las zonas stub no cubren la resolución hacia zonas privadas de Azure." }
+            { "texto": "Una zona stub del otro dominio en cada lado", "correcta": false, "explicacion": "Las zonas stub no cubren la resolución hacia zonas privadas de Azure." }
           ]
         },
         {
           "id": "az800-d4-q09",
           "pregunta": "Quieres publicar una aplicación web interna para usuarios remotos sin desplegar servidores en la DMZ ni abrir puertos entrantes. ¿Qué eliges?",
           "opciones": [
-            { "texto": "Microsoft Entra Application Proxy con conectores", "correcta": true, "explicacion": "Los conectores solo abren tráfico saliente hacia el servicio en la nube, sin DMZ ni puertos entrantes." },
+            { "texto": "Microsoft Entra Application Proxy", "correcta": true, "explicacion": "Los conectores solo abren tráfico saliente hacia el servicio en la nube, sin DMZ ni puertos entrantes." },
             { "texto": "Web Application Proxy con AD FS", "correcta": false, "explicacion": "Requiere infraestructura propia publicada en la DMZ." },
             { "texto": "Remote Access con Always On VPN", "correcta": false, "explicacion": "Da acceso a la red completa, más de lo pedido, y exige un extremo VPN publicado." },
-            { "texto": "Azure Network Adapter", "correcta": false, "explicacion": "Conecta un servidor a una red virtual, no publica aplicaciones a usuarios remotos." }
+            { "texto": "Azure Network Adapter en el servidor web", "correcta": false, "explicacion": "Conecta un servidor a una red virtual, no publica aplicaciones a usuarios remotos." }
           ]
         }
       ],
@@ -673,10 +673,10 @@
           "id": "az800-d5-q02",
           "pregunta": "Vas a migrar una carpeta que hoy replica con DFS-R hacia Azure File Sync. ¿Cuál es el orden correcto?",
           "opciones": [
-            { "texto": "Crear el sync group, añadir el server endpoint, esperar a la sincronización inicial y solo entonces deshabilitar DFS-R", "correcta": true, "explicacion": "Mantener ambos replicando a la vez genera conflictos, y deshabilitar DFS-R antes de tiempo deja la carpeta sin protección durante la migración." },
+            { "texto": "Esperar la sincronización inicial y luego deshabilitar DFS-R", "correcta": true, "explicacion": "Creas el sync group, añades el server endpoint y esperas a la sincronización inicial; solo entonces deshabilitas DFS-R. Mantener ambos replicando a la vez genera conflictos, y deshabilitar DFS-R antes de tiempo deja la carpeta sin protección durante la migración." },
             { "texto": "Deshabilitar DFS-R primero y luego crear el sync group", "correcta": false, "explicacion": "Deja una ventana sin replicación y sin copia sincronizada." },
-            { "texto": "Configurar los dos de forma permanente para tener doble replicación", "correcta": false, "explicacion": "DFS-R y File Sync sobre la misma carpeta provocan conflictos de archivos." },
-            { "texto": "Copiar los archivos manualmente a Azure Files y luego reconfigurar", "correcta": false, "explicacion": "Pierde el estado y no aprovecha el mecanismo de sincronización inicial." }
+            { "texto": "Dejar los dos de forma permanente para tener doble replicación", "correcta": false, "explicacion": "DFS-R y File Sync sobre la misma carpeta provocan conflictos de archivos." },
+            { "texto": "Copiar los archivos a mano a Azure Files y luego reconfigurar", "correcta": false, "explicacion": "Pierde el estado y no aprovecha el mecanismo de sincronización inicial." }
           ]
         },
         {
@@ -693,8 +693,8 @@
           "id": "az800-d5-q04",
           "pregunta": "Hay que impedir que los usuarios guarden archivos de video en el servidor de archivos, y avisar al responsable cuando lo intenten. ¿Qué configuras?",
           "opciones": [
-            { "texto": "Un file screen de FSRM sobre el grupo de archivos de video, con notificación por correo", "correcta": true, "explicacion": "Los file screens bloquean por tipo de archivo y admiten notificaciones, registro en eventos y ejecución de comandos." },
-            { "texto": "Una cuota dura de FSRM", "correcta": false, "explicacion": "La cuota limita el espacio, no el tipo de archivo." },
+            { "texto": "Un file screen activo de FSRM con notificación por correo", "correcta": true, "explicacion": "Los file screens activos bloquean por tipo de archivo (aquí, el grupo de archivos de video) y admiten notificaciones, registro en eventos y ejecución de comandos." },
+            { "texto": "Una cuota dura de FSRM con notificación por correo", "correcta": false, "explicacion": "La cuota limita el espacio, no el tipo de archivo." },
             { "texto": "Permisos NTFS de denegación sobre la extensión .mp4", "correcta": false, "explicacion": "Los permisos NTFS actúan sobre objetos y usuarios, no sobre extensiones." },
             { "texto": "Clasificación de archivos con una regla de contenido", "correcta": false, "explicacion": "La clasificación etiqueta, pero por sí sola no bloquea el guardado." }
           ]
@@ -713,9 +713,9 @@
           "id": "az800-d5-q06",
           "pregunta": "¿En qué escenario la deduplicación de datos da mayor ahorro?",
           "opciones": [
-            { "texto": "Un repositorio de copias de seguridad virtualizado o un almacén de VDI", "correcta": true, "explicacion": "Son los casos con más redundancia entre archivos, porque muchos escritorios o copias comparten los mismos bloques." },
-            { "texto": "Un volumen con video ya comprimido", "correcta": false, "explicacion": "El contenido comprimido tiene poca redundancia de bloques y el ahorro es marginal." },
-            { "texto": "El volumen de sistema del servidor", "correcta": false, "explicacion": "La deduplicación no se admite en volúmenes de sistema ni de arranque." },
+            { "texto": "Un volumen con los discos de un despliegue VDI", "correcta": true, "explicacion": "Junto con los repositorios de copias de seguridad, es el caso con más redundancia entre archivos: muchos escritorios comparten los mismos bloques." },
+            { "texto": "Un volumen con archivos de video ya comprimidos", "correcta": false, "explicacion": "El contenido comprimido tiene poca redundancia de bloques y el ahorro es marginal." },
+            { "texto": "El volumen de sistema del servidor de archivos", "correcta": false, "explicacion": "La deduplicación no se admite en volúmenes de sistema ni de arranque." },
             { "texto": "Una base de datos SQL Server en producción", "correcta": false, "explicacion": "No es un escenario soportado ni recomendable para archivos abiertos en constante escritura." }
           ]
         },
@@ -723,19 +723,19 @@
           "id": "az800-d5-q07",
           "pregunta": "Se busca un sistema de archivos que detecte y corrija automáticamente la corrupción de datos en un espacio con resiliencia. ¿Cuál eliges y qué limitación aceptas?",
           "opciones": [
-            { "texto": "ReFS, aceptando que no puede ser el volumen de arranque y no admite EFS ni compresión", "correcta": true, "explicacion": "Los integrity streams de ReFS detectan corrupción y, con un espacio con resiliencia, la reparan desde la copia buena." },
-            { "texto": "NTFS con compresión activada", "correcta": false, "explicacion": "NTFS no ofrece integrity streams con reparación automática." },
+            { "texto": "ReFS, aceptando que no puede ser el volumen de arranque", "correcta": true, "explicacion": "Los integrity streams de ReFS detectan corrupción y, con un espacio con resiliencia, la reparan desde la copia buena. Tampoco admite EFS ni la compresión de NTFS." },
+            { "texto": "NTFS con compresión activada en todo el volumen", "correcta": false, "explicacion": "NTFS no ofrece integrity streams con reparación automática." },
             { "texto": "ReFS, aceptando que no admite discos de más de 2 TB", "correcta": false, "explicacion": "ReFS está diseñado precisamente para gran escala; esa limitación no existe." },
-            { "texto": "NTFS con cuotas de disco y EFS", "correcta": false, "explicacion": "Son funcionalidades útiles pero no relacionadas con la integridad de datos." }
+            { "texto": "NTFS con cuotas de disco y cifrado EFS en las carpetas", "correcta": false, "explicacion": "Son funcionalidades útiles pero no relacionadas con la integridad de datos." }
           ]
         },
         {
           "id": "az800-d5-q08",
           "pregunta": "Una VM está consumiendo casi todo el rendimiento del almacenamiento compartido y perjudica al resto. ¿Qué aplicas?",
           "opciones": [
-            { "texto": "Una política de Storage QoS con IOPS máximas para ese disco virtual", "correcta": true, "explicacion": "Storage QoS define mínimos y máximos de IOPS por disco virtual, evitando el efecto del vecino ruidoso." },
-            { "texto": "Una cuota de FSRM sobre el volumen", "correcta": false, "explicacion": "FSRM limita capacidad, no rendimiento." },
-            { "texto": "Activar la deduplicación en el volumen", "correcta": false, "explicacion": "Ahorra espacio y puede incluso añadir carga, sin limitar IOPS." },
+            { "texto": "Una política de Storage QoS con IOPS máximas", "correcta": true, "explicacion": "Storage QoS define mínimos y máximos de IOPS por disco virtual, evitando el efecto del vecino ruidoso." },
+            { "texto": "Una cuota de FSRM sobre el volumen compartido", "correcta": false, "explicacion": "FSRM limita capacidad, no rendimiento." },
+            { "texto": "Activar la deduplicación en el volumen compartido", "correcta": false, "explicacion": "Ahorra espacio y puede incluso añadir carga, sin limitar IOPS." },
             { "texto": "Cambiar el disco virtual de dinámico a fijo", "correcta": false, "explicacion": "Puede mejorar algo el rendimiento de esa VM, pero no impone un límite ni protege a las demás." }
           ]
         },
@@ -743,9 +743,9 @@
           "id": "az800-d5-q09",
           "pregunta": "Un servidor debe acceder a almacenamiento en bloque por iSCSI con tolerancia a fallos de ruta y autenticación mutua. ¿Qué configuras?",
           "opciones": [
-            { "texto": "MPIO con varias rutas y CHAP mutuo entre initiator y target", "correcta": true, "explicacion": "MPIO aporta rutas redundantes y balanceo, y el CHAP mutuo autentica en ambos sentidos." },
+            { "texto": "MPIO con varias rutas y autenticación CHAP mutua", "correcta": true, "explicacion": "MPIO aporta rutas redundantes y balanceo, y el CHAP mutuo autentica en ambos sentidos." },
             { "texto": "NIC Teaming en el servidor y CHAP simple", "correcta": false, "explicacion": "Para iSCSI se prefiere MPIO sobre teaming, y el CHAP simple no es autenticación mutua." },
-            { "texto": "SMB Multichannel con cifrado SMB", "correcta": false, "explicacion": "SMB Multichannel se aplica a SMB, no a iSCSI." },
+            { "texto": "SMB Multichannel con cifrado SMB activado", "correcta": false, "explicacion": "SMB Multichannel se aplica a SMB, no a iSCSI." },
             { "texto": "Storage Replica síncrono entre initiator y target", "correcta": false, "explicacion": "Storage Replica replica volúmenes, no gestiona rutas ni autenticación iSCSI." }
           ]
         }

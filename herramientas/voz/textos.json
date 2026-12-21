@@ -6597,20 +6597,20 @@
      "t": "¿Por qué un premio fijo (+10 XP siempre) deja de motivar?"
     },
     {
-     "h": "f7da86bdb40cb129",
-     "t": "Porque el cerebro lo predice y deja de anticiparlo"
+     "h": "6b3fec6342e67107",
+     "t": "Porque el cerebro ya lo predice"
     },
     {
-     "h": "f4e083ef918de443",
-     "t": "Porque 10 XP es poco"
+     "h": "24f8fde875c59e94",
+     "t": "Porque 10 XP es muy poco premio"
     },
     {
      "h": "007140a650172b2a",
      "t": "Porque los puntos no sirven para nada"
     },
     {
-     "h": "aca7e0199a2f645d",
-     "t": "Porque se olvida el número"
+     "h": "0e0377926ead9e6e",
+     "t": "Porque se te olvida el número de puntos"
     },
     {
      "h": "55cba3ba528bd45e",
@@ -6657,36 +6657,36 @@
      "t": "¿Dónde gana una app de estudio a la tentación de distraerse?"
     },
     {
-     "h": "9360b40f00d67a03",
-     "t": "En los huecos de 3 a 5 minutos (bus, cola, antes de jugar)"
+     "h": "859e1c9213f2ffee",
+     "t": "En los huecos de 3 a 5 minutos"
     },
     {
      "h": "f8f285b9a8ce83ad",
      "t": "En la tarde libre de 2 horas"
     },
     {
-     "h": "75cc5f1e7509c63a",
-     "t": "De madrugada"
+     "h": "1352aa363595831a",
+     "t": "De madrugada, cuando hay silencio"
     },
     {
-     "h": "2e4bd0d5fb68d4b1",
-     "t": "Durante la clase"
+     "h": "ed9e4163ee8b8537",
+     "t": "Durante la clase, en vez de atender"
     },
     {
      "h": "b7dd3807b82347e3",
      "t": "¿Qué fija más un concepto en la memoria a largo plazo?"
     },
     {
-     "h": "2430cab06ea83eac",
-     "t": "Intentar recordarlo sin mirar y luego comprobar"
+     "h": "865f58ce992a04c2",
+     "t": "Intentar recordarlo sin mirar"
     },
     {
      "h": "39973202aef75c36",
      "t": "Releer el resumen tres veces"
     },
     {
-     "h": "fabbc31ed06ca982",
-     "t": "Subrayar los puntos clave"
+     "h": "156fe2b0b5acada4",
+     "t": "Subrayar los puntos clave del tema"
     },
     {
      "h": "1a9660c597e37eb9",
@@ -6697,20 +6697,20 @@
      "t": "Tienes 3 horas para un tema. ¿Qué reparto retiene más?"
     },
     {
-     "h": "d52a571558c8ac09",
-     "t": "1 hora hoy, 1 dentro de 2 días, 1 a la semana siguiente"
+     "h": "c1028d98011016e4",
+     "t": "1 hora hoy, 1 en dos días y 1 en una semana"
     },
     {
-     "h": "9db30f84086d9e30",
-     "t": "3 horas seguidas hoy"
+     "h": "2eec4ced24aa88b1",
+     "t": "3 horas seguidas hoy, con una pausa en medio"
     },
     {
-     "h": "a5d74577fbd3065b",
-     "t": "3 horas la noche antes del examen"
+     "h": "7b77dde8bb1c4a54",
+     "t": "3 horas seguidas la noche antes del examen"
     },
     {
-     "h": "c1adece11c8423bd",
-     "t": "30 minutos cada hora del mismo día"
+     "h": "7b44195a41a69dd6",
+     "t": "30 minutos cada hora durante el mismo día"
     },
     {
      "h": "70d607abed5ffd57",
@@ -6721,36 +6721,36 @@
      "t": "Cuando son 2 o 3 preguntas antes de la lección"
     },
     {
-     "h": "e9a7206a9229f216",
-     "t": "Nunca, solo genera frustración"
+     "h": "a0a372a6aef6302a",
+     "t": "Nunca: preguntar sin haber estudiado solo frustra"
     },
     {
-     "h": "954c31ff401e2713",
-     "t": "Cuando son 80 preguntas seguidas"
+     "h": "98397618332a2fec",
+     "t": "Cuando son 80 preguntas seguidas antes de la lección"
     },
     {
-     "h": "db75e6bc1c492b60",
-     "t": "Solo si aciertas la mayoría"
+     "h": "a3bf3378cbefd73c",
+     "t": "Solo si aciertas la mayoría de las preguntas"
     },
     {
      "h": "6a2a63b83e29cb8c",
      "t": "Al repasar SC-300, ¿por qué conviene mezclar PIM, Access Reviews y Entitlement Management?"
     },
     {
-     "h": "ad10763737497093",
-     "t": "Porque te obliga a distinguir conceptos parecidos, como en el examen"
+     "h": "bd6667c39e76f4af",
+     "t": "Porque te obliga a distinguir conceptos parecidos"
     },
     {
-     "h": "5fe64e8a0749fdb6",
-     "t": "Porque así se termina antes"
+     "h": "15bc3be6fe2dae22",
+     "t": "Porque así terminas el repaso en menos tiempo"
     },
     {
      "h": "507c90e4eaa14220",
      "t": "Porque Microsoft los evalúa juntos en una sola pregunta"
     },
     {
-     "h": "ce8c54a53c57ea19",
-     "t": "Porque son el mismo servicio"
+     "h": "4ed1ea93c82c1aff",
+     "t": "Porque en el fondo son el mismo servicio"
     },
     {
      "h": "676cc4b607979c3a",
@@ -6797,16 +6797,16 @@
      "t": "¿Por qué el paso 'Explicarlo tú' es el que más fija?"
     },
     {
-     "h": "a317af15a0419df9",
-     "t": "Porque obliga a reconstruir la idea y revela los huecos"
+     "h": "cdf484dbd8f74e2f",
+     "t": "Porque te obliga a reconstruir la idea"
     },
     {
-     "h": "5eed555bd51bc057",
-     "t": "Porque es el más largo"
+     "h": "9d92865ab660bbd6",
+     "t": "Porque es el paso más largo de todos"
     },
     {
-     "h": "7dce34b3c2e2a077",
-     "t": "Porque la app te da XP extra"
+     "h": "714b51406d676674",
+     "t": "Porque la app te da XP extra por hacerlo"
     },
     {
      "h": "67d3e2ec3bb02c48",
@@ -6837,60 +6837,60 @@
      "t": "Terminas de ver un video de 40 min y 'lo entendiste todo'. ¿Qué es lo más probable?"
     },
     {
-     "h": "4c0e52c804a2732c",
-     "t": "Que te resulte familiar, pero no podrías explicarlo sin mirar"
+     "h": "7661c502df60455e",
+     "t": "Que te suene, pero no puedas explicarlo sin mirar"
     },
     {
-     "h": "120e2d2867ba2c04",
-     "t": "Que ya está aprendido"
+     "h": "326fc27ffad07e63",
+     "t": "Que ya está aprendido y listo para el examen"
     },
     {
-     "h": "4345efd1d025537d",
-     "t": "Que ya no necesitas repasarlo"
+     "h": "c6be944f753ea603",
+     "t": "Que ya no necesitas repasarlo esta semana"
     },
     {
-     "h": "77a2ea38b4b5bd94",
-     "t": "Que el video era fácil"
+     "h": "01ebd869da15b7dd",
+     "t": "Que el video era fácil y por eso lo entendiste"
     },
     {
      "h": "8cd27e53b74388b7",
      "t": "A mitad de SC-300 descubres un curso nuevo de IA que te encanta. ¿Qué haces?"
     },
     {
-     "h": "fb3847894c7aad45",
-     "t": "Le pones un tope semanal corto y sigues con SC-300 como prioridad"
+     "h": "680afaa94ebc234d",
+     "t": "Le pones un tope semanal; SC-300 va primero"
     },
     {
      "h": "4254f1e55d127481",
      "t": "Lo empiezas ya a tope y retomas SC-300 después"
     },
     {
-     "h": "e8ada2174128ec0b",
-     "t": "Lo ignoras por completo"
+     "h": "ca11df17ba35e3cb",
+     "t": "Lo ignoras por completo y te obligas a olvidarlo"
     },
     {
-     "h": "e054c0f6c70e91da",
-     "t": "Dejas SC-300"
+     "h": "1dabc072219eceae",
+     "t": "Dejas SC-300 y te pasas al curso nuevo"
     },
     {
      "h": "5dc740af1e7fb9c3",
      "t": "¿Por qué estudiar con Teams, WhatsApp y YouTube abiertos rinde poco?"
     },
     {
-     "h": "8f8c8ba48a4872b8",
-     "t": "Porque cada cambio de foco tiene un costo y fragmenta la memoria"
+     "h": "c3d237cfe262916b",
+     "t": "Porque cada cambio de foco tiene un costo"
     },
     {
-     "h": "e33a84d00d12dedc",
-     "t": "Porque gasta batería"
+     "h": "16a65ff47b0b1b90",
+     "t": "Porque gasta batería y el equipo va más lento"
     },
     {
-     "h": "bda6eefb3a360aef",
-     "t": "Porque los profes lo prohíben"
+     "h": "a5fb93d29480c03e",
+     "t": "Porque los profes lo prohíben en sus clases"
     },
     {
-     "h": "936e3f12fe699ce6",
-     "t": "No pasa nada si son pocas pestañas"
+     "h": "7be3eb3ef838d7f2",
+     "t": "No rinde poco: con pocas pestañas no pasa nada"
     }
    ]
   },
@@ -6926,12 +6926,12 @@
      "t": "Es no productivo, no vence y se puede copiar o restablecer."
     },
     {
-     "h": "02b82a41545835ed",
-     "t": "Vence a los 30 días y luego se borra."
+     "h": "7c86f47317d0453f",
+     "t": "Vence a los 30 días y luego se borra automáticamente."
     },
     {
-     "h": "26921817e78a92d3",
-     "t": "Es un entorno de producción con más capacidad."
+     "h": "75bf467d1dc0fdf1",
+     "t": "Es un entorno de producción con más capacidad de datos."
     },
     {
      "h": "8440a0b561dc4171",
@@ -6950,8 +6950,8 @@
      "t": "Convertir el entorno de desarrollo a tipo Producción."
     },
     {
-     "h": "b2f7945f8fe9bed3",
-     "t": "Compartir la app con los usuarios del cliente desde el entorno de desarrollo."
+     "h": "2943d242653a66a6",
+     "t": "Compartir la app con el cliente desde tu entorno de desarrollo."
     },
     {
      "h": "130fb43d9b290621",
@@ -6970,8 +6970,8 @@
      "t": "Si la solución será administrada o no administrada."
     },
     {
-     "h": "53463b2e7f02e2aa",
-     "t": "El prefijo de los nombres internos de los componentes creados en la solución."
+     "h": "9488c9d308301437",
+     "t": "El prefijo de los nombres de sus componentes."
     },
     {
      "h": "48d7db73660b7407",
@@ -6986,8 +6986,8 @@
      "t": "La entidad es la tabla más sus formularios, vistas y reglas."
     },
     {
-     "h": "e239f08e11f856ea",
-     "t": "Son lo mismo: Microsoft renombró entity a tabla en 2020; entity sigue en la API y el SDK."
+     "h": "daeaaa0d0b949079",
+     "t": "Son lo mismo: Microsoft renombró entity a tabla en 2020."
     },
     {
      "h": "a80819a48c3df1a0",
@@ -7002,8 +7002,8 @@
      "t": "En la tabla TB-Clientes-DM ya existe una columna de texto 'Ciudad' con datos. Quieres que apunte a la tabla Ciudad para elegir de una lista. ¿Qué debes hacer?"
     },
     {
-     "h": "afe5677909b47c1d",
-     "t": "Crear una columna nueva de tipo Búsqueda que apunte a la tabla Ciudad."
+     "h": "2d3e013a17edccfe",
+     "t": "Crear una columna nueva de tipo Búsqueda hacia la tabla Ciudad."
     },
     {
      "h": "eb8c0feaf65c72d6",
@@ -7026,8 +7026,8 @@
      "t": "Un resumen de fila en la tabla de tickets."
     },
     {
-     "h": "b24c521ab583c1b6",
-     "t": "Una columna calculada."
+     "h": "dac7e9ce76acc9da",
+     "t": "Una columna calculada en la tabla de tickets."
     },
     {
      "h": "059996ce8f86abf2",
@@ -7042,36 +7042,36 @@
      "t": "Configuraste un resumen de fila en la tabla Clientes. ¿Dónde lo verán los usuarios?"
     },
     {
-     "h": "5db109f8d765ada4",
-     "t": "Solo en el formulario de creación rápida."
+     "h": "05efeaea114cc4ee",
+     "t": "Solo en el formulario de creación rápida de la tabla."
     },
     {
      "h": "9eb150f761c0d613",
      "t": "Solo en las apps de lienzo que lo llamen con Predict."
     },
     {
-     "h": "0bb0ae1ca6b01a48",
-     "t": "En todos los formularios principales y en las vistas de esa tabla."
+     "h": "247b58d932a9728d",
+     "t": "En los formularios principales y en las vistas de la tabla."
     },
     {
-     "h": "8169add367358fef",
-     "t": "Únicamente en Power BI."
+     "h": "201f2b9b4dc31017",
+     "t": "Únicamente en los informes de Power BI de la tabla."
     },
     {
      "h": "8a2f5d6c835156d0",
      "t": "En una app basada en modelo, los técnicos solo deben ver los tickets que ellos poseen, pero el jefe de soporte debe ver todos los de su unidad de negocio. ¿Con qué se resuelve?"
     },
     {
-     "h": "1aeea5a9fd57519d",
-     "t": "Con dos vistas públicas, una para cada perfil."
+     "h": "1ece4f79c4071cf5",
+     "t": "Con dos vistas públicas filtradas, una para cada perfil."
     },
     {
-     "h": "63ba68edb550a469",
-     "t": "Con roles de seguridad de Dataverse con distinto nivel de acceso (Usuario para técnicos, Unidad de negocio para el jefe)."
+     "h": "fbc84d1637c99efa",
+     "t": "Con roles de seguridad con distinto nivel de acceso."
     },
     {
-     "h": "97290af667c8a2fa",
-     "t": "Compartiendo la app solo con el jefe."
+     "h": "4839abdb24bde2a7",
+     "t": "Compartiendo la app solo con el jefe de soporte."
     },
     {
      "h": "1c15c27b9669f6df",
@@ -7082,20 +7082,20 @@
      "t": "Un formulario principal de Dataverse muestra NombreCliente y Experiencia, pero quieres que Propietario no se vea. ¿Qué haces en el diseñador de formularios?"
     },
     {
-     "h": "08f14b944c4af838",
-     "t": "Ocultar el campo Propietario en el formulario y guardar y publicar."
+     "h": "26d7a78904afdd1d",
+     "t": "Ocultar el campo en el formulario, guardar y publicar."
     },
     {
-     "h": "942a0955f2722779",
-     "t": "Borrar la columna Propietario de la tabla."
+     "h": "5ce79da2b09a621e",
+     "t": "Borrar la columna Propietario de la tabla, guardar y publicar."
     },
     {
-     "h": "b2fbefdfb62983e3",
-     "t": "Quitarlo de la vista pública."
+     "h": "0e757817555a6dc3",
+     "t": "Quitar la columna de la vista pública y publicar."
     },
     {
-     "h": "bfa6255e029f3d32",
-     "t": "Desactivar la tabla."
+     "h": "de165f50a2a4990c",
+     "t": "Desactivar la tabla mientras editas el formulario."
     },
     {
      "h": "e659a970257a8bfc",
@@ -7130,8 +7130,8 @@
      "t": "SubmitForm completa el campo con un valor por defecto."
     },
     {
-     "h": "611af378ff93413c",
-     "t": "La app navega a Listado aunque el registro no se haya guardado."
+     "h": "b70de01701d99eab",
+     "t": "La app navega a Listado sin haber guardado el registro."
     },
     {
      "h": "e19a4fa81de47d74",
@@ -7162,8 +7162,8 @@
      "t": "Creas una variable con UpdateContext({limpiar: true}) en la pantalla Captura. ¿Desde dónde se puede leer?"
     },
     {
-     "h": "e73c347e3d918c42",
-     "t": "Solo desde la pantalla Captura, salvo que se pase con el tercer argumento de Navigate."
+     "h": "2387660989b8c975",
+     "t": "Solo desde la pantalla Captura."
     },
     {
      "h": "265eb39d0bb0e209",
@@ -7202,40 +7202,40 @@
      "t": "Un compañero dice que en la app de lienzo puede usar CALCULATE y SUMX como en Power BI. ¿Qué le respondes?"
     },
     {
-     "h": "314bc3de2785edca",
-     "t": "Tiene razón: Power Apps usa DAX."
+     "h": "4994785745d525fb",
+     "t": "Tiene razón: Power Apps también usa DAX."
     },
     {
      "h": "4e564616af45e4fa",
      "t": "Solo si la app se conecta a Power BI."
     },
     {
-     "h": "0c4a6fdacfaded7e",
-     "t": "No: las apps de lienzo usan Power Fx, un lenguaje de fórmulas tipo Excel."
+     "h": "1abd40103402f8ac",
+     "t": "No: las apps de lienzo usan Power Fx."
     },
     {
-     "h": "2796ed2b7cded4ef",
-     "t": "Solo en apps basadas en modelo."
+     "h": "8b208683eba5832f",
+     "t": "Solo si la app es basada en modelo."
     },
     {
      "h": "0b090de8a091dda4",
      "t": "Quieres que si falla un Patch a Dataverse se muestre 'No se pudo guardar' y no se ejecute el siguiente Patch. ¿Qué usas?"
     },
     {
-     "h": "4c7f6c903727f5cc",
-     "t": "App.OnError con Notify"
+     "h": "935724675b96f57b",
+     "t": "App.OnError = Notify(\"No se pudo guardar\") y los dos Patch seguidos"
     },
     {
-     "h": "d03dab680a39a4cc",
-     "t": "IfError(Patch(...); Notify(\"No se pudo guardar\"); Patch(...); Notify(\"Falló el segundo\"))"
+     "h": "bf74b56c96a33308",
+     "t": "IfError(Patch(...); Notify(\"No se pudo guardar\"); Patch(...))"
     },
     {
      "h": "bc596f370fabae7b",
      "t": "Patch(...);; Patch(...) y revisar el resultado en Monitor"
     },
     {
-     "h": "552fc43bad03c557",
-     "t": "Un temporizador que reintente cada 3 segundos"
+     "h": "ab2f6e19ba7b7ded",
+     "t": "Un temporizador que reintente el primer Patch cada 3 segundos"
     },
     {
      "h": "0388c490b8dbbcec",
@@ -7306,8 +7306,8 @@
      "t": "Crear otra app desde la tabla Grupo económico DM."
     },
     {
-     "h": "15cb0a6612229fba",
-     "t": "En el diseñador de la app: Agregar página > Tabla de Dataverse, luego Guardar y Publicar."
+     "h": "199b24668e64245a",
+     "t": "Agregar página > Tabla de Dataverse en el diseñador."
     },
     {
      "h": "681c297c56dd5830",
@@ -7386,8 +7386,8 @@
      "t": "Las de cualquier usuario de todo el tenant de Microsoft 365."
     },
     {
-     "h": "5ee84e54e8120670",
-     "t": "Las de cualquier usuario dentro del entorno donde está la tabla."
+     "h": "a1fb8ea03e76f8d4",
+     "t": "Las de cualquier usuario del entorno donde está la tabla."
     },
     {
      "h": "f07f646f03012d33",
@@ -7402,20 +7402,20 @@
      "t": "Tu flujo tiene una condición 'Experiencia num es mayor que 5' y falla cuando el campo viene vacío. ¿Cuál es la mejor solución?"
     },
     {
-     "h": "79cf603f697218e3",
-     "t": "Poner un filtro de filas en el desencadenador, por ejemplo crc3c_experiencianum gt 5."
+     "h": "71742dfe3f611d82",
+     "t": "Poner un filtro de filas en el desencadenador."
     },
     {
      "h": "f35950313aec78a5",
      "t": "Agregar un temporizador antes de la condición."
     },
     {
-     "h": "de5682fb44af75e7",
-     "t": "Cambiar el ámbito a Usuario."
+     "h": "30c1bd7ce668c588",
+     "t": "Cambiar el ámbito del desencadenador a Usuario."
     },
     {
-     "h": "cf16b8682f606ddc",
-     "t": "Desactivar el flujo cuando falla."
+     "h": "2fbd1c83e8e9fd37",
+     "t": "Desactivar el flujo cada vez que falla."
     },
     {
      "h": "9b76ac191f890d1d",
@@ -7430,12 +7430,12 @@
      "t": "Power Automate traduce el resultado automáticamente."
     },
     {
-     "h": "501e9f5914083f9d",
-     "t": "Da error de tipo de datos."
+     "h": "8514728208dc78be",
+     "t": "Da error de tipo de datos al comparar los textos."
     },
     {
-     "h": "ce22219872db28e4",
-     "t": "La condición nunca da verdadero, porque el resultado es 'Approve' o 'Reject'."
+     "h": "08463ae3cd12803f",
+     "t": "La condición nunca se cumple: el resultado va en inglés."
     },
     {
      "h": "d2fbbf7b2d72e13f",
@@ -7462,36 +7462,36 @@
      "t": "Al crear una conexión de Office 365 Outlook sale 'La API REST todavía no se admite en este buzón'. ¿Cuál es la causa más probable?"
     },
     {
-     "h": "f583476da39a01d1",
-     "t": "El flujo está en el entorno equivocado."
+     "h": "b4c0857f29261aab",
+     "t": "El flujo se creó en el entorno equivocado."
     },
     {
-     "h": "db27aa1f0fcd40cb",
-     "t": "La cuenta de la conexión no tiene buzón de Exchange Online (licencia)."
+     "h": "48a236b3f8818b1f",
+     "t": "La cuenta de la conexión no tiene buzón de Exchange."
     },
     {
-     "h": "a7db9dfa9136b67e",
-     "t": "El conector de Outlook es premium."
+     "h": "e2b2fbba93d1ef96",
+     "t": "El conector de Outlook es premium y falta la licencia."
     },
     {
-     "h": "aeac28421d8725b6",
-     "t": "Falta activar Copilot en el entorno."
+     "h": "f9fc496f361e6973",
+     "t": "Falta activar Copilot en el entorno del flujo."
     },
     {
      "h": "c77480a8bacf6954",
      "t": "En una condición, la rama 'No' debe detener el flujo para que los pasos posteriores a la condición no se ejecuten. ¿Qué control usas?"
     },
     {
-     "h": "3ff1a665934a7ee9",
-     "t": "Finalizar (Terminate) con estado Cancelado"
+     "h": "9d35410db89ed239",
+     "t": "Finalizar (Terminate)"
     },
     {
      "h": "31ce95d501fc5a69",
      "t": "Hacer hasta (Do until)"
     },
     {
-     "h": "2ff708ff6ff35453",
-     "t": "Aplicar a cada uno"
+     "h": "309c716a5816315e",
+     "t": "Aplicar a cada uno (Apply to each)"
     },
     {
      "h": "3c375667e5ef63cb",
@@ -7506,16 +7506,16 @@
      "t": "Condición, porque cada elemento debe evaluarse."
     },
     {
-     "h": "9f27ef9eb8b77d62",
-     "t": "Ámbito, para manejar errores."
+     "h": "6b5ee5f57654b689",
+     "t": "Ámbito, para agrupar y manejar los errores."
     },
     {
      "h": "5304d0934e99091f",
      "t": "Cambiar (Switch), porque hay varios valores."
     },
     {
-     "h": "3f819dce03174d9a",
-     "t": "Aplicar a cada uno, porque 'Obtener elementos' devuelve varios registros."
+     "h": "a837abb267ee1d5e",
+     "t": "Aplicar a cada uno, porque llegan varios elementos."
     },
     {
      "h": "39a804a0674f345c",
@@ -7562,8 +7562,8 @@
      "t": "¿Qué hace la minería de procesos de Power Automate?"
     },
     {
-     "h": "80da045e95a57262",
-     "t": "Analiza procesos de negocio a partir de registros de eventos (ID de caso, actividad, marca de tiempo) y dibuja el mapa del proceso."
+     "h": "6618d128488ed464",
+     "t": "Analiza registros de eventos y dibuja el mapa del proceso."
     },
     {
      "h": "2d671d37711efd53",
@@ -7574,16 +7574,16 @@
      "t": "Graba tus clics en el escritorio para crear un flujo de escritorio."
     },
     {
-     "h": "330899c9e56b6e55",
-     "t": "Extrae datos de facturas PDF."
+     "h": "b08b97aae7657f6e",
+     "t": "Extrae los datos de facturas en PDF con IA."
     },
     {
      "h": "e7d6ac85d3cd4b59",
      "t": "Un flujo falló anoche. ¿Dónde ves qué entrada recibió cada acción y en cuál falló?"
     },
     {
-     "h": "5ea3aeec4aae4f28",
-     "t": "En Monitor de Power Apps."
+     "h": "ae6b656d077cda59",
+     "t": "En la herramienta Monitor de Power Apps."
     },
     {
      "h": "a2bb2ea81d39a39c",
@@ -7594,8 +7594,8 @@
      "t": "En la lista de SharePoint, columna Estado."
     },
     {
-     "h": "5eb21b108c443e2c",
-     "t": "En el historial de ejecuciones del flujo, abriendo la ejecución."
+     "h": "b688f3e17bd56c3d",
+     "t": "En el historial de ejecuciones del flujo."
     },
     {
      "h": "b2627e5d1104f8a9",
@@ -7622,16 +7622,16 @@
      "t": "En una app de lienzo agregaste un prompt llamado 'Clasificador de tickets' como origen de datos. ¿Cómo lo llamas?"
     },
     {
-     "h": "4cc45ac7444b9f4b",
-     "t": "Run('Clasificador de tickets'; TextInput1.Text)"
+     "h": "3332ed81713bd795",
+     "t": "Set(res; Run('Clasificador de tickets'; TextInput1.Text))"
     },
     {
      "h": "3eb73e4420f93580",
      "t": "Set(res; 'Clasificador de tickets'.Predict(TextInput1.Text))"
     },
     {
-     "h": "e6f2efb33d05f94f",
-     "t": "Navigate('Clasificador de tickets')"
+     "h": "bf859f6b421f5767",
+     "t": "Navigate('Clasificador de tickets'; TextInput1.Text)"
     },
     {
      "h": "46b2e044651563f0",
@@ -7642,16 +7642,16 @@
      "t": "Vas a entrenar un modelo de 'documentos de plantilla fija' con facturas de tres proveedores que tienen diseños distintos. ¿Cómo organizas los documentos?"
     },
     {
-     "h": "4ac8de3dd17fae29",
-     "t": "Una colección por proveedor (diseño), con al menos 5 documentos cada una."
+     "h": "63aec377e9c60133",
+     "t": "Una colección por proveedor, con 5 documentos o más."
     },
     {
      "h": "1c2120e120843ca5",
      "t": "Todas en una sola colección, así el modelo aprende de todo."
     },
     {
-     "h": "792771e9ff0f1535",
-     "t": "Una colección por mes de emisión."
+     "h": "588d1bedbaedf241",
+     "t": "Una colección por mes de emisión de las facturas."
     },
     {
      "h": "709927b94785f715",
@@ -7686,16 +7686,16 @@
      "t": "El 'confidence score' del campo."
     },
     {
-     "h": "a1226d4a43a2947e",
-     "t": "El número de página."
+     "h": "1f1d1b384779d1d4",
+     "t": "El número de página donde aparece el campo."
     },
     {
      "h": "168e78daff5eeb06",
      "t": "El valor '... value' o '... text' del campo."
     },
     {
-     "h": "988d0744c075c130",
-     "t": "El contenido del archivo."
+     "h": "e9907c7159945e9d",
+     "t": "El contenido del archivo que se procesó."
     },
     {
      "h": "b1e84e484f43f5e4",
@@ -7722,36 +7722,36 @@
      "t": "Activaste una regla 'si Experiencia num > 5 entonces Tipo = Experto'. ¿Qué pasa con las 200 filas que ya existían?"
     },
     {
-     "h": "31bacad9a5fb95bd",
-     "t": "No cambian hasta que se crean o modifican."
+     "h": "198d1136b59207f2",
+     "t": "No cambian hasta que alguien las modifica."
     },
     {
      "h": "7d913357b27d777b",
      "t": "Se actualizan todas al activar la regla."
     },
     {
-     "h": "d45d97dd1ec17721",
-     "t": "Se borran las que no cumplen."
+     "h": "700201fd0fe21521",
+     "t": "Se borran las que no cumplen la condición."
     },
     {
-     "h": "c90bbcb349a03af7",
-     "t": "Dan error al abrirse."
+     "h": "fee4d5acf5567978",
+     "t": "Dan error al abrirse hasta que las corrijas."
     },
     {
      "h": "1c6cf12bc90de74f",
      "t": "Quieres que el campo 'Horas totales' de un cliente sume las horas de todas sus intervenciones (tabla hija). ¿Qué tipo de columna usas?"
     },
     {
-     "h": "c7e6b6b3bbddf4ff",
-     "t": "Calculada"
+     "h": "77b51d7aad58365e",
+     "t": "Calculada (calculated)"
     },
     {
-     "h": "7b6efcec11128488",
-     "t": "De prompt"
+     "h": "b9637bd1a177bc65",
+     "t": "De prompt (IA)"
     },
     {
-     "h": "019ba81d44dc0609",
-     "t": "Búsqueda"
+     "h": "bfff1ff98e7c9f7d",
+     "t": "De búsqueda (lookup)"
     },
     {
      "h": "909d43260f346ea2",
@@ -7762,12 +7762,12 @@
      "t": "El equipo de soporte necesita que cada ticket pase por Recepción, Diagnóstico, Reparación y Cierre, viendo en el formulario en qué etapa está. ¿Qué usas?"
     },
     {
-     "h": "8f278c3fcd4f2063",
-     "t": "Una regla de negocio"
+     "h": "f1972a01f27e9915",
+     "t": "Una regla de negocio por etapa"
     },
     {
-     "h": "5e933006a54c51d2",
-     "t": "Un flujo programado"
+     "h": "a7a3b671f20696ed",
+     "t": "Un flujo de nube programado"
     },
     {
      "h": "c4b8bafda6e29409",
@@ -7782,40 +7782,40 @@
      "t": "Probaste 'La cena estuvo muy bien, pero el servicio estuvo mal' en el análisis de sentimiento y salió negativo. ¿Qué explica que no saliera 'mixto'?"
     },
     {
-     "h": "41d18c8ff380bc5b",
-     "t": "El modelo no soporta español."
+     "h": "60274d5f1f154f33",
+     "t": "El modelo no entiende bien los textos en español."
     },
     {
-     "h": "ff1e5c6217d6f9ae",
-     "t": "Mixto a nivel documento aparece cuando hay oraciones positivas y negativas separadas; una sola oración con 'pero' se evalúa como una."
+     "h": "cf6f3c2db834c629",
+     "t": "Una sola oración con 'pero' se evalúa como una unidad."
     },
     {
-     "h": "e03d7e79cd8feebd",
-     "t": "Hay que entrenar el modelo antes."
+     "h": "97c34846fa7b4a22",
+     "t": "Hay que entrenar el modelo con ejemplos mixtos antes."
     },
     {
-     "h": "017c33ec768b9978",
-     "t": "Falta publicar el modelo."
+     "h": "c07ef0ba9f7cd306",
+     "t": "Falta publicar el modelo para que dé todos los valores."
     },
     {
      "h": "fdddd47f4ee38813",
      "t": "¿Cuál es el mejor uso de un prompt frente a una regla de negocio?"
     },
     {
-     "h": "3b05ed11c50e5105",
-     "t": "Prompt para resumir o clasificar texto libre; regla de negocio para validaciones y valores fijos."
+     "h": "1cc5bb1004c70264",
+     "t": "Prompt para resumir o clasificar texto libre."
     },
     {
      "h": "542a1121411f862d",
      "t": "Prompt para marcar un campo como obligatorio."
     },
     {
-     "h": "d00ec75902062fdd",
-     "t": "Regla de negocio para resumir correos."
+     "h": "d57efda120935bc5",
+     "t": "Regla de negocio para resumir correos largos."
     },
     {
-     "h": "876d64c6bd45018a",
-     "t": "Siempre prompts, porque son más modernos."
+     "h": "3b53624cf4fdd5d8",
+     "t": "Prompt para todo, porque es lo más moderno."
     },
     {
      "h": "58afe84e4ab60da2",
@@ -7826,16 +7826,16 @@
      "t": "Es correcto: la entidad es la tabla más formularios, vistas y reglas."
     },
     {
-     "h": "1d821ce7d3cd9913",
-     "t": "La entidad solo existe en Dynamics 365."
+     "h": "6265f81cd4e63358",
+     "t": "La entidad solo existe en las apps de Dynamics 365."
     },
     {
-     "h": "031ac0ae86ce7842",
-     "t": "La entidad es la tabla una vez publicada."
+     "h": "47bd12a3b321c1f7",
+     "t": "La entidad es la tabla una vez publicada en el entorno."
     },
     {
-     "h": "bb4e5aa61e12b74a",
-     "t": "Tabla y entidad son el mismo objeto; Microsoft cambió el nombre en 2020."
+     "h": "ecd44f182786215c",
+     "t": "Tabla y entidad son el mismo objeto con dos nombres."
     },
     {
      "h": "0bfe4c85c51a7a09",
@@ -7874,8 +7874,8 @@
      "t": "Un compañero dice que en un entorno de Desarrollador no se puede compartir nada con otros usuarios. ¿Qué es lo correcto?"
     },
     {
-     "h": "97df88e77e34367b",
-     "t": "Se puede compartir, pero hay que agregar a los usuarios a mano."
+     "h": "d53e6a313b2ba685",
+     "t": "Se puede compartir si agregas a los usuarios a mano."
     },
     {
      "h": "53f3fa16fd0685fa",
@@ -7898,16 +7898,16 @@
      "t": "Todo el directorio de Microsoft Entra de la organización."
     },
     {
-     "h": "cff453b1e889b93d",
-     "t": "Cualquier persona con el enlace."
+     "h": "544a66d8ba465a64",
+     "t": "Cualquier persona que tenga el enlace del sitio."
     },
     {
-     "h": "e63d9d5e601a1aba",
-     "t": "Solo los usuarios anónimos."
+     "h": "6b5d4113ba47cbdf",
+     "t": "Solo los usuarios anónimos, sin iniciar sesión."
     },
     {
-     "h": "6ac24c1ed631e772",
-     "t": "Los creadores, los administradores del entorno y los usuarios a los que se dé acceso en Visibilidad del sitio."
+     "h": "701c6295d8910749",
+     "t": "Creadores, administradores y a quien se le dé acceso."
     },
     {
      "h": "ad2d6bc5fa409dc9",
@@ -7918,32 +7918,32 @@
      "t": "Por un ataque a SharePoint desde cuentas de laboratorio."
     },
     {
-     "h": "ffd61c58828ce6fc",
-     "t": "Porque falta el permiso de tabla."
+     "h": "bad035f01f975214",
+     "t": "Porque falta el permiso de tabla para los visitantes."
     },
     {
-     "h": "b67632e13320916d",
-     "t": "Porque los sitios en entornos de Desarrollador no pueden ser públicos."
+     "h": "c5603839f9409a9d",
+     "t": "Porque en un entorno de Desarrollador no puede ser público."
     },
     {
-     "h": "59415beafed9ceae",
-     "t": "Porque el sitio no está sincronizado."
+     "h": "3b577f3fc791c9ab",
+     "t": "Porque el sitio todavía no está sincronizado."
     },
     {
      "h": "ef3249b0eb31e6cc",
      "t": "Un formulario de Power Pages sobre TB-Clientes-DM no deja guardar a los visitantes. ¿Qué falta casi siempre?"
     },
     {
-     "h": "ea5532c536c591d1",
-     "t": "Activar CAPTCHA."
+     "h": "8198906be442f877",
+     "t": "Activar CAPTCHA en el formulario."
     },
     {
-     "h": "4bed7477bdb4cdcb",
-     "t": "Un permiso de tabla con privilegio Crear para el rol web adecuado."
+     "h": "98b952a39f8d52ef",
+     "t": "Un permiso de tabla con privilegio Crear."
     },
     {
-     "h": "51712b282fccc82c",
-     "t": "Publicar la app basada en modelo."
+     "h": "a0f20dfa4a9f3d76",
+     "t": "Publicar la app basada en modelo de la tabla."
     },
     {
      "h": "ed1a9d2330b3d597",
@@ -7978,16 +7978,12 @@
      "t": "Sí, ser miembro del equipo da acceso a las apps del canal."
     },
     {
-     "h": "8b208683eba5832f",
-     "t": "Solo si la app es basada en modelo."
+     "h": "65ac087a978b01ee",
+     "t": "Solo los propietarios del equipo de Teams."
     },
     {
-     "h": "38277437e0a751e3",
-     "t": "Solo los propietarios del equipo."
-    },
-    {
-     "h": "56463ce2ea8b81b6",
-     "t": "No, hay que compartir la app (como Usuario o Copropietario)."
+     "h": "0e3ae1d3b3ca1cef",
+     "t": "No, hay que compartir la app con ellos."
     },
     {
      "h": "fa4333db3ec1b18f",
@@ -8034,8 +8030,8 @@
      "t": "Para mostrar un informe de Power BI en Power Pages con el tipo de acceso 'Publicar en la web', ¿qué debes tener en cuenta?"
     },
     {
-     "h": "c80b33080182f86c",
-     "t": "Que el informe queda público para cualquiera con el enlace."
+     "h": "ae592279b586fb95",
+     "t": "Que el informe queda público, sin control de acceso."
     },
     {
      "h": "73deba26d7bf6fc2",
@@ -11333,16 +11329,16 @@
      "t": "El perfilado analiza por defecto solo las primeras 1000 filas"
     },
     {
-     "h": "bf29ead8201ef344",
-     "t": "Power BI no puede perfilar columnas numéricas"
+     "h": "12e1ccccf15d15f0",
+     "t": "Power BI no puede perfilar columnas numéricas como Precio"
     },
     {
-     "h": "b599d49b81f760b7",
-     "t": "El privacy level bloquea el análisis"
+     "h": "76fa96586010cf2c",
+     "t": "El privacy level del origen bloquea el análisis"
     },
     {
-     "h": "2ace1356c87956ba",
-     "t": "Los errores solo existen en DirectQuery"
+     "h": "477782f88bc188ac",
+     "t": "Los errores de conversión solo existen en DirectQuery"
     },
     {
      "h": "02a855e86f963504",
@@ -11369,20 +11365,20 @@
      "t": "El refresh de una query sobre SQL Server tarda 40 minutos. Un paso temprano de 'Changed Type' rompe el query folding. ¿Qué haces?"
     },
     {
-     "h": "cc9220a977086abd",
-     "t": "Mover o eliminar el paso que rompe el folding para que los filtros se ejecuten en SQL Server"
+     "h": "76cbe34cb14ba298",
+     "t": "Mover o eliminar el paso que rompe el folding"
     },
     {
-     "h": "815ca4a4974525e8",
-     "t": "Aumentar el timeout de la query"
+     "h": "60afc5443d5ae4c0",
+     "t": "Aumentar el timeout de la query a 60 minutos"
     },
     {
-     "h": "b0ef73c9fc2542bd",
-     "t": "Pasar el modelo a DirectQuery"
+     "h": "90b1a91ccbfb0220",
+     "t": "Pasar todo el modelo a modo DirectQuery"
     },
     {
-     "h": "3ac12e6a8f05aaae",
-     "t": "Dividir la query en dos archivos .pbix"
+     "h": "9200a4fe82f56e8a",
+     "t": "Dividir la query en dos archivos .pbix separados"
     },
     {
      "h": "d422aacf6d05b3c3",
@@ -11393,12 +11389,12 @@
      "t": "Los privacy levels de los orígenes"
     },
     {
-     "h": "d8c81a5a0bbac28e",
-     "t": "El gateway de datos"
+     "h": "b5db095b300506c7",
+     "t": "La configuración del gateway de datos"
     },
     {
-     "h": "830acf16239001b2",
-     "t": "Las credenciales caducadas"
+     "h": "69e3b4afb343667b",
+     "t": "Las credenciales caducadas del origen"
     },
     {
      "h": "cfad0bd68b551302",
@@ -11409,28 +11405,28 @@
      "t": "¿Cuál de estas tablas es la mejor candidata a tabla de hechos en un modelo de ventas retail?"
     },
     {
-     "h": "776b20803c1092b4",
-     "t": "Tickets de venta con fecha, tienda, producto, cantidad e importe"
+     "h": "23046c5340dedcaf",
+     "t": "Tickets de venta con fecha, producto, cantidad e importe"
     },
     {
-     "h": "ef259f591c23c95d",
-     "t": "Catálogo de productos con categoría y marca"
+     "h": "4f5ccc3e31420d22",
+     "t": "Catálogo de productos con categoría, marca y color"
     },
     {
-     "h": "fda1a288c60b5df4",
-     "t": "Lista de tiendas con dirección y región"
+     "h": "3de6e1fee114e82a",
+     "t": "Lista de tiendas con dirección, región y gerente"
     },
     {
-     "h": "9ce2a9b6c9982c32",
-     "t": "Calendario con festivos"
+     "h": "d117ce6fcc36da8b",
+     "t": "Calendario con días festivos, trimestres y semanas"
     },
     {
      "h": "53edf7ea7aff36a6",
      "t": "Analistas de otro equipo deben construir reports sobre tu modelo publicado, sin duplicar datos ni lógica. ¿Qué les recomiendas?"
     },
     {
-     "h": "9af682ac70ecf8e8",
-     "t": "Conectarse al shared semantic model (live connection)"
+     "h": "bd25557c858b2a10",
+     "t": "Conectarse en vivo al shared semantic model"
     },
     {
      "h": "fd37ec2aba780e1e",
@@ -11449,20 +11445,20 @@
      "t": "Una columna importada como texto contiene '1.234,56' (formato europeo) y al convertirla a decimal da errores. ¿Mejor solución en Power Query?"
     },
     {
-     "h": "1f91db1b7655dc17",
-     "t": "Usar 'Change Type with Locale' con la configuración regional correcta"
+     "h": "d09f4eeefdca44ba",
+     "t": "Convertirla con 'Change Type with Locale'"
     },
     {
-     "h": "81b69a22135b44ce",
-     "t": "Replace errors con 0"
+     "h": "3bd5d0cdf0815831",
+     "t": "Aplicar 'Replace Errors' con el valor 0"
     },
     {
-     "h": "29cf4e73b92fd7cf",
-     "t": "Eliminar las filas con error"
+     "h": "9b566e8b47359f77",
+     "t": "Aplicar 'Remove Errors' sobre la columna"
     },
     {
-     "h": "aa87799fd18a562b",
-     "t": "Dejar la columna como texto"
+     "h": "131782380dafe254",
+     "t": "Dejar la columna con tipo texto y no convertirla"
     },
     {
      "h": "5809e5d3a21e05af",
@@ -11493,76 +11489,76 @@
      "t": "CALCULATE([Ventas], USERELATIONSHIP(Hechos[ShipDate], Fecha[Date]))"
     },
     {
-     "h": "21b7c4efd4ae7e73",
-     "t": "Crear una segunda tabla Fecha duplicada"
+     "h": "e14a4b1ff74074cb",
+     "t": "Crear una segunda tabla Fecha duplicada solo para los envíos"
     },
     {
-     "h": "01efb47b2442f677",
-     "t": "Cambiar la relación activa cada vez"
+     "h": "874cb94620302082",
+     "t": "Cambiar la relación activa del modelo antes de cada consulta"
     },
     {
-     "h": "1a6f4c77b2038b93",
-     "t": "Usar CROSSFILTER con Both"
+     "h": "ddb3faaa980a7e8e",
+     "t": "CALCULATE([Ventas], CROSSFILTER(Hechos[ShipDate], Fecha[Date], Both))"
     },
     {
      "h": "1a28b69e1d248c72",
      "t": "¿Qué hace CALCULATE([Total Ventas], ALL(Producto)) en una matriz por categoría de producto?"
     },
     {
-     "h": "bbbf56096d80c095",
-     "t": "Devuelve el total ignorando los filtros de Producto en cada fila"
+     "h": "0ce9882710d47803",
+     "t": "Devuelve el total ignorando los filtros de Producto"
     },
     {
      "h": "ef3ccf4da5df7b19",
      "t": "Devuelve las ventas solo de la categoría actual"
     },
     {
-     "h": "9292ef6c6fa8f2c0",
-     "t": "Da error porque ALL requiere una columna"
+     "h": "2cdf55a818ef3934",
+     "t": "Da error, porque ALL requiere una columna y no una tabla"
     },
     {
-     "h": "c3fc450da9d57159",
-     "t": "Suma solo los productos sin categoría"
+     "h": "0d294228698fd00c",
+     "t": "Suma solo los productos que no tienen categoría asignada"
     },
     {
      "h": "efcd4144c1b5cec0",
      "t": "Tus medidas TOTALYTD devuelven resultados erráticos. ¿Causa más típica?"
     },
     {
-     "h": "66e348efa8c1928b",
-     "t": "No existe una tabla de fechas continua marcada como date table"
+     "h": "24d33d2feff6a83b",
+     "t": "Falta una tabla de fechas marcada como date table"
     },
     {
-     "h": "d50b42ca738f1486",
-     "t": "TOTALYTD solo funciona en DirectQuery"
+     "h": "da21a35ff574b6fb",
+     "t": "TOTALYTD solo funciona bien en modo DirectQuery"
     },
     {
-     "h": "60935914fc4087c8",
-     "t": "Falta un calculation group"
+     "h": "accd93e3c53d3ad7",
+     "t": "Falta un calculation group de time intelligence"
     },
     {
-     "h": "b4677c4340fc9e7f",
-     "t": "La medida debe ser una columna calculada"
+     "h": "59e1286bf782052f",
+     "t": "La medida debería ser una columna calculada del modelo"
     },
     {
      "h": "a8b8e9ab615591e7",
      "t": "Modelas inventario diario por almacén. En la vista mensual, ¿qué valor debe mostrar el stock?"
     },
     {
-     "h": "1e455e992041190d",
-     "t": "El stock del último día del periodo (semi-aditivo)"
+     "h": "d5f1d1191c6f33b5",
+     "t": "El stock del último día del periodo"
     },
     {
      "h": "8b56f7295529ac95",
      "t": "La suma del stock de todos los días"
     },
     {
-     "h": "67ef099ebb7fe22a",
-     "t": "El promedio simple sin más análisis"
+     "h": "cefeaf56b9d46612",
+     "t": "El promedio simple de los días del mes"
     },
     {
-     "h": "b083e7eea6d4a8da",
-     "t": "El máximo del mes"
+     "h": "665e440f6671fef3",
+     "t": "El stock máximo registrado en el mes"
     },
     {
      "h": "65ad6e62f5a852c6",
@@ -11573,12 +11569,12 @@
      "t": "Un calculation group con items YTD, PY y YoY%"
     },
     {
-     "h": "734f8ba7c18ed3eb",
-     "t": "Quick measures para cada combinación"
+     "h": "614b4181b0a0668d",
+     "t": "Quick measures para cada combinación posible"
     },
     {
-     "h": "9e647758722486b4",
-     "t": "Una tabla calculada por variante"
+     "h": "3d79e15d444454b1",
+     "t": "Una tabla calculada por variante de tiempo"
     },
     {
      "h": "fa701f4b7aa62e2f",
@@ -11589,36 +11585,40 @@
      "t": "Un report tarda 20 segundos en cargar una página. ¿Primer paso de diagnóstico correcto?"
     },
     {
-     "h": "46f35099d8c9effd",
-     "t": "Ejecutar Performance Analyzer y ordenar los visuales por duración"
+     "h": "eb98f89101396e45",
+     "t": "Ejecutar Performance Analyzer en esa página"
     },
     {
      "h": "73d51f6819f70454",
      "t": "Reescribir todas las medidas con variables"
     },
     {
-     "h": "09aab049cf0e479d",
-     "t": "Reducir el tamaño de página del report"
+     "h": "fbc95a860b142b92",
+     "t": "Pasar el modelo completo a DirectQuery"
+    },
+    {
+     "h": "2192530e299c871a",
+     "t": "Reducir el tamaño de la página del report"
     },
     {
      "h": "a52ba989263d7d9d",
      "t": "¿Cuándo está justificada una relación muchos-a-muchos (*:*)?"
     },
     {
-     "h": "5512a56ea5cd35a2",
-     "t": "Con granularidades distintas legítimas, p. ej. presupuesto por categoría contra ventas por producto"
+     "h": "1c26c94a090205ce",
+     "t": "Cuando las tablas tienen granularidades distintas legítimas"
     },
     {
-     "h": "e7056005cdf0ed59",
-     "t": "Siempre, porque es más flexible"
+     "h": "a9130b024d7d8776",
+     "t": "Siempre que se pueda, porque es la cardinalidad más flexible"
     },
     {
-     "h": "a8f820e7fc8d1c2b",
-     "t": "Cuando la relación 1:* da error de duplicados y no quieres investigar"
+     "h": "47b854f29814a116",
+     "t": "Cuando 1:* da error de duplicados y no quieres investigar"
     },
     {
-     "h": "4040e6a1b3340ed5",
-     "t": "Solo en modelos DirectQuery"
+     "h": "759cb15b3f09187f",
+     "t": "Solo en modelos DirectQuery, nunca en modelos de importación"
     },
     {
      "h": "84a675a337a9b58f",
@@ -11633,8 +11633,8 @@
      "t": "COUNT(Ventas[ClienteID])"
     },
     {
-     "h": "b6efb1dbbd2d048f",
-     "t": "COUNTROWS(Clientes)"
+     "h": "04327b41dd7e3a75",
+     "t": "COUNTROWS(VALUES(Clientes[ClienteID]))"
     },
     {
      "h": "52ce1379c81d2115",
@@ -11645,12 +11645,12 @@
      "t": "Tu modelo pesa demasiado y la columna DatetimeTransacción (precisión de segundos) es la de mayor cardinalidad. ¿Qué haces?"
     },
     {
-     "h": "9236901e7049c982",
-     "t": "Separarla en columna Fecha y columna Hora (o truncar la precisión)"
+     "h": "cd3da6f0247cfa9c",
+     "t": "Separarla en una columna Fecha y otra Hora"
     },
     {
-     "h": "eec00ca3bb3c5807",
-     "t": "Convertirla a texto"
+     "h": "dbf167338d9d35ef",
+     "t": "Convertirla a texto para que comprima mejor"
     },
     {
      "h": "70c5cb1090447ff4",
@@ -11685,20 +11685,20 @@
      "t": "Ventas quiere que, al hacer clic en una tienda del mapa, pueda saltar a una página con el detalle completo de esa tienda. ¿Qué configuras?"
     },
     {
-     "h": "af90582d44f7b379",
-     "t": "Drillthrough hacia la página de detalle con el campo Tienda"
+     "h": "c930124ad237c746",
+     "t": "Un drillthrough con el campo Tienda"
     },
     {
      "h": "c5c8dd3bbb67a38f",
      "t": "Drill down en la jerarquía del mapa"
     },
     {
-     "h": "2238434a7588a09e",
-     "t": "Un bookmark por tienda"
+     "h": "518399957b1d5fd1",
+     "t": "Un bookmark por cada tienda del mapa"
     },
     {
-     "h": "3963b9206d2a7984",
-     "t": "Un filtro de página manual"
+     "h": "541c30cdb0830799",
+     "t": "Un filtro de página que el usuario cambia"
     },
     {
      "h": "9b51611eb80c2ac2",
@@ -11765,20 +11765,20 @@
      "t": "Un usuario con lector de pantalla no puede seguir el orden lógico del report. ¿Qué revisas primero?"
     },
     {
-     "h": "3a2d737c0f361e20",
-     "t": "El tab order en el Selection pane y el alt text de los visuales"
+     "h": "c2fb6b9594f89739",
+     "t": "El tab order en el Selection pane"
     },
     {
-     "h": "f32fb60081e7184c",
-     "t": "El tema de color del report"
+     "h": "c1b88aa1d50e7495",
+     "t": "El tema de color y el contraste del report"
     },
     {
-     "h": "04853504d683ba48",
-     "t": "El tamaño de página"
+     "h": "57da55fdccb6fa41",
+     "t": "El tamaño de página del report"
     },
     {
-     "h": "f87ea7a99860be05",
-     "t": "Los tooltips personalizados"
+     "h": "76578cc9f74afe45",
+     "t": "Los tooltips personalizados de cada visual"
     },
     {
      "h": "ee03ba8cb048c618",
@@ -11789,32 +11789,32 @@
      "t": "Clustering automático del visual"
     },
     {
-     "h": "9b9bf54f49f08deb",
-     "t": "Binning de la columna margen"
+     "h": "6d277630cfa4f1b4",
+     "t": "Binning de las columnas margen y volumen"
     },
     {
      "h": "35852f205a50d68c",
      "t": "Grouping manual de categorías"
     },
     {
-     "h": "ae341fefde406dbb",
-     "t": "Una jerarquía de fechas"
+     "h": "9abf83c97e88e0dd",
+     "t": "Una jerarquía de fechas en el eje"
     },
     {
      "h": "a4d177f02ec2baf4",
      "t": "Al seleccionar una categoría en el gráfico de barras, el gráfico de líneas se atenúa (highlight) pero el negocio prefiere que se filtre por completo. ¿Dónde lo cambias?"
     },
     {
-     "h": "a7e3b99fc732a2e3",
-     "t": "Edit interactions, cambiando la interacción de highlight a filter"
+     "h": "025c79cb50d2611f",
+     "t": "En Edit interactions, de highlight a filter"
     },
     {
-     "h": "061319a174ddc335",
-     "t": "En el panel Sync slicers"
+     "h": "ab380f1aca867376",
+     "t": "En el panel Sync slicers de la página"
     },
     {
-     "h": "3f3249427f58dad6",
-     "t": "Con un bookmark"
+     "h": "974e35d57bc54391",
+     "t": "Con un bookmark que guarde el estado filtrado"
     },
     {
      "h": "f8e022413c61e5d5",
@@ -11849,36 +11849,36 @@
      "t": "Anomaly detection en el gráfico de líneas"
     },
     {
-     "h": "8ee55a0d17a23a69",
-     "t": "Una reference line de media"
+     "h": "5b5ac8112ebaa23d",
+     "t": "Una reference line con la media"
     },
     {
-     "h": "a1e9f535ec4edba1",
-     "t": "Un slicer de fechas"
+     "h": "4c04a2fe34ee5432",
+     "t": "Un slicer de fechas para acotar el periodo"
     },
     {
-     "h": "01d8244ca66f87e8",
-     "t": "Formato de ejes logarítmico"
+     "h": "762be48b684388bf",
+     "t": "Un eje Y con escala logarítmica"
     },
     {
      "h": "407ce7c14dcbb215",
      "t": "300 usuarios de negocio deben consumir tus reports sin editar nada, con navegación curada. ¿Método de distribución correcto?"
     },
     {
-     "h": "cfb268dd85d6bcb1",
-     "t": "Publicar una app del workspace con audiencia definida"
+     "h": "416fd17372ba5d07",
+     "t": "Publicar una app del workspace con su audiencia"
     },
     {
-     "h": "5c7f984a115ac44e",
-     "t": "Añadir los 300 como Viewers del workspace"
+     "h": "29624e237729ad27",
+     "t": "Añadir a los 300 como Viewers del workspace"
     },
     {
-     "h": "b79ba1c5e0a42761",
-     "t": "Compartir cada report individualmente"
+     "h": "7d79f3f6c636081a",
+     "t": "Compartir cada report individualmente con los 300"
     },
     {
-     "h": "2a2ec5e5a92712c1",
-     "t": "Enviar el .pbix por correo"
+     "h": "23803a9132f89bd5",
+     "t": "Enviar el archivo .pbix por correo a los 300"
     },
     {
      "h": "b14a9a9fbec40d1b",
@@ -11889,132 +11889,136 @@
      "t": "Permiso Build sobre el semantic model"
     },
     {
-     "h": "30f824896993369d",
-     "t": "Rol Admin del workspace"
+     "h": "dd54cced152583e1",
+     "t": "Rol Admin en el workspace del modelo"
     },
     {
-     "h": "053e7c60cb51e34c",
-     "t": "Rol Member del workspace"
+     "h": "3bbd8d7a529e6f0e",
+     "t": "Rol Member en el workspace del modelo"
     },
     {
-     "h": "4b67acb52299bd59",
-     "t": "Una suscripción por correo"
+     "h": "4ceea9a1e4833805",
+     "t": "Una suscripción por correo a tus reports"
     },
     {
      "h": "0dfcb3f3dd9b4e9f",
      "t": "Tu semantic model se alimenta de un SQL Server local y el scheduled refresh falla desde el servicio. ¿Qué falta con mayor probabilidad?"
     },
     {
-     "h": "6fc77218419688c4",
-     "t": "Un on-premises data gateway configurado con ese origen"
+     "h": "7fded0e14e0bc0d5",
+     "t": "Un on-premises data gateway instalado"
     },
     {
-     "h": "24d0119eb8aed15a",
-     "t": "Una capacity Premium"
+     "h": "0c3360c4984b4af8",
+     "t": "Una capacity Premium para el workspace"
     },
     {
-     "h": "9c4f1167c8ae062b",
-     "t": "El permiso Build"
+     "h": "9fa4179486468038",
+     "t": "El permiso Build sobre el semantic model"
     },
     {
-     "h": "5e701d800ee1f7b4",
-     "t": "Una sensitivity label"
+     "h": "b39b78de701bbc3a",
+     "t": "Una sensitivity label en el modelo"
     },
     {
      "h": "7601bd4f7545bf63",
      "t": "Cada country manager debe ver solo las ventas de su país en el mismo report. ¿Qué implementas?"
     },
     {
-     "h": "5a6dec3dbe324f39",
-     "t": "Row-level security con roles y mapeo por usuario/grupo"
+     "h": "6126e2dd20883739",
+     "t": "Row-level security (RLS) con roles"
     },
     {
-     "h": "ba38151ab2f93316",
-     "t": "Un report duplicado por país"
+     "h": "5fba726a62d35506",
+     "t": "Un report duplicado para cada país"
     },
     {
-     "h": "2219ed958e9d1419",
-     "t": "Un slicer de país"
+     "h": "e0a5f0dd011d4659",
+     "t": "Un slicer de país fijado en cada página"
     },
     {
-     "h": "09e4c06559ed6809",
-     "t": "Ocultar la columna país"
+     "h": "14b3c50516307a69",
+     "t": "Ocultar la columna país en el modelo"
     },
     {
      "h": "ae975797e9a6fabb",
      "t": "Definiste el rol RLS 'Iberia' en Desktop y publicaste. ¿Dónde asignas los usuarios al rol?"
     },
     {
-     "h": "6514fdb9e2a44a65",
-     "t": "En el servicio: Security del semantic model, idealmente con grupos"
+     "h": "3b10c5debeec05fa",
+     "t": "En el servicio, en Security del semantic model"
     },
     {
-     "h": "7f203af7c4e52523",
-     "t": "En Desktop, dentro de Manage roles"
+     "h": "29101c85a38b8bc9",
+     "t": "En Power BI Desktop, dentro de Manage roles"
     },
     {
-     "h": "40f3b97c9d4f9ce0",
-     "t": "En la configuración del gateway"
+     "h": "2aeb198b476ee48f",
+     "t": "En el panel Sync slicers del report publicado"
+    },
+    {
+     "h": "673eb6a0e2a9bec4",
+     "t": "En la configuración del gateway, en el servicio"
     },
     {
      "h": "049d68334563f47f",
      "t": "Operaciones quiere recibir un aviso cuando el stock disponible baje de 500 unidades. ¿Qué configuras?"
     },
     {
-     "h": "9ad5f1b3099af2ef",
-     "t": "Un data alert sobre un tile (card/gauge/KPI) del dashboard"
+     "h": "d23528c1344fd48d",
+     "t": "Un data alert sobre un tile del dashboard"
     },
     {
-     "h": "66666dbdc8f0bbe1",
-     "t": "Una subscription diaria del report"
+     "h": "384749966e359802",
+     "t": "Una subscription diaria del report por correo"
     },
     {
-     "h": "409f3b13b47243cf",
-     "t": "Conditional formatting en la matriz"
+     "h": "54437ff42261d500",
+     "t": "Conditional formatting en la matriz de stock"
     },
     {
-     "h": "9d9ff4c3bd8d8e3f",
-     "t": "Un bookmark de stock bajo"
+     "h": "e6d97a25c1e67c31",
+     "t": "Un bookmark con la vista de stock bajo"
     },
     {
      "h": "b8cbb30fe3a8a963",
      "t": "Existen cuatro versiones de 'Ventas Corporativas' y los usuarios no saben cuál usar. ¿Qué mecanismo de gobernanza aplica?"
     },
     {
-     "h": "8b99d88c84836cb0",
-     "t": "Certificar el semantic model oficial (endorsement Certified)"
+     "h": "52ef8ef2a8ed5406",
+     "t": "Endorsement Certified en el semantic model oficial"
     },
     {
-     "h": "411530fc66777af8",
-     "t": "Renombrar los otros con 'NO USAR'"
+     "h": "8f10f2240be7d838",
+     "t": "Renombrar los otros tres con el prefijo 'NO USAR'"
     },
     {
      "h": "c8fb5773adca3ad7",
      "t": "Poner sensitivity label Confidencial al oficial"
     },
     {
-     "h": "3692dcb761c0d363",
-     "t": "Mover todo a un solo dashboard"
+     "h": "fff4002915116eb5",
+     "t": "Juntar los cuatro modelos en un solo dashboard"
     },
     {
      "h": "7664cda62018d69a",
      "t": "El report exportado a Excel debe conservar la clasificación 'Confidencial' y su protección. ¿Qué lo garantiza?"
     },
     {
-     "h": "a47aea5c48b45ca8",
-     "t": "Aplicar sensitivity labels de Microsoft Purview al item"
+     "h": "8b5de7b9cd002a95",
+     "t": "Una sensitivity label de Microsoft Purview"
     },
     {
-     "h": "34ce08708591c1ec",
-     "t": "El endorsement Promoted"
+     "h": "589ef8527aa80b46",
+     "t": "El endorsement Promoted en el report"
     },
     {
-     "h": "3821bac646bad5ea",
-     "t": "RLS en el modelo"
+     "h": "03d45bd753cbdd43",
+     "t": "Row-level security en el semantic model"
     },
     {
-     "h": "f9b912b8fc6f0d74",
-     "t": "Deshabilitar el export"
+     "h": "5ba193d1bce6a565",
+     "t": "Deshabilitar la exportación en el tenant"
     },
     {
      "h": "dd299dec916e1bf8",
@@ -12066,28 +12070,32 @@
      "t": "Una sucursal pequeña sin sala de servidores con llave necesita autenticación local rápida. ¿Qué despliegas?"
     },
     {
-     "h": "695388a18729b17d",
-     "t": "Un RODC con Password Replication Policy restrictiva"
+     "h": "a6ca8616d4d425ca",
+     "t": "Un controlador de dominio de solo lectura (RODC)"
     },
     {
-     "h": "4e4263ad816fd869",
-     "t": "Un DC de escritura estándar"
+     "h": "58b1bd2f52d050b3",
+     "t": "Un controlador de dominio de escritura estándar"
     },
     {
      "h": "2bed19593b97d365",
      "t": "Un servidor miembro con caché de credenciales"
     },
     {
+     "h": "4ceba575a993cdd9",
+     "t": "Microsoft Entra Domain Services en Azure"
+    },
+    {
      "h": "fde893f4f0a3c310",
      "t": "El único DC que tenía el rol de Schema Master ha muerto de forma irrecuperable. ¿Qué haces?"
     },
     {
-     "h": "bd9ec31ee4ba6b32",
-     "t": "Incautar (seize) el rol en otro DC y hacer metadata cleanup del DC muerto"
+     "h": "555a262c20dc2158",
+     "t": "Incautar (seize) el rol en otro DC y limpiar los metadatos"
     },
     {
-     "h": "5bd4a06bf0b8bcff",
-     "t": "Transferir el rol con Move-ADDirectoryServerOperationMasterRole sin -Force"
+     "h": "b0fb91e352926bcf",
+     "t": "Transferir el rol a otro DC, sin usar el parámetro -Force"
     },
     {
      "h": "73303b0bb75b2067",
@@ -12102,8 +12110,8 @@
      "t": "Usuarios del bosque B deben acceder a un servidor de archivos del bosque A, pero solo a ese servidor. ¿Qué configuras?"
     },
     {
-     "h": "fa3c1905c8632491",
-     "t": "Forest trust con selective authentication y el permiso Allowed to authenticate en ese servidor"
+     "h": "6bdd5ba03700ff3c",
+     "t": "Forest trust con selective authentication"
     },
     {
      "h": "a03faa17f8a93d4b",
@@ -12122,12 +12130,12 @@
      "t": "La replicación entre la sede de Zúrich y la de Ginebra satura el enlace WAN en horario laboral. ¿Qué ajustas?"
     },
     {
-     "h": "6e07b3888f56d81c",
-     "t": "El horario y el intervalo de replicación del site link entre ambos sitios"
+     "h": "bb59325d1f105c51",
+     "t": "Cambiar el horario y el intervalo del site link"
     },
     {
-     "h": "b89146212d98ac55",
-     "t": "Convertir el DC de Ginebra en Global Catalog"
+     "h": "48ebce6242590d46",
+     "t": "Convertir también el DC de Ginebra en Global Catalog"
     },
     {
      "h": "f2877be8749ee8cc",
@@ -12154,8 +12162,8 @@
      "t": "Una cuenta virtual NT SERVICE"
     },
     {
-     "h": "1e29be7dd165c019",
-     "t": "Una cuenta de usuario con la contraseña anotada en el gestor de contraseñas"
+     "h": "1b8c0a1091d5fe74",
+     "t": "Una cuenta de usuario con la contraseña guardada en un gestor"
     },
     {
      "h": "a75f3847eab2c913",
@@ -12190,8 +12198,12 @@
      "t": "Entra Connect Sync con un servidor por bosque"
     },
     {
-     "h": "242698f3dd32d907",
-     "t": "Un trust de bosque hacia Entra ID"
+     "h": "14f0d24aeefc587e",
+     "t": "Microsoft Entra Domain Services como dominio único"
+    },
+    {
+     "h": "5f7246a211a4e57e",
+     "t": "Un trust de bosque desde cada bosque hacia Entra ID"
     },
     {
      "h": "acb86b2670dfa872",
@@ -12298,16 +12310,16 @@
      "t": "Un operador se conecta por PowerShell remoting al servidor SRV1 y desde ahí intenta leer un recurso compartido de SRV2. Falla con acceso denegado. ¿Cuál es la causa?"
     },
     {
-     "h": "bfeab0a0b9fef754",
-     "t": "El problema del segundo salto: las credenciales Kerberos no se reenvían"
+     "h": "0b0a88fc3b661b08",
+     "t": "El segundo salto: las credenciales no se reenvían"
     },
     {
-     "h": "dfaf74f231881b7e",
-     "t": "WinRM no está habilitado en SRV2"
+     "h": "cadcf1afcc538a63",
+     "t": "WinRM no está habilitado en el servidor SRV2"
     },
     {
-     "h": "b278a1e3b2174807",
-     "t": "Falta abrir el puerto 5986 en SRV2"
+     "h": "2c6985adc54e27e1",
+     "t": "Falta abrir el puerto 5986 en el firewall de SRV2"
     },
     {
      "h": "7a185e3e5064e552",
@@ -12318,36 +12330,36 @@
      "t": "¿Cuál es la forma recomendada de resolver ese problema del segundo salto?"
     },
     {
-     "h": "c3b7c3e3fde14e4f",
-     "t": "Resource-Based Kerberos Constrained Delegation, configurada en el servidor destino"
+     "h": "d207138244cb62de",
+     "t": "Configurar Resource-Based Kerberos Constrained Delegation"
     },
     {
-     "h": "ce8d59a79dec46fb",
-     "t": "Habilitar CredSSP en cliente y servidor"
+     "h": "5fd58a5c4ac6d2f8",
+     "t": "Habilitar CredSSP en el cliente y en el servidor"
     },
     {
      "h": "727a95bd5c1c64a9",
      "t": "Ejecutar la sesión con la cuenta Administrador del dominio"
     },
     {
-     "h": "d7334f2ef5736e32",
-     "t": "Cambiar la autenticación de WinRM a Basic"
+     "h": "98bb74045d46ec80",
+     "t": "Cambiar el método de autenticación de WinRM a Basic"
     },
     {
      "h": "74d38e8d7b48f171",
      "t": "Quieres que el servicio de soporte pueda reiniciar el servicio de impresión en los servidores, sin ser administradores ni poder hacer nada más. ¿Qué implementas?"
     },
     {
-     "h": "13d9a8bb44b94f1f",
-     "t": "Una sesión JEA con un role capability que solo permita Restart-Service sobre el servicio Spooler"
+     "h": "3b1e58d34814024f",
+     "t": "Crear una sesión JEA que solo permita reiniciar el Spooler"
     },
     {
      "h": "8161a8a0319bc5b4",
      "t": "Añadirlos al grupo Administradores locales de cada servidor"
     },
     {
-     "h": "8ffa6e9ee1d66482",
-     "t": "Darles acceso RDP y una cuenta estándar"
+     "h": "7322f672ca5bf99e",
+     "t": "Darles acceso por RDP con una cuenta estándar del dominio"
     },
     {
      "h": "f4eb4f8fd41f5f63",
@@ -12366,60 +12378,60 @@
      "t": "Una VPN site-to-site hacia una red virtual de Azure"
     },
     {
-     "h": "ca110d28c675e18c",
-     "t": "El agente de Azure Monitor en cada servidor"
+     "h": "98d124d89ffbffbc",
+     "t": "El agente de Azure Monitor en cada servidor físico"
     },
     {
-     "h": "9f4a6474a9524b00",
-     "t": "Windows Admin Center en modo gateway"
+     "h": "99f039436c640da7",
+     "t": "Windows Admin Center en modo gateway en cada oficina"
     },
     {
      "h": "ab3bfe8995d4c1bd",
      "t": "¿Qué requisito de red tiene el Connected Machine Agent de Azure Arc?"
     },
     {
-     "h": "546520560494148a",
-     "t": "Salida HTTPS por el puerto 443 hacia los endpoints de Azure, sin puertos entrantes"
+     "h": "77cc1d4b7c1042a7",
+     "t": "Salida HTTPS por el puerto 443 hacia Azure"
     },
     {
-     "h": "c4a6a820c95328ac",
-     "t": "Un túnel VPN site-to-site permanente"
+     "h": "00e73425a52d7c69",
+     "t": "Un túnel VPN site-to-site permanente hacia Azure"
     },
     {
-     "h": "d03afc25f76dcea9",
-     "t": "Publicar el puerto 5985 hacia Internet"
+     "h": "38e876209d4bf17c",
+     "t": "Entrada por el puerto 5985 desde Internet"
     },
     {
-     "h": "206857cdaef9ffb1",
-     "t": "ExpressRoute con peering privado"
+     "h": "a132e1aac0161606",
+     "t": "Un circuito ExpressRoute con peering privado"
     },
     {
      "h": "2c1623a43b42daa0",
      "t": "Necesitas parchear cada segundo martes de mes, en ventana nocturna, tanto VMs de Azure como servidores de la oficina conectados con Arc. ¿Qué usas?"
     },
     {
-     "h": "ffa902575db3b363",
-     "t": "Azure Update Manager con una maintenance configuration programada"
+     "h": "86023b35e7adb161",
+     "t": "Azure Update Manager con una maintenance configuration"
     },
     {
-     "h": "666219c392dac897",
-     "t": "WSUS con GPOs de Windows Update"
+     "h": "c3b9c8b7b7b7f69b",
+     "t": "WSUS con GPOs de Windows Update en todos los equipos"
     },
     {
-     "h": "88d91aff27b48323",
-     "t": "Azure Machine Configuration"
+     "h": "7937dcc9501ab6b5",
+     "t": "Azure Machine Configuration con una asignación de Policy"
     },
     {
-     "h": "f7582ca4252efa80",
-     "t": "Extensiones de VM con Custom Script"
+     "h": "b5d74b7c10581cf0",
+     "t": "Extensiones de VM con Custom Script y una tarea programada"
     },
     {
      "h": "42c6c43b7a047a97",
      "t": "Un runbook de Azure Automation debe ejecutar un script contra un servidor de archivos que está en la oficina. ¿Qué necesitas?"
     },
     {
-     "h": "f22800ed6ddd53d1",
-     "t": "Registrar un Hybrid Runbook Worker en un servidor de la red local"
+     "h": "fd0c0f5d5b639019",
+     "t": "Registrar un Hybrid Runbook Worker en la red local"
     },
     {
      "h": "a99c623b271a1fff",
@@ -12438,8 +12450,8 @@
      "t": "Quieres administrar por navegador un servidor Windows de la oficina desde el portal de Azure, sin abrir RDP a Internet. ¿Qué combinación resuelve el caso?"
     },
     {
-     "h": "9b1099c5d8191b69",
-     "t": "Conectar el servidor con Azure Arc y usar Windows Admin Center en el portal de Azure"
+     "h": "721b13df65b7df8b",
+     "t": "Conectarlo con Azure Arc y usar Windows Admin Center en Azure"
     },
     {
      "h": "b4fea972b9eaf726",
@@ -12450,16 +12462,16 @@
      "t": "Instalar Windows Admin Center en modo desktop en un portátil"
     },
     {
-     "h": "88565cf0e6cb92cc",
-     "t": "Habilitar OpenSSH y abrir el puerto 22"
+     "h": "ea49be88513f8684",
+     "t": "Habilitar OpenSSH y abrir el puerto 22 en el firewall"
     },
     {
      "h": "9f399ed85c04554c",
      "t": "Una VM Gen 1 debe pasar a usar Secure Boot y arrancar desde un disco de 3 TB. ¿Qué haces?"
     },
     {
-     "h": "312a9efeb7d31572",
-     "t": "Crear una VM de Generación 2 y migrar la carga, porque la generación no se puede cambiar"
+     "h": "c86896dedcd45172",
+     "t": "Crear una VM de Generación 2 y migrar la carga"
     },
     {
      "h": "e3710b2fd1932dcb",
@@ -12470,68 +12482,68 @@
      "t": "Activar Secure Boot en la configuración de la VM Gen 1"
     },
     {
-     "h": "c94d7dcb9d720b97",
-     "t": "Sustituir el VHD por un VHDX y reiniciar"
+     "h": "e5b13e372bf91393",
+     "t": "Sustituir el VHD por un VHDX y reiniciar la VM"
     },
     {
      "h": "70e8246558183629",
      "t": "Quieres ejecutar contenedores con aislamiento Hyper-V dentro de una VM. ¿Qué debes configurar y qué deja de estar disponible?"
     },
     {
-     "h": "c4b181faed9ab7de",
-     "t": "Activar la virtualización anidada, lo que impide usar memoria dinámica en esa VM"
+     "h": "b5fc3eaf1e2062fb",
+     "t": "Activar virtualización anidada; pierdes la memoria dinámica"
     },
     {
-     "h": "8df23d8cdaf56df0",
-     "t": "Activar Enhanced Session Mode, lo que impide usar checkpoints"
+     "h": "0a7844060d97534a",
+     "t": "Activar Enhanced Session Mode; pierdes los checkpoints"
     },
     {
-     "h": "5af014269877ff82",
-     "t": "Asignar una GPU por DDA, lo que impide la migración en vivo"
+     "h": "dbe9ea3dd1f94fd9",
+     "t": "Asignar una GPU por DDA; pierdes la migración en vivo"
     },
     {
-     "h": "b854415ee887d4d2",
-     "t": "Cambiar a checkpoints estándar, lo que impide la consistencia de aplicación"
+     "h": "2124a71105f48e95",
+     "t": "Usar checkpoints estándar; pierdes consistencia de aplicación"
     },
     {
      "h": "2a9200f0d6f60ee4",
      "t": "Antes de aplicar una actualización a un controlador de dominio virtualizado quieres poder volver atrás. ¿Qué tipo de checkpoint usas y qué advertencia das?"
     },
     {
-     "h": "451517d41feec4a8",
-     "t": "Checkpoint de producción, y advertir de que un checkpoint no sustituye a una copia de seguridad"
+     "h": "124891480b168194",
+     "t": "Checkpoint de producción; no sustituye a una copia de seguridad"
     },
     {
      "h": "2af16cb4ab529d60",
      "t": "Checkpoint estándar, para capturar también la memoria"
     },
     {
-     "h": "b6c061dfbc7232f3",
-     "t": "Un disco de diferenciación creado a mano"
+     "h": "77f8295e172a38a2",
+     "t": "Un disco de diferenciación creado a mano antes del cambio"
     },
     {
-     "h": "718ba6bdf18ab171",
-     "t": "Exportar la VM completa antes de actualizar"
+     "h": "5bedefec7a9e5c50",
+     "t": "Exportar la VM completa a otro disco antes de actualizar"
     },
     {
      "h": "5eb5d208ab017ce4",
      "t": "Una VM necesita el rendimiento íntegro de una tarjeta NVMe física. ¿Qué configuras y qué pierdes?"
     },
     {
-     "h": "125a3e87a65863eb",
-     "t": "Discrete Device Assignment, perdiendo migración en vivo y checkpoints en esa VM"
+     "h": "0d33acfaf42bec7e",
+     "t": "Discrete Device Assignment, sin migración en vivo"
     },
     {
-     "h": "54d7a4f5400d7ea1",
-     "t": "Particionado de GPU, perdiendo aislamiento"
+     "h": "884d1167466b9b3b",
+     "t": "Particionado de GPU (GPU-P), perdiendo aislamiento"
     },
     {
      "h": "3f313855ff32a1f1",
      "t": "Un disco de paso a través con caché de escritura"
     },
     {
-     "h": "7bf374d91f8cea35",
-     "t": "SR-IOV en el adaptador de red"
+     "h": "69d849bc059fed80",
+     "t": "SR-IOV en el adaptador de red de la VM"
     },
     {
      "h": "bb24f1301996b99c",
@@ -12542,28 +12554,32 @@
      "t": "PowerShell Direct desde el host, con Enter-PSSession -VMName"
     },
     {
-     "h": "76929dc021897414",
-     "t": "PowerShell remoting con Enter-PSSession -ComputerName"
+     "h": "1092311cc089f6a8",
+     "t": "PowerShell remoting desde el host, con Enter-PSSession -ComputerName"
     },
     {
-     "h": "cf0e3ade06e146da",
-     "t": "Un checkpoint estándar y restaurarlo"
+     "h": "22a2600956370add",
+     "t": "Aplicando el último checkpoint estándar de la VM"
+    },
+    {
+     "h": "e1693b4ab6cf41b6",
+     "t": "Azure Bastion desde el portal de Azure"
     },
     {
      "h": "9802757b28357557",
      "t": "El objetivo es que un administrador de virtualización deshonesto no pueda leer los datos de una VM crítica. ¿Qué implementas?"
     },
     {
-     "h": "31adfeadd516db29",
-     "t": "Un guarded fabric con Host Guardian Service y shielded VMs con vTPM"
+     "h": "8b3f149e82ecce12",
+     "t": "Montar un guarded fabric con shielded VMs"
     },
     {
-     "h": "b361cce33f90548f",
-     "t": "Habilitar Secure Boot en la VM"
+     "h": "0bfbedd757a30acb",
+     "t": "Habilitar Secure Boot en la VM crítica"
     },
     {
-     "h": "f97fe97ff53630fb",
-     "t": "Cifrar el VHDX con EFS en el host"
+     "h": "7a3be32f26c2743b",
+     "t": "Cifrar el archivo VHDX con EFS en el host"
     },
     {
      "h": "a9df437e3f444912",
@@ -12630,40 +12646,40 @@
      "t": "Vas a agrupar dos adaptadores virtuales DENTRO de una VM invitada para tolerancia a fallos. ¿Qué requisito hay que cumplir?"
     },
     {
-     "h": "fa07c723193f3db7",
-     "t": "Activar la opción NIC Teaming en las características avanzadas de cada adaptador de red de la VM"
+     "h": "c809065355d3ded7",
+     "t": "Activar NIC Teaming en cada adaptador de red de la VM"
     },
     {
-     "h": "5312c1307acf9bc4",
-     "t": "Habilitar SR-IOV en el conmutador virtual"
+     "h": "c3d97fd9143b734d",
+     "t": "Habilitar SR-IOV en el conmutador virtual del host"
     },
     {
      "h": "34c62c07d569fbbb",
      "t": "Configurar Switch Embedded Teaming dentro de la VM"
     },
     {
-     "h": "e8d43ac5d806a489",
-     "t": "Asignar el mismo VLAN ID a los dos adaptadores"
+     "h": "606b3ea825968314",
+     "t": "Asignar el mismo VLAN ID a los dos adaptadores de la VM"
     },
     {
      "h": "8e8919e884b36eb4",
      "t": "Se exige que solo los equipos unidos al dominio puedan registrar sus nombres en el DNS. ¿Qué configuras?"
     },
     {
-     "h": "a7284c2222cbd9ee",
-     "t": "Una zona integrada en AD DS con actualizaciones dinámicas seguras"
+     "h": "d5deedf96fd88145",
+     "t": "Una zona integrada en AD con actualizaciones dinámicas seguras"
     },
     {
      "h": "a5a239afc92bc103",
      "t": "Una zona principal en archivo con actualizaciones dinámicas"
     },
     {
-     "h": "a1d52776ca751342",
-     "t": "Una zona stub con transferencias restringidas"
+     "h": "8e0347f345390fa7",
+     "t": "Una zona stub con transferencias de zona restringidas"
     },
     {
-     "h": "dca2a449d452af25",
-     "t": "Envejecimiento y borrado con intervalos de 7 días"
+     "h": "3767481c399f4710",
+     "t": "Envejecimiento y borrado (scavenging) cada 7 días"
     },
     {
      "h": "13e5ce5fccf6cbc3",
@@ -12674,12 +12690,12 @@
      "t": "Un reenviador condicional para el dominio del socio"
     },
     {
-     "h": "57652e4bdefcd277",
-     "t": "Un reenviador general apuntando al DNS del socio"
+     "h": "a3022d99774356a5",
+     "t": "Un reenviador general que apunte a los DNS del socio"
     },
     {
-     "h": "9c1844f112000e7d",
-     "t": "Modificar los root hints"
+     "h": "f3ee0fdaf0173c46",
+     "t": "Los root hints modificados con los DNS del socio"
     },
     {
      "h": "3bbe515432224068",
@@ -12690,16 +12706,16 @@
      "t": "Los usuarios internos y los externos deben recibir IPs distintas para www.contoso.com desde el mismo servidor DNS. ¿Qué usas?"
     },
     {
-     "h": "142a1694edeee3c0",
-     "t": "DNS policies con ámbitos de zona para split-brain"
+     "h": "1353b9ce67af7b6a",
+     "t": "DNS policies con ámbitos de zona distintos"
     },
     {
      "h": "449869211d7080f5",
      "t": "Dos zonas secundarias con distinto maestro"
     },
     {
-     "h": "0c06f83995f15345",
-     "t": "DNSSEC con NSEC3"
+     "h": "b97bd8f32837bb8f",
+     "t": "DNSSEC con NSEC3 en la zona contoso.com"
     },
     {
      "h": "9dc7b3a43eaa37f0",
@@ -12710,20 +12726,20 @@
      "t": "Un cliente DHCP recibe un servidor DNS distinto al configurado en el ámbito. Hay una reserva para ese equipo. ¿Cuál es la causa más probable?"
     },
     {
-     "h": "de73b190d9be6fd4",
-     "t": "Hay una opción definida a nivel de reserva, que tiene prioridad sobre la del ámbito"
+     "h": "57e08544d0af73c8",
+     "t": "Hay una opción definida a nivel de reserva"
     },
     {
      "h": "4d0cfbac090e8248",
      "t": "El servidor DHCP no está autorizado en AD"
     },
     {
-     "h": "a873b2d3d0291967",
-     "t": "Falta el agente de retransmisión DHCP"
+     "h": "2b4f3466dbde0922",
+     "t": "Falta el agente de retransmisión DHCP en la subred"
     },
     {
-     "h": "acb1b6b2fc2d2996",
-     "t": "El MCLT del failover está mal configurado"
+     "h": "71996144cb94a8c0",
+     "t": "El MCLT del failover de DHCP está mal configurado"
     },
     {
      "h": "19b96e73146f93bf",
@@ -12786,28 +12802,28 @@
      "t": "Las VMs de una red virtual de Azure deben resolver nombres del dominio interno de la oficina, y los equipos de la oficina deben resolver zonas privadas de Azure. ¿Qué despliegas?"
     },
     {
-     "h": "a40a104b06ff2617",
-     "t": "Azure DNS Private Resolver con endpoint de entrada y de salida más forwarding rulesets"
+     "h": "fb252e995e351bdd",
+     "t": "Azure DNS Private Resolver con endpoints de entrada y salida"
     },
     {
-     "h": "b7e52bccf2975378",
-     "t": "Azure Public DNS con registros duplicados"
+     "h": "3eba20e869c13d0c",
+     "t": "Azure Public DNS con los registros internos duplicados"
     },
     {
      "h": "4e8ebffb3594f4cf",
      "t": "Dos VMs con el rol DNS haciendo de reenviadores en cada lado"
     },
     {
-     "h": "aca1e625792716c9",
-     "t": "Una zona stub en cada lado"
+     "h": "56d83bb3b54c11cf",
+     "t": "Una zona stub del otro dominio en cada lado"
     },
     {
      "h": "1f776c581b68ee54",
      "t": "Quieres publicar una aplicación web interna para usuarios remotos sin desplegar servidores en la DMZ ni abrir puertos entrantes. ¿Qué eliges?"
     },
     {
-     "h": "f2fc2196befb4d1a",
-     "t": "Microsoft Entra Application Proxy con conectores"
+     "h": "ef5d8dc5d1288e59",
+     "t": "Microsoft Entra Application Proxy"
     },
     {
      "h": "9e25d1678f37965b",
@@ -12818,8 +12834,8 @@
      "t": "Remote Access con Always On VPN"
     },
     {
-     "h": "9328cc31e12299b5",
-     "t": "Azure Network Adapter"
+     "h": "9985cbc9bf6a8e35",
+     "t": "Azure Network Adapter en el servidor web"
     },
     {
      "h": "e948480c89c466c8",
@@ -12846,20 +12862,20 @@
      "t": "Vas a migrar una carpeta que hoy replica con DFS-R hacia Azure File Sync. ¿Cuál es el orden correcto?"
     },
     {
-     "h": "892ee429c8f9e855",
-     "t": "Crear el sync group, añadir el server endpoint, esperar a la sincronización inicial y solo entonces deshabilitar DFS-R"
+     "h": "ec3dc8ee70aafd32",
+     "t": "Esperar la sincronización inicial y luego deshabilitar DFS-R"
     },
     {
      "h": "0aca724246ef2f56",
      "t": "Deshabilitar DFS-R primero y luego crear el sync group"
     },
     {
-     "h": "fcd98734f8ede5d0",
-     "t": "Configurar los dos de forma permanente para tener doble replicación"
+     "h": "17c73a484ecf8cfc",
+     "t": "Dejar los dos de forma permanente para tener doble replicación"
     },
     {
-     "h": "9ccc854695b5cffa",
-     "t": "Copiar los archivos manualmente a Azure Files y luego reconfigurar"
+     "h": "d31669e114b7c6a5",
+     "t": "Copiar los archivos a mano a Azure Files y luego reconfigurar"
     },
     {
      "h": "f289e15df406e379",
@@ -12886,12 +12902,12 @@
      "t": "Hay que impedir que los usuarios guarden archivos de video en el servidor de archivos, y avisar al responsable cuando lo intenten. ¿Qué configuras?"
     },
     {
-     "h": "03f10c866079903a",
-     "t": "Un file screen de FSRM sobre el grupo de archivos de video, con notificación por correo"
+     "h": "03cbb4b999f7e5c5",
+     "t": "Un file screen activo de FSRM con notificación por correo"
     },
     {
-     "h": "22caaaf08a78415c",
-     "t": "Una cuota dura de FSRM"
+     "h": "5f247f00d5984e3c",
+     "t": "Una cuota dura de FSRM con notificación por correo"
     },
     {
      "h": "c6f2a2b870b5f4bc",
@@ -12926,16 +12942,16 @@
      "t": "¿En qué escenario la deduplicación de datos da mayor ahorro?"
     },
     {
-     "h": "d64e7a925ea3f5ae",
-     "t": "Un repositorio de copias de seguridad virtualizado o un almacén de VDI"
+     "h": "ee5e848b7583b537",
+     "t": "Un volumen con los discos de un despliegue VDI"
     },
     {
-     "h": "47ec71feec47472a",
-     "t": "Un volumen con video ya comprimido"
+     "h": "c6ab607be7c23dff",
+     "t": "Un volumen con archivos de video ya comprimidos"
     },
     {
-     "h": "1536f8de25d561ea",
-     "t": "El volumen de sistema del servidor"
+     "h": "2481ef8204e35ea6",
+     "t": "El volumen de sistema del servidor de archivos"
     },
     {
      "h": "bc8be63736969983",
@@ -12946,36 +12962,36 @@
      "t": "Se busca un sistema de archivos que detecte y corrija automáticamente la corrupción de datos en un espacio con resiliencia. ¿Cuál eliges y qué limitación aceptas?"
     },
     {
-     "h": "8195fed52846d1e1",
-     "t": "ReFS, aceptando que no puede ser el volumen de arranque y no admite EFS ni compresión"
+     "h": "b654d1a0f90921bc",
+     "t": "ReFS, aceptando que no puede ser el volumen de arranque"
     },
     {
-     "h": "c66577d71c95311b",
-     "t": "NTFS con compresión activada"
+     "h": "3eccbf4702ed6ccb",
+     "t": "NTFS con compresión activada en todo el volumen"
     },
     {
      "h": "d08edc7b257dc7ff",
      "t": "ReFS, aceptando que no admite discos de más de 2 TB"
     },
     {
-     "h": "abcf11a39c9d05d7",
-     "t": "NTFS con cuotas de disco y EFS"
+     "h": "6b7b8d07a1d137c3",
+     "t": "NTFS con cuotas de disco y cifrado EFS en las carpetas"
     },
     {
      "h": "b67f2bd121a0a485",
      "t": "Una VM está consumiendo casi todo el rendimiento del almacenamiento compartido y perjudica al resto. ¿Qué aplicas?"
     },
     {
-     "h": "fa32d0807bf62ee4",
-     "t": "Una política de Storage QoS con IOPS máximas para ese disco virtual"
+     "h": "9901d4f0e34c1f34",
+     "t": "Una política de Storage QoS con IOPS máximas"
     },
     {
-     "h": "287cb626a1a96262",
-     "t": "Una cuota de FSRM sobre el volumen"
+     "h": "d2b6d5fc0c91f9e0",
+     "t": "Una cuota de FSRM sobre el volumen compartido"
     },
     {
-     "h": "def225c78afa4ec3",
-     "t": "Activar la deduplicación en el volumen"
+     "h": "7fbfad8fa16388bb",
+     "t": "Activar la deduplicación en el volumen compartido"
     },
     {
      "h": "214372ddf2625de9",
@@ -12986,16 +13002,16 @@
      "t": "Un servidor debe acceder a almacenamiento en bloque por iSCSI con tolerancia a fallos de ruta y autenticación mutua. ¿Qué configuras?"
     },
     {
-     "h": "c47ee1934767f85f",
-     "t": "MPIO con varias rutas y CHAP mutuo entre initiator y target"
+     "h": "fe237eb41fdceee0",
+     "t": "MPIO con varias rutas y autenticación CHAP mutua"
     },
     {
      "h": "c17481f5c4fb23a9",
      "t": "NIC Teaming en el servidor y CHAP simple"
     },
     {
-     "h": "fd56fb938a2b15cf",
-     "t": "SMB Multichannel con cifrado SMB"
+     "h": "b585de92571ef01e",
+     "t": "SMB Multichannel con cifrado SMB activado"
     },
     {
      "h": "f9eb276f8448b6e3",
@@ -13011,72 +13027,76 @@
      "t": "Los administradores tienen Owner permanente 'por si acaso'. Seguridad exige reducir el privilegio permanente sin bloquear las operaciones. ¿Qué implementas?"
     },
     {
-     "h": "1d0868a6ea94c43a",
-     "t": "PIM con roles elegibles activables just-in-time con aprobación y MFA"
+     "h": "98efd6cba93636e7",
+     "t": "PIM con roles elegibles que se activan just-in-time"
     },
     {
-     "h": "21bc9dd825f9507c",
-     "t": "Quitar Owner a todos definitivamente"
+     "h": "35a35235c19c9c51",
+     "t": "Quitar el rol Owner a todos de forma definitiva"
     },
     {
-     "h": "6a39db02985623ee",
-     "t": "Compartir una cuenta de emergencia entre todos"
+     "h": "78e1492fb0864953",
+     "t": "Compartir entre todos una cuenta de emergencia con Owner"
     },
     {
-     "h": "cce719bd26bf7d99",
-     "t": "Pasarlos a Contributor permanente"
+     "h": "5dc109e3b1e45e0f",
+     "t": "Pasarlos a todos a Contributor permanente"
     },
     {
      "h": "6e1cb396f08d97c2",
      "t": "Una aplicación pide permisos delegados de lectura de correo para todos los usuarios del tenant. ¿Qué control gobierna si puede obtenerlos?"
     },
     {
-     "h": "6da762ff9ec25ca3",
-     "t": "La configuración de admin consent y las políticas de consentimiento del tenant"
+     "h": "aaa213db6d1cbcef",
+     "t": "Las políticas de consentimiento del tenant"
     },
     {
-     "h": "1259edb27b13453e",
-     "t": "El NSG de la subnet de la app"
+     "h": "b640e2dc58b0cc30",
+     "t": "El NSG de la subnet donde corre la app"
     },
     {
-     "h": "a5f8e800a42ff834",
-     "t": "El firewall de Key Vault"
+     "h": "0368d2a521603dc9",
+     "t": "Una asignación de Azure Policy en la suscripción"
+    },
+    {
+     "h": "931bd3d4974e83e8",
+     "t": "El firewall del Key Vault que usa la app"
     },
     {
      "h": "78728b8934949745",
      "t": "Compliance exige que el tráfico entre tus VMs y la cuenta de storage no sea accesible desde internet en absoluto. ¿Qué configuras?"
     },
     {
-     "h": "f393a72733990483",
-     "t": "Private endpoint para el storage y deshabilitar el acceso público de la cuenta"
+     "h": "d894962ba5930e4f",
+     "t": "Private endpoint y acceso público deshabilitado"
     },
     {
-     "h": "6bbe4f738926738f",
-     "t": "Solo un service endpoint"
+     "h": "7a1b63ea5c835c06",
+     "t": "Un service endpoint en la subnet de las VMs"
     },
     {
-     "h": "5d4815fbcba9422f",
-     "t": "Reglas NSG en la subnet de las VMs"
+     "h": "4b86f7eee44b817a",
+     "t": "Reglas NSG de salida en la subnet de las VMs"
     },
     {
-     "h": "7059eef14abc6725",
-     "t": "HTTPS obligatorio en la cuenta"
+     "h": "c9257f98ef88b86c",
+     "t": "HTTPS obligatorio y TLS 1.2 mínimo en la cuenta"
     },
     {
      "h": "60a8849a0837b9ce",
      "t": "Tu app pública sufre intentos de inyección SQL y un ataque volumétrico el mes pasado. ¿Qué pareja de servicios ataca ambos problemas?"
     },
     {
-     "h": "98f988078a82c6c3",
-     "t": "WAF (en App Gateway/Front Door) + Azure DDoS Protection"
+     "h": "986df47aaff19b4e",
+     "t": "WAF + Azure DDoS Protection"
     },
     {
      "h": "b3ffaf2e792ce36a",
      "t": "NSG + resource locks"
     },
     {
-     "h": "ec49d41647e32e9a",
-     "t": "Azure Bastion + Key Vault"
+     "h": "2df4f0e583478a11",
+     "t": "Azure Bastion + Azure Key Vault"
     },
     {
      "h": "6859fc6938fb560d",
@@ -13087,8 +13107,8 @@
      "t": "Los DBAs no deben poder ver los números de tarjeta almacenados en una tabla, ni siquiera con acceso total a la base. ¿Qué tecnología lo garantiza?"
     },
     {
-     "h": "9e1eb309622bdecd",
-     "t": "Always Encrypted sobre las columnas sensibles"
+     "h": "9e6a26319b9a6cdd",
+     "t": "Always Encrypted en esas columnas"
     },
     {
      "h": "bcb66422b3a6c566",
@@ -13107,56 +13127,60 @@
      "t": "Normativa exige que los backups en blob no puedan modificarse ni borrarse durante 5 años, ni siquiera por administradores. ¿Qué usas?"
     },
     {
-     "h": "4a7d315e204c7a92",
-     "t": "Immutable storage con una política de retención time-based (WORM)"
+     "h": "b6860f45087fc931",
+     "t": "Immutable storage con retención time-based"
     },
     {
-     "h": "359cdd8e3b80e90a",
-     "t": "Soft delete con 5 años"
+     "h": "b60ccbd63be6df12",
+     "t": "Soft delete de blobs con retención de 5 años"
     },
     {
-     "h": "52cf1a538ca33a37",
-     "t": "Tier Archive"
+     "h": "3b66a2739707c3e7",
+     "t": "Tier Archive con una regla de lifecycle"
     },
     {
-     "h": "b2300bb382058ab7",
-     "t": "Una access key guardada en Key Vault"
+     "h": "45c215df8ec7df43",
+     "t": "Una access key rotada y guardada en Key Vault"
     },
     {
      "h": "564fbd6765fcc1bb",
      "t": "El SOC quiere que, al detectarse un inicio de sesión imposible (dos países en minutos), se deshabilite la cuenta y se abra ticket automáticamente. ¿Qué combinación usas?"
     },
     {
-     "h": "d981455b114d07bf",
-     "t": "Una analytics rule de Sentinel con una automation rule que ejecuta un playbook"
+     "h": "aa19cae51e4206e1",
+     "t": "Una analytics rule de Sentinel que lanza un playbook"
     },
     {
-     "h": "b95adea7b23b2843",
-     "t": "Un data alert de Power BI"
+     "h": "0b60971ed93c3fd2",
+     "t": "Un data alert de Power BI sobre los sign-in logs"
     },
     {
-     "h": "fd2c31ea9e977de6",
-     "t": "Revisar los sign-in logs cada mañana"
+     "h": "597ac0f76a832e9b",
+     "t": "Una revisión manual de los sign-in logs cada mañana"
     },
     {
-     "h": "433b1b6574fa2f61",
-     "t": "Una policy con efecto deny"
+     "h": "4cfca55496e9c8d8",
+     "t": "Una Azure Policy con efecto deny sobre las cuentas"
     },
     {
      "h": "74f854295d21cc85",
      "t": "Tu empresa tiene cargas en Azure y AWS y quiere una vista única de postura y cumplimiento CIS. ¿Qué capacidad usas?"
     },
     {
-     "h": "ee6271696e508b2d",
-     "t": "Conectar AWS a Defender for Cloud y evaluar ambos entornos contra el estándar"
+     "h": "bdc95f716b9779fd",
+     "t": "Conectar AWS a Defender for Cloud"
     },
     {
      "h": "bbd1c263e2a7dd1f",
      "t": "Duplicar los recursos de AWS en Azure"
     },
     {
-     "h": "6f8990a03afd116c",
-     "t": "Un workbook manual en Excel"
+     "h": "ae50d2e11b6ca025",
+     "t": "Un inventario manual en un libro de Excel"
+    },
+    {
+     "h": "b76f2779041925e5",
+     "t": "Azure Service Health con alertas"
     }
    ]
   }

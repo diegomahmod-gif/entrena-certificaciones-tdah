@@ -93,12 +93,12 @@
      "pregunta": "¿Por qué un premio fijo (+10 XP siempre) deja de motivar?",
      "opciones": [
       {
-       "texto": "Porque el cerebro lo predice y deja de anticiparlo",
+       "texto": "Porque el cerebro ya lo predice",
        "correcta": true,
-       "explicacion": "La señal está en lo incierto; lo predecible se habitúa."
+       "explicacion": "La señal está en lo incierto: lo que el cerebro predice deja de anticiparlo y se habitúa."
       },
       {
-       "texto": "Porque 10 XP es poco",
+       "texto": "Porque 10 XP es muy poco premio",
        "correcta": false,
        "explicacion": "El tamaño importa menos que la incertidumbre."
       },
@@ -108,7 +108,7 @@
        "explicacion": "Los puntos funcionan si hay incertidumbre y riesgo."
       },
       {
-       "texto": "Porque se olvida el número",
+       "texto": "Porque se te olvida el número de puntos",
        "correcta": false,
        "explicacion": "No es memoria, es habituación."
       }
@@ -174,9 +174,9 @@
      "pregunta": "¿Dónde gana una app de estudio a la tentación de distraerse?",
      "opciones": [
       {
-       "texto": "En los huecos de 3 a 5 minutos (bus, cola, antes de jugar)",
+       "texto": "En los huecos de 3 a 5 minutos",
        "correcta": true,
-       "explicacion": "Ahí el rival es el scroll, y al scroll sí se le gana."
+       "explicacion": "En el bus, en una cola o antes de jugar el rival es el scroll, y al scroll sí se le gana."
       },
       {
        "texto": "En la tarde libre de 2 horas",
@@ -184,12 +184,12 @@
        "explicacion": "Esa franja la gana el juego; pelearla solo da culpa."
       },
       {
-       "texto": "De madrugada",
+       "texto": "De madrugada, cuando hay silencio",
        "correcta": false,
        "explicacion": "Dormir mal empeora la memoria."
       },
       {
-       "texto": "Durante la clase",
+       "texto": "Durante la clase, en vez de atender",
        "correcta": false,
        "explicacion": "En clase toca la clase."
       }
@@ -265,9 +265,9 @@
      "pregunta": "¿Qué fija más un concepto en la memoria a largo plazo?",
      "opciones": [
       {
-       "texto": "Intentar recordarlo sin mirar y luego comprobar",
+       "texto": "Intentar recordarlo sin mirar",
        "correcta": true,
-       "explicacion": "Es la recuperación activa: el esfuerzo de sacar la información la fortalece."
+       "explicacion": "Es la recuperación activa: el esfuerzo de sacar la información la fortalece; después compruebas si acertaste."
       },
       {
        "texto": "Releer el resumen tres veces",
@@ -275,7 +275,7 @@
        "explicacion": "Da familiaridad, no recuerdo; es la ilusión de competencia."
       },
       {
-       "texto": "Subrayar los puntos clave",
+       "texto": "Subrayar los puntos clave del tema",
        "correcta": false,
        "explicacion": "Subrayar es pasivo; casi no mejora la retención."
       },
@@ -292,22 +292,22 @@
      "pregunta": "Tienes 3 horas para un tema. ¿Qué reparto retiene más?",
      "opciones": [
       {
-       "texto": "1 hora hoy, 1 dentro de 2 días, 1 a la semana siguiente",
+       "texto": "1 hora hoy, 1 en dos días y 1 en una semana",
        "correcta": true,
        "explicacion": "Es el efecto espaciado: el olvido parcial entre sesiones obliga a reconstruir y fija más."
       },
       {
-       "texto": "3 horas seguidas hoy",
+       "texto": "3 horas seguidas hoy, con una pausa en medio",
        "correcta": false,
        "explicacion": "El atracón da sensación de dominio que se evapora."
       },
       {
-       "texto": "3 horas la noche antes del examen",
+       "texto": "3 horas seguidas la noche antes del examen",
        "correcta": false,
        "explicacion": "Funciona para mañana, no para un mes."
       },
       {
-       "texto": "30 minutos cada hora del mismo día",
+       "texto": "30 minutos cada hora durante el mismo día",
        "correcta": false,
        "explicacion": "Sigue siendo el mismo día: poco espaciado."
       }
@@ -324,17 +324,17 @@
        "explicacion": "El pre-test corto despierta curiosidad y prepara; uno largo solo frustra."
       },
       {
-       "texto": "Nunca, solo genera frustración",
+       "texto": "Nunca: preguntar sin haber estudiado solo frustra",
        "correcta": false,
        "explicacion": "Un pre-test corto sí ayuda, con evidencia."
       },
       {
-       "texto": "Cuando son 80 preguntas seguidas",
+       "texto": "Cuando son 80 preguntas seguidas antes de la lección",
        "correcta": false,
        "explicacion": "Demasiado: la sensación de fracaso te haría abandonar."
       },
       {
-       "texto": "Solo si aciertas la mayoría",
+       "texto": "Solo si aciertas la mayoría de las preguntas",
        "correcta": false,
        "explicacion": "El beneficio aparece aunque falles."
       }
@@ -346,12 +346,12 @@
      "pregunta": "Al repasar SC-300, ¿por qué conviene mezclar PIM, Access Reviews y Entitlement Management?",
      "opciones": [
       {
-       "texto": "Porque te obliga a distinguir conceptos parecidos, como en el examen",
+       "texto": "Porque te obliga a distinguir conceptos parecidos",
        "correcta": true,
-       "explicacion": "Es el intercalado: entrenas la decisión de cuál aplica."
+       "explicacion": "Es el intercalado: entrenas la decisión de cuál aplica, que es lo que pide el examen."
       },
       {
-       "texto": "Porque así se termina antes",
+       "texto": "Porque así terminas el repaso en menos tiempo",
        "correcta": false,
        "explicacion": "No es más rápido; es más eficaz."
       },
@@ -361,7 +361,7 @@
        "explicacion": "No necesariamente; el motivo es discriminar entre ellos."
       },
       {
-       "texto": "Porque son el mismo servicio",
+       "texto": "Porque en el fondo son el mismo servicio",
        "correcta": false,
        "explicacion": "Son servicios distintos de Identity Governance."
       }
@@ -486,17 +486,17 @@
      "pregunta": "¿Por qué el paso 'Explicarlo tú' es el que más fija?",
      "opciones": [
       {
-       "texto": "Porque obliga a reconstruir la idea y revela los huecos",
+       "texto": "Porque te obliga a reconstruir la idea",
        "correcta": true,
-       "explicacion": "Explicar es recuperación + elaboración a la vez."
+       "explicacion": "Explicar es recuperación y elaboración a la vez, y además te muestra los huecos."
       },
       {
-       "texto": "Porque es el más largo",
+       "texto": "Porque es el paso más largo de todos",
        "correcta": false,
        "explicacion": "La duración no es la razón."
       },
       {
-       "texto": "Porque la app te da XP extra",
+       "texto": "Porque la app te da XP extra por hacerlo",
        "correcta": false,
        "explicacion": "El XP es secundario; el efecto es cognitivo."
       },
@@ -594,22 +594,22 @@
      "pregunta": "Terminas de ver un video de 40 min y 'lo entendiste todo'. ¿Qué es lo más probable?",
      "opciones": [
       {
-       "texto": "Que te resulte familiar, pero no podrías explicarlo sin mirar",
+       "texto": "Que te suene, pero no puedas explicarlo sin mirar",
        "correcta": true,
        "explicacion": "Es la ilusión de competencia: comprobarlo con 3 preguntas lo desmiente o confirma."
       },
       {
-       "texto": "Que ya está aprendido",
+       "texto": "Que ya está aprendido y listo para el examen",
        "correcta": false,
        "explicacion": "Entender al verlo no es poder recuperarlo después."
       },
       {
-       "texto": "Que ya no necesitas repasarlo",
+       "texto": "Que ya no necesitas repasarlo esta semana",
        "correcta": false,
        "explicacion": "Sin repaso espaciado, en una semana queda poco."
       },
       {
-       "texto": "Que el video era fácil",
+       "texto": "Que el video era fácil y por eso lo entendiste",
        "correcta": false,
        "explicacion": "Puede ser, pero eso no garantiza memoria."
       }
@@ -621,9 +621,9 @@
      "pregunta": "A mitad de SC-300 descubres un curso nuevo de IA que te encanta. ¿Qué haces?",
      "opciones": [
       {
-       "texto": "Le pones un tope semanal corto y sigues con SC-300 como prioridad",
+       "texto": "Le pones un tope semanal; SC-300 va primero",
        "correcta": true,
-       "explicacion": "Diriges el hiperfoco sin reprimirlo."
+       "explicacion": "Diriges el hiperfoco sin reprimirlo: un rato corto a la semana para lo nuevo y SC-300 sigue siendo la prioridad."
       },
       {
        "texto": "Lo empiezas ya a tope y retomas SC-300 después",
@@ -631,12 +631,12 @@
        "explicacion": "Típico: la novedad gana y lo importante queda a medias."
       },
       {
-       "texto": "Lo ignoras por completo",
+       "texto": "Lo ignoras por completo y te obligas a olvidarlo",
        "correcta": false,
        "explicacion": "Reprimir el interés quema; mejor dosificarlo."
       },
       {
-       "texto": "Dejas SC-300",
+       "texto": "Dejas SC-300 y te pasas al curso nuevo",
        "correcta": false,
        "explicacion": "Faltan días para terminar el curso; sería perder lo invertido."
       }
@@ -648,22 +648,22 @@
      "pregunta": "¿Por qué estudiar con Teams, WhatsApp y YouTube abiertos rinde poco?",
      "opciones": [
       {
-       "texto": "Porque cada cambio de foco tiene un costo y fragmenta la memoria",
+       "texto": "Porque cada cambio de foco tiene un costo",
        "correcta": true,
-       "explicacion": "La multitarea real no existe: alternas y pierdes en cada cambio."
+       "explicacion": "La multitarea real no existe: alternas, pierdes en cada cambio y la memoria queda fragmentada."
       },
       {
-       "texto": "Porque gasta batería",
+       "texto": "Porque gasta batería y el equipo va más lento",
        "correcta": false,
        "explicacion": "No es la razón."
       },
       {
-       "texto": "Porque los profes lo prohíben",
+       "texto": "Porque los profes lo prohíben en sus clases",
        "correcta": false,
        "explicacion": "Irrelevante para la memoria."
       },
       {
-       "texto": "No pasa nada si son pocas pestañas",
+       "texto": "No rinde poco: con pocas pestañas no pasa nada",
        "correcta": false,
        "explicacion": "Incluso pocas interrupciones bajan la retención."
       }

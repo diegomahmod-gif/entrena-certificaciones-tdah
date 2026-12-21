@@ -150,12 +150,12 @@
               "explicacion": "Así lo define Microsoft: entorno para desarrollo y pruebas, con opciones de copia y restablecimiento."
             },
             {
-              "texto": "Vence a los 30 días y luego se borra.",
+              "texto": "Vence a los 30 días y luego se borra automáticamente.",
               "correcta": false,
               "explicacion": "Por qué no: eso describe al entorno de Prueba (Trial). Es justo la confusión que se oyó en clase."
             },
             {
-              "texto": "Es un entorno de producción con más capacidad.",
+              "texto": "Es un entorno de producción con más capacidad de datos.",
               "correcta": false,
               "explicacion": "Por qué no: Sandbox es no productivo; Producción es otro tipo."
             },
@@ -182,7 +182,7 @@
               "explicacion": "Por qué no: los entornos de Desarrollador no se convierten; y aunque se pudiera, no moverías la app al cliente."
             },
             {
-              "texto": "Compartir la app con los usuarios del cliente desde el entorno de desarrollo.",
+              "texto": "Compartir la app con el cliente desde tu entorno de desarrollo.",
               "correcta": false,
               "explicacion": "Por qué no: compartir da acceso, pero la app y sus datos seguirían viviendo en tu entorno, no en el del cliente."
             },
@@ -209,9 +209,9 @@
               "explicacion": "Por qué no: eso se elige al exportar, no con el editor."
             },
             {
-              "texto": "El prefijo de los nombres internos de los componentes creados en la solución.",
+              "texto": "El prefijo de los nombres de sus componentes.",
               "correcta": true,
-              "explicacion": "El editor define el prefijo (por ejemplo dmn_) que identifica quién creó cada componente."
+              "explicacion": "El editor define el prefijo (por ejemplo dmn_) de los nombres internos de los componentes creados en la solución; así se sabe quién creó cada uno."
             },
             {
               "texto": "Quién puede abrir la app una vez publicada.",
@@ -231,9 +231,9 @@
               "explicacion": "Por qué no: formularios, vistas y reglas son componentes de la tabla; no forman otro objeto llamado entidad."
             },
             {
-              "texto": "Son lo mismo: Microsoft renombró entity a tabla en 2020; entity sigue en la API y el SDK.",
+              "texto": "Son lo mismo: Microsoft renombró entity a tabla en 2020.",
               "correcta": true,
-              "explicacion": "En 2020 cambiaron entidad por tabla, campo por columna, registro por fila. Es un cambio de nombre."
+              "explicacion": "En 2020 cambiaron entidad por tabla, campo por columna, registro por fila. Es un cambio de nombre; entity sigue apareciendo en la API y el SDK."
             },
             {
               "texto": "La entidad es la versión antigua y ya no se puede usar.",
@@ -253,7 +253,7 @@
           "pregunta": "En la tabla TB-Clientes-DM ya existe una columna de texto 'Ciudad' con datos. Quieres que apunte a la tabla Ciudad para elegir de una lista. ¿Qué debes hacer?",
           "opciones": [
             {
-              "texto": "Crear una columna nueva de tipo Búsqueda que apunte a la tabla Ciudad.",
+              "texto": "Crear una columna nueva de tipo Búsqueda hacia la tabla Ciudad.",
               "correcta": true,
               "explicacion": "La búsqueda se crea como columna nueva; luego puedes migrar los datos y retirar la de texto."
             },
@@ -286,7 +286,7 @@
               "explicacion": "Por qué no: el resumen de fila se muestra en formularios y vistas para leer rápido; no rellena una columna con un valor guardado."
             },
             {
-              "texto": "Una columna calculada.",
+              "texto": "Una columna calculada en la tabla de tickets.",
               "correcta": false,
               "explicacion": "Por qué no: una columna calculada usa fórmulas deterministas, no IA generativa sobre texto libre."
             },
@@ -308,7 +308,7 @@
           "pregunta": "Configuraste un resumen de fila en la tabla Clientes. ¿Dónde lo verán los usuarios?",
           "opciones": [
             {
-              "texto": "Solo en el formulario de creación rápida.",
+              "texto": "Solo en el formulario de creación rápida de la tabla.",
               "correcta": false,
               "explicacion": "Por qué no: el resumen de fila se aplica a los formularios principales y a las vistas, no a la creación rápida."
             },
@@ -318,12 +318,12 @@
               "explicacion": "Por qué no: no se invoca con Predict; se configura en la tabla."
             },
             {
-              "texto": "En todos los formularios principales y en las vistas de esa tabla.",
+              "texto": "En los formularios principales y en las vistas de la tabla.",
               "correcta": true,
               "explicacion": "Aunque el botón dice 'Aplicar a formularios principales', Microsoft indica que se aplica a todos los formularios principales y vistas de la tabla."
             },
             {
-              "texto": "Únicamente en Power BI.",
+              "texto": "Únicamente en los informes de Power BI de la tabla.",
               "correcta": false,
               "explicacion": "Por qué no: es una función de las apps basadas en modelo sobre Dataverse."
             }
@@ -335,17 +335,17 @@
           "pregunta": "En una app basada en modelo, los técnicos solo deben ver los tickets que ellos poseen, pero el jefe de soporte debe ver todos los de su unidad de negocio. ¿Con qué se resuelve?",
           "opciones": [
             {
-              "texto": "Con dos vistas públicas, una para cada perfil.",
+              "texto": "Con dos vistas públicas filtradas, una para cada perfil.",
               "correcta": false,
               "explicacion": "Por qué no: una vista filtra la pantalla, pero no impide que alguien vea otros registros cambiando de vista o buscando."
             },
             {
-              "texto": "Con roles de seguridad de Dataverse con distinto nivel de acceso (Usuario para técnicos, Unidad de negocio para el jefe).",
+              "texto": "Con roles de seguridad con distinto nivel de acceso.",
               "correcta": true,
-              "explicacion": "Los roles combinan privilegios con niveles de acceso: así cada uno ve lo que le corresponde."
+              "explicacion": "Los roles de seguridad de Dataverse combinan privilegios con niveles de acceso (Usuario para los técnicos, Unidad de negocio para el jefe): así cada uno ve lo que le corresponde."
             },
             {
-              "texto": "Compartiendo la app solo con el jefe.",
+              "texto": "Compartiendo la app solo con el jefe de soporte.",
               "correcta": false,
               "explicacion": "Por qué no: los técnicos también necesitan la app; compartir no define qué filas ve cada uno."
             },
@@ -362,22 +362,22 @@
           "pregunta": "Un formulario principal de Dataverse muestra NombreCliente y Experiencia, pero quieres que Propietario no se vea. ¿Qué haces en el diseñador de formularios?",
           "opciones": [
             {
-              "texto": "Ocultar el campo Propietario en el formulario y guardar y publicar.",
+              "texto": "Ocultar el campo en el formulario, guardar y publicar.",
               "correcta": true,
               "explicacion": "En el diseñador marcas el campo como oculto; la columna sigue existiendo en la tabla."
             },
             {
-              "texto": "Borrar la columna Propietario de la tabla.",
+              "texto": "Borrar la columna Propietario de la tabla, guardar y publicar.",
               "correcta": false,
               "explicacion": "Por qué no: Propietario es una columna del sistema y además la necesita la seguridad; solo quieres ocultarla en la pantalla."
             },
             {
-              "texto": "Quitarlo de la vista pública.",
+              "texto": "Quitar la columna de la vista pública y publicar.",
               "correcta": false,
               "explicacion": "Por qué no: la vista es la lista de filas; el formulario es otra pieza."
             },
             {
-              "texto": "Desactivar la tabla.",
+              "texto": "Desactivar la tabla mientras editas el formulario.",
               "correcta": false,
               "explicacion": "Por qué no: desactivar no existe para esto y dejaría la tabla inutilizable."
             }
@@ -552,7 +552,7 @@
               "explicacion": "Por qué no: SubmitForm valida, no inventa valores."
             },
             {
-              "texto": "La app navega a Listado aunque el registro no se haya guardado.",
+              "texto": "La app navega a Listado sin haber guardado el registro.",
               "correcta": true,
               "explicacion": "Ese es el error silencioso: el usuario cree que guardó. Navigate debería ir en OnSuccess."
             },
@@ -596,9 +596,9 @@
           "pregunta": "Creas una variable con UpdateContext({limpiar: true}) en la pantalla Captura. ¿Desde dónde se puede leer?",
           "opciones": [
             {
-              "texto": "Solo desde la pantalla Captura, salvo que se pase con el tercer argumento de Navigate.",
+              "texto": "Solo desde la pantalla Captura.",
               "correcta": true,
-              "explicacion": "UpdateContext crea variables de contexto, que viven en su pantalla."
+              "explicacion": "UpdateContext crea variables de contexto, que viven en su pantalla; a otra pantalla solo llegan si las pasas con el tercer argumento de Navigate."
             },
             {
               "texto": "Desde cualquier pantalla de la app.",
@@ -650,7 +650,7 @@
           "pregunta": "Un compañero dice que en la app de lienzo puede usar CALCULATE y SUMX como en Power BI. ¿Qué le respondes?",
           "opciones": [
             {
-              "texto": "Tiene razón: Power Apps usa DAX.",
+              "texto": "Tiene razón: Power Apps también usa DAX.",
               "correcta": false,
               "explicacion": "Por qué no: DAX es el lenguaje de Power BI; las apps de lienzo usan Power Fx."
             },
@@ -660,12 +660,12 @@
               "explicacion": "Por qué no: conectar un origen no cambia el lenguaje de la app."
             },
             {
-              "texto": "No: las apps de lienzo usan Power Fx, un lenguaje de fórmulas tipo Excel.",
+              "texto": "No: las apps de lienzo usan Power Fx.",
               "correcta": true,
-              "explicacion": "Power Fx es el lenguaje de lienzo (y de Copilot Studio, columnas de fórmula, etc.)."
+              "explicacion": "Power Fx es un lenguaje de fórmulas tipo Excel: el de las apps de lienzo (y de Copilot Studio, columnas de fórmula, etc.)."
             },
             {
-              "texto": "Solo en apps basadas en modelo.",
+              "texto": "Solo si la app es basada en modelo.",
               "correcta": false,
               "explicacion": "Por qué no: las apps basadas en modelo tampoco usan DAX para su lógica."
             }
@@ -677,14 +677,14 @@
           "pregunta": "Quieres que si falla un Patch a Dataverse se muestre 'No se pudo guardar' y no se ejecute el siguiente Patch. ¿Qué usas?",
           "opciones": [
             {
-              "texto": "App.OnError con Notify",
+              "texto": "App.OnError = Notify(\"No se pudo guardar\") y los dos Patch seguidos",
               "correcta": false,
               "explicacion": "Por qué no: App.OnError solo controla cómo se reporta el error; el segundo Patch ya se habría intentado."
             },
             {
-              "texto": "IfError(Patch(...); Notify(\"No se pudo guardar\"); Patch(...); Notify(\"Falló el segundo\"))",
+              "texto": "IfError(Patch(...); Notify(\"No se pudo guardar\"); Patch(...))",
               "correcta": true,
-              "explicacion": "IfError detiene la cadena en el primer error y ejecuta la acción de reemplazo."
+              "explicacion": "IfError detiene la cadena en el primer error y ejecuta la acción de reemplazo. El segundo Patch va como resultado por defecto: solo se ejecuta si no hubo error."
             },
             {
               "texto": "Patch(...);; Patch(...) y revisar el resultado en Monitor",
@@ -692,7 +692,7 @@
               "explicacion": "Por qué no: Monitor sirve para depurar como creador, no maneja el error para el usuario."
             },
             {
-              "texto": "Un temporizador que reintente cada 3 segundos",
+              "texto": "Un temporizador que reintente el primer Patch cada 3 segundos",
               "correcta": false,
               "explicacion": "Por qué no: no detecta el error ni evita el segundo Patch."
             }
@@ -790,9 +790,9 @@
               "explicacion": "Por qué no: crearías una app nueva separada, no la sumarías a la existente."
             },
             {
-              "texto": "En el diseñador de la app: Agregar página > Tabla de Dataverse, luego Guardar y Publicar.",
+              "texto": "Agregar página > Tabla de Dataverse en el diseñador.",
               "correcta": true,
-              "explicacion": "Así se añade a la navegación de la app existente."
+              "explicacion": "Así se añade a la navegación de la app existente; después, Guardar y Publicar."
             },
             {
               "texto": "Agregar la tabla a una vista de TB-Clientes-DM.",
@@ -1024,7 +1024,7 @@
               "explicacion": "Por qué no: Dataverse vive en un entorno; el ámbito no sale de él."
             },
             {
-              "texto": "Las de cualquier usuario dentro del entorno donde está la tabla.",
+              "texto": "Las de cualquier usuario del entorno donde está la tabla.",
               "correcta": true,
               "explicacion": "Organización = acciones de cualquier usuario en ese entorno."
             },
@@ -1046,9 +1046,9 @@
           "pregunta": "Tu flujo tiene una condición 'Experiencia num es mayor que 5' y falla cuando el campo viene vacío. ¿Cuál es la mejor solución?",
           "opciones": [
             {
-              "texto": "Poner un filtro de filas en el desencadenador, por ejemplo crc3c_experiencianum gt 5.",
+              "texto": "Poner un filtro de filas en el desencadenador.",
               "correcta": true,
-              "explicacion": "El flujo ni arranca si no se cumple: sin errores y con menos ejecuciones."
+              "explicacion": "Con un filtro como crc3c_experiencianum gt 5 el flujo ni arranca si no se cumple: sin errores y con menos ejecuciones."
             },
             {
               "texto": "Agregar un temporizador antes de la condición.",
@@ -1056,12 +1056,12 @@
               "explicacion": "Por qué no: esperar no cambia que el valor sea vacío."
             },
             {
-              "texto": "Cambiar el ámbito a Usuario.",
+              "texto": "Cambiar el ámbito del desencadenador a Usuario.",
               "correcta": false,
               "explicacion": "Por qué no: el ámbito define de quién son las filas, no el valor del campo."
             },
             {
-              "texto": "Desactivar el flujo cuando falla.",
+              "texto": "Desactivar el flujo cada vez que falla.",
               "correcta": false,
               "explicacion": "Por qué no: no resuelve nada."
             }
@@ -1084,14 +1084,14 @@
               "explicacion": "Por qué no: no hay traducción automática del outcome."
             },
             {
-              "texto": "Da error de tipo de datos.",
+              "texto": "Da error de tipo de datos al comparar los textos.",
               "correcta": false,
               "explicacion": "Por qué no: compara textos sin error, simplemente no coinciden."
             },
             {
-              "texto": "La condición nunca da verdadero, porque el resultado es 'Approve' o 'Reject'.",
+              "texto": "La condición nunca se cumple: el resultado va en inglés.",
               "correcta": true,
-              "explicacion": "Con Aprobar/Rechazar el outcome siempre es Approve/Reject."
+              "explicacion": "Con Aprobar/Rechazar el outcome siempre es 'Approve' o 'Reject', así que comparar con 'Aprobado' nunca da verdadero."
             }
           ],
           "trampa": true
@@ -1128,22 +1128,22 @@
           "pregunta": "Al crear una conexión de Office 365 Outlook sale 'La API REST todavía no se admite en este buzón'. ¿Cuál es la causa más probable?",
           "opciones": [
             {
-              "texto": "El flujo está en el entorno equivocado.",
+              "texto": "El flujo se creó en el entorno equivocado.",
               "correcta": false,
               "explicacion": "Por qué no: el entorno no afecta al buzón del usuario."
             },
             {
-              "texto": "La cuenta de la conexión no tiene buzón de Exchange Online (licencia).",
+              "texto": "La cuenta de la conexión no tiene buzón de Exchange.",
               "correcta": true,
-              "explicacion": "El conector usa el buzón del dueño de la conexión; sin licencia con Exchange no hay buzón."
+              "explicacion": "El conector usa el buzón del dueño de la conexión; sin una licencia con Exchange Online no hay buzón."
             },
             {
-              "texto": "El conector de Outlook es premium.",
+              "texto": "El conector de Outlook es premium y falta la licencia.",
               "correcta": false,
               "explicacion": "Por qué no: Office 365 Outlook es un conector estándar."
             },
             {
-              "texto": "Falta activar Copilot en el entorno.",
+              "texto": "Falta activar Copilot en el entorno del flujo.",
               "correcta": false,
               "explicacion": "Por qué no: Copilot no tiene que ver con la conexión de correo."
             }
@@ -1156,9 +1156,9 @@
           "pregunta": "En una condición, la rama 'No' debe detener el flujo para que los pasos posteriores a la condición no se ejecuten. ¿Qué control usas?",
           "opciones": [
             {
-              "texto": "Finalizar (Terminate) con estado Cancelado",
+              "texto": "Finalizar (Terminate)",
               "correcta": true,
-              "explicacion": "Detiene la ejecución ahí; lo que sigue a la condición solo corre en la otra rama."
+              "explicacion": "Detiene la ejecución ahí, por ejemplo con estado Cancelado; lo que sigue a la condición solo corre en la otra rama."
             },
             {
               "texto": "Hacer hasta (Do until)",
@@ -1166,7 +1166,7 @@
               "explicacion": "Por qué no: es un bucle que repite hasta cumplir una condición."
             },
             {
-              "texto": "Aplicar a cada uno",
+              "texto": "Aplicar a cada uno (Apply to each)",
               "correcta": false,
               "explicacion": "Por qué no: recorre una lista; no detiene el flujo."
             },
@@ -1188,7 +1188,7 @@
               "explicacion": "Por qué no: no se agrega condición automática."
             },
             {
-              "texto": "Ámbito, para manejar errores.",
+              "texto": "Ámbito, para agrupar y manejar los errores.",
               "correcta": false,
               "explicacion": "Por qué no: el ámbito no se agrega solo."
             },
@@ -1198,9 +1198,9 @@
               "explicacion": "Por qué no: Switch es para elegir rama según un valor."
             },
             {
-              "texto": "Aplicar a cada uno, porque 'Obtener elementos' devuelve varios registros.",
+              "texto": "Aplicar a cada uno, porque llegan varios elementos.",
               "correcta": true,
-              "explicacion": "Al usar un campo de una matriz, el diseñador envuelve la acción en un bucle."
+              "explicacion": "'Obtener elementos' devuelve una matriz; al usar un campo de una matriz, el diseñador envuelve la acción en un bucle."
             }
           ],
           "trampa": false
@@ -1264,9 +1264,9 @@
           "pregunta": "¿Qué hace la minería de procesos de Power Automate?",
           "opciones": [
             {
-              "texto": "Analiza procesos de negocio a partir de registros de eventos (ID de caso, actividad, marca de tiempo) y dibuja el mapa del proceso.",
+              "texto": "Analiza registros de eventos y dibuja el mapa del proceso.",
               "correcta": true,
-              "explicacion": "Toma datos de sistemas como ERP o CRM para descubrir cuellos de botella."
+              "explicacion": "Parte de registros de eventos (ID de caso, actividad, marca de tiempo) de sistemas como ERP o CRM, dibuja el proceso de negocio y descubre cuellos de botella."
             },
             {
               "texto": "Revisa tus flujos de nube para eliminar pasos innecesarios.",
@@ -1279,7 +1279,7 @@
               "explicacion": "Por qué no: eso se parece a la grabadora de Power Automate Desktop; la minería de tareas observa el escritorio, pero tampoco crea flujos así."
             },
             {
-              "texto": "Extrae datos de facturas PDF.",
+              "texto": "Extrae los datos de facturas en PDF con IA.",
               "correcta": false,
               "explicacion": "Por qué no: eso es el procesamiento de documentos de AI Builder."
             }
@@ -1291,7 +1291,7 @@
           "pregunta": "Un flujo falló anoche. ¿Dónde ves qué entrada recibió cada acción y en cuál falló?",
           "opciones": [
             {
-              "texto": "En Monitor de Power Apps.",
+              "texto": "En la herramienta Monitor de Power Apps.",
               "correcta": false,
               "explicacion": "Por qué no: Monitor es para apps, no para flujos."
             },
@@ -1306,9 +1306,9 @@
               "explicacion": "Por qué no: solo verías el resultado si el flujo lo escribió."
             },
             {
-              "texto": "En el historial de ejecuciones del flujo, abriendo la ejecución.",
+              "texto": "En el historial de ejecuciones del flujo.",
               "correcta": true,
-              "explicacion": "Cada ejecución muestra cada paso con sus entradas, salidas y el error."
+              "explicacion": "Abres la ejecución y cada paso muestra sus entradas, sus salidas y el error."
             }
           ],
           "trampa": false
@@ -1471,7 +1471,7 @@
           "pregunta": "En una app de lienzo agregaste un prompt llamado 'Clasificador de tickets' como origen de datos. ¿Cómo lo llamas?",
           "opciones": [
             {
-              "texto": "Run('Clasificador de tickets'; TextInput1.Text)",
+              "texto": "Set(res; Run('Clasificador de tickets'; TextInput1.Text))",
               "correcta": false,
               "explicacion": "Por qué no: Run es para flujos de Power Automate llamados desde la app."
             },
@@ -1481,7 +1481,7 @@
               "explicacion": "Los prompts y modelos se invocan con .Predict() y el resultado se guarda en una variable."
             },
             {
-              "texto": "Navigate('Clasificador de tickets')",
+              "texto": "Navigate('Clasificador de tickets'; TextInput1.Text)",
               "correcta": false,
               "explicacion": "Por qué no: Navigate cambia de pantalla."
             },
@@ -1498,7 +1498,7 @@
           "pregunta": "Vas a entrenar un modelo de 'documentos de plantilla fija' con facturas de tres proveedores que tienen diseños distintos. ¿Cómo organizas los documentos?",
           "opciones": [
             {
-              "texto": "Una colección por proveedor (diseño), con al menos 5 documentos cada una.",
+              "texto": "Una colección por proveedor, con 5 documentos o más.",
               "correcta": true,
               "explicacion": "Así lo pide Microsoft: un diseño por colección y mínimo 5 documentos por colección."
             },
@@ -1508,7 +1508,7 @@
               "explicacion": "Por qué no: una colección debe tener el mismo diseño; mezclar baja la precisión."
             },
             {
-              "texto": "Una colección por mes de emisión.",
+              "texto": "Una colección por mes de emisión de las facturas.",
               "correcta": false,
               "explicacion": "Por qué no: lo que importa es el diseño, no la fecha."
             },
@@ -1557,7 +1557,7 @@
               "explicacion": "Por qué no: es un número de confianza, no el dato."
             },
             {
-              "texto": "El número de página.",
+              "texto": "El número de página donde aparece el campo.",
               "correcta": false,
               "explicacion": "Por qué no: indica dónde está el dato, no el dato."
             },
@@ -1567,7 +1567,7 @@
               "explicacion": "Hay que elegir una propiedad simple del campo, no el objeto entero."
             },
             {
-              "texto": "El contenido del archivo.",
+              "texto": "El contenido del archivo que se procesó.",
               "correcta": false,
               "explicacion": "Por qué no: es el PDF entero."
             }
@@ -1606,7 +1606,7 @@
           "pregunta": "Activaste una regla 'si Experiencia num > 5 entonces Tipo = Experto'. ¿Qué pasa con las 200 filas que ya existían?",
           "opciones": [
             {
-              "texto": "No cambian hasta que se crean o modifican.",
+              "texto": "No cambian hasta que alguien las modifica.",
               "correcta": true,
               "explicacion": "La regla corre al crear o modificar; para lo viejo hace falta actualizar las filas."
             },
@@ -1616,12 +1616,12 @@
               "explicacion": "Por qué no: la regla no recorre filas existentes."
             },
             {
-              "texto": "Se borran las que no cumplen.",
+              "texto": "Se borran las que no cumplen la condición.",
               "correcta": false,
               "explicacion": "Por qué no: una regla no borra filas."
             },
             {
-              "texto": "Dan error al abrirse.",
+              "texto": "Dan error al abrirse hasta que las corrijas.",
               "correcta": false,
               "explicacion": "Por qué no: se abren normal."
             }
@@ -1633,17 +1633,17 @@
           "pregunta": "Quieres que el campo 'Horas totales' de un cliente sume las horas de todas sus intervenciones (tabla hija). ¿Qué tipo de columna usas?",
           "opciones": [
             {
-              "texto": "Calculada",
+              "texto": "Calculada (calculated)",
               "correcta": false,
               "explicacion": "Por qué no: la calculada usa la misma fila o filas relacionadas N:1, no agrega varias filas hijas."
             },
             {
-              "texto": "De prompt",
+              "texto": "De prompt (IA)",
               "correcta": false,
               "explicacion": "Por qué no: genera texto con IA, no sumas exactas."
             },
             {
-              "texto": "Búsqueda",
+              "texto": "De búsqueda (lookup)",
               "correcta": false,
               "explicacion": "Por qué no: crea la relación, pero no suma."
             },
@@ -1660,12 +1660,12 @@
           "pregunta": "El equipo de soporte necesita que cada ticket pase por Recepción, Diagnóstico, Reparación y Cierre, viendo en el formulario en qué etapa está. ¿Qué usas?",
           "opciones": [
             {
-              "texto": "Una regla de negocio",
+              "texto": "Una regla de negocio por etapa",
               "correcta": false,
               "explicacion": "Por qué no: valida o rellena campos, no muestra etapas."
             },
             {
-              "texto": "Un flujo programado",
+              "texto": "Un flujo de nube programado",
               "correcta": false,
               "explicacion": "Por qué no: corre por horario, no guía al usuario en el formulario."
             },
@@ -1687,22 +1687,22 @@
           "pregunta": "Probaste 'La cena estuvo muy bien, pero el servicio estuvo mal' en el análisis de sentimiento y salió negativo. ¿Qué explica que no saliera 'mixto'?",
           "opciones": [
             {
-              "texto": "El modelo no soporta español.",
+              "texto": "El modelo no entiende bien los textos en español.",
               "correcta": false,
               "explicacion": "Por qué no: el modelo sí analizó el texto en español."
             },
             {
-              "texto": "Mixto a nivel documento aparece cuando hay oraciones positivas y negativas separadas; una sola oración con 'pero' se evalúa como una.",
+              "texto": "Una sola oración con 'pero' se evalúa como una unidad.",
               "correcta": true,
-              "explicacion": "Por eso una frase con 'pero' puede dar un único sentimiento."
+              "explicacion": "A nivel documento, 'mixto' aparece cuando hay oraciones positivas y negativas separadas; una sola oración con 'pero' recibe un único sentimiento."
             },
             {
-              "texto": "Hay que entrenar el modelo antes.",
+              "texto": "Hay que entrenar el modelo con ejemplos mixtos antes.",
               "correcta": false,
               "explicacion": "Por qué no: es un modelo prediseñado, no se entrena."
             },
             {
-              "texto": "Falta publicar el modelo.",
+              "texto": "Falta publicar el modelo para que dé todos los valores.",
               "correcta": false,
               "explicacion": "Por qué no: los prediseñados no se publican."
             }
@@ -1714,9 +1714,9 @@
           "pregunta": "¿Cuál es el mejor uso de un prompt frente a una regla de negocio?",
           "opciones": [
             {
-              "texto": "Prompt para resumir o clasificar texto libre; regla de negocio para validaciones y valores fijos.",
+              "texto": "Prompt para resumir o clasificar texto libre.",
               "correcta": true,
-              "explicacion": "La IA aporta en lo ambiguo; la lógica clásica en lo exacto y repetible."
+              "explicacion": "La IA aporta en lo ambiguo (resumir, clasificar texto libre); la regla de negocio, en lo exacto y repetible: validaciones y valores fijos."
             },
             {
               "texto": "Prompt para marcar un campo como obligatorio.",
@@ -1724,12 +1724,12 @@
               "explicacion": "Por qué no: eso es exacto y determinista: regla de negocio."
             },
             {
-              "texto": "Regla de negocio para resumir correos.",
+              "texto": "Regla de negocio para resumir correos largos.",
               "correcta": false,
               "explicacion": "Por qué no: las reglas no entienden texto libre."
             },
             {
-              "texto": "Siempre prompts, porque son más modernos.",
+              "texto": "Prompt para todo, porque es lo más moderno.",
               "correcta": false,
               "explicacion": "Por qué no: un prompt consume créditos y puede variar; no sirve para reglas exactas."
             }
@@ -1863,19 +1863,19 @@
               "explicacion": "Por qué no: formularios, vistas y reglas son componentes de la tabla; no existe un objeto superior llamado entidad."
             },
             {
-              "texto": "La entidad solo existe en Dynamics 365.",
+              "texto": "La entidad solo existe en las apps de Dynamics 365.",
               "correcta": false,
               "explicacion": "Por qué no: Dynamics 365 usa el mismo Dataverse con las mismas tablas."
             },
             {
-              "texto": "La entidad es la tabla una vez publicada.",
+              "texto": "La entidad es la tabla una vez publicada en el entorno.",
               "correcta": false,
               "explicacion": "Por qué no: publicar no cambia la naturaleza del objeto."
             },
             {
-              "texto": "Tabla y entidad son el mismo objeto; Microsoft cambió el nombre en 2020.",
+              "texto": "Tabla y entidad son el mismo objeto con dos nombres.",
               "correcta": true,
-              "explicacion": "Learn documenta el cambio de terminología: entity pasó a llamarse table."
+              "explicacion": "Learn documenta el cambio de terminología de 2020: entity pasó a llamarse table."
             }
           ],
           "trampa": true
@@ -1939,7 +1939,7 @@
           "pregunta": "Un compañero dice que en un entorno de Desarrollador no se puede compartir nada con otros usuarios. ¿Qué es lo correcto?",
           "opciones": [
             {
-              "texto": "Se puede compartir, pero hay que agregar a los usuarios a mano.",
+              "texto": "Se puede compartir si agregas a los usuarios a mano.",
               "correcta": true,
               "explicacion": "No se agregan solos, pero se pueden sumar al entorno y a sus roles."
             },
@@ -1971,19 +1971,19 @@
               "explicacion": "Por qué no: eso se dijo en clase, pero el sitio privado es restringido."
             },
             {
-              "texto": "Cualquier persona con el enlace.",
+              "texto": "Cualquier persona que tenga el enlace del sitio.",
               "correcta": false,
               "explicacion": "Por qué no: eso es un sitio público."
             },
             {
-              "texto": "Solo los usuarios anónimos.",
+              "texto": "Solo los usuarios anónimos, sin iniciar sesión.",
               "correcta": false,
               "explicacion": "Por qué no: los anónimos son justamente los que no pueden verlo."
             },
             {
-              "texto": "Los creadores, los administradores del entorno y los usuarios a los que se dé acceso en Visibilidad del sitio.",
+              "texto": "Creadores, administradores y a quien se le dé acceso.",
               "correcta": true,
-              "explicacion": "Así lo documenta Microsoft para sitios privados."
+              "explicacion": "Así lo documenta Microsoft para sitios privados: los creadores, los administradores del entorno y los usuarios a los que se dé acceso en Visibilidad del sitio."
             }
           ],
           "trampa": true
@@ -1998,17 +1998,17 @@
               "explicacion": "Por qué no: esa explicación de clase no tiene base en la documentación."
             },
             {
-              "texto": "Porque falta el permiso de tabla.",
+              "texto": "Porque falta el permiso de tabla para los visitantes.",
               "correcta": false,
               "explicacion": "Por qué no: el permiso de tabla afecta a los datos, no a la visibilidad del sitio."
             },
             {
-              "texto": "Porque los sitios en entornos de Desarrollador no pueden ser públicos.",
+              "texto": "Porque en un entorno de Desarrollador no puede ser público.",
               "correcta": true,
               "explicacion": "Es una limitación documentada; además el admin puede bloquear sitios públicos no productivos."
             },
             {
-              "texto": "Porque el sitio no está sincronizado.",
+              "texto": "Porque el sitio todavía no está sincronizado.",
               "correcta": false,
               "explicacion": "Por qué no: Sincronizar actualiza cambios, no la visibilidad."
             }
@@ -2020,17 +2020,17 @@
           "pregunta": "Un formulario de Power Pages sobre TB-Clientes-DM no deja guardar a los visitantes. ¿Qué falta casi siempre?",
           "opciones": [
             {
-              "texto": "Activar CAPTCHA.",
+              "texto": "Activar CAPTCHA en el formulario.",
               "correcta": false,
               "explicacion": "Por qué no: CAPTCHA protege contra bots, no da permisos."
             },
             {
-              "texto": "Un permiso de tabla con privilegio Crear para el rol web adecuado.",
+              "texto": "Un permiso de tabla con privilegio Crear.",
               "correcta": true,
-              "explicacion": "Sin permiso de tabla no hay escritura desde el sitio."
+              "explicacion": "Sin un permiso de tabla, asignado al rol web adecuado, no hay escritura desde el sitio."
             },
             {
-              "texto": "Publicar la app basada en modelo.",
+              "texto": "Publicar la app basada en modelo de la tabla.",
               "correcta": false,
               "explicacion": "Por qué no: la app no interviene en el sitio."
             },
@@ -2084,14 +2084,14 @@
               "explicacion": "Por qué no: ninguna app se comparte sola."
             },
             {
-              "texto": "Solo los propietarios del equipo.",
+              "texto": "Solo los propietarios del equipo de Teams.",
               "correcta": false,
               "explicacion": "Por qué no: tampoco ellos reciben acceso automático."
             },
             {
-              "texto": "No, hay que compartir la app (como Usuario o Copropietario).",
+              "texto": "No, hay que compartir la app con ellos.",
               "correcta": true,
-              "explicacion": "Compartir es un paso separado, por ejemplo con el grupo del equipo como Usuario."
+              "explicacion": "Compartir es un paso separado (como Usuario o Copropietario), por ejemplo con el grupo del equipo como Usuario."
             }
           ],
           "trampa": false
@@ -2155,9 +2155,9 @@
           "pregunta": "Para mostrar un informe de Power BI en Power Pages con el tipo de acceso 'Publicar en la web', ¿qué debes tener en cuenta?",
           "opciones": [
             {
-              "texto": "Que el informe queda público para cualquiera con el enlace.",
+              "texto": "Que el informe queda público, sin control de acceso.",
               "correcta": true,
-              "explicacion": "Publicar en la web no tiene control de acceso; no sirve para datos sensibles."
+              "explicacion": "Publicar en la web deja el informe abierto a cualquiera que tenga el enlace; no sirve para datos sensibles."
             },
             {
               "texto": "Que solo lo verán usuarios autenticados de Entra ID.",

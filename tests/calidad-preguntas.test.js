@@ -37,11 +37,12 @@ describe('las opciones no delatan la respuesta', () => {
     })
   }
 
-  // Cursos ya revisados. Con 4 opciones, por azar la correcta sería la más larga
-  // el 25 % de las veces. Antes de la revisión: AI-FLUENCY 93 %, SC-300 64 %, AZ-900 55 %.
-  for (const codigo of ['AI-FLUENCY', 'SC-300', 'AZ-900']) {
+  // Con 4 opciones, por azar la correcta sería la más larga el 25 % de las veces.
+  // Antes de la revisión: AI-FLUENCY 93 %, AZ-500 100 %, PL-300 70 %, APRENDER 69 %,
+  // AZ-800 65 %, SC-300 64 %, AB-410 62 %, AZ-900 55 %.
+  for (const { codigo, datos } of cursos) {
     it(`${codigo}: la correcta es la más larga solo las veces que tocan por azar`, () => {
-      const preguntas = preguntasDe(cursos.find((c) => c.codigo === codigo).datos)
+      const preguntas = preguntasDe(datos)
       const masLarga = preguntas.filter((p) => {
         const buena = p.opciones.find((o) => o.correcta).texto.length
         return p.opciones.every((o) => o.correcta || o.texto.length < buena)
