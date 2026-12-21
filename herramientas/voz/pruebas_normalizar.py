@@ -151,6 +151,34 @@ class Codigo(unittest.TestCase):
         self.assertEqual(n(""), "")
 
 
+class TextoGeneral(unittest.TestCase):
+    """La misma voz sirve a otros proyectos: fechas, dinero, listas y entrenos también deben sonar bien."""
+
+    def test_fechas_y_horas(self):
+        self.assertEqual(n("Hoy es 21.12.2026 y son las 19:45."),
+                         "Hoy es veintiuno de diciembre de dos mil veintiséis y son las diecinueve y cuarenta y cinco.")
+        self.assertEqual(n("el 1/3/2027 a las 7:05"), "El primero de marzo de dos mil veintisiete a las siete cero cinco.")
+
+    def test_dinero(self):
+        self.assertEqual(n("CHF 5'000"), "Cinco mil francos suizos.")
+        self.assertEqual(n("cuesta $200"), "Cuesta doscientos dólares.")
+        self.assertEqual(n("1 CHF"), "Un franco suizo.")
+
+    def test_entreno(self):
+        self.assertEqual(n("Sentadilla: 3x12 con 80 kg"), "Sentadilla: tres por doce con ochenta kilos.")
+        self.assertEqual(n("Descanso de 90 s"), "Descanso de noventa segundos.")
+        self.assertEqual(n("a 12 km/h"), "A doce kilómetros por hora.")
+
+    def test_listas_y_formato(self):
+        self.assertEqual(n("# Plan\n- **Uno**\n- Dos 💪"), "Plan. Uno. Dos.")
+        self.assertEqual(n("Mira [este enlace](https://example.com/a) con *calma*."), "Mira este enlace con calma.")
+        self.assertEqual(n("#3 de la lista"), "Número tres de la lista.")
+
+    def test_no_confunde_el_asterisco_de_codigo(self):
+        self.assertEqual(n("COUNT(*) y *.contoso.com; /api/* y /media/*"),
+                         "Count asterisco y asterisco punto contoso punto com; barra api barra asterisco y barra media barra asterisco.")
+
+
 class Comparacion(unittest.TestCase):
     def test_misma_clave_dicho_de_dos_formas(self):
         self.assertEqual(N.clave_de_comparacion("Activa MFA en 3 VMs."),

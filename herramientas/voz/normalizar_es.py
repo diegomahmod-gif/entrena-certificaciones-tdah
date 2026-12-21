@@ -335,6 +335,24 @@ def _leer_hora(m: "re.Match[str]") -> str:
     return lectura
 
 
+_MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre",
+          "octubre", "noviembre", "diciembre"]
+_MONEDAS = {"CHF": "CHF", "Fr.": "CHF", "USD": "USD", "$": "USD", "EUR": "EUR", "€": "EUR"}
+
+
+def _leer_fecha(m: "re.Match[str]") -> str:
+    dia, mes, anio = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    if not (1 <= dia <= 31 and 1 <= mes <= 12):
+        return m.group(0)
+    el_dia = "primero" if dia == 1 else numero_a_palabras(dia)
+    return f" {el_dia} de {_MESES[mes - 1]} de {numero_a_palabras(anio)} "
+
+
+def _dinero_delante(m: "re.Match[str]") -> str:
+    """CHF 200 se lee igual que 200 CHF."""
+    return f" {m.group(2)} {_MONEDAS[m.group(1)]} "
+
+
 _DURACIONES = {"m": ("minuto", "minutos", ""), "h": ("hora", "horas", "f"),
                "d": ("día", "días", ""), "s": ("segundo", "segundos", "")}
 
@@ -362,6 +380,9 @@ def _estructuras(t: str) -> str:
     t = re.sub(r"\b([A-Za-z][A-Za-z0-9+.-]*)://([^\s]*)", _leer_url, t)      # https://…
     t = re.sub(r"(?<![\w.])((?:\d{1,3}\.){3}\d{1,3})(?:/(\d{1,2}))?(?![\w.]|/\d)", _leer_ip, t)
     t = re.sub(r"(?<![\w/.])/(\d{1,2})(?![\w/.])", lambda m: " barra " + numero_a_palabras(int(m.group(1))), t)
+    t = re.sub(r"(?<![\w./])(\d{1,2})[./](\d{1,2})[./](\d{4})(?![\w./])", _leer_fecha, t)   # 21.12.2026
+    t = re.sub(r"(?<![\w.,])(\d{1,4})\s?[x×]\s?(\d{1,4})(?![\w.,])", r"\1 por \2", t)        # 3x12
+    t = re.sub(r"(?<![\w.])(CHF|USD|EUR|Fr\.|\$|€)\s?(\d[\d.,]*\d|\d)", _dinero_delante, t)     # CHF 200
     t = re.sub(r"(?<![\w:.])(\d{1,2}):(\d{2})(?![\w:])", _leer_hora, t)      # 02:00
     t = re.sub(r"(?<![\w.,])(\d{1,3})([mhds])(?![\w])", _leer_duracion, t)   # ago(15m), bin(…, 1h)
     t = re.sub(r"(?<![\w.,-])(\d{1,4})-(\d{1,4})(?![\w.,-])", _leer_rango, t)  # 2-3 minutos
@@ -433,7 +454,7 @@ def _simbolos(t: str) -> str:
     t = re.sub(r"\s*@\s*", " arroba ", t)
     t = re.sub(r"\s*&\s*", " and ", t)
     t = t.replace("*", " asterisco ")
-    t = t.replace("#", " número ")
+    t = re.sub(r"#\s?(?=\d)", " número ", t).replace("#", " ")
     t = re.sub(r"[$~^\\|]", " ", t)
     # Puntos dentro de nombres: contoso.com, User.Read.All, .NET
     t = re.sub(rf"(?<=[{_LETRA}\d_])\.(?=[{_LETRA}_])", " punto ", t)
@@ -522,6 +543,7 @@ def _palabras(t: str, dic: _Diccionario) -> str:
 
 def _limpiar(t: str) -> str:
     t = t.replace("-", " ")
+    t = "".join(c if (c.isalpha() or c.isdigit() or c in " .,;:¿?¡!()") else " " for c in t)
     t = re.sub(r"\s+", " ", t).strip()
     t = re.sub(r"\(\s+", "(", t)
     t = re.sub(r"\s+\)", ")", t)
@@ -545,16 +567,36 @@ def _limpiar(t: str) -> str:
     return t
 
 
+def _lineas(t: str) -> str:
+    """Une las líneas con una pausa y quita las marcas de formato (listas, títulos, negritas)."""
+    partes = []
+    for linea in t.replace("\r", "\n").split("\n"):
+        linea = re.sub(r"^\s*(?:[-*•–]\s+|#{1,6}\s+|>\s+)", "", linea).strip()
+        if not linea:
+            continue
+        if partes and partes[-1][-1] not in ".,;:?!…":
+            partes[-1] += "."
+        partes.append(linea)
+    t = " ".join(partes)
+    t = re.sub(r"\[([^\]\[]+)\]\((?:https?://)[^)\s]*\)", r"\1", t)        # [texto](enlace)
+    t = re.sub(r"\*\*(?=\S)(.+?)(?<=\S)\*\*", r"\1", t)                     # **negrita**
+    t = re.sub(r"(?<![\w*/(])\*(?=[^\s*.])([^*]+?)(?<=[^\s*/])\*(?![\w*])", r"\1", t)  # *cursiva*
+    t = re.sub(r"(?<!\w)__(?=\S)(.+?)(?<=\S)__(?!\w)", r"\1", t)
+    return t
+
+
 def normalizar(texto: str, diccionario: "_Diccionario | str | Path | None" = None) -> str:
     """Devuelve el texto tal como debe leerlo la voz."""
     dic = diccionario if isinstance(diccionario, _Diccionario) else cargar_diccionario(diccionario)
     t = unicodedata.normalize("NFC", str(texto or ""))
     t = re.sub(r"[\u00a0\u2000-\u200b\u202f]", " ", t)
-    t = re.sub(r"\s+", " ", t).strip()
-    if not t:
+    limpio = re.sub(r"\s+", " ", t).strip()
+    if not limpio:
         return ""
-    if t in dic.textos:
-        return dic.textos[t]
+    if limpio in dic.textos:
+        return dic.textos[limpio]
+    t = re.sub(r"[ \t]+", " ", _lineas(t)).strip()
+    t = re.sub(r"(?<=\d)['’](?=\d{3}(?!\d))", "", t)                        # 5'000 → 5000
     t = t.replace("\u2212", "−").replace("–", "-").replace("—", ", ")
     for patron, lectura in dic._frases_re:
         t = patron.sub(lambda m, s=lectura: f" {s} ", t)

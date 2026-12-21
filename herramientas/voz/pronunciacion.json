@@ -27,7 +27,12 @@
     "JIT VM access": "yit vi em access",
     "YoY%": "year over year en porcentaje",
     "p. ej.": "por ejemplo",
-    "CI/CD": "ce i ce de"
+    "CI/CD": "ce i ce de",
+    "km/h": "kilómetros por hora",
+    "m/s": "metros por segundo",
+    "°C": "grados",
+    "º C": "grados",
+    "ºC": "grados"
   },
   "expansiones": {
     "VM": "máquina virtual",
@@ -222,6 +227,61 @@
       "hora",
       "horas",
       "f"
+    ],
+    "kg": [
+      "kilo",
+      "kilos"
+    ],
+    "g": [
+      "gramo",
+      "gramos"
+    ],
+    "mg": [
+      "miligramo",
+      "miligramos"
+    ],
+    "ml": [
+      "mililitro",
+      "mililitros"
+    ],
+    "cm": [
+      "centímetro",
+      "centímetros"
+    ],
+    "mm": [
+      "milímetro",
+      "milímetros"
+    ],
+    "m": [
+      "metro",
+      "metros"
+    ],
+    "kcal": [
+      "kilocaloría",
+      "kilocalorías",
+      "f"
+    ],
+    "lb": [
+      "libra",
+      "libras",
+      "f"
+    ],
+    "lbs": [
+      "libra",
+      "libras",
+      "f"
+    ],
+    "kWh": [
+      "kilovatio hora",
+      "kilovatios hora"
+    ],
+    "seg": [
+      "segundo",
+      "segundos"
+    ],
+    "s": [
+      "segundo",
+      "segundos"
     ]
   },
   "femeninos": [
