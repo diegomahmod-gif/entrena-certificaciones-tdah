@@ -3186,6 +3186,24 @@
      "concepto": "Cuando trabajas con la IA en tu proyecto, ¿quién decide al final qué conservar o descartar?",
      "explicacion": "Tú, y asumes la responsabilidad del resultado.",
      "ejemplo": "Claude propone 20 preguntas; tú decides que 5 se van porque el profe dijo que no entran. La decisión y la responsabilidad son tuyas."
+    },
+    {
+     "id": "aif-d5-f10",
+     "concepto": "Antes de ejecutar una tarea del proyecto, ¿qué 3 cosas acuerdas con la IA?",
+     "explicacion": "La Descripción de producto (qué resultado y formato), de proceso (qué pasos o método) y de desempeño (cómo se comporta: concisa o detallada, desafiante o de apoyo).",
+     "ejemplo": "Antes de pedir el informe de un lab de SC-300: producto (1 página en francés), proceso (primero los pasos, luego los errores), desempeño (sé breve y avísame si falta un dato)."
+    },
+    {
+     "id": "aif-d5-f11",
+     "concepto": "En el paso «Refinar» del ciclo Descripción-Discernimiento, ¿qué haces?",
+     "explicacion": "Das feedback concreto, ajustas la Descripción y vuelves a probar (iteras).",
+     "ejemplo": "Claude te da un script de PowerShell para crear usuarios en Entra y falla con un atributo. Le dices qué falló y por qué, y le pides que lo corrija: eso es refinar."
+    },
+    {
+     "id": "aif-d5-f12",
+     "concepto": "Si el resultado de la IA no sirve, ¿qué arreglas casi siempre primero?",
+     "explicacion": "La Descripción: mejores instrucciones o ejemplos. Solo a veces hay que revisar la Delegación (herramienta o enfoque equivocados).",
+     "ejemplo": "Le pides un correo para un cliente y sale demasiado formal: no cambias de IA, le describes mejor el tono que quieres."
     }
    ],
    "preguntas": [
@@ -3439,6 +3457,90 @@
       }
      ],
      "ejemplo": "Claude propone 20 preguntas; tú decides que 5 se van porque el profe dijo que no entran. La decisión y la responsabilidad son tuyas.",
+     "trampa": false
+    },
+    {
+     "id": "aif-d5-q10",
+     "pregunta": "Antes de ejecutar una tarea del proyecto, ¿qué 3 cosas acuerdas con la IA?",
+     "opciones": [
+      {
+       "texto": "El presupuesto, el plazo y la herramienta del proyecto",
+       "correcta": false,
+       "explicacion": "Eso es gestión de proyecto, no Descripción."
+      },
+      {
+       "texto": "El producto, el proceso y el desempeño que quieres",
+       "correcta": true,
+       "explicacion": "Es la Descripción completa: qué resultado y formato, con qué pasos y cómo se comporta contigo."
+      },
+      {
+       "texto": "La creación, la transparencia y la implementación",
+       "correcta": false,
+       "explicacion": "Esos son los 3 tipos de Diligencia."
+      },
+      {
+       "texto": "El problema, la plataforma y la tarea a delegar",
+       "correcta": false,
+       "explicacion": "Esos son los elementos de la Delegación, que van antes."
+      }
+     ],
+     "ejemplo": "Antes de pedir el informe de un lab de SC-300: producto (1 página en francés), proceso (primero los pasos, luego los errores), desempeño (sé breve y avísame si falta un dato).",
+     "trampa": false
+    },
+    {
+     "id": "aif-d5-q11",
+     "pregunta": "En el paso «Refinar» del ciclo Descripción-Discernimiento, ¿qué haces?",
+     "opciones": [
+      {
+       "texto": "Copias el resultado tal cual y lo entregas",
+       "correcta": false,
+       "explicacion": "Entregar sin revisar es saltarse Discernir y Refinar."
+      },
+      {
+       "texto": "Cambias de IA apenas algo no te convence",
+       "correcta": false,
+       "explicacion": "Cambiar de herramienta es revisar la Delegación, y solo a veces hace falta."
+      },
+      {
+       "texto": "Aceptas la primera versión si se ve bien a simple vista",
+       "correcta": false,
+       "explicacion": "Que «se vea bien» no es Discernimiento."
+      },
+      {
+       "texto": "Das feedback concreto, ajustas y vuelves a probar",
+       "correcta": true,
+       "explicacion": "Refinar es iterar: dices qué falla y por qué, ajustas la Descripción y pruebas otra vez."
+      }
+     ],
+     "ejemplo": "Claude te da un script de PowerShell para crear usuarios en Entra y falla con un atributo. Le dices qué falló y por qué, y le pides que lo corrija: eso es refinar.",
+     "trampa": false
+    },
+    {
+     "id": "aif-d5-q12",
+     "pregunta": "Si el resultado de la IA no sirve, ¿qué arreglas casi siempre primero?",
+     "opciones": [
+      {
+       "texto": "La Descripción: mejores instrucciones o ejemplos",
+       "correcta": true,
+       "explicacion": "Casi siempre el problema está en cómo lo pediste; solo a veces hay que revisar la Delegación (herramienta o enfoque)."
+      },
+      {
+       "texto": "El modelo: te pasas a uno más caro y potente",
+       "correcta": false,
+       "explicacion": "Un modelo más caro no arregla una instrucción confusa."
+      },
+      {
+       "texto": "Nada: repites la misma pregunta hasta que salga",
+       "correcta": false,
+       "explicacion": "Repetir lo mismo da resultados parecidos."
+      },
+      {
+       "texto": "La Diligencia: le añades un aviso de que usaste IA",
+       "correcta": false,
+       "explicacion": "La Diligencia trata de responsabilidad, no de la calidad del resultado."
+      }
+     ],
+     "ejemplo": "Le pides un correo para un cliente y sale demasiado formal: no cambias de IA, le describes mejor el tono que quieres.",
      "trampa": false
     }
    ],
