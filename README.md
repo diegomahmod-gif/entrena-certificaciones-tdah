@@ -2,7 +2,7 @@
 
 App de estudio general de Diego: certificaciones Microsoft (SC-300, AB-410, AZ-305, AZ-104, AZ-900, PL-300, AZ-800, AZ-500), cursos de IA (AI Fluency de Anthropic Academy) y "Aprender a aprender".
 
-Modos: **Misión del día** (la app decide), **Aprender** (pre-test de 2 → lección con analogía, ejemplo de tu mundo y trampas → "explícalo tú" por texto o voz con comprobación de ideas clave → quiz de 5 con umbral 80 %), **Reel** (pregunta grande, 3 opciones, 8 s, voz), **Ráfaga** (60 s, Elo) y **Repasar** (Leitner). Todas las preguntas tienen "No sé", "Por qué no" y, cuando existe, "Ver un ejemplo". Instalable como PWA y usable sin conexión. Build con rutas relativas (`base: './'`): la carpeta `dist/` se puede subir tal cual a GitHub Pages, a Infomaniak o a cualquier hosting estático.
+Modos: **Misión del día** (la app decide), **Aprender** (pre-test de 2 → lección con analogía, ejemplo de tu mundo y trampas → "explícalo tú" por texto o voz con comprobación de ideas clave → quiz de 5 con umbral 80 %), **Reel** (pregunta grande, 3 opciones, 15 s, voz), **Ráfaga** (60 s, Elo) y **Repasar** (Leitner). Todas las preguntas tienen "No sé", "Por qué no" y, cuando existe, "Ver un ejemplo". Instalable como PWA y usable sin conexión. Build con rutas relativas (`base: './'`): la carpeta `dist/` se puede subir tal cual a GitHub Pages, a Infomaniak o a cualquier hosting estático.
 
 Los cursos nuevos usan el campo opcional `leccion` por dominio (`gancho`, `resumen`, `puntos`, `analogia`, `ejemplo`, `trampas`, `explicaloTu`, `claves`) y `ejemplo`/`trampa` por pregunta. Los cursos sin `leccion` siguen funcionando: el modo Aprender arma la lección con sus flashcards.
 

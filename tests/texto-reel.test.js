@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { conPunto, sinRotulo } from '../src/lib/texto.js'
-import { TANDA, elegirSiguiente, tiempoLectura } from '../src/pages/Reel.jsx'
+import { SEGUNDOS, TANDA, elegirSiguiente, tiempoLectura } from '../src/pages/Reel.jsx'
 
 describe('texto', () => {
   it('quita el rótulo repetido y deja la mayúscula', () => {
@@ -23,6 +23,8 @@ describe('texto', () => {
 
 describe('reel', () => {
   it('una tanda son 5 preguntas', () => expect(TANDA).toBe(5))
+
+  it('hay 15 segundos para responder cada pregunta', () => expect(SEGUNDOS).toBe(15))
 
   it('el tiempo de lectura crece con el texto, entre 4 y 18 segundos', () => {
     expect(tiempoLectura([])).toBe(4000)

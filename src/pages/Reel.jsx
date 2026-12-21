@@ -1,5 +1,5 @@
 // MODO REEL: como los reels de preguntas que enganchan.
-// Pregunta grande, 3 opciones, cuenta atrás circular de 8 s, la voz la lee
+// Pregunta grande, 3 opciones, cuenta atrás circular de 15 s, la voz la lee
 // (e ilumina la opción que está leyendo), las incorrectas se apagan y se revela
 // la buena con su "por qué no". Va en tandas de 5 con cierre claro, y pasa sola
 // a la siguiente para poder usarlo sin manos.
@@ -19,7 +19,9 @@ import { Dato } from '../components/SessionSummary.jsx'
 import { Veredicto } from '../components/Question.jsx'
 import { IcoAltavoz, IcoAltavozNo, IcoCerrar, IcoPausa, IcoPlay, IcoRacha } from '../components/Iconos.jsx'
 
-const SEGUNDOS = 8
+// Segundos para responder. Eran 8 y se quedaban cortos: 15 desde el 21.12.2026,
+// igual que en el reel de las flashcards. No corren mientras la voz lee.
+export const SEGUNDOS = 15
 export const TANDA = 5
 const CIRC = 2 * Math.PI * 26
 

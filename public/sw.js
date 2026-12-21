@@ -1,6 +1,6 @@
 // Service worker mínimo: red primero (para recibir contenido nuevo) y caché
 // como respaldo, así la app abre sin conexión en el tren.
-const CACHE = 'estudio-v4'
+const CACHE = 'estudio-v5'
 self.addEventListener('install', (e) => self.skipWaiting())
 self.addEventListener('activate', (e) => {
   e.waitUntil(
