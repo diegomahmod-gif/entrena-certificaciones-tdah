@@ -1,6 +1,6 @@
 // Inicio: la app decide (Misión de hoy) y todo lo demás está a un toque.
 // Dos puertas grandes, como las dos pastillas: la roja es aprender de verdad,
-// la azul es un minuto de reel para los días flojos (y cuenta para la racha).
+// la azul son dos minutos de reel para los días flojos (y cuenta para la racha).
 import { useState } from 'react'
 import { useEstado } from '../estado.js'
 import { construirSesion } from '../lib/sessionBuilder.js'
@@ -168,10 +168,10 @@ export default function Home() {
         <span className="min-w-0 flex-1">
           <span className="etiqueta block !text-senal">Día flojo</span>
           <span className="block font-sans text-base font-semibold leading-snug text-fosforo-50">Reel de 5 preguntas</span>
-          <span className="mt-0.5 block text-sm text-fosforo-300">Un minuto, con voz. Cuenta para tu racha.</span>
+          <span className="mt-0.5 block text-sm text-fosforo-300">Dos minutos. Cuenta para tu racha.</span>
         </span>
         <span className="flex shrink-0 items-center gap-1 rounded-md border border-senal px-2.5 py-2 font-mono text-xs font-bold uppercase tracking-wide text-senal">
-          1 min <IcoFlecha className="h-4 w-4" />
+          2 min <IcoFlecha className="h-4 w-4" />
         </span>
       </button>
 

@@ -1,14 +1,17 @@
 // VOZ de la app. Dos fuentes, por este orden:
 //   1. Clips ya grabados (public/voz/): la voz clonada de Diego, generada en su
 //      PC a partir de herramientas/voz/textos.json. Suenan igual en cualquier aparato.
-//   2. La voz del navegador (speechSynthesis), SOLO si es en español de Latinoamérica.
+//   2. Una voz del aparato (speechSynthesis), SOLO si él la eligió a mano en
+//      Ajustes, y solo entre las latinas que no son de Google.
 //
 // Reglas, y de dónde salen:
 //  - Nunca se lee español con una voz de otro idioma. La primera versión usaba
 //    la voz por defecto del sistema; en un Windows en francés leía con acento francés.
-//  - Nunca sale sola una voz de España: la app habla español de América. Solo suena
-//    si él la elige a mano en Ajustes.
-//  - Si no hay voz que valga, la app calla y lo dice.
+//  - Nunca suena una voz de España, ni eligiéndola: la app habla español de América.
+//  - Nunca suena una voz de Google: la de Chrome ("Google español de Estados
+//    Unidos") se entiende mal (prueba del 21.12.2026).
+//  - Ninguna voz del aparato suena por su cuenta: o su voz grabada, o silencio.
+//    Si no hay voz que valga, la app calla y lo dice.
 import frases from './frases-voz.json'
 
 export const FRASES = frases
@@ -39,24 +42,39 @@ export function esLatina(v) {
   return esEspanol(v) && region !== '' && region !== 'ES'
 }
 
+/** Voces de Google que trae Chrome ("Google español de Estados Unidos"). */
+export function esDeGoogle(v) {
+  return /google/i.test(`${v?.name ?? ''} ${v?.voiceURI ?? ''}`)
+}
+
 /**
- * Puntúa una voz del navegador. -1 = no puede sonar: no es española, o es de
- * España (o sin región) y el usuario no la ha elegido a mano.
+ * ¿Se puede elegir a mano en Ajustes como voz de reserva? Solo una voz latina
+ * del aparato que no sea de Google. Las de España y las de Google, nunca.
  */
-export function puntuarVoz(v, preferida = null) {
-  if (!esEspanol(v)) return -1
-  const elegida = !!preferida && (v.voiceURI === preferida || v.name === preferida)
-  if (!esLatina(v)) return elegida ? 1000 : -1
-  let p = elegida ? 1000 : 0
+export function sePuedeElegir(v) {
+  return esLatina(v) && !esDeGoogle(v)
+}
+
+/** De mejor a peor entre las que se pueden elegir: Colombia primero, las naturales arriba. */
+function calidad(v) {
   const i = REGIONES.indexOf(regionDe(v))
-  p += i === -1 ? 30 : 100 - i * 6
+  let p = i === -1 ? 30 : 100 - i * 6
   if (/natural|neural|online|premium|enhanced|mejorada/i.test(v.name || '')) p += 60
-  else if (/google/i.test(v.name || '')) p += 25
   if (/compact|espeak/i.test(v.name || '')) p -= 30
   return Math.max(1, p)
 }
 
-/** La mejor voz que puede sonar, o null si no hay ninguna. */
+/**
+ * Puntúa una voz del aparato. -1 = no puede sonar. Solo suena la que el usuario
+ * eligió a mano, y solo si se puede elegir: por su cuenta no suena ninguna.
+ */
+export function puntuarVoz(v, preferida = null) {
+  if (!sePuedeElegir(v)) return -1
+  const elegida = !!preferida && (v.voiceURI === preferida || v.name === preferida)
+  return elegida ? 1000 + calidad(v) : -1
+}
+
+/** La voz que puede sonar (la elegida a mano, si sigue en el aparato), o null. */
 export function elegirVoz(voces, preferida = null) {
   let mejor = null
   let puntos = -1
@@ -70,10 +88,9 @@ export function elegirVoz(voces, preferida = null) {
   return mejor
 }
 
-/** Todas las voces en español: primero las latinas, de mejor a peor; al final las de España. */
-export function vocesEspanolas(voces) {
-  const orden = (v) => (esLatina(v) ? puntuarVoz(v) : -1)
-  return (voces || []).filter(esEspanol).sort((a, b) => orden(b) - orden(a))
+/** Las voces del aparato que se pueden elegir como reserva, de mejor a peor. */
+export function vocesElegibles(voces) {
+  return (voces || []).filter(sePuedeElegir).sort((a, b) => calidad(b) - calidad(a))
 }
 
 function leerVoces(synth) {
@@ -234,7 +251,7 @@ async function cargarClips() {
       avisar()
     }
   } catch {
-    /* sin clips: se usa la voz del navegador */
+    /* sin clips: silencio, o la voz de reserva si se eligió una */
   } finally {
     clearTimeout(tope)
   }
@@ -246,7 +263,7 @@ export const voz = {
   /**
    * Carga las voces del navegador y la lista de clips. Se puede llamar muchas
    * veces y nunca falla. No espera a los clips más de unos segundos: si la red
-   * va lenta, se empieza con la voz del navegador y los clips entran al llegar.
+   * va lenta, se empieza sin ellos (en silencio, o con la voz de reserva) y entran al llegar.
    */
   iniciar() {
     if (!interno.iniciando) {
@@ -280,16 +297,15 @@ export const voz = {
 
   /** Estado para la interfaz. */
   info() {
-    const espanolas = vocesEspanolas(interno.voces)
     return {
       /** false mientras se buscan las voces: aún no se sabe si habrá o no. */
       cargada: interno.cargada,
+      /** Hay una voz de reserva elegida a mano y sigue en el aparato. */
       hayVozEs: !!interno.vozEs,
       nombre: interno.vozEs?.name ?? null,
       idioma: interno.vozEs?.lang ?? null,
-      /** Hay voces en español, pero ninguna latina, y no se ha elegido una a mano. */
-      soloDeEspana: !interno.vozEs && espanolas.length > 0,
-      vocesEs: espanolas.map((v) => ({ id: idDe(v), nombre: v.name, idioma: v.lang, latina: esLatina(v) })),
+      /** Voces latinas del aparato (no de Google) que se pueden elegir como reserva. */
+      vocesEs: vocesElegibles(interno.voces).map((v) => ({ id: idDe(v), nombre: v.name, idioma: v.lang })),
       nClips: interno.clips.size,
       clipsDe: interno.metaClips?.voz ?? null,
     }
@@ -304,7 +320,7 @@ export const voz = {
     return interno.activo
   },
 
-  /** ¿Sonará algo al decir este texto? (clip grabado o voz permitida) */
+  /** ¿Sonará algo al decir este texto? (clip grabado o voz de reserva elegida) */
   puedeDecir(texto) {
     return interno.clips.has(huella(texto)) || !!interno.vozEs
   },
@@ -383,7 +399,7 @@ function tocarClip(h, mio, sig, respaldo) {
 
 function hablar(texto, mio, sig) {
   const s = synth()
-  // Sin voz permitida no se habla: nunca español con voz de otro idioma ni de España.
+  // Sin voz elegida no se habla: ninguna voz del aparato suena por su cuenta.
   if (!s || !interno.vozEs) return setTimeout(sig, 0)
   const trozos = trocear(texto)
   let k = 0

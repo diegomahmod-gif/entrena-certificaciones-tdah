@@ -127,38 +127,36 @@ export default function Settings() {
             {infoVoz.clipsDe ? ` con la voz de ${infoVoz.clipsDe}` : ''}. Suenan igual en cualquier aparato.
           </p>
         )}
-        {/* Cuatro casos: buscando voces, hay voz latina, solo hay de España, no hay ninguna. */}
+        {/* Tres casos: buscando voces, hay una de reserva elegida a mano, o silencio. */}
         {!infoVoz.cargada ? (
           <p className="mb-3 text-sm text-fosforo-300">Buscando las voces de este aparato...</p>
         ) : infoVoz.hayVozEs ? (
           <p className="mb-3 text-sm text-fosforo-300">
-            {infoVoz.nClips > 0 ? 'Para lo que aún no está grabado uso: ' : 'Voz en uso: '}
+            {infoVoz.nClips > 0 ? 'Para lo que aún no está grabado uso la voz que elegiste: ' : 'Voz de reserva que elegiste: '}
             <span className="font-semibold text-fosforo-50">{infoVoz.nombre}</span>{' '}
             <span className="font-mono text-xs">({infoVoz.idioma})</span>
           </p>
-        ) : infoVoz.soloDeEspana ? (
-          <div className="caja-aviso mb-3 text-sm">
-            <p className="mb-1 font-semibold text-fosforo-50">Este aparato solo tiene voz de España.</p>
-            <p>
-              Esa no la uso por mi cuenta, así que {infoVoz.nClips > 0 ? 'lo que no está grabado lo leo' : 'leo'} en
-              silencio. Si aun así quieres oírla, elígela tú en la lista de abajo. {AYUDA_VOZ[plataforma()]}
-            </p>
-          </div>
         ) : (
           <div className="caja-aviso mb-3 text-sm">
-            <p className="mb-1 font-semibold text-fosforo-50">Este aparato no tiene ninguna voz en español.</p>
+            <p className="mb-1 font-semibold text-fosforo-50">
+              {infoVoz.nClips > 0
+                ? 'Lo que aún no está grabado con tu voz lo leo en silencio.'
+                : 'Tu voz aún no está grabada aquí: leo en silencio.'}
+            </p>
             <p>
-              Por eso {infoVoz.nClips > 0 ? 'lo que no está grabado lo leo' : 'leo'} en silencio: una voz de otro idioma
-              leería el español con acento raro. {AYUDA_VOZ[plataforma()]}
+              No uso por mi cuenta ninguna voz del aparato, y las de Google y las de España no suenan nunca.{' '}
+              {infoVoz.vocesEs.length > 0
+                ? 'Si quieres una de reserva mientras tanto, elige abajo una voz latina de este aparato.'
+                : `Este aparato no tiene una voz latina que sirva de reserva. ${AYUDA_VOZ[plataforma()]}`}
             </p>
           </div>
         )}
 
         <div className="divide-y divide-fosforo-900">
-          {(infoVoz.vocesEs.length > 1 || infoVoz.soloDeEspana || estado.ajustes.vozPreferida) && (
+          {(infoVoz.vocesEs.length > 0 || estado.ajustes.vozPreferida) && (
             <div className={fila}>
               <label htmlFor="voz" className={rotulo}>
-                Voz
+                Voz de reserva
               </label>
               <select
                 id="voz"
@@ -170,10 +168,10 @@ export default function Settings() {
                   })
                 }
               >
-                <option value="">{infoVoz.soloDeEspana ? 'Ninguna (leer en silencio)' : 'Automática (la mejor latina)'}</option>
+                <option value="">Ninguna (solo tu voz grabada)</option>
                 {infoVoz.vocesEs.map((v) => (
                   <option key={v.id} value={v.id}>
-                    {v.nombre} ({v.idioma}){v.latina ? '' : ' · España'}
+                    {v.nombre} ({v.idioma})
                   </option>
                 ))}
               </select>
@@ -190,7 +188,7 @@ export default function Settings() {
                 min="0.8"
                 max="1.3"
                 step="0.05"
-                className="w-36 accent-[#00ff41]"
+                className="w-28 min-w-0 accent-[#00ff41] sm:w-36"
                 value={estado.ajustes.vozVelocidad ?? 1}
                 onChange={(e) =>
                   actualizar((s) => {
@@ -198,7 +196,7 @@ export default function Settings() {
                   })
                 }
               />
-              <span className="w-10 font-mono text-sm tabular-nums text-fosforo-100">
+              <span className="w-12 shrink-0 whitespace-nowrap text-right font-mono text-sm tabular-nums text-fosforo-100">
                 x{(estado.ajustes.vozVelocidad ?? 1).toFixed(2)}
               </span>
             </span>

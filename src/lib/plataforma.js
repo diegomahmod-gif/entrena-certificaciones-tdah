@@ -11,15 +11,18 @@ export function plataforma(nav = typeof navigator !== 'undefined' ? navigator : 
   return 'otro'
 }
 
-/** Cómo conseguir una voz latina en español, según el aparato. */
+/**
+ * Cómo conseguir una voz latina de reserva, según el aparato. Las de Google
+ * que trae Chrome no cuentan: la app no las usa nunca.
+ */
 export const AYUDA_VOZ = {
   windows:
-    'Lo más fácil: abre la app en Edge o Chrome, que traen voces latinas. Para instalar una en Windows: Configuración, Hora e idioma, Idioma y región, Agregar un idioma, Español (México) o Español (Colombia), y marca "Texto a voz".',
+    'Si quieres una: Edge trae voces naturales de Colombia y México (abre la app ahí y elígela aquí). O instala una en Windows: Configuración, Hora e idioma, Idioma y región, Agregar un idioma, Español (México) o Español (Colombia), y marca "Texto a voz".',
   android:
-    'En Android: Ajustes, Accesibilidad, Salida de texto a voz. En el motor de Google, pulsa "Instalar datos de voz" y elige Español (Estados Unidos) o Español (México).',
-  ios: 'En iPhone o iPad: Ajustes, Accesibilidad, Contenido leído, Voces, Español, y descarga una voz de México.',
-  mac: 'En el Mac: Ajustes del Sistema, Accesibilidad, Contenido leído, Voz del sistema, Gestionar voces, y descarga una de Español (México). O abre la app en Chrome, que trae una voz latina.',
-  otro: 'Abre la app en Chrome o Edge, que traen voces latinas en español.',
+    'Si quieres una: en Android, Ajustes, Accesibilidad, Salida de texto a voz, "Instalar datos de voz", y elige Español (Estados Unidos) o Español (México).',
+  ios: 'Si quieres una: en iPhone o iPad, Ajustes, Accesibilidad, Contenido leído, Voces, Español, y descarga una voz de México.',
+  mac: 'Si quieres una: en el Mac, Ajustes del Sistema, Accesibilidad, Contenido leído, Voz del sistema, Gestionar voces, y descarga una de Español (México).',
+  otro: 'Si quieres una: Edge trae voces naturales de Colombia y México.',
 }
 
 /**

@@ -441,9 +441,7 @@ export default function Reel() {
           {/* Solo si se pide (tocando "Sin voz"): un aviso fijo distraía en plena cuenta atrás. */}
           {sinVoz && ayudaVoz && (
             <p className="rounded-sm bg-black/90 px-3 py-2 text-center text-xs leading-relaxed text-fosforo-100" role="status">
-              {infoVoz.soloDeEspana
-                ? 'Este aparato solo tiene voz de España, y esa no la uso sola: leo en silencio.'
-                : 'Este aparato no tiene voz latina en español: leo en silencio.'}{' '}
+              Tu voz aún no está grabada aquí, y no uso las de Google ni las de España: leo en silencio.{' '}
               <button
                 className="font-semibold text-fosforo-50 underline underline-offset-2"
                 onClick={() => {
