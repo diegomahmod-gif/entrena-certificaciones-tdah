@@ -1,4 +1,6 @@
-// Home: la app decide (Misión del día) y todo lo demás está a un toque.
+// Inicio: la app decide (Misión de hoy) y todo lo demás está a un toque.
+// Dos puertas grandes, como las dos pastillas: la roja es aprender de verdad,
+// la azul es un minuto de reel para los días flojos (y cuenta para la racha).
 import { useState } from 'react'
 import { useEstado } from '../estado.js'
 import { construirSesion } from '../lib/sessionBuilder.js'
@@ -6,24 +8,27 @@ import { nivelDesdeXp } from '../lib/xp.js'
 import { rafagaInicial } from '../lib/rafaga.js'
 import { progresoExamen } from '../lib/progreso.js'
 import { misionDelDia, vencidosDe, siguienteDominio } from '../lib/aprendizaje.js'
+import { useAmbiente } from '../lib/ambiente.js'
 import { AnilloExamen } from '../components/ProgressBar.jsx'
 import BannerRetiro from '../components/BannerRetiro.jsx'
+import { IcoAprender, IcoFlecha, IcoRafaga, IcoTarjetas, Pastilla } from '../components/Iconos.jsx'
 
-const AREAS = [
-  { id: 'Microsoft', icono: '☁️' },
-  { id: 'IA', icono: '🤖' },
-  { id: 'Aprender', icono: '🧠' },
-]
+const DETALLE_MISION = {
+  aprender: 'Una cosa nueva, bien aprendida. Unos 15 minutos.',
+  repaso: 'Lo que toca hoy según tus cajas. Unos 5 minutos.',
+  libre: 'Nada pendiente. Mantén el nivel con un reel.',
+}
 
 export default function Home() {
   const { estado, actualizar, examenes, examenActivo, navegar } = useEstado()
   const [aviso, setAviso] = useState(null)
+  useAmbiente('normal')
 
-  if (!examenActivo) return <p>No hay cursos cargados.</p>
+  if (!examenActivo) return <p className="tarjeta">No hay cursos cargados.</p>
 
   const codigo = examenActivo.meta.codigo
   const datosExamen = estado.examenes[codigo] ?? { xp: 0, leitner: {} }
-  const { nivel } = nivelDesdeXp(datosExamen.xp)
+  const { nivel, xpEnNivel, xpParaSubir } = nivelDesdeXp(datosExamen.xp)
   const progreso = progresoExamen(examenActivo.datos, datosExamen.leitner)
   const rafaga = estado.rafaga?.[codigo] ?? rafagaInicial()
   const mision = misionDelDia(estado, examenes, codigo)
@@ -49,7 +54,7 @@ export default function Home() {
       modo,
     })
     if (sesion.items.length === 0) {
-      setAviso('No hay tarjetas pendientes hoy en este curso. Prueba Aprender o un Reel 🙂')
+      setAviso('No hay tarjetas pendientes hoy en este curso. Prueba Aprender o un Reel.')
       return
     }
     actualizar((s) => {
@@ -70,13 +75,23 @@ export default function Home() {
     navegar('aprender')
   }
 
+  const programa = (Icono, titulo, detalle, alPulsar) => (
+    <button
+      className="tarjeta flex min-h-[92px] flex-col items-start gap-1 !p-3 text-left transition-all hover:border-fosforo-500 hover:shadow-fosforo active:scale-[0.98]"
+      onClick={alPulsar}
+    >
+      <Icono className="h-5 w-5 text-fosforo-500" />
+      <span className="font-mono text-sm font-bold text-fosforo-50">{titulo}</span>
+      <span className="text-xs leading-snug text-fosforo-300">{detalle}</span>
+    </button>
+  )
+
   return (
-    <div className="mx-auto max-w-xl">
-      {/* Selector de curso: chips por área */}
+    <div className="encender">
+      {/* Selector de curso */}
       <div className="-mx-4 mb-4 overflow-x-auto px-4 pb-1">
-        <div className="flex w-max gap-2">
+        <div className="flex w-max gap-2" role="group" aria-label="Curso activo">
           {examenes.map((e) => {
-            const a = AREAS.find((x) => x.id === (e.meta.area ?? 'Microsoft')) ?? AREAS[0]
             const v = vencidosDe(e.datos, estado.examenes[e.meta.codigo]?.leitner ?? {})
             const activo = e.meta.codigo === codigo
             return (
@@ -84,14 +99,18 @@ export default function Home() {
                 key={e.meta.codigo}
                 ref={activo ? (el) => el?.scrollIntoView?.({ inline: 'nearest', block: 'nearest' }) : undefined}
                 onClick={() => cambiarCurso(e.meta.codigo)}
-                className={`relative whitespace-nowrap rounded-full border px-3 py-1.5 text-sm font-semibold transition-colors ${
-                  activo
-                    ? 'border-sky-500 bg-sky-500 text-white dark:text-slate-950'
-                    : 'border-slate-300 bg-white text-slate-700 hover:border-sky-400 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200'
-                }`}
+                aria-pressed={activo}
+                className={`chip ${activo ? 'chip-activo' : ''}`}
               >
-                {a.icono} {e.meta.codigo}
-                {v > 0 && <span className="ml-1 rounded-full bg-rose-500 px-1.5 text-[10px] text-white">{v}</span>}
+                {e.meta.codigo}
+                {v > 0 && (
+                  <span
+                    className={`rounded-sm px-1 text-[11px] font-bold ${activo ? 'bg-fosforo-950 text-ambar' : 'bg-ambar text-black'}`}
+                    title={`${v} tarjetas por repasar`}
+                  >
+                    {v}
+                  </span>
+                )}
               </button>
             )
           })}
@@ -100,76 +119,75 @@ export default function Home() {
 
       <BannerRetiro examen={examenActivo.datos} />
 
-      <div className="tarjeta mb-4 flex items-center justify-between gap-4 !p-5">
-        <div>
-          <h1 className="text-xl font-bold">{examenActivo.meta.codigo}</h1>
-          <p className="mb-2 text-sm text-slate-500 dark:text-slate-400">{examenActivo.datos.nombre}</p>
-          <p className="text-sm">
-            Nivel <span className="font-bold">{nivel}</span> ·{' '}
-            <span className="text-slate-500 dark:text-slate-400">{datosExamen.xp} XP</span>
+      <section className="tarjeta visor mb-4 flex items-center justify-between gap-4">
+        <div className="min-w-0">
+          <p className="etiqueta mb-1">Programa activo</p>
+          <h1 className="titulo cursor !text-2xl">{codigo}</h1>
+          <p className="mb-3 mt-1 text-sm leading-snug text-fosforo-300">{examenActivo.datos.nombre}</p>
+          <p className="font-mono text-sm text-fosforo-100">
+            NIVEL <span className="font-bold text-fosforo-500">{nivel}</span>
+            <span className="text-fosforo-300">
+              {' '}
+              · {xpEnNivel}/{xpParaSubir} XP
+            </span>
           </p>
         </div>
         <AnilloExamen porcentaje={progreso} etiqueta="dominado" />
-      </div>
+      </section>
 
-      {/* Misión del día: cero decisiones. */}
+      {/* Pastilla roja: la misión. Cero decisiones. */}
       <button
-        className="mb-3 w-full rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 p-5 text-left text-white shadow-lg transition-transform hover:scale-[1.02] active:scale-95"
+        className="tarjeta mb-3 flex w-full items-center gap-3.5 border-fosforo-500 text-left shadow-fosforo transition-all hover:shadow-fosforo-fuerte active:scale-[0.99]"
         onClick={hacerMision}
       >
-        <span className="block text-xs font-bold uppercase tracking-wider text-emerald-100">
-          {sesionPendiente ? 'Sesión a medias' : 'Misión de hoy'}
+        <Pastilla color="roja" className="h-10 w-10 shrink-0" />
+        <span className="min-w-0 flex-1">
+          <span className="etiqueta block !text-fosforo-500">{sesionPendiente ? 'Sesión a medias' : 'Misión de hoy'}</span>
+          <span className="block font-sans text-lg font-semibold leading-snug text-fosforo-50">
+            {sesionPendiente ? `Reanudar (quedan ${quedan})` : mision?.texto}
+          </span>
+          <span className="mt-1 block text-sm text-fosforo-300">
+            {sesionPendiente ? 'La dejaste a medias. Sigue donde estabas.' : DETALLE_MISION[mision?.tipo] ?? ''}
+          </span>
         </span>
-        <span className="block text-lg font-black leading-snug">
-          {sesionPendiente ? `Reanudar (quedan ${quedan})` : mision?.texto}
-        </span>
+        <IcoFlecha className="hidden h-6 w-6 shrink-0 text-fosforo-500 sm:block" />
       </button>
 
-      <div className="mb-3 grid grid-cols-2 gap-3">
-        <button
-          className="rounded-2xl bg-gradient-to-br from-violet-500 to-fuchsia-600 p-4 text-left text-white shadow transition-transform hover:scale-[1.02] active:scale-95"
-          onClick={() => navegar('aprender')}
-        >
-          <span className="block text-lg font-black">📖 Aprender</span>
-          <span className="block text-xs text-violet-100">
-            {porAprender ? 'Te lo explico, me lo explicas, quiz' : 'Curso aprendido ✓'}
-          </span>
-        </button>
-        <button
-          className="rounded-2xl bg-gradient-to-br from-pink-500 to-orange-500 p-4 text-left text-white shadow transition-transform hover:scale-[1.02] active:scale-95"
-          onClick={() => navegar('reel')}
-        >
-          <span className="block text-lg font-black">🎬 Reel</span>
-          <span className="block text-xs text-pink-100">3 opciones, 8 segundos, con voz</span>
-        </button>
-        <button
-          className="rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 p-4 text-left text-white shadow transition-transform hover:scale-[1.02] active:scale-95"
-          onClick={() => navegar('rafaga')}
-        >
-          <span className="block text-lg font-black">⚡ Ráfaga</span>
-          <span className="block text-xs text-sky-100">60 s · rating {rafaga.rating}</span>
-        </button>
-        <button
-          className="rounded-2xl bg-gradient-to-br from-slate-600 to-slate-800 p-4 text-left text-white shadow transition-transform hover:scale-[1.02] active:scale-95"
-          onClick={() => (sesionPendiente ? navegar('sesion') : iniciarSesion('dominio'))}
-        >
-          <span className="block text-lg font-black">🗂️ Repasar</span>
-          <span className="block text-xs text-slate-300">Tarjetas con repetición espaciada</span>
-        </button>
+      {/* Pastilla azul: lo mínimo que mantiene la racha. */}
+      <button
+        className="tarjeta mb-5 flex w-full items-center gap-3.5 text-left transition-all hover:border-senal active:scale-[0.99]"
+        onClick={() => navegar('reel')}
+      >
+        <Pastilla color="azul" className="h-10 w-10 shrink-0" />
+        <span className="min-w-0 flex-1">
+          <span className="etiqueta block !text-senal">Día flojo</span>
+          <span className="block font-sans text-lg font-semibold leading-snug text-fosforo-50">Reel de 5 preguntas</span>
+          <span className="mt-1 block text-sm text-fosforo-300">Un minuto, con voz. Cuenta para tu racha.</span>
+        </span>
+        <IcoFlecha className="hidden h-6 w-6 shrink-0 text-senal sm:block" />
+      </button>
+
+      <p className="etiqueta mb-2 inline-block rounded-sm bg-black/85 px-1.5 py-0.5">Más programas</p>
+      <div className="mb-4 grid grid-cols-3 gap-2">
+        {programa(IcoAprender, 'Aprender', porAprender ? 'Elige tú el tema' : 'Curso aprendido', () => navegar('aprender'))}
+        {programa(IcoRafaga, 'Ráfaga', `60 s · rating ${rafaga.rating}`, () => navegar('rafaga'))}
+        {programa(IcoTarjetas, 'Repasar', 'Tarjetas de hoy', () =>
+          sesionPendiente ? navegar('sesion') : iniciarSesion('dominio'),
+        )}
       </div>
 
       {aviso && (
-        <p className="mb-3 rounded-lg bg-sky-50 p-3 text-sm text-sky-800 dark:bg-sky-900/30 dark:text-sky-200" role="status">
+        <p className="caja-info mb-4" role="status">
           {aviso}
         </p>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
+      <div className="tarjeta flex flex-wrap items-center justify-between gap-x-4 gap-y-2 !px-4 !py-3">
         <button className="enlace-discreto" onClick={() => iniciarSesion('repaso')}>
-          Repaso general (mezcla temas)
+          Repaso general
         </button>
         <button className="enlace-discreto" onClick={() => navegar('metodo')}>
-          ¿Cómo funciona mi método?
+          Cómo funciona mi método
         </button>
       </div>
     </div>

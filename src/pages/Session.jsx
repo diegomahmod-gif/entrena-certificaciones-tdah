@@ -9,17 +9,19 @@ import Flashcard from '../components/Flashcard.jsx'
 import Question from '../components/Question.jsx'
 import Scenario from '../components/Scenario.jsx'
 import SessionSummary from '../components/SessionSummary.jsx'
+import { useAmbiente } from '../lib/ambiente.js'
 
 export default function Session() {
   const { estado, actualizar, examenes, navegar } = useEstado()
   const sesion = estado.sesion
+  const enCurso = sesion && !sesion.terminada && sesion.indice < sesion.items.length
+  // Mientras respondes, la lluvia se aparta.
+  useAmbiente(enCurso ? 'calma' : 'normal')
 
   if (!sesion) {
     return (
-      <div className="mx-auto max-w-xl text-center">
-        <p className="mb-4 text-sm text-slate-500 dark:text-slate-400">
-          No hay ninguna sesión en curso.
-        </p>
+      <div className="tarjeta text-center">
+        <p className="mb-4 text-sm text-fosforo-300">No hay ninguna sesión en curso.</p>
         <button className="btn-primario" onClick={() => navegar('inicio')}>
           Ir al inicio
         </button>
@@ -53,9 +55,7 @@ export default function Session() {
       })
     }
     return (
-      <div className="mx-auto max-w-xl">
-        <SessionSummary sesion={sesion} xpTotal={datosExamen.xp} onCerrar={cerrar} onOtraSesion={otra} />
-      </div>
+      <SessionSummary sesion={sesion} xpTotal={datosExamen.xp} onCerrar={cerrar} onOtraSesion={otra} />
     )
   }
 
@@ -64,8 +64,8 @@ export default function Session() {
 
   if (!item) {
     return (
-      <div className="mx-auto max-w-xl text-center">
-        <p className="mb-4 text-sm">Este item ya no existe en el contenido.</p>
+      <div className="tarjeta text-center">
+        <p className="mb-4 text-sm text-fosforo-300">Este item ya no existe en el contenido.</p>
         <button className="btn-primario" onClick={() => actualizar((s) => { s.sesion = null; navegar('inicio') })}>
           Volver al inicio
         </button>
@@ -97,15 +97,15 @@ export default function Session() {
   const Componente = componentes[item.tipo]
 
   return (
-    <div className="mx-auto max-w-xl">
-      <p className="mb-3 text-center text-xs text-slate-500 dark:text-slate-400">
+    <div>
+      <p className="etiqueta mx-auto mb-3 w-fit max-w-full truncate rounded-sm bg-black/85 px-2 py-1 text-center">
         {sesion.examen} · {item.dominio.dominio}
       </p>
       <SessionCard posicion={sesion.indice + 1} total={sesion.items.length} tipo={item.tipo}>
         <Componente key={ref.id} data={item.data} onResuelto={onResuelto} />
       </SessionCard>
       <p className="mt-4 text-center">
-        <button className="enlace-discreto" onClick={() => navegar('inicio')}>
+        <button className="enlace-discreto rounded-sm bg-black/85 px-2 py-1" onClick={() => navegar('inicio')}>
           Pausar y volver al inicio (podrás reanudar)
         </button>
       </p>

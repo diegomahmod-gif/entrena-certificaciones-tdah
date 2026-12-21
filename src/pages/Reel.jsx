@@ -1,6 +1,8 @@
-// MODO REEL: como los reels de preguntas que te enganchan en Facebook.
-// Pregunta grande, 3 opciones, cuenta atrás circular de 8 s, la voz la lee,
-// las incorrectas se desvanecen y se revela la buena con su "por qué".
+// MODO REEL: como los reels de preguntas que enganchan.
+// Pregunta grande, 3 opciones, cuenta atrás circular de 8 s, la voz la lee
+// (e ilumina la opción que está leyendo), las incorrectas se apagan y se revela
+// la buena con su "por qué no". Va en tandas de 5 con cierre claro, y pasa sola
+// a la siguiente para poder usarlo sin manos.
 // Elige primero lo que menos dominas (cajas Leitner bajas) y alimenta el Leitner.
 import { useEffect, useRef, useState } from 'react'
 import { useEstado } from '../estado.js'
@@ -8,8 +10,15 @@ import { calificar, hoyISO } from '../lib/leitner.js'
 import { actualizarRacha, xpPorRespuesta } from '../lib/xp.js'
 import { sonido } from '../lib/sonido.js'
 import { reunirPreguntas } from '../lib/rafaga.js'
+import { ambiente, useAmbiente } from '../lib/ambiente.js'
+import { FRASES, voz } from '../lib/voz.js'
+import { sinRotulo } from '../lib/texto.js'
+import { useInfoVoz } from '../lib/usarVoz.js'
+import { Dato } from '../components/SessionSummary.jsx'
+import { IcoAltavoz, IcoAltavozNo, IcoCerrar, IcoPausa, IcoPlay, IcoRacha } from '../components/Iconos.jsx'
 
 const SEGUNDOS = 8
+export const TANDA = 5
 const CIRC = 2 * Math.PI * 26
 
 function barajar(lista) {
@@ -21,21 +30,6 @@ function barajar(lista) {
   return copia
 }
 
-function decir(texto, activo) {
-  if (!activo || typeof speechSynthesis === 'undefined') return
-  try {
-    speechSynthesis.cancel()
-    const u = new SpeechSynthesisUtterance(texto)
-    const v = speechSynthesis.getVoices().find((x) => /^es/i.test(x.lang))
-    if (v) u.voice = v
-    u.lang = v?.lang ?? 'es-ES'
-    u.rate = 1.05
-    speechSynthesis.speak(u)
-  } catch {
-    /* sin voz no pasa nada */
-  }
-}
-
 export function elegirSiguiente(preguntas, leitner, ultimaId) {
   const caja = (p) => leitner[p.id]?.box ?? 0
   const orden = barajar(preguntas).sort((a, b) => caja(a) - caja(b))
@@ -44,11 +38,19 @@ export function elegirSiguiente(preguntas, leitner, ultimaId) {
   return bajas[0] ?? orden[0]
 }
 
+/** Tiempo para leer la explicación antes de pasar sola a la siguiente. */
+export function tiempoLectura(textos) {
+  const letras = textos.filter(Boolean).join(' ').length
+  return Math.min(18000, Math.max(4000, 2200 + letras * 55))
+}
+
 export default function Reel() {
   const { estado, actualizar, examenActivo, navegar } = useEstado()
   const codigo = examenActivo?.meta?.codigo
   const preguntas = useRef(reunirPreguntas(examenActivo?.datos)).current
-  const voz = estado.reel?.voz ?? true
+  const conVoz = estado.reel?.voz ?? true
+  const auto = estado.reel?.auto ?? true
+  const infoVoz = useInfoVoz()
 
   const [actual, setActual] = useState(null)
   const [opciones, setOpciones] = useState([])
@@ -56,7 +58,14 @@ export default function Reel() {
   const [t, setT] = useState(SEGUNDOS)
   const [racha, setRacha] = useState(0)
   const [pausa, setPausa] = useState(false)
+  const [leyendo, setLeyendo] = useState(-1) // 0 = pregunta, 1..3 = opción que suena
+  const [tanda, setTanda] = useState({ n: 0, aciertos: 0 })
+  const [fin, setFin] = useState(false)
+  const [autoMs, setAutoMs] = useState(null)
+  const [autoParado, setAutoParado] = useState(false)
   const ultima = useRef(null)
+
+  useAmbiente('calma')
 
   const siguiente = () => {
     const leitner = estado.examenes?.[codigo]?.leitner ?? {}
@@ -69,54 +78,102 @@ export default function Reel() {
     setActual(p)
     setOpciones(ops)
     setElegida(null)
+    setAutoMs(null)
+    setAutoParado(false)
     setT(SEGUNDOS)
-    decir(`${p.pregunta}. ${ops.map((o, i) => `${'ABC'[i]}: ${o.texto}`).join('. ')}`, voz)
+    if (conVoz) voz.decir([p.pregunta, ...ops.map((o) => o.texto)], { alCambiar: setLeyendo })
+    else setLeyendo(-1)
+  }
+
+  // Tras responder: o resumen de la tanda, o la siguiente pregunta.
+  const avanzar = () => {
+    if (tanda.n >= TANDA) {
+      voz.callar()
+      setFin(true)
+      ambiente.pulso(tanda.aciertos === TANDA ? 'nivel' : 'exito')
+      if (tanda.aciertos === TANDA) sonido.comboHito()
+    } else siguiente()
+  }
+
+  const otraTanda = () => {
+    setTanda({ n: 0, aciertos: 0 })
+    setFin(false)
+    siguiente()
+  }
+
+  const salir = () => {
+    voz.callar()
+    navegar('inicio')
   }
 
   useEffect(() => {
     siguiente()
-    return () => {
-      try {
-        speechSynthesis.cancel()
-      } catch {
-        /* */
-      }
-    }
+    return () => voz.callar()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  // Cuenta atrás. No corre mientras la voz lee la pregunta (para no castigar la lectura).
+  // Cuenta atrás. No corre mientras la voz lee (no se castiga escuchar).
   useEffect(() => {
-    if (!actual || elegida || pausa) return
+    if (!actual || elegida || pausa || fin) return undefined
     const iv = setInterval(() => {
-      let hablando = false
-      try {
-        hablando = voz && speechSynthesis.speaking
-      } catch {
-        /* */
-      }
-      if (hablando) return
+      if (conVoz && voz.hablando) return
       setT((x) => Math.max(0, x - 0.1))
     }, 100)
     return () => clearInterval(iv)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [actual, elegida, pausa])
+  }, [actual, elegida, pausa, fin, conVoz])
 
   useEffect(() => {
     if (actual && !elegida && t <= 0) responder({ tiempo: true })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [t])
 
+  // Avance automático: cuando la voz termina, deja tiempo de lectura y sigue.
+  useEffect(() => {
+    if (!elegida || !auto || autoParado || pausa || fin) {
+      setAutoMs(null)
+      return undefined
+    }
+    const buena = actual.opciones.find((o) => o.correcta)
+    const ms = tiempoLectura([!elegida.correcta && elegida.explicacion, buena.explicacion, actual.ejemplo])
+    let cancelado = false
+    let to = 0
+    const iv = setInterval(() => {
+      if (cancelado || (conVoz && voz.hablando)) return
+      clearInterval(iv)
+      setAutoMs(ms)
+      to = setTimeout(() => !cancelado && avanzar(), ms)
+    }, 200)
+    return () => {
+      cancelado = true
+      clearInterval(iv)
+      clearTimeout(to)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [elegida, auto, autoParado, pausa, fin])
+
   function responder(op) {
-    if (elegida) return
+    if (elegida || !actual) return
     const acierto = !!op?.correcta
     setElegida(op)
     const buena = actual.opciones.find((o) => o.correcta)
     if (acierto) sonido.acierto(racha)
     else sonido.fallo()
-    decir(acierto ? `¡Correcto! ${buena.texto}` : `La respuesta es: ${buena.texto}`, voz)
+    if (acierto) ambiente.pulso('exito')
+    else if (!op?.noSe) ambiente.pulso('error')
+    if (conVoz) {
+      const frase = acierto
+        ? FRASES.correcto[tanda.n % FRASES.correcto.length]
+        : op?.tiempo
+          ? FRASES.tiempo
+          : op?.noSe
+            ? FRASES.noSe
+            : FRASES.eraEsta
+      voz.decir([frase, buena.texto], { alCambiar: () => setLeyendo(-1) })
+    }
     const nuevaRacha = acierto ? racha + 1 : 0
     setRacha(nuevaRacha)
+    setTanda((x) => ({ n: x.n + 1, aciertos: x.aciertos + (acierto ? 1 : 0) }))
     actualizar((s) => {
       if (!s.examenes[codigo]) s.examenes[codigo] = { xp: 0, leitner: {} }
       const ex = s.examenes[codigo]
@@ -128,116 +185,263 @@ export default function Reel() {
     })
   }
 
-  if (!preguntas.length) return <p>Este curso no tiene preguntas.</p>
+  // Teclado: 1-3 o A-C responden, espacio o Intro siguen, Esc sale.
+  useEffect(() => {
+    const alPulsar = (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return
+      if (e.key === 'Escape') return salir()
+      if (fin) return undefined
+      if (!elegida) {
+        const i = '123'.indexOf(e.key) !== -1 ? '123'.indexOf(e.key) : 'abc'.indexOf(e.key.toLowerCase())
+        if (i >= 0 && opciones[i]) responder(opciones[i])
+      } else if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault()
+        avanzar()
+      }
+      return undefined
+    }
+    window.addEventListener('keydown', alPulsar)
+    return () => window.removeEventListener('keydown', alPulsar)
+  })
+
+  const marco =
+    'fixed inset-0 z-40 flex flex-col overflow-y-auto bg-black/75 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))] text-fosforo-100'
+
+  if (!preguntas.length) {
+    return <p className="tarjeta">Este curso no tiene preguntas.</p>
+  }
   if (!actual) return null
+
+  // ---------- Fin de la tanda ----------
+  if (fin) {
+    return (
+      <div className={marco}>
+        <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center">
+          <section className="tarjeta visor encender text-center" aria-label="Resumen de la tanda">
+            <p className="etiqueta mb-2 !text-fosforo-500">Tanda completada</p>
+            <h2 className="titulo mb-1 !text-4xl tabular-nums">
+              {tanda.aciertos}/{TANDA}
+            </h2>
+            <p className="mb-5 text-sm text-fosforo-300">
+              {tanda.aciertos === TANDA
+                ? 'Pleno. Estas preguntas ya suben de caja.'
+                : 'Las que fallaste volverán antes. Así funciona el repaso.'}
+            </p>
+            <div className="mb-6 grid grid-cols-2 gap-3">
+              <Dato valor={racha} nombre="racha actual" />
+              <Dato valor={estado.reel?.mejorRacha ?? 0} nombre="récord" />
+            </div>
+            <p className="mb-5 font-mono text-xs text-fosforo-300">Ya cuenta para tu racha de hoy.</p>
+            <div className="grid gap-3">
+              <button className="btn-primario" onClick={otraTanda} autoFocus>
+                Otra tanda
+              </button>
+              <button className="btn-secundario" onClick={salir}>
+                Salir
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+    )
+  }
 
   const buena = actual.opciones.find((o) => o.correcta)
   const respondida = elegida !== null
   const tiempoAgotado = respondida && elegida.tiempo
   const offset = CIRC * (1 - t / SEGUNDOS)
+  const sinVoz = conVoz && infoVoz.nClips === 0 && !infoVoz.hayVozEs
+  // Que pregunta y opciones quepan en una pantalla: letra según el largo.
+  const largo = actual.pregunta.length
+  const letraPregunta = largo > 170 ? 'text-lg lg:text-xl' : largo > 110 ? 'text-xl lg:text-2xl' : 'text-2xl lg:text-3xl'
+  const letraOpcion = opciones.some((o) => o.texto.length > 70) ? '!text-[15px]' : '!text-base'
+  const control = 'flex min-h-[44px] items-center gap-1.5 rounded-md px-2 font-mono text-xs text-fosforo-300 hover:text-fosforo-50'
 
   return (
-    <div className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-gradient-to-b from-indigo-950 via-slate-900 to-black px-4 py-5 text-white">
-      <div className="mx-auto flex w-full max-w-md flex-1 flex-col">
-        <div className="mb-3 flex items-center justify-between text-xs text-indigo-200">
-          <span>
+    <div className={marco}>
+      <div className="mx-auto flex w-full max-w-md flex-1 flex-col lg:max-w-xl">
+        <div className="mb-3 flex items-center justify-between gap-2">
+          <span className="etiqueta min-w-0 truncate rounded-sm bg-black/85 px-2 py-1.5">
             {codigo} · {actual.dominio}
           </span>
-          <span className="font-bold">🔥 {racha} · récord {estado.reel?.mejorRacha ?? 0}</span>
+          <span className="flex shrink-0 items-center gap-2">
+            <span
+              className="inline-flex items-center gap-1 rounded-sm border border-ambar/50 bg-black/85 px-2 py-1 font-mono text-xs font-bold text-ambar"
+              title={`Racha de aciertos: ${racha}. Récord: ${estado.reel?.mejorRacha ?? 0}`}
+              aria-label={`Racha de aciertos: ${racha}`}
+            >
+              <IcoRacha className="h-3.5 w-3.5" />
+              {racha}
+            </span>
+            <button
+              className="flex h-11 w-11 items-center justify-center rounded-md bg-black/85 text-fosforo-300 hover:text-fosforo-50"
+              onClick={salir}
+              aria-label="Salir del reel"
+            >
+              <IcoCerrar className="h-5 w-5" />
+            </button>
+          </span>
         </div>
 
-        <div className="mb-3 flex justify-center">
-          <svg viewBox="0 0 60 60" className="h-16 w-16 -rotate-90">
-            <circle cx="30" cy="30" r="26" fill="none" stroke="rgba(255,255,255,.15)" strokeWidth="5" />
+        {/* Avance de la tanda: 5 casillas */}
+        <div className="mb-3 grid grid-cols-5 gap-1.5" aria-label={`Pregunta ${Math.min(tanda.n + (respondida ? 0 : 1), TANDA)} de ${TANDA}`}>
+          {Array.from({ length: TANDA }, (_, i) => (
+            <span
+              key={i}
+              className={`h-1 rounded-sm ${i < tanda.n ? 'bg-fosforo-500' : i === tanda.n && !respondida ? 'bg-fosforo-700' : 'bg-fosforo-900'}`}
+            />
+          ))}
+        </div>
+
+        <section className={`tarjeta visor mb-3 !p-4 text-center transition-shadow ${leyendo === 0 ? 'shadow-fosforo' : ''}`}>
+          <svg viewBox="0 0 60 60" className="mx-auto mb-2 h-12 w-12 -rotate-90" role="img" aria-label={`Quedan ${Math.ceil(t)} segundos`}>
+            <circle cx="30" cy="30" r="26" fill="none" stroke="#003b00" strokeWidth="5" />
             <circle
               cx="30"
               cy="30"
               r="26"
               fill="none"
-              stroke={t < 3 ? '#fb7185' : '#38bdf8'}
+              stroke={t < 3 ? '#ff5252' : '#00ff41'}
               strokeWidth="5"
-              strokeLinecap="round"
               strokeDasharray={CIRC}
               strokeDashoffset={offset}
+              style={{ filter: `drop-shadow(0 0 4px ${t < 3 ? 'rgba(255,82,82,.8)' : 'rgba(0,255,65,.8)'})` }}
             />
-            <text x="30" y="35" textAnchor="middle" fill="white" fontSize="16" fontWeight="bold" transform="rotate(90 30 30)">
+            <text
+              x="30"
+              y="36"
+              textAnchor="middle"
+              fill="#effff1"
+              fontSize="17"
+              fontWeight="700"
+              fontFamily="IBM Plex Mono, monospace"
+              transform="rotate(90 30 30)"
+            >
               {Math.ceil(t)}
             </text>
           </svg>
-        </div>
+          <h2 className={`font-sans font-semibold leading-snug text-fosforo-50 ${letraPregunta}`}>{actual.pregunta}</h2>
+        </section>
 
-        <h2 className="mb-5 text-center text-2xl font-black leading-tight">{actual.pregunta}</h2>
-
-        <div className="grid gap-3">
+        <div className="grid gap-2.5">
           {opciones.map((o, i) => {
-            let cls = 'bg-white/10 border-white/20 hover:bg-white/20'
+            let cls = leyendo === i + 1 ? '!border-fosforo-400 shadow-fosforo' : ''
             if (respondida) {
-              if (o.correcta) cls = 'bg-emerald-500 border-emerald-300 scale-105'
-              else if (o === elegida) cls = 'bg-rose-600/70 border-rose-300 opacity-70'
-              else cls = 'max-h-0 !p-0 !border-0 overflow-hidden opacity-0'
+              if (o.correcta) cls = 'opcion-ok'
+              else if (o === elegida) cls = 'opcion-mal'
+              else cls = '!max-h-0 !border-0 !p-0 overflow-hidden opacity-0'
             }
             return (
               <button
                 key={i}
                 disabled={respondida}
-                className={`rounded-2xl border-2 p-4 text-left text-base font-semibold transition-all duration-500 ${cls}`}
+                className={`opcion !bg-black/90 !py-3 font-semibold duration-500 ${letraOpcion} ${cls}`}
                 onClick={() => responder(o)}
               >
-                <span className="mr-2 text-indigo-200">{'ABC'[i]}</span>
-                {o.texto}
+                <span className="opcion-tecla" aria-hidden="true">
+                  {respondida && o.correcta ? '✓' : respondida && o === elegida ? '✕' : 'ABC'[i]}
+                </span>
+                <span>{o.texto}</span>
               </button>
             )
           })}
           {!respondida && (
-            <button className="rounded-2xl border-2 border-dashed border-white/20 p-3 text-sm text-indigo-200" onClick={() => responder({ noSe: true })}>
-              🤷 No sé
+            <button className="opcion opcion-nose !bg-black/90 !py-2.5" onClick={() => responder({ noSe: true })}>
+              <span className="opcion-tecla" aria-hidden="true">
+                ?
+              </span>
+              <span>No sé</span>
             </button>
           )}
         </div>
 
         {respondida && (
-          <div className="mt-4 space-y-2 text-sm">
-            <p className="font-bold">
-              {elegida.correcta ? '✅ ¡Correcto!' : tiempoAgotado ? '⏰ Se acabó el tiempo' : elegida.noSe ? '🤷 Ahora ya lo sabes:' : '❌ No era esa'}
+          <div className="encender mt-3 space-y-2.5" role="status">
+            <p className={`w-fit rounded-sm bg-black/85 px-2 py-1 font-mono text-sm font-bold ${elegida.correcta ? 'text-fosforo-500' : 'text-fosforo-50'}`}>
+              {elegida.correcta
+                ? '> Correcto.'
+                : tiempoAgotado
+                  ? '> Se acabó el tiempo.'
+                  : elegida.noSe
+                    ? '> Ahora ya lo sabes:'
+                    : '> No era esa.'}
             </p>
             {!elegida.correcta && elegida.explicacion && (
-              <p className="rounded-xl bg-rose-500/20 p-3">
-                <b>Por qué no:</b> {elegida.explicacion}
+              <p className="caja-no !bg-[#1a0606]">
+                <span className="caja-rotulo text-peligro">Por qué no:</span> {sinRotulo(elegida.explicacion)}
               </p>
             )}
-            <p className="rounded-xl bg-emerald-500/20 p-3">{buena.explicacion}</p>
-            {actual.ejemplo && <p className="rounded-xl bg-sky-500/20 p-3">💡 {actual.ejemplo}</p>}
+            <p className="caja-ok !bg-[#03200c]">
+              <span className="caja-rotulo text-fosforo-500">Por qué sí:</span> {sinRotulo(buena.explicacion)}
+            </p>
+            {actual.ejemplo && (
+              <p className="caja-info !bg-[#05161f]">
+                <span className="caja-rotulo text-senal">En tu mundo:</span> {actual.ejemplo}
+              </p>
+            )}
           </div>
         )}
 
         <div className="mt-auto grid gap-2 pt-4">
           {respondida && (
-            <button className="w-full rounded-2xl bg-sky-500 py-4 text-lg font-black text-slate-950" onClick={siguiente}>
-              Siguiente ▶
-            </button>
+            <div>
+              <button className="btn-primario" onClick={avanzar}>
+                {tanda.n >= TANDA ? 'Ver resultado' : 'Siguiente'}
+              </button>
+              {autoMs != null && (
+                <button
+                  className="mt-2 block w-full rounded-sm bg-black/85 px-2 py-2 text-center font-mono text-xs text-fosforo-300"
+                  onClick={() => setAutoParado(true)}
+                >
+                  <span className="mb-1.5 block h-1 overflow-hidden rounded-sm bg-fosforo-900">
+                    <span
+                      key={actual.id}
+                      className="block h-full origin-left bg-fosforo-500"
+                      style={{ animation: `vaciar ${autoMs}ms linear forwards` }}
+                    />
+                  </span>
+                  Sigue sola en {Math.round(autoMs / 1000)} s · toca aquí para parar
+                </button>
+              )}
+            </div>
           )}
-          <div className="flex justify-center gap-4 text-xs text-indigo-200">
-            <button onClick={() => setPausa((p) => !p)}>{pausa ? '▶ Seguir' : '⏸ Pausa'}</button>
+          {sinVoz && (
+            <p className="rounded-sm bg-black/85 px-2 py-1.5 text-center text-xs text-ambar">
+              Este aparato no tiene voz en español, así que leo en silencio.{' '}
+              <button className="underline underline-offset-2" onClick={() => { voz.callar(); navegar('ajustes') }}>
+                Cómo activarla
+              </button>
+            </p>
+          )}
+          <div className="flex flex-wrap justify-center gap-x-2 rounded-md bg-black/85">
+            <button className={control} onClick={() => setPausa((p) => !p)} aria-pressed={pausa}>
+              {pausa ? <IcoPlay className="h-4 w-4" /> : <IcoPausa className="h-4 w-4" />}
+              {pausa ? 'Seguir' : 'Pausa'}
+            </button>
             <button
+              className={control}
+              aria-pressed={conVoz}
+              onClick={() => {
+                if (conVoz) voz.callar()
+                actualizar((s) => {
+                  s.reel.voz = !conVoz
+                })
+              }}
+            >
+              {conVoz ? <IcoAltavoz className="h-4 w-4" /> : <IcoAltavozNo className="h-4 w-4" />}
+              Voz {conVoz ? 'sí' : 'no'}
+            </button>
+            <button
+              className={control}
+              aria-pressed={auto}
               onClick={() =>
                 actualizar((s) => {
-                  s.reel.voz = !voz
+                  s.reel.auto = !auto
                 })
               }
             >
-              🔊 Voz: {voz ? 'sí' : 'no'}
-            </button>
-            <button
-              onClick={() => {
-                try {
-                  speechSynthesis.cancel()
-                } catch {
-                  /* */
-                }
-                navegar('inicio')
-              }}
-            >
-              ✕ Salir
+              <IcoPlay className="h-4 w-4" />
+              Sola {auto ? 'sí' : 'no'}
             </button>
           </div>
         </div>

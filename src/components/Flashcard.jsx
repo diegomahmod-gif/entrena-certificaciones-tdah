@@ -1,23 +1,28 @@
 // Flashcard: concepto → "Mostrar respuesta" → explicación + autoevaluación.
 import { useState } from 'react'
+import { ambiente } from '../lib/ambiente.js'
 
 export function BotonesAutoevaluacion({ onGrado }) {
+  const boton = 'min-h-[52px] rounded-md border px-2 py-3 font-mono text-sm font-bold transition-colors'
   return (
     <div className="grid grid-cols-3 gap-2" role="group" aria-label="Autoevaluación">
       <button
-        className="rounded-xl bg-emerald-600 px-3 py-3 text-sm font-semibold text-white hover:bg-emerald-500"
-        onClick={() => onGrado('bien')}
+        className={`${boton} border-fosforo-500 bg-fosforo-800/40 text-fosforo-50 hover:bg-fosforo-700/60`}
+        onClick={() => {
+          ambiente.pulso('exito')
+          onGrado('bien')
+        }}
       >
         Sí lo sabía
       </button>
       <button
-        className="rounded-xl bg-amber-500 px-3 py-3 text-sm font-semibold text-white hover:bg-amber-400"
+        className={`${boton} border-ambar bg-ambar/10 text-ambar hover:bg-ambar/20`}
         onClick={() => onGrado('regular')}
       >
         Más o menos
       </button>
       <button
-        className="rounded-xl bg-rose-600 px-3 py-3 text-sm font-semibold text-white hover:bg-rose-500"
+        className={`${boton} border-peligro bg-peligro/10 text-peligro hover:bg-peligro/20`}
         onClick={() => onGrado('mal')}
       >
         No
@@ -31,22 +36,20 @@ export default function Flashcard({ data, onResuelto }) {
 
   return (
     <div>
-      <h2 className="mb-6 text-xl font-semibold">{data.concepto}</h2>
+      <h2 className="mb-6 font-sans text-xl font-semibold leading-snug text-fosforo-50">{data.concepto}</h2>
       {!revelado ? (
         <button className="btn-primario" onClick={() => setRevelado(true)}>
           Mostrar respuesta
         </button>
       ) : (
-        <div>
-          <p className="mb-6 rounded-xl bg-slate-100 p-4 text-base leading-relaxed dark:bg-slate-700/60">
-            {data.explicacion}
-          </p>
+        <div className="encender">
+          <p className="caja-ok mb-4 !text-base">{data.explicacion}</p>
           {data.ejemplo && (
-            <p className="mb-6 rounded-xl bg-sky-50 p-4 text-sm leading-relaxed dark:bg-sky-900/20">
-              <span className="font-semibold">Ejemplo de tu mundo:</span> {data.ejemplo}
+            <p className="caja-info mb-4">
+              <span className="caja-rotulo text-senal">En tu mundo:</span> {data.ejemplo}
             </p>
           )}
-          <p className="mb-2 text-sm text-slate-500 dark:text-slate-400">¿Lo sabías?</p>
+          <p className="etiqueta mb-2">¿Lo sabías?</p>
           <BotonesAutoevaluacion onGrado={onResuelto} />
         </div>
       )}

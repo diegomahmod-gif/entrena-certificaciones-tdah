@@ -9,19 +9,17 @@ export default function Scenario({ data, onResuelto }) {
 
   return (
     <div>
-      <p className="mb-3 rounded-xl bg-slate-100 p-4 text-sm leading-relaxed dark:bg-slate-700/60">
-        {data.situacion}
-      </p>
-      <h2 className="mb-4 text-lg font-semibold leading-snug">{data.pregunta}</h2>
+      <p className="caja-neutra mb-4">{data.situacion}</p>
+      <h2 className="mb-4 font-sans text-lg font-semibold leading-snug text-fosforo-50">{data.pregunta}</h2>
 
       {!revelado ? (
         <div>
-          <label className="mb-1 block text-xs text-slate-500 dark:text-slate-400" htmlFor="apunte">
-            Apunta tu idea si quieres (no se guarda):
+          <label className="etiqueta mb-1.5 block" htmlFor="apunte">
+            Apunta tu idea si quieres (no se guarda)
           </label>
           <textarea
             id="apunte"
-            className="mb-4 w-full rounded-xl border border-slate-300 bg-white p-3 text-sm dark:border-slate-600 dark:bg-slate-900"
+            className="campo mb-4 w-full"
             rows={3}
             value={apunte}
             onChange={(e) => setApunte(e.target.value)}
@@ -31,18 +29,16 @@ export default function Scenario({ data, onResuelto }) {
           </button>
         </div>
       ) : (
-        <div>
-          <div className="mb-5 space-y-3 text-sm">
-            <p className="rounded-lg bg-emerald-50 p-3 leading-relaxed dark:bg-emerald-900/20">
-              <span className="font-semibold">Respuesta esperada:</span> {data.respuestaEsperada}
+        <div className="encender">
+          <div className="mb-5 space-y-3">
+            <p className="caja-ok">
+              <span className="caja-rotulo text-fosforo-500">Respuesta esperada:</span> {data.respuestaEsperada}
             </p>
-            <p className="rounded-lg bg-sky-50 p-3 leading-relaxed dark:bg-sky-900/20">
-              <span className="font-semibold">Razonamiento:</span> {data.razonamiento}
+            <p className="caja-info">
+              <span className="caja-rotulo text-senal">Razonamiento:</span> {data.razonamiento}
             </p>
           </div>
-          <p className="mb-2 text-sm text-slate-500 dark:text-slate-400">
-            ¿Tu respuesta iba por ahí?
-          </p>
+          <p className="etiqueta mb-2">¿Tu respuesta iba por ahí?</p>
           <BotonesAutoevaluacion onGrado={onResuelto} />
         </div>
       )}

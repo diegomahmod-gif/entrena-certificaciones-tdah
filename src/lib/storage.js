@@ -17,6 +17,12 @@ export function estadoInicial() {
       tema: 'oscuro',
       pomodoroTrabajo: 25,
       pomodoroDescanso: 5,
+      // Lluvia de fondo: null = automática (viva, o quieta si el sistema pide
+      // menos movimiento), 'viva' | 'suave' | 'apagada'.
+      lluvia: null,
+      // Voz del navegador preferida (id) y velocidad de lectura.
+      vozPreferida: null,
+      vozVelocidad: 1,
     },
     examenActivo: null,
     // { [codigo]: { xp: number, leitner: { [itemId]: entradaLeitner } } }
@@ -28,8 +34,8 @@ export function estadoInicial() {
     racha: { dias: 0, ultimoDia: null },
     // { [codigo]: { [dominioId]: { estado, mejor, intentos, fecha, explicacion } } }
     aprendizaje: {},
-    // Modo Reel: { mejorRacha, jugadas, voz }
-    reel: { mejorRacha: 0, jugadas: 0, voz: true },
+    // Modo Reel: { mejorRacha, jugadas, voz, auto }. auto = pasa solo a la siguiente.
+    reel: { mejorRacha: 0, jugadas: 0, voz: true, auto: true },
   }
 }
 

@@ -1,13 +1,16 @@
 // APRENDER: enseña desde cero antes de preguntar.
-// Pre-test corto (curiosidad) -> Lección (gancho, resumen, analogía, ejemplo de
-// tu mundo, trampas) -> Explícalo tú (texto o voz, se comprueban las ideas
-// clave) -> Quiz de 5 con umbral 80 %. Lo respondido alimenta el Leitner.
+// Calentamiento corto (curiosidad) -> Lección (gancho, resumen, analogía,
+// ejemplo de tu mundo, trampas) -> Explícalo tú (texto o voz, se comprueban
+// las ideas clave) -> Quiz de 5 con umbral 80 %. Lo respondido alimenta el Leitner.
 import { useEffect, useRef, useState } from 'react'
 import { useEstado } from '../estado.js'
 import Question from '../components/Question.jsx'
+import { Dato } from '../components/SessionSummary.jsx'
+import { IcoAviso, IcoFlecha, IcoMicro, IcoOk } from '../components/Iconos.jsx'
 import { calificar, hoyISO } from '../lib/leitner.js'
 import { actualizarRacha, xpPorRespuesta } from '../lib/xp.js'
 import { sonido } from '../lib/sonido.js'
+import { ambiente, useAmbiente } from '../lib/ambiente.js'
 import {
   N_PRETEST,
   N_QUIZ,
@@ -20,10 +23,12 @@ import {
 } from '../lib/aprendizaje.js'
 
 const ETIQUETA_ESTADO = {
-  nuevo: { txt: 'Por aprender', cls: 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200' },
-  pendiente: { txt: 'Repetir quiz', cls: 'bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-200' },
-  aprendido: { txt: 'Aprendido', cls: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200' },
+  nuevo: { txt: 'Por aprender', cls: 'border-fosforo-800 text-fosforo-300' },
+  pendiente: { txt: 'Repetir quiz', cls: 'border-ambar/70 text-ambar' },
+  aprendido: { txt: 'Aprendido', cls: 'border-fosforo-500 bg-fosforo-800/40 text-fosforo-50' },
 }
+const PASOS = ['Calentar', 'Lección', 'Explicar', 'Quiz']
+const PASO_DE_FASE = { pretest: 0, leccion: 1, explica: 2, quiz: 3 }
 
 function Dictado({ onTexto }) {
   const [escuchando, setEscuchando] = useState(false)
@@ -51,11 +56,9 @@ function Dictado({ onTexto }) {
     setEscuchando(true)
   }
   return (
-    <button
-      className={`btn-secundario ${escuchando ? 'border-rose-500 text-rose-600 dark:text-rose-300' : ''}`}
-      onClick={alternar}
-    >
-      {escuchando ? '⏹ Parar dictado' : '🎙️ Dictar con la voz'}
+    <button className={`btn-secundario ${escuchando ? '!border-peligro !text-peligro' : ''}`} onClick={alternar}>
+      <IcoMicro className="h-4 w-4" />
+      {escuchando ? 'Parar dictado' : 'Dictar con la voz'}
     </button>
   )
 }
@@ -86,7 +89,13 @@ export default function Aprender() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  if (!curso) return <p>No hay curso activo.</p>
+  // Leyendo o respondiendo, la lluvia se aparta. En la lista y el resultado, vuelve.
+  useAmbiente(fase === 'elegir' || fase === 'resultado' ? 'normal' : 'calma')
+  useEffect(() => {
+    window.scrollTo?.(0, 0)
+  }, [fase, paso])
+
+  if (!curso) return <p className="tarjeta">No hay curso activo.</p>
 
   function empezar(d) {
     const total = (d.preguntas || []).length
@@ -101,7 +110,6 @@ export default function Aprender() {
     setTexto('')
     setRevision(null)
     setFase(pre.length ? 'pretest' : 'leccion')
-    window.scrollTo?.(0, 0)
   }
 
   const registrar = (itemId, grado) => {
@@ -114,39 +122,49 @@ export default function Aprender() {
     })
   }
 
-  // ---------- Lista de dominios ----------
+  // ---------- Lista de temas ----------
   if (fase === 'elegir') {
     const sig = siguienteDominio(curso, estado, codigo)
     return (
-      <div className="mx-auto max-w-xl">
-        <h1 className="mb-1 text-xl font-bold">Aprender · {codigo}</h1>
-        <p className="mb-5 text-sm text-slate-500 dark:text-slate-400">
-          Primero te lo explico, luego me lo explicas tú, y al final un quiz de {N_QUIZ}. Con 80 % el tema queda aprendido y pasa al repaso espaciado.
-        </p>
-        {sig && (
-          <button className="btn-primario mb-5" onClick={() => empezar(sig)}>
-            ▶ Siguiente: {sig.dominio}
-          </button>
-        )}
+      <div className="encender">
+        <section className="tarjeta visor mb-4">
+          <p className="etiqueta mb-1">Aprender</p>
+          <h1 className="titulo mb-2">{codigo}</h1>
+          <p className="text-sm leading-relaxed text-fosforo-300">
+            Primero te lo explico, luego me lo explicas tú, y al final un quiz de {N_QUIZ}. Con 80 % el tema queda
+            aprendido y pasa al repaso espaciado.
+          </p>
+          {sig && (
+            <button className="btn-primario mt-4 !normal-case" onClick={() => empezar(sig)}>
+              <span className="block text-xs font-medium uppercase tracking-[0.18em]">Cargar siguiente tema</span>
+              <span className="block font-sans text-base leading-snug">{sig.dominio}</span>
+            </button>
+          )}
+        </section>
         <div className="grid gap-2">
-          {curso.dominios.map((d) => {
+          {curso.dominios.map((d, i) => {
             const a = datosAprendizaje(estado, codigo, d.id)
             const et = ETIQUETA_ESTADO[a.estado] ?? ETIQUETA_ESTADO.nuevo
             return (
               <button
                 key={d.id}
-                className="tarjeta flex items-center justify-between gap-3 !p-4 text-left hover:border-sky-400"
+                className="tarjeta flex items-start gap-3 !p-4 text-left transition-colors hover:border-fosforo-500"
                 onClick={() => empezar(d)}
               >
-                <span>
-                  <span className="block text-sm font-semibold">{d.dominio}</span>
-                  {d.ponderacion && (
-                    <span className="text-xs text-slate-500 dark:text-slate-400">Peso en examen: {d.ponderacion}</span>
-                  )}
-                </span>
-                <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${et.cls}`}>
-                  {et.txt}
-                  {a.mejor > 0 ? ` · ${Math.round(a.mejor * 100)}%` : ''}
+                <span className="flex min-w-0 flex-1 items-start gap-3">
+                  <span className="mt-0.5 font-mono text-xs font-bold text-fosforo-700">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[15px] font-semibold leading-snug text-fosforo-50">{d.dominio}</span>
+                    <span className="mt-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                      <span className="whitespace-nowrap font-mono text-xs text-fosforo-300">
+                        {d.ponderacion ? `Peso: ${d.ponderacion}` : ''}
+                      </span>
+                      <span className={`whitespace-nowrap rounded-sm border px-2 py-0.5 font-mono text-xs font-bold ${et.cls}`}>
+                        {et.txt}
+                        {a.mejor > 0 ? ` · ${Math.round(a.mejor * 100)}%` : ''}
+                      </span>
+                    </span>
+                  </span>
                 </span>
               </button>
             )
@@ -157,22 +175,45 @@ export default function Aprender() {
   }
 
   const lec = leccionDe(dominio)
-  const cabecera = (pasoTxt) => (
-    <p className="mb-3 text-center text-xs text-slate-500 dark:text-slate-400">
-      {codigo} · {dominio.dominio} · <span className="font-semibold">{pasoTxt}</span>
-    </p>
-  )
 
-  // ---------- 1. Pre-test ----------
+  // Cabecera de las fases: dónde estás del recorrido (4 pasos) y de qué tema.
+  const cabecera = (detalle) => {
+    const actual = PASO_DE_FASE[fase] ?? 0
+    return (
+      <div className="tarjeta mb-3 !px-4 !py-3">
+        <ol className="mb-2 grid grid-cols-4 gap-1.5" aria-label="Pasos de la lección">
+          {PASOS.map((nombre, i) => (
+            <li key={nombre} aria-current={i === actual ? 'step' : undefined}>
+              <span className={`mb-1 block h-1 rounded-sm ${i <= actual ? 'bg-fosforo-500' : 'bg-fosforo-900'}`} />
+              <span
+                className={`block font-mono text-[11px] uppercase tracking-wider ${
+                  i === actual ? 'font-bold text-fosforo-500' : i < actual ? 'text-fosforo-300' : 'text-fosforo-700'
+                }`}
+              >
+                {nombre}
+              </span>
+            </li>
+          ))}
+        </ol>
+        <p className="truncate font-mono text-xs text-fosforo-300">
+          {codigo} · {dominio.dominio}
+          {detalle ? <span className="font-bold text-fosforo-100"> · {detalle}</span> : null}
+        </p>
+      </div>
+    )
+  }
+
+  // ---------- 1. Calentamiento ----------
   if (fase === 'pretest') {
     const p = pretest[paso]
     return (
-      <div className="mx-auto max-w-xl">
-        {cabecera(`Calentamiento ${paso + 1}/${pretest.length}`)}
-        <p className="mb-3 rounded-lg bg-sky-50 p-3 text-sm dark:bg-sky-900/30">
-          Aún no lo has estudiado: adivina o pulsa "No sé". Intentarlo antes hace que la lección se te quede mejor. No cuenta para nada.
+      <div className="encender">
+        {cabecera(`${paso + 1}/${pretest.length}`)}
+        <p className="caja-info mb-3 !bg-black/90 text-sm">
+          Aún no lo has estudiado: adivina o pulsa "No sé". Intentarlo antes hace que la lección se te quede mejor. No
+          cuenta para nada.
         </p>
-        <div className="tarjeta">
+        <div className="tarjeta visor">
           <Question
             key={p.id}
             data={p}
@@ -193,44 +234,52 @@ export default function Aprender() {
   // ---------- 2. Lección ----------
   if (fase === 'leccion') {
     return (
-      <div className="mx-auto max-w-xl">
-        {cabecera('Lección')}
-        <article className="tarjeta space-y-4 text-[15px] leading-relaxed">
-          {lec.gancho && <p className="text-lg font-semibold">🤔 {lec.gancho}</p>}
+      <div className="encender">
+        {cabecera()}
+        <article className="tarjeta visor space-y-4 text-base leading-relaxed">
+          {lec.gancho && <p className="font-sans text-xl font-semibold leading-snug text-fosforo-50">{lec.gancho}</p>}
           {lec.resumen && <p>{lec.resumen}</p>}
           {lec.puntos?.length > 0 && (
             <div>
-              <h3 className="mb-1 font-semibold">Lo esencial</h3>
-              <ul className="list-disc space-y-1 pl-5">
+              <h3 className="etiqueta mb-2 !text-fosforo-500">Lo esencial</h3>
+              <ul className="space-y-2">
                 {lec.puntos.map((x, i) => (
-                  <li key={i}>{x}</li>
+                  <li key={i} className="flex gap-2.5">
+                    <span className="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-fosforo-500" aria-hidden="true" />
+                    <span>{x}</span>
+                  </li>
                 ))}
               </ul>
             </div>
           )}
           {lec.analogia && (
-            <p className="rounded-lg bg-violet-50 p-3 dark:bg-violet-900/20">
-              <span className="font-semibold">Imagínatelo así:</span> {lec.analogia}
+            <p className="caja-neutra">
+              <span className="caja-rotulo text-fosforo-400">Imagínatelo así:</span> {lec.analogia}
             </p>
           )}
           {lec.ejemplo && (
-            <p className="rounded-lg bg-sky-50 p-3 dark:bg-sky-900/20">
-              <span className="font-semibold">En tu mundo:</span> {lec.ejemplo}
+            <p className="caja-info">
+              <span className="caja-rotulo text-senal">En tu mundo:</span> {lec.ejemplo}
             </p>
           )}
           {lec.trampas?.length > 0 && (
-            <div className="rounded-lg bg-amber-50 p-3 dark:bg-amber-900/20">
-              <p className="mb-1 font-semibold">⚠️ Trampas típicas</p>
-              <ul className="list-disc space-y-1 pl-5 text-sm">
+            <div className="caja-aviso">
+              <p className="caja-rotulo mb-1.5 flex items-center gap-1.5 text-ambar">
+                <IcoAviso className="h-4 w-4" /> Trampas típicas
+              </p>
+              <ul className="space-y-1.5">
                 {lec.trampas.map((x, i) => (
-                  <li key={i}>{x}</li>
+                  <li key={i} className="flex gap-2.5">
+                    <span className="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-ambar" aria-hidden="true" />
+                    <span>{x}</span>
+                  </li>
                 ))}
               </ul>
             </div>
           )}
         </article>
         <button className="btn-primario mt-4" onClick={() => setFase('explica')}>
-          Lo tengo. Ahora te lo explico yo →
+          Lo tengo. Ahora te lo explico yo
         </button>
       </div>
     )
@@ -240,18 +289,19 @@ export default function Aprender() {
   if (fase === 'explica') {
     const claves = lec.claves || []
     return (
-      <div className="mx-auto max-w-xl">
-        {cabecera('Explícalo tú')}
-        <div className="tarjeta">
-          <p className="mb-3 font-semibold">🗣️ {lec.explicaloTu}</p>
-          <p className="mb-3 text-xs text-slate-500 dark:text-slate-400">
+      <div className="encender">
+        {cabecera()}
+        <div className="tarjeta visor">
+          <p className="mb-2 font-sans text-lg font-semibold leading-snug text-fosforo-50">{lec.explicaloTu}</p>
+          <p className="mb-3 text-sm text-fosforo-300">
             Sin mirar la lección. Escríbelo o díctalo; frases cortas valen. Es el paso que más fija.
           </p>
           <textarea
-            className="mb-3 h-36 w-full rounded-xl border border-slate-300 bg-white p-3 text-sm dark:border-slate-600 dark:bg-slate-900"
+            className="campo mb-3 h-36 w-full !font-sans !text-base"
             value={texto}
             onChange={(e) => setTexto(e.target.value)}
             placeholder="Con tus palabras..."
+            aria-label="Tu explicación"
           />
           <div className="mb-4 flex flex-wrap gap-2">
             <Dictado onTexto={(t) => setTexto((prev) => (prev ? prev + ' ' : '') + t.trim())} />
@@ -264,35 +314,37 @@ export default function Aprender() {
             </button>
           </div>
           {revision && claves.length > 0 && (
-            <div className="mb-4 space-y-2 text-sm" role="status">
-              <p className="font-semibold">
+            <div className="encender mb-4 space-y-2" role="status">
+              <p className="font-mono text-sm font-bold text-fosforo-50">
                 {revision.pct >= 0.8
-                  ? '🔥 Muy completa.'
+                  ? '> Muy completa.'
                   : revision.pct >= 0.5
-                    ? '👍 Bien, te faltan algunas ideas.'
-                    : '🧩 Te faltan piezas importantes.'}{' '}
-                ({revision.encontradas.length}/{claves.length} ideas clave)
+                    ? '> Bien, te faltan algunas ideas.'
+                    : '> Te faltan piezas importantes.'}{' '}
+                <span className="font-medium text-fosforo-300">
+                  ({revision.encontradas.length}/{claves.length} ideas clave)
+                </span>
               </p>
               {revision.encontradas.length > 0 && (
-                <p className="rounded-lg bg-emerald-50 p-2 dark:bg-emerald-900/20">
-                  ✔ Mencionaste: {revision.encontradas.join(', ')}
+                <p className="caja-ok">
+                  <span className="caja-rotulo text-fosforo-500">Mencionaste:</span> {revision.encontradas.join(', ')}
                 </p>
               )}
               {revision.faltan.length > 0 && (
-                <p className="rounded-lg bg-amber-50 p-2 dark:bg-amber-900/20">
-                  ✚ Te faltó tocar: {revision.faltan.join(', ')}
+                <p className="caja-aviso">
+                  <span className="caja-rotulo text-ambar">Te faltó tocar:</span> {revision.faltan.join(', ')}
                 </p>
               )}
-              <details className="rounded-lg bg-slate-100 p-2 dark:bg-slate-700/50">
-                <summary className="cursor-pointer">Ver la explicación modelo</summary>
+              <details className="caja-neutra">
+                <summary className="cursor-pointer font-mono text-sm text-fosforo-300">Ver la explicación modelo</summary>
                 <p className="mt-2">{lec.resumen}</p>
               </details>
             </div>
           )}
           {revision && claves.length === 0 && (
-            <details className="mb-4 rounded-lg bg-slate-100 p-2 text-sm dark:bg-slate-700/50" open>
-              <summary className="cursor-pointer">Compárala con la lección</summary>
-              <ul className="mt-2 list-disc pl-5">
+            <details className="caja-neutra mb-4" open>
+              <summary className="cursor-pointer font-mono text-sm text-fosforo-300">Compárala con la lección</summary>
+              <ul className="mt-2 list-disc space-y-1 pl-5">
                 {(lec.puntos || []).map((x, i) => (
                   <li key={i}>{x}</li>
                 ))}
@@ -311,7 +363,7 @@ export default function Aprender() {
               setFase(quiz.length ? 'quiz' : 'resultado')
             }}
           >
-            {revision || texto.trim().length >= 15 ? 'Al quiz →' : 'Lo expliqué en voz alta, al quiz →'}
+            {revision || texto.trim().length >= 15 ? 'Al quiz' : 'Lo expliqué en voz alta, al quiz'}
           </button>
         </div>
       </div>
@@ -322,9 +374,9 @@ export default function Aprender() {
   if (fase === 'quiz') {
     const p = quiz[paso]
     return (
-      <div className="mx-auto max-w-xl">
-        {cabecera(`Quiz ${paso + 1}/${quiz.length} · objetivo 80 %`)}
-        <div className="tarjeta">
+      <div className="encender">
+        {cabecera(`${paso + 1}/${quiz.length} · objetivo 80 %`)}
+        <div className="tarjeta visor">
           <Question
             key={p.id}
             data={p}
@@ -347,7 +399,10 @@ export default function Aprender() {
                     fecha: hoyISO(),
                   }
                 })
-                if (pct >= UMBRAL_APRENDIDO) sonido.jefe()
+                if (pct >= UMBRAL_APRENDIDO) {
+                  sonido.jefe()
+                  ambiente.pulso('nivel')
+                }
                 setFase('resultado')
               }
             }}
@@ -361,29 +416,38 @@ export default function Aprender() {
   const pct = quiz.length ? aciertos / quiz.length : 1
   const aprobado = pct >= UMBRAL_APRENDIDO
   const sig = siguienteDominio(curso, estado, codigo)
+  const ganchoSiguiente = aprobado && sig && sig.id !== dominio.id ? leccionDe(sig).gancho : null
   return (
-    <div className="mx-auto max-w-xl text-center">
-      <div className="tarjeta">
-        <p className="mb-2 text-5xl">{aprobado ? '🏆' : '🌱'}</p>
-        <h2 className="mb-2 text-xl font-bold">
-          {quiz.length ? `${aciertos}/${quiz.length} (${Math.round(pct * 100)} %)` : 'Lección completada'}
-        </h2>
-        <p className="mb-5 text-sm text-slate-600 dark:text-slate-300">
-          {aprobado
-            ? 'Tema aprendido. Desde ahora vuelve solo en el repaso espaciado (mañana, en 3 días, en una semana...).'
-            : 'Todavía no. Lo que fallaste vuelve mañana en el repaso, y repites el quiz otro día: al momento solo medirías memoria inmediata.'}
+    <div className="encender text-center">
+      <div className="tarjeta visor">
+        <p className={`etiqueta mb-2 ${aprobado ? '!text-fosforo-500' : '!text-ambar'}`}>
+          {aprobado ? 'Programa cargado' : 'Carga incompleta'}
         </p>
-        <div className="grid gap-2">
-          {aprobado && sig && sig.id !== dominio.id ? (
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Mañana toca: <b>{sig.dominio}</b>. Una cosa nueva al día.
-            </p>
-          ) : null}
+        <h2 className="titulo mb-1 !text-2xl">{aprobado ? 'Ya lo sabes.' : 'Todavía no.'}</h2>
+        <p className="mb-4 text-sm font-semibold text-fosforo-100">{dominio.dominio}</p>
+        {quiz.length > 0 && (
+          <div className="mx-auto mb-5 grid max-w-xs grid-cols-2 gap-3">
+            <Dato valor={`${aciertos}/${quiz.length}`} nombre="aciertos" />
+            <Dato valor={`${Math.round(pct * 100)}%`} nombre="meta 80 %" />
+          </div>
+        )}
+        <p className="mb-5 text-[15px] leading-relaxed text-fosforo-300">
+          {aprobado
+            ? 'Desde ahora vuelve solo en el repaso espaciado: mañana, en 3 días, en una semana.'
+            : 'Lo que fallaste vuelve mañana en el repaso, y repites el quiz otro día: ahora mismo solo medirías memoria inmediata.'}
+        </p>
+        {ganchoSiguiente && (
+          <div className="caja-info mb-5 text-left">
+            <p className="caja-rotulo mb-1 text-senal">Mañana: {sig.dominio}</p>
+            <p>{ganchoSiguiente}</p>
+          </div>
+        )}
+        <div className="grid gap-3">
           <button className="btn-primario" onClick={() => navegar('inicio')}>
-            Hecho por hoy ✓
+            <IcoOk className="mr-1 inline h-5 w-5 -translate-y-px" /> Hecho por hoy
           </button>
           <button className="enlace-discreto" onClick={() => setFase('elegir')}>
-            Ver los temas del curso
+            Ver los temas del curso <IcoFlecha className="inline h-3.5 w-3.5" />
           </button>
         </div>
       </div>

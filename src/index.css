@@ -2,51 +2,258 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Glifos de la lluvia (katakana de medio ancho). Ver src/assets/fuentes/LEEME.md */
+@font-face {
+  font-family: 'Lluvia Kana';
+  src: url('./assets/fuentes/lluvia-kana.woff2') format('woff2');
+  font-display: block;
+}
+
 @layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    background-color: #000500;
+  }
+
+  body {
+    @apply bg-vacio font-sans text-fosforo-100 antialiased;
+    /* Sin rebote lateral: la lluvia va detrás, fija. */
+    overflow-x: hidden;
+  }
+
   /* Foco visible y consistente para navegación por teclado */
   :focus-visible {
-    outline: 2px solid theme('colors.sky.400');
+    outline: 2px solid theme('colors.fosforo.400');
     outline-offset: 2px;
     border-radius: 4px;
   }
 
-  body {
-    @apply bg-slate-100 text-slate-900 antialiased;
+  ::selection {
+    background: theme('colors.fosforo.500');
+    color: #001a05;
   }
-  .dark body {
-    @apply bg-slate-900 text-slate-100;
+
+  h1,
+  h2,
+  h3 {
+    @apply font-mono;
+  }
+
+  /* Barras de desplazamiento discretas, del color del tema */
+  * {
+    scrollbar-color: theme('colors.fosforo.800') transparent;
+    scrollbar-width: thin;
   }
 }
 
 @layer components {
+  /* ---------- Paneles ---------- */
+  /* Todo texto vive sobre un panel casi opaco: la lluvia nunca pasa por detrás
+     de lo que se lee (pauta W3C COGA sobre fondos que compiten con el texto). */
+  .tarjeta {
+    @apply relative rounded-md border border-fosforo-800/80 p-5;
+    background: rgba(1, 13, 5, 0.92);
+    box-shadow:
+      inset 0 0 0 1px rgba(0, 255, 65, 0.04),
+      0 0 24px rgba(0, 0, 0, 0.6);
+  }
+  /* Esquinas de visor en los paneles principales */
+  .visor::before,
+  .visor::after {
+    content: '';
+    @apply pointer-events-none absolute h-3 w-3 border-fosforo-500;
+  }
+  .visor::before {
+    @apply -left-px -top-px rounded-tl-md border-l-2 border-t-2;
+  }
+  .visor::after {
+    @apply -bottom-px -right-px rounded-br-md border-b-2 border-r-2;
+  }
+
+  /* ---------- Botones ---------- */
   .btn-primario {
-    @apply w-full rounded-xl bg-sky-600 px-6 py-4 text-lg font-semibold text-white
-      transition-colors hover:bg-sky-500 active:bg-sky-700
-      dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950;
+    @apply w-full rounded-md bg-fosforo-500 px-6 py-4 font-mono text-base font-bold uppercase tracking-wide
+      text-fosforo-950 transition-all hover:bg-fosforo-400 active:scale-[0.98]
+      disabled:cursor-not-allowed disabled:opacity-40;
+    box-shadow: 0 0 22px rgba(0, 255, 65, 0.35);
+  }
+  .btn-primario:hover {
+    box-shadow: 0 0 34px rgba(0, 255, 65, 0.55);
   }
   .btn-secundario {
-    @apply rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium
-      text-slate-700 transition-colors hover:bg-slate-200
-      dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-fosforo-700
+      bg-fosforo-950/80 px-4 py-2 font-mono text-sm font-medium text-fosforo-200 transition-colors
+      hover:border-fosforo-500 hover:text-fosforo-50 disabled:cursor-not-allowed disabled:opacity-40;
   }
   .enlace-discreto {
-    @apply text-sm text-slate-500 underline underline-offset-2 hover:text-slate-700
-      dark:text-slate-400 dark:hover:text-slate-200;
+    @apply font-mono text-sm text-fosforo-300 underline decoration-fosforo-700 underline-offset-4
+      hover:text-fosforo-50 hover:decoration-fosforo-400;
   }
-  .tarjeta {
-    @apply rounded-2xl border border-slate-200 bg-white p-6 shadow-sm
-      dark:border-slate-700 dark:bg-slate-800;
+
+  /* ---------- Texto ---------- */
+  /* Etiqueta de terminal: MAYÚSCULAS, espaciada, pequeña. */
+  .etiqueta {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-fosforo-300;
+  }
+  .suave {
+    @apply text-fosforo-300;
+  }
+  .titulo {
+    @apply font-mono text-xl font-bold text-fosforo-50;
+  }
+  /* Cursor de bloque parpadeante tras un título */
+  .cursor::after {
+    content: '';
+    @apply ml-1 inline-block h-[0.9em] w-[0.55em] translate-y-[0.1em] bg-fosforo-500;
+    animation: parpadeo 1.1s steps(1) infinite;
+  }
+
+  /* ---------- Chips (selector de curso) ---------- */
+  .chip {
+    @apply relative inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded border border-fosforo-800
+      px-3 font-mono text-sm font-medium text-fosforo-200 transition-colors hover:border-fosforo-500;
+    background: rgba(1, 13, 5, 0.92);
+  }
+  .chip-activo {
+    @apply border-fosforo-500 bg-fosforo-500 font-bold text-fosforo-950;
+  }
+
+  /* ---------- Opciones de respuesta ---------- */
+  .opcion {
+    @apply flex w-full items-start gap-3 rounded-md border border-fosforo-800 bg-fosforo-950/60 p-3.5 text-left
+      text-[15px] leading-snug text-fosforo-100 transition-all;
+  }
+  button.opcion:not(:disabled):hover {
+    @apply border-fosforo-500 bg-fosforo-900/50;
+    box-shadow: 0 0 16px rgba(0, 255, 65, 0.18);
+  }
+  .opcion-tecla {
+    @apply mt-px flex h-6 w-6 shrink-0 items-center justify-center rounded-sm border border-fosforo-700 font-mono
+      text-xs font-bold text-fosforo-400;
+  }
+  .opcion-ok {
+    @apply border-fosforo-500 bg-fosforo-800/50 text-fosforo-50;
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.25);
+  }
+  .opcion-mal {
+    @apply border-peligro bg-peligro/15 text-fosforo-50;
+  }
+  .opcion-apagada {
+    @apply opacity-45;
+  }
+  .opcion-nose {
+    @apply border-dashed text-fosforo-300;
+  }
+
+  /* ---------- Cajas de explicación ---------- */
+  .caja {
+    @apply rounded-md border-l-2 p-3 text-[15px] leading-relaxed text-fosforo-100;
+  }
+  .caja-ok {
+    @apply caja border-fosforo-500 bg-fosforo-800/30;
+  }
+  .caja-no {
+    @apply caja border-peligro bg-peligro/10;
+  }
+  .caja-info {
+    @apply caja border-senal bg-senal/10;
+  }
+  .caja-aviso {
+    @apply caja border-ambar bg-ambar/10;
+  }
+  .caja-neutra {
+    @apply caja border-fosforo-700 bg-fosforo-950/70;
+  }
+  .caja-rotulo {
+    @apply mr-1 font-mono text-xs font-bold uppercase tracking-wider;
+  }
+
+  /* ---------- Formularios ---------- */
+  .campo {
+    @apply rounded-md border border-fosforo-800 bg-black/70 px-3 py-2 font-mono text-sm text-fosforo-100
+      placeholder:text-fosforo-700 focus:border-fosforo-500 focus:outline-none;
+  }
+}
+
+/* ---------- Capas de ambiente ---------- */
+/* Lienzo de la lluvia, detrás de todo. */
+.lluvia {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.9s ease,
+    filter 0.25s ease;
+}
+/* Fallo: la lluvia vira a rojo un instante (rota el tono del verde al rojo). */
+.lluvia-error {
+  filter: hue-rotate(-125deg) saturate(1.6);
+}
+/* Viñeta + líneas de barrido de tubo, muy suaves. */
+.tubo {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.55) 100%),
+    repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0.16) 3px);
+}
+
+@keyframes parpadeo {
+  50% {
+    opacity: 0;
   }
 }
 
 /* Ráfaga: el número de puntos sale flotando hacia arriba al acertar. */
 @keyframes flotar {
-  0%   { opacity: 0; transform: translateY(8px) scale(0.85); }
-  20%  { opacity: 1; transform: translateY(0) scale(1.15); }
-  100% { opacity: 0; transform: translateY(-28px) scale(1); }
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.85);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) scale(1);
+  }
 }
 .flotar {
   animation: flotar 0.75s ease-out forwards;
+}
+
+/* Aparición de pantalla: sube 6 px y se enciende. */
+@keyframes encender {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.encender {
+  animation: encender 0.28s ease-out both;
+}
+
+/* Barra que se vacía: avance automático del Reel. */
+@keyframes vaciar {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
 }
 
 /* Respeta prefers-reduced-motion: sin animaciones ni transiciones */

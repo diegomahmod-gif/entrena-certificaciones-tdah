@@ -5,31 +5,29 @@ import { progresoDominio, progresoExamen, cajasPorExamen } from '../lib/progreso
 import { BarraDominio, AnilloExamen } from '../components/ProgressBar.jsx'
 import BannerRetiro from '../components/BannerRetiro.jsx'
 import { nivelDesdeXp } from '../lib/xp.js'
+import { useAmbiente } from '../lib/ambiente.js'
 
 const NOMBRES_CAJAS = ['Sin ver', 'Caja 1', 'Caja 2', 'Caja 3', 'Caja 4', 'Caja 5']
 
 export default function Progress() {
   const { estado, examenes, examenActivo } = useEstado()
   const [codigo, setCodigo] = useState(examenActivo?.meta.codigo)
+  useAmbiente('normal')
 
   const examen = examenes.find((e) => e.meta.codigo === codigo) ?? examenes[0]
-  if (!examen) return <p>No hay exámenes cargados.</p>
+  if (!examen) return <p className="tarjeta">No hay cursos cargados.</p>
 
   const datosExamen = estado.examenes[examen.meta.codigo] ?? { xp: 0, leitner: {} }
   const { nivel, xpEnNivel, xpParaSubir } = nivelDesdeXp(datosExamen.xp)
   const cajas = cajasPorExamen(examen.datos, datosExamen.leitner)
 
   return (
-    <div className="mx-auto max-w-xl">
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <h1 className="text-xl font-bold">Progreso</h1>
-        <label className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
-          Examen:
-          <select
-            className="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-slate-800 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
-            value={examen.meta.codigo}
-            onChange={(e) => setCodigo(e.target.value)}
-          >
+    <div className="encender">
+      <div className="tarjeta mb-4 flex items-center justify-between gap-3 !py-3">
+        <h1 className="titulo">Progreso</h1>
+        <label className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-fosforo-300">
+          Curso
+          <select className="campo" value={examen.meta.codigo} onChange={(e) => setCodigo(e.target.value)}>
             {examenes.map((ex) => (
               <option key={ex.meta.codigo} value={ex.meta.codigo}>
                 {ex.meta.codigo}
@@ -41,27 +39,24 @@ export default function Progress() {
 
       <BannerRetiro examen={examen.datos} />
 
-      <div className="tarjeta mb-4 flex items-center justify-between gap-4">
-        <div>
-          <h2 className="font-bold">{examen.datos.nombre}</h2>
-          <p className="mb-1 text-xs text-slate-500 dark:text-slate-400">
+      <section className="tarjeta visor mb-4 flex items-center justify-between gap-4">
+        <div className="min-w-0">
+          <h2 className="font-sans text-lg font-semibold leading-snug text-fosforo-50">{examen.datos.nombre}</h2>
+          <p className="mb-2 mt-0.5 text-xs text-fosforo-300">
             {examen.datos.certificacion} · cobertura {examen.meta.cobertura}
           </p>
-          <p className="text-sm">
-            Nivel <span className="font-bold">{nivel}</span>{' '}
-            <span className="text-slate-500 dark:text-slate-400">
-              ({xpEnNivel}/{xpParaSubir} XP para subir)
+          <p className="font-mono text-sm text-fosforo-100">
+            NIVEL <span className="font-bold text-fosforo-500">{nivel}</span>{' '}
+            <span className="text-fosforo-300">
+              · {xpEnNivel}/{xpParaSubir} XP para subir
             </span>
           </p>
         </div>
-        <AnilloExamen
-          porcentaje={progresoExamen(examen.datos, datosExamen.leitner)}
-          etiqueta="dominado"
-        />
-      </div>
+        <AnilloExamen porcentaje={progresoExamen(examen.datos, datosExamen.leitner)} etiqueta="dominado" />
+      </section>
 
-      <div className="tarjeta mb-4">
-        <h3 className="mb-3 font-semibold">Por dominio</h3>
+      <section className="tarjeta mb-4">
+        <h3 className="etiqueta mb-3 !text-fosforo-500">Por tema</h3>
         <div className="space-y-4">
           {examen.datos.dominios.map((d) => (
             <BarraDominio
@@ -72,27 +67,25 @@ export default function Progress() {
             />
           ))}
         </div>
-        <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
-          El % de dominio = items en caja 4 o 5. El anillo pondera cada dominio con su peso
-          oficial en el examen.
+        <p className="mt-4 text-xs leading-relaxed text-fosforo-300">
+          El % de un tema = items en caja 4 o 5. El anillo pondera cada tema con su peso oficial en el examen.
         </p>
-      </div>
+      </section>
 
-      <div className="tarjeta">
-        <h3 className="mb-3 font-semibold">Cajas Leitner</h3>
-        <div className="grid grid-cols-6 gap-2 text-center">
+      <section className="tarjeta">
+        <h3 className="etiqueta mb-3 !text-fosforo-500">Cajas de repaso</h3>
+        <div className="grid grid-cols-3 gap-2 text-center sm:grid-cols-6">
           {NOMBRES_CAJAS.map((nombre, caja) => (
-            <div key={caja} className="rounded-xl bg-slate-100 p-2 dark:bg-slate-700/60">
-              <p className="text-lg font-bold">{cajas[caja]}</p>
-              <p className="text-[10px] text-slate-500 dark:text-slate-400">{nombre}</p>
+            <div key={caja} className="rounded-md border border-fosforo-800 bg-black/60 p-2">
+              <p className="font-mono text-lg font-bold tabular-nums text-fosforo-50">{cajas[caja]}</p>
+              <p className="font-mono text-[11px] uppercase tracking-wider text-fosforo-300">{nombre}</p>
             </div>
           ))}
         </div>
-        <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
-          Intervalos de repaso: 0, 1, 3, 7 y 21 días según la caja. Fallar devuelve el item a la
-          caja 1.
+        <p className="mt-4 text-xs leading-relaxed text-fosforo-300">
+          Intervalos de repaso: 0, 1, 3, 7 y 21 días según la caja. Fallar devuelve el item a la caja 1.
         </p>
-      </div>
+      </section>
     </div>
   )
 }

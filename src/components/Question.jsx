@@ -1,7 +1,11 @@
-// Pregunta MCQ: opciones barajadas + "No sé" siempre. Feedback inmediato:
-// por qué es correcta la buena y POR QUÉ NO la que elegiste. Botón "Ver un
-// ejemplo" con un caso del mundo de Diego cuando el contenido lo trae.
-import { useMemo, useState } from 'react'
+// Pregunta de opción múltiple: opciones barajadas + "No sé" siempre.
+// Respuesta inmediata: por qué es correcta la buena y POR QUÉ NO la que
+// elegiste. Botón "Ver un ejemplo" con un caso del mundo de Diego.
+// Teclado: 1-9 eligen opción, 0 = No sé, Intro = siguiente.
+import { useEffect, useMemo, useState } from 'react'
+import { ambiente } from '../lib/ambiente.js'
+import { IcoAviso, IcoIdea } from './Iconos.jsx'
+import { sinRotulo } from '../lib/texto.js'
 
 function barajar(lista) {
   const copia = [...lista]
@@ -13,6 +17,7 @@ function barajar(lista) {
 }
 
 export const NO_SE = { texto: 'No sé', correcta: false, noSe: true }
+const LETRAS = 'ABCDEFGHI'
 
 export default function Question({ data, onResuelto, textoSiguiente = 'Siguiente' }) {
   // Baraja una vez por item para que la correcta no esté siempre en la misma posición.
@@ -24,87 +29,109 @@ export default function Question({ data, onResuelto, textoSiguiente = 'Siguiente
   const respondida = elegida !== null
   const acerto = respondida && elegida.correcta
 
+  const elegir = (opcion) => {
+    if (respondida) return
+    setElegida(opcion)
+    // La lluvia responde: se acelera si aciertas, se tiñe de rojo si no.
+    if (opcion.correcta) ambiente.pulso('exito')
+    else if (!opcion.noSe) ambiente.pulso('error')
+  }
+  const seguir = () => onResuelto(acerto ? 'bien' : 'mal')
+
+  useEffect(() => {
+    const alPulsar = (e) => {
+      if (e.target?.closest?.('input, textarea, select') || e.metaKey || e.ctrlKey || e.altKey) return
+      if (!respondida) {
+        const n = parseInt(e.key, 10)
+        if (n >= 1 && n <= opciones.length) elegir(opciones[n - 1])
+        else if (e.key === '0') elegir(NO_SE)
+      } else if (e.key === 'Enter') {
+        e.preventDefault()
+        seguir()
+      }
+    }
+    window.addEventListener('keydown', alPulsar)
+    return () => window.removeEventListener('keydown', alPulsar)
+  })
+
   const claseOpcion = (opcion) => {
-    if (!respondida)
-      return 'border-slate-300 hover:border-sky-400 hover:bg-sky-50 dark:border-slate-600 dark:hover:border-sky-500 dark:hover:bg-slate-700'
-    if (opcion.correcta)
-      return 'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/30 dark:border-emerald-500'
-    if (opcion === elegida)
-      return 'border-rose-500 bg-rose-50 dark:bg-rose-900/30 dark:border-rose-500'
-    return 'border-slate-200 opacity-60 dark:border-slate-700'
+    if (!respondida) return ''
+    if (opcion.correcta) return 'opcion-ok'
+    if (opcion === elegida) return 'opcion-mal'
+    return 'opcion-apagada'
   }
 
   return (
     <div>
       {data.trampa && (
-        <p className="mb-2 inline-block rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">
-          ⚠️ Pregunta trampa
+        <p className="mb-3 inline-flex items-center gap-1.5 rounded-sm border border-ambar/60 bg-ambar/10 px-2 py-0.5 font-mono text-xs font-bold uppercase tracking-wider text-ambar">
+          <IcoAviso className="h-3.5 w-3.5" /> Pregunta trampa
         </p>
       )}
-      <h2 className="mb-5 text-lg font-semibold leading-snug">{data.pregunta}</h2>
+      <h2 className="mb-5 font-sans text-lg font-semibold leading-snug text-fosforo-50">{data.pregunta}</h2>
 
       {!respondida ? (
-        <div className="grid gap-2" role="group" aria-label="Opciones de respuesta">
+        <div className="grid gap-2.5" role="group" aria-label="Opciones de respuesta">
           {opciones.map((opcion, i) => (
-            <button
-              key={i}
-              className={`rounded-xl border-2 p-3 text-left text-sm transition-colors ${claseOpcion(opcion)}`}
-              onClick={() => setElegida(opcion)}
-            >
-              {opcion.texto}
+            <button key={i} className="opcion" onClick={() => elegir(opcion)}>
+              <span className="opcion-tecla" aria-hidden="true">
+                {LETRAS[i]}
+              </span>
+              <span>{opcion.texto}</span>
             </button>
           ))}
-          <button
-            className="rounded-xl border-2 border-dashed border-slate-300 p-3 text-left text-sm text-slate-500 hover:border-slate-400 dark:border-slate-600 dark:text-slate-400"
-            onClick={() => setElegida(NO_SE)}
-          >
-            🤷 No sé
+          <button className="opcion opcion-nose" onClick={() => elegir(NO_SE)}>
+            <span className="opcion-tecla" aria-hidden="true">
+              ?
+            </span>
+            <span>No sé</span>
           </button>
         </div>
       ) : (
-        <div>
-          <div className="mb-4 grid gap-2">
+        <div className="encender">
+          <div className="mb-4 grid gap-2.5">
             {opciones.map((opcion, i) => (
-              <div key={i} className={`rounded-xl border-2 p-3 text-sm ${claseOpcion(opcion)}`}>
-                <p>
-                  {opcion.correcta ? '✔ ' : opcion === elegida ? '✘ ' : ''}
-                  {opcion.texto}
-                </p>
+              <div key={i} className={`opcion ${claseOpcion(opcion)}`}>
+                <span
+                  className={`opcion-tecla ${opcion.correcta ? '!border-fosforo-500 !text-fosforo-500' : opcion === elegida ? '!border-peligro !text-peligro' : ''}`}
+                  aria-hidden="true"
+                >
+                  {opcion.correcta ? '✓' : opcion === elegida ? '✕' : LETRAS[i]}
+                </span>
+                <span>{opcion.texto}</span>
               </div>
             ))}
           </div>
 
-          <div className="mb-5 space-y-3 text-sm" role="status">
-            <p
-              className={`font-medium ${acerto ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-700 dark:text-slate-200'}`}
-            >
+          <div className="mb-5 space-y-3" role="status">
+            <p className={`font-mono text-sm font-bold ${acerto ? 'text-fosforo-500' : 'text-fosforo-100'}`}>
               {acerto
-                ? 'Correcto.'
+                ? '> Correcto.'
                 : elegida.noSe
-                  ? 'Bien hecho en decir "No sé": adivinar te enseña a confiar en lo que no sabes. Aquí va:'
-                  : 'Esta vez no era esa opción. Así se entiende mejor:'}
+                  ? '> Bien dicho: "No sé" enseña más que adivinar. Aquí va:'
+                  : '> Esta vez no era esa. Así se entiende:'}
             </p>
             {!acerto && !elegida.noSe && (
-              <p className="rounded-lg bg-rose-50 p-3 dark:bg-rose-900/20">
-                <span className="font-semibold">Por qué no:</span> {elegida.explicacion}
+              <p className="caja-no">
+                <span className="caja-rotulo text-peligro">Por qué no:</span> {sinRotulo(elegida.explicacion)}
               </p>
             )}
-            <p className="rounded-lg bg-emerald-50 p-3 dark:bg-emerald-900/20">
-              <span className="font-semibold">La correcta:</span> {correcta.explicacion}
+            <p className="caja-ok">
+              <span className="caja-rotulo text-fosforo-500">La correcta:</span> {sinRotulo(correcta.explicacion)}
             </p>
             {data.ejemplo &&
               (verEjemplo ? (
-                <p className="rounded-lg bg-sky-50 p-3 dark:bg-sky-900/20">
-                  <span className="font-semibold">Ejemplo de tu mundo:</span> {data.ejemplo}
+                <p className="caja-info encender">
+                  <span className="caja-rotulo text-senal">En tu mundo:</span> {data.ejemplo}
                 </p>
               ) : (
-                <button className="enlace-discreto" onClick={() => setVerEjemplo(true)}>
-                  💡 Ver un ejemplo
+                <button className="btn-secundario !border-senal/60 !text-senal" onClick={() => setVerEjemplo(true)}>
+                  <IcoIdea className="h-4 w-4" /> Ver un ejemplo
                 </button>
               ))}
           </div>
 
-          <button className="btn-primario" onClick={() => onResuelto(acerto ? 'bien' : 'mal')}>
+          <button className="btn-primario" onClick={seguir}>
             {textoSiguiente}
           </button>
         </div>

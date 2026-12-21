@@ -4,6 +4,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useEstado } from '../estado.js'
 import { sonido } from '../lib/sonido.js'
+import { ambiente, useAmbiente } from '../lib/ambiente.js'
+import { Dato } from '../components/SessionSummary.jsx'
+import { IcoRacha } from '../components/Iconos.jsx'
+import { conPunto, sinRotulo } from '../lib/texto.js'
 import {
   DURACION_S,
   BONUS_ACIERTO_S,
@@ -49,6 +53,9 @@ export default function Rafaga() {
   const bloqueado = useRef(false)
   const faseRef = useRef('inicio')
   faseRef.current = fase
+
+  // En carrera la lluvia se aparta; antes y después, se ve entera.
+  useAmbiente(fase === 'corriendo' ? 'calma' : 'normal')
 
   const preguntas = useMemo(
     () => (examenActivo ? reunirPreguntas(examenActivo.datos) : []),
@@ -137,6 +144,7 @@ export default function Rafaga() {
       setPuntuacion(acc.puntos)
       setPop({ texto: '+' + gana, bueno: true, id: indice })
       setFlash('bien')
+      ambiente.pulso('exito')
       finRef.current += BONUS_ACIERTO_S * 1000
       if (jefe) sonido.jefe()
       else if (nuevoCombo === 3 || nuevoCombo === 6 || nuevoCombo === 10) sonido.comboHito()
@@ -147,6 +155,7 @@ export default function Rafaga() {
       setCombo(0)
       setPop({ texto: '-' + PENALIZACION_FALLO_S + 's', bueno: false, id: indice })
       setFlash('mal')
+      ambiente.pulso('error')
       finRef.current -= PENALIZACION_FALLO_S * 1000
       sonido.fallo()
     }
@@ -177,6 +186,7 @@ export default function Rafaga() {
     setFase('fin')
     setPuntuacion(puntosFinales)
     sonido.finCarrera(esRecord)
+    if (esRecord) ambiente.pulso('nivel')
 
     actualizar((e) => {
       if (!e.rafaga) e.rafaga = {}
@@ -203,50 +213,36 @@ export default function Rafaga() {
     })
   }
 
-  if (!examenActivo) return <p>Elige un examen en Inicio.</p>
+  if (!examenActivo) return <p className="tarjeta">Elige un curso en Inicio.</p>
 
   if (preguntas.length < 5) {
-    return (
-      <div className="rounded-xl border border-amber-400 bg-amber-50 p-4 text-sm dark:bg-amber-900/20">
-        Este examen todavía no tiene preguntas suficientes para el modo Ráfaga.
-      </div>
-    )
+    return <div className="caja-aviso !bg-black/90">Este curso todavía no tiene preguntas suficientes para el modo Ráfaga.</div>
   }
 
   // ---------- INICIO: una sola pulsación ----------
   if (fase === 'inicio') {
     return (
-      <div className="text-center">
-        <p className="text-sm font-medium uppercase tracking-widest text-slate-500">
-          {codigo} · Ráfaga
-        </p>
-        <p className="mb-6 mt-1 text-sm text-slate-500 dark:text-slate-400">
-          {DURACION_S} segundos. Acertar suma {BONUS_ACIERTO_S}s, fallar resta{' '}
-          {PENALIZACION_FALLO_S}s.
-        </p>
+      <div className="encender text-center">
+        <section className="tarjeta visor">
+          <p className="etiqueta mb-1">{codigo} · Ráfaga</p>
+          <p className="mb-6 text-sm text-fosforo-300">
+            {DURACION_S} segundos. Acertar suma {BONUS_ACIERTO_S} s, fallar resta {PENALIZACION_FALLO_S} s.
+          </p>
 
-        <button
-          className="mx-auto flex h-44 w-44 items-center justify-center rounded-full bg-gradient-to-br from-sky-400 to-indigo-600 text-2xl font-black text-white shadow-xl transition-transform hover:scale-105 active:scale-95"
-          onClick={empezar}
-          autoFocus
-        >
-          EMPEZAR
-        </button>
+          <button
+            className="mx-auto flex h-44 w-44 items-center justify-center rounded-full border-2 border-fosforo-500 bg-fosforo-900/40 font-mono text-2xl font-bold tracking-widest text-fosforo-50 shadow-fosforo-fuerte transition-transform hover:scale-105 hover:bg-fosforo-800/60 active:scale-95"
+            onClick={empezar}
+            autoFocus
+          >
+            EMPEZAR
+          </button>
 
-        <div className="mx-auto mt-8 grid max-w-sm grid-cols-3 gap-3 text-center">
-          <div>
-            <p className="text-2xl font-bold tabular-nums">{guardado.rating}</p>
-            <p className="text-xs text-slate-500">rating</p>
+          <div className="mx-auto mt-8 grid max-w-sm grid-cols-3 gap-3">
+            <Dato valor={guardado.rating} nombre="rating" />
+            <Dato valor={guardado.record} nombre="récord" />
+            <Dato valor={guardado.carreras} nombre="carreras" />
           </div>
-          <div>
-            <p className="text-2xl font-bold tabular-nums">{guardado.record}</p>
-            <p className="text-xs text-slate-500">récord</p>
-          </div>
-          <div>
-            <p className="text-2xl font-bold tabular-nums">{guardado.carreras}</p>
-            <p className="text-xs text-slate-500">carreras</p>
-          </div>
-        </div>
+        </section>
       </div>
     )
   }
@@ -260,36 +256,33 @@ export default function Rafaga() {
     return (
       <div
         className={
-          'relative rounded-xl transition-colors duration-150 ' +
-          (flash === 'bien' ? 'bg-emerald-500/10' : flash === 'mal' ? 'bg-rose-500/15' : '')
+          'tarjeta visor relative transition-colors duration-150 ' +
+          (flash === 'bien' ? '!border-fosforo-500 !bg-[#03200c]' : flash === 'mal' ? '!border-peligro !bg-[#1a0606]' : '')
         }
       >
         <div className="mb-4 flex items-center justify-between">
           <div
             className={
-              'text-4xl font-black tabular-nums ' +
-              (apurado ? 'animate-pulse text-rose-500' : 'text-slate-800 dark:text-white')
+              'font-mono text-4xl font-bold tabular-nums ' + (apurado ? 'animate-pulse text-peligro' : 'text-fosforo-50')
             }
           >
             {seg}
-            <span className="text-base font-medium text-slate-400">s</span>
+            <span className="text-base font-medium text-fosforo-300">s</span>
           </div>
 
-          <div className="text-center">
-            <p className="text-2xl font-bold tabular-nums">{puntuacion}</p>
+          <div className="text-right">
+            <p className="font-mono text-2xl font-bold tabular-nums text-fosforo-500">{puntuacion}</p>
             {combo >= 2 && (
-              <p className="text-xs font-bold text-orange-500">
-                🔥 {combo} seguidas {mult > 1 ? '· x' + mult : ''}
+              <p className="flex items-center justify-end gap-1 font-mono text-xs font-bold text-ambar">
+                <IcoRacha className="h-3.5 w-3.5" /> {combo} seguidas {mult > 1 ? '· x' + mult : ''}
               </p>
             )}
           </div>
         </div>
 
-        <div className="mb-4 h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
+        <div className="mb-4 h-1.5 overflow-hidden rounded-sm bg-fosforo-900/70">
           <div
-            className={
-              'h-full transition-[width] duration-100 ' + (apurado ? 'bg-rose-500' : 'bg-sky-500')
-            }
+            className={'h-full transition-[width] duration-100 ' + (apurado ? 'bg-peligro' : 'bg-fosforo-500')}
             style={{ width: anchoBarra + '%' }}
           />
         </div>
@@ -298,8 +291,8 @@ export default function Rafaga() {
           <p
             key={pop.id}
             className={
-              'pointer-events-none absolute right-2 top-10 text-2xl font-black flotar ' +
-              (pop.bueno ? 'text-emerald-500' : 'text-rose-500')
+              'pointer-events-none absolute right-4 top-12 font-mono text-2xl font-bold flotar ' +
+              (pop.bueno ? 'text-fosforo-500' : 'text-peligro')
             }
           >
             {pop.texto}
@@ -307,28 +300,23 @@ export default function Rafaga() {
         )}
 
         {jefe && (
-          <p className="mb-3 rounded-lg bg-gradient-to-r from-amber-500 to-orange-600 px-3 py-1.5 text-center text-xs font-black uppercase tracking-wider text-white">
-            ⚡ Pregunta jefe · puntos x3
+          <p className="mb-3 rounded-sm border border-ambar bg-ambar/15 px-3 py-1.5 text-center font-mono text-xs font-bold uppercase tracking-wider text-ambar">
+            Pregunta jefe · puntos x3
           </p>
         )}
 
-        <p className="mb-1 text-xs uppercase tracking-wide text-slate-400">{actual.dominio}</p>
-        <h2 className="mb-4 text-lg font-semibold leading-snug">{actual.pregunta.pregunta}</h2>
+        <p className="etiqueta mb-1">{actual.dominio}</p>
+        <h2 className="mb-4 font-sans text-lg font-semibold leading-snug text-fosforo-50">{actual.pregunta.pregunta}</h2>
 
-        <div className="grid gap-2">
+        <div className="grid gap-2.5">
           {opciones.map((opcion, i) => (
             <button
               key={i}
               disabled={!!flash}
-              className={
-                'flex items-start gap-3 rounded-xl border-2 p-3 text-left text-sm transition-all ' +
-                (flash && opcion.correcta
-                  ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/30'
-                  : 'border-slate-300 hover:border-sky-400 hover:bg-sky-50 dark:border-slate-600 dark:hover:bg-slate-700')
-              }
+              className={'opcion ' + (flash && opcion.correcta ? 'opcion-ok' : '')}
               onClick={() => responder(opcion)}
             >
-              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded bg-slate-200 text-xs font-bold text-slate-600 dark:bg-slate-600 dark:text-slate-200">
+              <span className="opcion-tecla" aria-hidden="true">
                 {i + 1}
               </span>
               <span>{opcion.texto}</span>
@@ -336,7 +324,7 @@ export default function Rafaga() {
           ))}
         </div>
 
-        <p className="mt-4 text-center text-xs text-slate-400">
+        <p className="mt-4 hidden text-center font-mono text-xs text-fosforo-300 lg:block">
           Teclas 1 a {opciones.length} para responder sin ratón
         </p>
       </div>
@@ -352,65 +340,47 @@ export default function Rafaga() {
   const deltaRating = resumen.rating - resumen.ratingPrevio
 
   return (
-    <div>
-      <div className="mb-6 text-center">
-        {resumen.esRecord && (
-          <p className="mb-1 text-sm font-black uppercase tracking-widest text-amber-500">
-            ★ Récord nuevo
-          </p>
-        )}
-        <p className="text-6xl font-black tabular-nums">{resumen.puntuacion}</p>
-        <p className="text-sm text-slate-500">
+    <div className="encender">
+      <section className="tarjeta visor mb-4 text-center">
+        {resumen.esRecord && <p className="etiqueta mb-1 !text-ambar">Récord nuevo</p>}
+        <p className="font-mono text-6xl font-bold tabular-nums text-fosforo-50">{resumen.puntuacion}</p>
+        <p className="mt-1 text-sm text-fosforo-300">
           {resumen.aciertos} aciertos · {resumen.fallos} fallos · mejor combo {resumen.maxCombo}
         </p>
-        <p className="mt-3 text-lg font-bold tabular-nums">
+        <p className="mt-3 font-mono text-lg font-bold tabular-nums text-fosforo-100">
           Rating {resumen.rating}{' '}
-          <span className={deltaRating >= 0 ? 'text-emerald-500' : 'text-rose-500'}>
+          <span className={deltaRating >= 0 ? 'text-fosforo-500' : 'text-peligro'}>
             {deltaRating >= 0 ? '+' : ''}
             {deltaRating}
           </span>
         </p>
-      </div>
 
-      {hito && (
-        <p className="mb-5 rounded-xl bg-sky-50 p-3 text-center text-sm font-medium text-sky-900 dark:bg-sky-900/30 dark:text-sky-200">
-          Te faltan {hito.texto}.
-        </p>
-      )}
+        {hito && <p className="caja-info mt-4 text-center text-sm">Te faltan {hito.texto}.</p>}
 
-      <div className="mb-6 flex gap-2">
-        <button className="btn-primario flex-1" onClick={empezar} autoFocus>
-          Otra ({DURACION_S}s)
-        </button>
-        <button
-          className="rounded-lg border border-slate-300 px-4 text-sm dark:border-slate-600"
-          onClick={() => navegar('inicio')}
-        >
-          Salir
-        </button>
-      </div>
+        <div className="mt-5 flex gap-2">
+          <button className="btn-primario flex-1" onClick={empezar} autoFocus>
+            Otra ({DURACION_S} s)
+          </button>
+          <button className="btn-secundario" onClick={() => navegar('inicio')}>
+            Salir
+          </button>
+        </div>
+      </section>
 
       {resumen.fallados.length > 0 && (
-        <section>
-          <h3 className="mb-3 text-sm font-bold uppercase tracking-wide text-slate-500">
-            Lo que fallaste ({resumen.fallados.length})
-          </h3>
-          <div className="space-y-4">
+        <section className="tarjeta">
+          <h3 className="etiqueta mb-3 !text-fosforo-500">Lo que fallaste ({resumen.fallados.length})</h3>
+          <div className="space-y-5">
             {resumen.fallados.map((f, i) => {
               const correcta = f.pregunta.opciones.find((o) => o.correcta)
               return (
-                <div
-                  key={i}
-                  className="rounded-xl border border-slate-200 p-3 text-sm dark:border-slate-700"
-                >
-                  <p className="mb-2 font-medium">{f.pregunta.pregunta}</p>
-                  <p className="mb-2 rounded-lg bg-rose-50 p-2 dark:bg-rose-900/20">
-                    <span className="font-semibold">Elegiste:</span> {f.elegida.texto}.{' '}
-                    {f.elegida.explicacion}
+                <div key={i} className="space-y-2 border-t border-fosforo-900 pt-4 first:border-0 first:pt-0">
+                  <p className="font-semibold leading-snug text-fosforo-50">{f.pregunta.pregunta}</p>
+                  <p className="caja-no">
+                    <span className="caja-rotulo text-peligro">Elegiste:</span> {conPunto(f.elegida.texto)} {sinRotulo(f.elegida.explicacion)}
                   </p>
-                  <p className="rounded-lg bg-emerald-50 p-2 dark:bg-emerald-900/20">
-                    <span className="font-semibold">Era:</span> {correcta.texto}.{' '}
-                    {correcta.explicacion}
+                  <p className="caja-ok">
+                    <span className="caja-rotulo text-fosforo-500">Era:</span> {conPunto(correcta.texto)} {sinRotulo(correcta.explicacion)}
                   </p>
                 </div>
               )

@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { EstadoContexto } from './estado.js'
 import { cargar, guardar } from './lib/storage.js'
 import { cargarExamenes, obtenerIndice } from './lib/contenido.js'
+import { leccionDe } from './lib/aprendizaje.js'
+import { voz } from './lib/voz.js'
 import Home from './pages/Home.jsx'
 import Session from './pages/Session.jsx'
 import Rafaga from './pages/Rafaga.jsx'
@@ -12,6 +14,30 @@ import Reel from './pages/Reel.jsx'
 import Metodo from './pages/Metodo.jsx'
 import Pomodoro from './components/Pomodoro.jsx'
 import StreakBadge from './components/StreakBadge.jsx'
+import LluviaMatrix from './components/LluviaMatrix.jsx'
+import {
+  IcoAjustes,
+  IcoAprender,
+  IcoInicio,
+  IcoMetodo,
+  IcoProgreso,
+  IcoRafaga,
+  IcoReel,
+} from './components/Iconos.jsx'
+
+const PRINCIPAL = [
+  { id: 'inicio', etiqueta: 'Inicio', Icono: IcoInicio },
+  { id: 'aprender', etiqueta: 'Aprender', Icono: IcoAprender },
+  { id: 'reel', etiqueta: 'Reel', Icono: IcoReel },
+  { id: 'rafaga', etiqueta: 'Ráfaga', Icono: IcoRafaga },
+  { id: 'progreso', etiqueta: 'Progreso', Icono: IcoProgreso },
+]
+const SECUNDARIA = [
+  { id: 'metodo', etiqueta: 'Mi método', Icono: IcoMetodo },
+  { id: 'ajustes', etiqueta: 'Ajustes', Icono: IcoAjustes },
+]
+// Pantallas donde tiene sentido la nota legal (no mientras estudias).
+const CON_PIE = new Set(['inicio', 'progreso', 'metodo', 'ajustes'])
 
 export default function App() {
   const [estado, setEstado] = useState(() => cargar())
@@ -35,20 +61,37 @@ export default function App() {
     })
   }
 
-  // Tema oscuro por defecto, con toggle persistente.
+  // La voz se prepara al abrir (las voces del navegador tardan en llegar).
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', estado.ajustes.tema === 'oscuro')
-  }, [estado.ajustes.tema])
+    voz.iniciar()
+  }, [])
+  useEffect(() => {
+    voz.configurar({ preferida: estado.ajustes.vozPreferida ?? null, velocidad: estado.ajustes.vozVelocidad ?? 1 })
+  }, [estado.ajustes.vozPreferida, estado.ajustes.vozVelocidad])
+
+  // Al cambiar de pantalla, arriba del todo.
+  useEffect(() => {
+    window.scrollTo?.(0, 0)
+  }, [vista])
+
+  // La lluvia revela términos de los temas que ya aprendiste.
+  const terminos = useMemo(() => {
+    const lista = []
+    for (const e of carga.examenes) {
+      const ap = estado.aprendizaje?.[e.meta.codigo]
+      if (!ap) continue
+      for (const d of e.datos.dominios) {
+        if (ap[d.id]?.estado === 'aprendido') lista.push(...(leccionDe(d).claves || []))
+      }
+    }
+    return lista
+  }, [carga.examenes, estado.aprendizaje])
 
   if (carga.error) {
     return (
-      <main className="mx-auto max-w-xl p-8" role="alert">
-        <h1 className="mb-4 text-xl font-bold text-red-600 dark:text-red-400">
-          Error al cargar el contenido
-        </h1>
-        <pre className="whitespace-pre-wrap rounded-lg bg-slate-800 p-4 text-sm text-red-200">
-          {carga.error}
-        </pre>
+      <main className="relative z-10 mx-auto max-w-xl p-8" role="alert">
+        <h1 className="mb-4 text-xl font-bold text-peligro">Error al cargar el contenido</h1>
+        <pre className="tarjeta whitespace-pre-wrap text-sm text-fosforo-100">{carga.error}</pre>
       </main>
     )
   }
@@ -60,6 +103,9 @@ export default function App() {
     vista === 'rafaga' ||
     vista === 'reel'
 
+  // El Reel ocupa toda la pantalla: sin barras, solo la lluvia detrás.
+  const inmersivo = vista === 'reel'
+
   const contexto = {
     estado,
     actualizar,
@@ -69,51 +115,79 @@ export default function App() {
     navegar: setVista,
   }
 
-  const navBoton = (id, etiqueta) => (
+  const marca = (
     <button
-      className={`whitespace-nowrap rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors ${
-        vista === id
-          ? 'bg-slate-200 text-slate-900 dark:bg-slate-700 dark:text-white'
-          : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
-      }`}
-      aria-current={vista === id ? 'page' : undefined}
-      onClick={() => setVista(id)}
+      className="whitespace-nowrap font-mono text-base font-bold tracking-[0.12em] text-fosforo-50 sm:text-lg"
+      onClick={() => setVista('inicio')}
+      aria-label="Estudio, ir al inicio"
     >
-      {etiqueta}
+      <span className="text-fosforo-500">&gt;</span> ESTUDIO
+      <span className="cursor" aria-hidden="true" />
     </button>
   )
 
   return (
     <EstadoContexto.Provider value={contexto}>
-      <div className="flex min-h-screen flex-col">
-        <header className="border-b border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
-          <div className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-4 pt-3">
-            <button
-              className="text-lg font-black text-slate-900 dark:text-white"
-              onClick={() => setVista('inicio')}
-            >
-              Estu<span className="text-sky-500">dio</span>
-            </button>
-            <div className="flex items-center gap-3">
+      <LluviaMatrix ajuste={estado.ajustes.lluvia ?? null} terminos={terminos} />
+
+      <div className="relative z-10 flex min-h-screen flex-col lg:pl-60">
+        {/* Barra superior: móvil y tableta */}
+        <header
+          className={`sticky top-0 z-30 border-b border-fosforo-900 bg-black/90 backdrop-blur-sm lg:hidden ${inmersivo ? 'hidden' : ''}`}
+        >
+          <div className="mx-auto flex max-w-2xl items-center justify-between gap-2 px-4 py-2.5">
+            {marca}
+            <div className="flex items-center gap-1">
               <StreakBadge racha={estado.racha} />
-              <Pomodoro ocultarContador={enItem} />
+              <Pomodoro ocultarContador={enItem} compacto />
+              {SECUNDARIA.map(({ id, etiqueta, Icono }) => (
+                <button
+                  key={id}
+                  className={`flex h-11 w-11 items-center justify-center rounded-md transition-colors ${
+                    vista === id ? 'text-fosforo-500' : 'text-fosforo-300 hover:text-fosforo-50'
+                  }`}
+                  aria-label={etiqueta}
+                  aria-current={vista === id ? 'page' : undefined}
+                  onClick={() => setVista(id)}
+                >
+                  <Icono className="h-5 w-5" />
+                </button>
+              ))}
             </div>
           </div>
-          <nav
-            className="mx-auto flex max-w-3xl items-center gap-1 overflow-x-auto px-3 py-2"
-            aria-label="Navegación principal"
-          >
-            {navBoton('inicio', '🏠 Inicio')}
-            {navBoton('aprender', '📖 Aprender')}
-            {navBoton('reel', '🎬 Reel')}
-            {navBoton('rafaga', '⚡ Ráfaga')}
-            {navBoton('progreso', '📈 Progreso')}
-            {navBoton('metodo', '🧠 Mi método')}
-            {navBoton('ajustes', '⚙️')}
-          </nav>
         </header>
 
-        <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6">
+        {/* Carril lateral: escritorio */}
+        <aside
+          className={`fixed inset-y-0 left-0 z-30 hidden w-60 flex-col border-r border-fosforo-900 bg-black/90 px-4 py-6 ${inmersivo ? '' : 'lg:flex'}`}
+        >
+          <div className="mb-8 px-2">{marca}</div>
+          <nav className="flex flex-1 flex-col gap-1" aria-label="Navegación principal">
+            {[...PRINCIPAL, ...SECUNDARIA].map(({ id, etiqueta, Icono }, i) => (
+              <button
+                key={id}
+                className={`flex items-center gap-3 rounded-md border px-3 py-2.5 text-left font-mono text-sm transition-colors ${
+                  i === PRINCIPAL.length ? 'mt-6' : ''
+                } ${
+                  vista === id
+                    ? 'border-fosforo-700 bg-fosforo-900/40 font-bold text-fosforo-50 shadow-fosforo'
+                    : 'border-transparent text-fosforo-300 hover:bg-fosforo-950 hover:text-fosforo-50'
+                }`}
+                aria-current={vista === id ? 'page' : undefined}
+                onClick={() => setVista(id)}
+              >
+                <Icono className={`h-5 w-5 ${vista === id ? 'text-fosforo-500' : ''}`} />
+                {etiqueta}
+              </button>
+            ))}
+          </nav>
+          <div className="flex items-center justify-between gap-2 border-t border-fosforo-900 pt-4">
+            <StreakBadge racha={estado.racha} />
+            <Pomodoro ocultarContador={enItem} />
+          </div>
+        </aside>
+
+        <main className="mx-auto w-full max-w-2xl flex-1 px-4 pb-28 pt-5 lg:pb-12 lg:pt-10">
           {vista === 'inicio' && <Home />}
           {vista === 'sesion' && <Session />}
           {vista === 'rafaga' && <Rafaga />}
@@ -122,16 +196,43 @@ export default function App() {
           {vista === 'aprender' && <Aprender key={examenActivo?.meta?.codigo} />}
           {vista === 'reel' && <Reel key={examenActivo?.meta?.codigo} />}
           {vista === 'metodo' && <Metodo />}
+
+          {CON_PIE.has(vista) && (
+            <footer className="mt-8 rounded-md border border-fosforo-900 bg-black/85 px-4 py-3 text-center text-xs leading-relaxed text-fosforo-300">
+              <p>{examenActivo?.datos?.notaLegal}</p>
+              <p className="mt-1">Esta app entrena conocimiento y razonamiento; no reemplaza los labs reales.</p>
+            </footer>
+          )}
         </main>
 
-        <footer className="border-t border-slate-200 px-4 py-4 text-center text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400">
-          <p className="mx-auto max-w-2xl">
-            {examenActivo?.datos?.notaLegal}
-          </p>
-          <p className="mx-auto mt-2 max-w-2xl font-medium">
-            Esta app entrena conocimiento y razonamiento; no reemplaza los labs reales.
-          </p>
-        </footer>
+        {/* Barra inferior: móvil y tableta. El pulgar llega a todo. */}
+        <nav
+          className={`fixed inset-x-0 bottom-0 z-30 border-t border-fosforo-900 bg-black/95 backdrop-blur-sm lg:hidden ${inmersivo ? 'hidden' : ''}`}
+          style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+          aria-label="Navegación principal"
+        >
+          <div className="mx-auto grid max-w-2xl grid-cols-5">
+            {PRINCIPAL.map(({ id, etiqueta, Icono }) => (
+              <button
+                key={id}
+                className={`relative flex min-h-[56px] flex-col items-center justify-center gap-0.5 font-mono text-[11px] transition-colors ${
+                  vista === id ? 'font-bold text-fosforo-500' : 'text-fosforo-300 hover:text-fosforo-50'
+                }`}
+                aria-current={vista === id ? 'page' : undefined}
+                onClick={() => setVista(id)}
+              >
+                {vista === id && (
+                  <span
+                    className="absolute inset-x-4 top-0 h-0.5 rounded-full bg-fosforo-500 shadow-[0_0_10px_rgba(0,255,65,.9)]"
+                    aria-hidden="true"
+                  />
+                )}
+                <Icono className="h-5 w-5" />
+                {etiqueta}
+              </button>
+            ))}
+          </div>
+        </nav>
       </div>
     </EstadoContexto.Provider>
   )
