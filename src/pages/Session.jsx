@@ -37,11 +37,12 @@ export default function Session() {
   const terminada = sesion.terminada || sesion.indice >= sesion.items.length
 
   if (terminada) {
-    const cerrar = () =>
+    const cerrar = () => {
       actualizar((s) => {
         s.sesion = null
-        navegar('inicio')
       })
+      navegar('inicio')
+    }
     const otra = () => {
       const construir = (modo) =>
         construirSesion({ examen: examen.datos, leitner: datosExamen.leitner, tamano: estado.ajustes.tamanoSesion, modo })
@@ -68,7 +69,7 @@ export default function Session() {
     return (
       <div className="tarjeta text-center">
         <p className="mb-4 text-sm text-fosforo-300">Este item ya no existe en el contenido.</p>
-        <button className="btn-primario" onClick={() => actualizar((s) => { s.sesion = null; navegar('inicio') })}>
+        <button className="btn-primario" onClick={() => { actualizar((s) => { s.sesion = null }); navegar('inicio') }}>
           Volver al inicio
         </button>
       </div>

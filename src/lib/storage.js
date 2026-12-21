@@ -39,24 +39,66 @@ export function estadoInicial() {
   }
 }
 
-/** Migra un objeto crudo leído de localStorage al esquema actual. */
+const esObjeto = (x) => !!x && typeof x === 'object' && !Array.isArray(x)
+const objeto = (x) => (esObjeto(x) ? x : {})
+const FECHA = /^\d{4}-\d{2}-\d{2}$/
+
+/**
+ * Migra un objeto crudo leído de localStorage (o de un archivo importado) al
+ * esquema actual. Nunca devuelve algo que rompa la app: cada parte que no
+ * tenga la forma esperada se sustituye por su valor por defecto. Un archivo
+ * con "examenes": null dejaba la pantalla en blanco para siempre.
+ */
 export function migrar(crudo) {
-  if (!crudo || typeof crudo !== 'object') return estadoInicial()
-  if (crudo.schemaVersion === SCHEMA_VERSION) {
-    // Merge superficial con los defaults para tolerar claves nuevas.
-    const base = estadoInicial()
-    return {
-      ...base,
-      ...crudo,
-      ajustes: { ...base.ajustes, ...(crudo.ajustes || {}) },
-      racha: { ...base.racha, ...(crudo.racha || {}) },
-      rafaga: { ...base.rafaga, ...(crudo.rafaga || {}) },
-      aprendizaje: { ...base.aprendizaje, ...(crudo.aprendizaje || {}) },
-      reel: { ...base.reel, ...(crudo.reel || {}) },
-    }
-  }
+  if (!esObjeto(crudo)) return estadoInicial()
   // Versión desconocida (futura o corrupta): no arriesgamos, estado limpio.
-  return estadoInicial()
+  if (crudo.schemaVersion !== SCHEMA_VERSION) return estadoInicial()
+
+  const base = estadoInicial()
+  const examenes = {}
+  for (const [codigo, v] of Object.entries(objeto(crudo.examenes))) {
+    if (!esObjeto(v)) continue
+    examenes[codigo] = { ...v, xp: Number.isFinite(v.xp) ? Math.max(0, v.xp) : 0, leitner: objeto(v.leitner) }
+  }
+  const soloObjetos = (x) => Object.fromEntries(Object.entries(objeto(x)).filter(([, v]) => esObjeto(v)))
+
+  const ajustes = { ...base.ajustes, ...objeto(crudo.ajustes) }
+  if (![5, 10, 15].includes(ajustes.tamanoSesion)) ajustes.tamanoSesion = base.ajustes.tamanoSesion
+
+  const r = objeto(crudo.racha)
+  const racha = {
+    dias: Number.isFinite(r.dias) && r.dias > 0 ? Math.floor(r.dias) : 0,
+    ultimoDia: typeof r.ultimoDia === 'string' && FECHA.test(r.ultimoDia) ? r.ultimoDia : null,
+  }
+  if (!racha.ultimoDia) racha.dias = 0
+
+  const ses = crudo.sesion
+  const sesion =
+    esObjeto(ses) &&
+    typeof ses.examen === 'string' &&
+    Array.isArray(ses.items) &&
+    ses.items.every((it) => esObjeto(it) && typeof it.id === 'string') &&
+    Number.isInteger(ses.indice) &&
+    ses.indice >= 0
+      ? ses
+      : null
+
+  const reel = { ...base.reel, ...objeto(crudo.reel) }
+  for (const k of ['mejorRacha', 'jugadas']) if (!Number.isFinite(reel[k])) reel[k] = 0
+
+  return {
+    ...base,
+    ...crudo,
+    schemaVersion: SCHEMA_VERSION,
+    ajustes,
+    examenActivo: typeof crudo.examenActivo === 'string' ? crudo.examenActivo : null,
+    examenes,
+    rafaga: soloObjetos(crudo.rafaga),
+    sesion,
+    racha,
+    aprendizaje: soloObjetos(crudo.aprendizaje),
+    reel,
+  }
 }
 
 /** Carga el estado desde localStorage (o el inicial si no existe/está corrupto). */
@@ -82,7 +124,8 @@ export function exportar(estado) {
 
 /**
  * Valida e importa un progreso exportado.
- * @throws {Error} si el JSON es inválido o el schemaVersion no es compatible
+ * @throws {Error} si no es un progreso de esta app: JSON inválido, otra
+ *   versión, o sin la parte de los cursos (importarlo borraría lo que hay).
  */
 export function importar(texto) {
   let obj
@@ -91,8 +134,11 @@ export function importar(texto) {
   } catch {
     throw new Error('El archivo no es un JSON válido.')
   }
-  if (!obj || obj.schemaVersion !== SCHEMA_VERSION) {
-    throw new Error(`schemaVersion incompatible: se esperaba ${SCHEMA_VERSION}.`)
+  if (!esObjeto(obj) || obj.schemaVersion !== SCHEMA_VERSION) {
+    throw new Error(`no es un progreso de Estudio (schemaVersion ${SCHEMA_VERSION}).`)
+  }
+  if (!esObjeto(obj.examenes) || !esObjeto(obj.ajustes)) {
+    throw new Error('al archivo le faltan partes (cursos o ajustes). No se ha cambiado nada.')
   }
   return migrar(obj)
 }

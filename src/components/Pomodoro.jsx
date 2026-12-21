@@ -47,7 +47,7 @@ export default function Pomodoro({ ocultarContador = false, compacto = false }) 
   const mmss = `${String(Math.floor(restante / 60)).padStart(2, '0')}:${String(restante % 60).padStart(2, '0')}`
 
   const botonCls =
-    'flex h-11 items-center gap-1.5 rounded-md px-2 font-mono text-xs tabular-nums text-fosforo-300 transition-colors hover:text-fosforo-50'
+    'flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-md px-2 font-mono text-xs tabular-nums text-fosforo-300 transition-colors hover:text-fosforo-50'
 
   return (
     <div className="relative flex items-center">

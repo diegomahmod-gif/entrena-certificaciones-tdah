@@ -197,7 +197,7 @@ export default function Reel() {
     if (elegida) traerALaVista(resultado.current)
   }, [elegida])
 
-  // Teclado: 1-3 o A-C responden, espacio o Intro siguen, Esc sale.
+  // Teclado: 1-3 o A-C responden, 4 o D es "No sé", espacio o Intro siguen, Esc sale.
   useEffect(() => {
     const alPulsar = (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return
@@ -206,6 +206,8 @@ export default function Reel() {
       if (!elegida) {
         const i = '123'.indexOf(e.key) !== -1 ? '123'.indexOf(e.key) : 'abc'.indexOf(e.key.toLowerCase())
         if (i >= 0 && opciones[i]) responder(opciones[i])
+        // "No sé" es el cuarto botón: 4, D, 0, N o ?.
+        else if ('40?'.includes(e.key) || 'dn'.includes(e.key.toLowerCase())) responder({ noSe: true })
       } else if (e.key === ' ' || e.key === 'Enter') {
         e.preventDefault()
         avanzar()

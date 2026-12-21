@@ -123,6 +123,21 @@
   .chip-activo {
     @apply border-fosforo-500 bg-fosforo-500 font-bold text-fosforo-950;
   }
+  /* Zona de toque de 44 px sin cambiar el tamaño que se ve (el dedo acierta
+     aunque el chip mida 40 y el enlace, una línea de texto). */
+  .chip::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 -4px 0;
+  }
+  .enlace-discreto {
+    position: relative;
+  }
+  .enlace-discreto::after {
+    content: '';
+    position: absolute;
+    inset: -12px -6px;
+  }
 
   /* ---------- Opciones de respuesta ---------- */
   .opcion {
@@ -258,6 +273,9 @@
   .campo {
     @apply rounded-md border border-fosforo-800 bg-black/70 px-3 py-2 font-mono text-sm text-fosforo-100
       placeholder:text-fosforo-600 focus:border-fosforo-500 focus:outline-none;
+  }
+  select.campo {
+    min-height: 44px;
   }
 }
 

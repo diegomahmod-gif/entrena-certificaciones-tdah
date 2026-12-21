@@ -23,11 +23,11 @@ export default function Progress() {
 
   return (
     <div className="encender">
-      <div className="tarjeta mb-4 flex items-center justify-between gap-3 !py-3">
+      <div className="tarjeta mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 !py-3">
         <h1 className="titulo">Progreso</h1>
-        <label className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-fosforo-300">
+        <label className="flex min-w-0 items-center gap-2 font-mono text-xs uppercase tracking-wider text-fosforo-300">
           Curso
-          <select className="campo" value={examen.meta.codigo} onChange={(e) => setCodigo(e.target.value)}>
+          <select className="campo min-w-0 max-w-full" value={examen.meta.codigo} onChange={(e) => setCodigo(e.target.value)}>
             {examenes.map((ex) => (
               <option key={ex.meta.codigo} value={ex.meta.codigo}>
                 {ex.meta.codigo}

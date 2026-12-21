@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { EstadoContexto } from './estado.js'
-import { cargar, guardar } from './lib/storage.js'
+import { CLAVE_RAIZ, cargar, guardar } from './lib/storage.js'
 import { cargarExamenes, obtenerIndice } from './lib/contenido.js'
 import { leccionDe } from './lib/aprendizaje.js'
 import { voz } from './lib/voz.js'
@@ -36,12 +36,16 @@ const SECUNDARIA = [
   { id: 'metodo', etiqueta: 'Mi método', Icono: IcoMetodo },
   { id: 'ajustes', etiqueta: 'Ajustes', Icono: IcoAjustes },
 ]
+// Pantallas a las que se puede volver con el botón Atrás.
+const VISTAS = new Set([...PRINCIPAL, ...SECUNDARIA].map((x) => x.id).concat('sesion'))
 // Pantallas donde tiene sentido la nota legal (no mientras estudias).
 const CON_PIE = new Set(['inicio', 'progreso', 'metodo', 'ajustes'])
 
 export default function App() {
   const [estado, setEstado] = useState(() => cargar())
   const [vista, setVista] = useState('inicio')
+  const vistaActual = useRef('inicio')
+  const atrasPropio = useRef(0)
   // Modo concentración: lo activa la pantalla que está en mitad de un ejercicio.
   const [foco, setFoco] = useState(false)
 
@@ -62,6 +66,58 @@ export default function App() {
       return resultado
     })
   }
+
+  // Botón Atrás (del móvil o del navegador): desde cualquier pantalla vuelve a
+  // Inicio, y desde Inicio sale de la app. Antes sacaba de la app desde donde
+  // fuera. El historial tiene como mucho dos niveles: [Inicio, pantalla].
+  useEffect(() => {
+    try {
+      window.history.replaceState({ vista: 'inicio' }, '')
+    } catch {
+      /* sin historial (vista previa incrustada): se navega igual */
+    }
+    const alVolver = (e) => {
+      if (atrasPropio.current > 0) {
+        atrasPropio.current -= 1
+        return
+      }
+      const v = VISTAS.has(e.state?.vista) ? e.state.vista : 'inicio'
+      vistaActual.current = v
+      setVista(v)
+    }
+    window.addEventListener('popstate', alVolver)
+    return () => window.removeEventListener('popstate', alVolver)
+  }, [])
+
+  const navegar = useCallback((v) => {
+    const actual = vistaActual.current
+    if (v === actual) return
+    try {
+      const h = window.history
+      if (v === 'inicio') {
+        // Se quita el nivel de arriba: así, Atrás desde Inicio sale de la app.
+        if (h.state?.vista && h.state.vista !== 'inicio') {
+          atrasPropio.current += 1
+          h.back()
+        }
+      } else if (actual === 'inicio') h.pushState({ vista: v }, '')
+      else h.replaceState({ vista: v }, '')
+    } catch {
+      /* sin historial: se navega igual */
+    }
+    vistaActual.current = v
+    setVista(v)
+  }, [])
+
+  // Si la app está abierta en dos pestañas, la que no escribió se pone al día:
+  // antes la segunda guardaba encima con su copia vieja y se perdía progreso.
+  useEffect(() => {
+    const alCambiar = (e) => {
+      if (e.key === CLAVE_RAIZ || e.key === null) setEstado(cargar())
+    }
+    window.addEventListener('storage', alCambiar)
+    return () => window.removeEventListener('storage', alCambiar)
+  }, [])
 
   // La voz se prepara al abrir (las voces del navegador tardan en llegar).
   useEffect(() => {
@@ -99,7 +155,8 @@ export default function App() {
   }
 
   const codigoActivo = estado.examenActivo ?? obtenerIndice().examenes[0]?.codigo
-  const examenActivo = carga.examenes.find((e) => e.meta.codigo === codigoActivo)
+  // Si el curso guardado ya no existe (se renombró), el primero de la lista.
+  const examenActivo = carga.examenes.find((e) => e.meta.codigo === codigoActivo) ?? carga.examenes[0]
   const enItem =
     (vista === 'sesion' && estado.sesion && !estado.sesion.terminada) ||
     vista === 'rafaga' ||
@@ -117,14 +174,14 @@ export default function App() {
     examenes: carga.examenes,
     examenActivo,
     vista,
-    navegar: setVista,
+    navegar,
     setFoco,
   }
 
   const marca = (
     <button
       className="whitespace-nowrap font-mono text-base font-bold tracking-[0.12em] text-fosforo-50 sm:text-lg"
-      onClick={() => setVista('inicio')}
+      onClick={() => navegar('inicio')}
       aria-label="Estudio, ir al inicio"
     >
       <span className="text-fosforo-500">&gt;</span> ESTUDIO
@@ -154,7 +211,7 @@ export default function App() {
                   }`}
                   aria-label={etiqueta}
                   aria-current={vista === id ? 'page' : undefined}
-                  onClick={() => setVista(id)}
+                  onClick={() => navegar(id)}
                 >
                   <Icono className="h-5 w-5" />
                 </button>
@@ -180,7 +237,7 @@ export default function App() {
                     : 'border-transparent text-fosforo-300 hover:bg-fosforo-950 hover:text-fosforo-50'
                 }`}
                 aria-current={vista === id ? 'page' : undefined}
-                onClick={() => setVista(id)}
+                onClick={() => navegar(id)}
               >
                 <Icono className={`h-5 w-5 ${vista === id ? 'text-fosforo-500' : ''}`} />
                 {etiqueta}
@@ -225,7 +282,7 @@ export default function App() {
                   vista === id ? 'font-bold text-fosforo-500' : 'text-fosforo-300 hover:text-fosforo-50'
                 }`}
                 aria-current={vista === id ? 'page' : undefined}
-                onClick={() => setVista(id)}
+                onClick={() => navegar(id)}
               >
                 {vista === id && (
                   <span
