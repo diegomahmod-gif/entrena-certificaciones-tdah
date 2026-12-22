@@ -26,6 +26,23 @@ jobs:
       - run: npm ci
       - run: npm run test -- --run
       - run: npm run build
+      # Los clips de voz cifrados viven en la rama «voz» (carpeta voz/), fuera
+      # del historial de main. Si la rama existe, sustituyen a public/voz.
+      - name: Clips de voz cifrados
+        run: |
+          if git ls-remote --exit-code --heads origin voz > /dev/null; then
+            git fetch --depth=1 origin voz
+            rm -rf dist/voz
+            git archive FETCH_HEAD voz | tar -x -C dist
+            esperado=$(git ls-tree -r --name-only FETCH_HEAD voz | wc -l)
+            copiado=$(find dist/voz -type f | wc -l)
+            echo "Clips de voz: $copiado archivos de $esperado"
+            test "$copiado" -eq "$esperado"
+          else
+            echo "No hay rama voz: se publica el manifiesto vacío de public/voz"
+          fi
+          node -e "const m = JSON.parse(require('fs').readFileSync('dist/voz/manifest.json', 'utf8')); if (!Array.isArray(m.clips)) process.exit(1); console.log('Manifiesto de voz válido:', m.clips.length, 'clips', m.cifrado ? 'cifrados' : 'sin cifrar')"
+          du -sh dist
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

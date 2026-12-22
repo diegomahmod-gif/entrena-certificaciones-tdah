@@ -78,8 +78,13 @@ python cifrar_voz.py <carpeta con los .mp3> <carpeta de salida>
   guarda en ningún sitio y, a propósito, no se puede pasar por parámetro.
   Mínimo 4 palabras y 20 letras; conviene guardarla en un gestor de contraseñas.
 - Escribe un `<huella>.bin` por clip y un `manifest.json` con el bloque
-  `cifrado`. El contenido de la carpeta de salida es lo que va a `public/voz/`.
+  `cifrado`. El contenido de la carpeta de salida es lo que se publica.
   La carpeta con los `.mp3` no sale del computador donde se grabaron.
+- Lo cifrado no va a `main`: va a la carpeta `voz/` de la rama `voz`, para no
+  cargar el historial del código con audio. Al publicar, el flujo de despliegue
+  copia esa carpeta al sitio en lugar de `public/voz/`, que solo trae el
+  manifiesto vacío para el desarrollo local. Después de cambiar la rama `voz`
+  hay que lanzar el despliegue de `main` (a mano o con el siguiente cambio).
 - Al ejecutarlo otra vez solo cifra lo nuevo y exige la misma frase, para que
   los aparatos que ya la tienen sigan abriendo. `--nueva-frase` empieza de cero
   (habrá que escribir la frase nueva en cada aparato) y `--limpiar` borra de la
