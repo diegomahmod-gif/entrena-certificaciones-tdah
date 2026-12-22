@@ -35,6 +35,11 @@ export const IcoReel = hacer(
   </>,
 )
 export const IcoRafaga = hacer(<path d="M13 2.5L5 13.5h6l-1 8 9-12h-6z" />)
+// Dos espadas cruzadas: la Arena.
+export const IcoArena = hacer(
+  <path d="M4 4l12.500 12.500M20 4L7.500 16.500M14.500 18.500l4-4M5.500 14.500l4 4M17.500 17.500L20 20M6.500 17.500L4 20" />,
+)
+export const IcoCandado = hacer(<path d="M7.500 11V8a4.500 4.500 0 0 1 9 0v3M6 11h12v9H6zM12 14.500v2" />)
 export const IcoProgreso = hacer(<path d="M3.5 20h17M6.5 20v-7M12 20V5M17.5 20v-10" />)
 export const IcoMetodo = hacer(
   <>

@@ -7,6 +7,7 @@ import { voz } from './lib/voz.js'
 import Home from './pages/Home.jsx'
 import Session from './pages/Session.jsx'
 import Rafaga from './pages/Rafaga.jsx'
+import Arena from './pages/Arena.jsx'
 import Progress from './pages/Progress.jsx'
 import Settings from './pages/Settings.jsx'
 import Aprender from './pages/Aprender.jsx'
@@ -18,6 +19,7 @@ import LluviaMatrix from './components/LluviaMatrix.jsx'
 import {
   IcoAjustes,
   IcoAprender,
+  IcoArena,
   IcoInicio,
   IcoMetodo,
   IcoProgreso,
@@ -25,13 +27,17 @@ import {
   IcoReel,
 } from './components/Iconos.jsx'
 
-const PRINCIPAL = [
-  { id: 'inicio', etiqueta: 'Inicio', Icono: IcoInicio },
-  { id: 'aprender', etiqueta: 'Aprender', Icono: IcoAprender },
-  { id: 'reel', etiqueta: 'Reel', Icono: IcoReel },
-  { id: 'rafaga', etiqueta: 'Ráfaga', Icono: IcoRafaga },
-  { id: 'progreso', etiqueta: 'Progreso', Icono: IcoProgreso },
-]
+const INICIO = { id: 'inicio', etiqueta: 'Inicio', Icono: IcoInicio }
+const APRENDER = { id: 'aprender', etiqueta: 'Aprender', Icono: IcoAprender }
+const REEL = { id: 'reel', etiqueta: 'Reel', Icono: IcoReel }
+const ARENA = { id: 'arena', etiqueta: 'Arena', Icono: IcoArena }
+const RAFAGA = { id: 'rafaga', etiqueta: 'Ráfaga', Icono: IcoRafaga }
+const PROGRESO = { id: 'progreso', etiqueta: 'Progreso', Icono: IcoProgreso }
+// Barra inferior del celular: cinco sitios y ni uno más (el pulgar no acierta
+// a seis). La Ráfaga sigue en Inicio, en "Otros modos", y en el carril del PC.
+const BARRA = [INICIO, APRENDER, REEL, ARENA, PROGRESO]
+// Carril lateral del escritorio: caben todos.
+const PRINCIPAL = [INICIO, APRENDER, REEL, ARENA, RAFAGA, PROGRESO]
 const SECUNDARIA = [
   { id: 'metodo', etiqueta: 'Mi método', Icono: IcoMetodo },
   { id: 'ajustes', etiqueta: 'Ajustes', Icono: IcoAjustes },
@@ -254,6 +260,7 @@ export default function App() {
           {vista === 'inicio' && <Home />}
           {vista === 'sesion' && <Session />}
           {vista === 'rafaga' && <Rafaga />}
+          {vista === 'arena' && <Arena key={examenActivo?.meta?.codigo} />}
           {vista === 'progreso' && <Progress />}
           {vista === 'ajustes' && <Settings />}
           {vista === 'aprender' && <Aprender key={examenActivo?.meta?.codigo} />}
@@ -275,7 +282,7 @@ export default function App() {
           aria-label="Navegación principal"
         >
           <div className="mx-auto grid max-w-2xl grid-cols-5">
-            {PRINCIPAL.map(({ id, etiqueta, Icono }) => (
+            {BARRA.map(({ id, etiqueta, Icono }) => (
               <button
                 key={id}
                 className={`relative flex min-h-[56px] flex-col items-center justify-center gap-0.5 font-mono text-[11px] transition-colors ${

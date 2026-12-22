@@ -384,6 +384,91 @@
   }
 }
 
+/* ---------- Arena ---------- */
+/* Cara de un luchador: el emoji se tiñe de fósforo (rojo en los jefes) para
+   que no rompa el ambiente y se vea igual en cualquier aparato. */
+.avatar {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid theme('colors.fosforo.700');
+  border-radius: 0.375rem;
+  background: rgba(0, 0, 0, 0.7);
+  line-height: 1;
+}
+.avatar > span {
+  filter: grayscale(1) sepia(1) hue-rotate(70deg) saturate(3.2) brightness(1.05);
+}
+.avatar-jefe {
+  border-color: theme('colors.peligro.DEFAULT');
+}
+.avatar-jefe > span {
+  filter: grayscale(1) sepia(1) hue-rotate(-45deg) saturate(4.5);
+}
+/* Vida: como en un juego de pelea, las dos barras se vacían hacia fuera y lo
+   que queda toca el centro. */
+.vida {
+  height: 0.625rem;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(0, 59, 0, 0.7);
+}
+.vida > span {
+  display: block;
+  height: 100%;
+  background: theme('colors.fosforo.500');
+  box-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+  transform-origin: right;
+  transition: transform 0.35s ease-out;
+}
+.vida-rival > span {
+  background: theme('colors.peligro.DEFAULT');
+  box-shadow: none;
+  transform-origin: left;
+}
+/* Reloj de la pregunta. */
+.reloj {
+  height: 0.375rem;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(0, 59, 0, 0.7);
+}
+.reloj > span {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  transition: transform 0.1s linear;
+}
+/* El que recibe el golpe se sacude. */
+@keyframes sacudir {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+.sacudir {
+  display: inline-block;
+  animation: sacudir 0.32s ease-out;
+}
+/* "VS" de la presentación: entra de golpe. */
+.versus {
+  animation: saltar 0.45s ease-out both;
+  text-shadow: 0 0 18px rgba(0, 255, 65, 0.6);
+}
+
 /* Respeta prefers-reduced-motion: sin animaciones ni transiciones */
 @media (prefers-reduced-motion: reduce) {
   *,

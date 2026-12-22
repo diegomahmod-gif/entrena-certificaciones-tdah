@@ -59,6 +59,7 @@ export default function Metodo() {
       <Seccion numero="03" titulo="Para los huecos del día">
         <Lista>
           <li><B>Reel</B>, la pastilla azul: 5 preguntas con 15 segundos cada una, en la cola, el bus o entre series en el gimnasio. Pasa sola a la siguiente. Dos minutos ya cuentan para tu racha.</li>
+          <li><B>Arena</B>: el curso como un camino de niveles. En cada uno, un entreno, dos rivales y un jefe; ganar sube tu rating y tu liga. La meta del día son tres victorias, y lo que respondes cuenta para tus repasos.</li>
           <li><B>Ráfaga</B>: 60 segundos contrarreloj con rating que puede bajar. Para cuando quieres reto puro.</li>
           <li><B>Repasar</B>: las tarjetas que te tocan hoy según las cajas (hoy, 1, 3, 7 y 21 días).</li>
         </Lista>
