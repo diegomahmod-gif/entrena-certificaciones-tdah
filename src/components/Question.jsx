@@ -9,6 +9,7 @@ import { IcoAviso, IcoIdea, IcoReloj } from './Iconos.jsx'
 import { sinRotulo } from '../lib/texto.js'
 import { xpPorRespuesta } from '../lib/xp.js'
 import { traerALaVista } from '../lib/desplazar.js'
+import { usarGracia } from '../lib/gracia.js'
 
 function barajar(lista) {
   const copia = [...lista]
@@ -56,6 +57,8 @@ export default function Question({ data, onResuelto, textoSiguiente = 'Siguiente
   const correcta = opciones.find((o) => o.correcta)
   const respondida = elegida !== null
   const acerto = respondida && elegida.correcta
+  // Un doble toque no responde la pregunta que llega ni se salta el porqué.
+  const firme = usarGracia(`${data.id}|${respondida}`)
 
   const elegir = (opcion) => {
     if (respondida) return
@@ -105,14 +108,14 @@ export default function Question({ data, onResuelto, textoSiguiente = 'Siguiente
       {!respondida ? (
         <div className="grid gap-2.5" role="group" aria-label="Opciones de respuesta">
           {opciones.map((opcion, i) => (
-            <button key={i} className="opcion" onClick={() => elegir(opcion)}>
+            <button key={i} className="opcion" onClick={firme(() => elegir(opcion))}>
               <span className="opcion-tecla" aria-hidden="true">
                 {LETRAS[i]}
               </span>
               <span>{opcion.texto}</span>
             </button>
           ))}
-          <button className="opcion opcion-nose" onClick={() => elegir(NO_SE)}>
+          <button className="opcion opcion-nose" onClick={firme(() => elegir(NO_SE))}>
             <span className="opcion-tecla" aria-hidden="true">
               ?
             </span>
@@ -180,7 +183,7 @@ export default function Question({ data, onResuelto, textoSiguiente = 'Siguiente
           </div>
 
           <div className="accion-fija">
-            <button className="btn-primario" onClick={seguir}>
+            <button className="btn-primario" onClick={firme(seguir)}>
               {textoSiguiente}
             </button>
           </div>

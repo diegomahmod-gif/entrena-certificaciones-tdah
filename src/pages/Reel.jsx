@@ -15,6 +15,7 @@ import { voz } from '../lib/voz.js'
 import { LETRAS, guionDeReel } from '../lib/textosVoz.js'
 import { sinRotulo } from '../lib/texto.js'
 import { abrirEn, traerALaVista } from '../lib/desplazar.js'
+import { usarGracia } from '../lib/gracia.js'
 import { useInfoVoz } from '../lib/usarVoz.js'
 import { Dato } from '../components/SessionSummary.jsx'
 import { Veredicto } from '../components/Question.jsx'
@@ -78,6 +79,8 @@ export default function Reel() {
   const resultado = useRef(null)
 
   useAmbiente('calma')
+  // Un doble toque no responde la pregunta que llega ni se salta el porqué.
+  const firme = usarGracia(`${actual?.id}|${elegida !== null}|${fin}`)
 
   const siguiente = () => {
     const leitner = estado.examenes?.[codigo]?.leitner ?? {}
@@ -250,10 +253,10 @@ export default function Reel() {
             </div>
             <p className="mb-5 font-mono text-xs text-fosforo-300">Ya cuenta para tu racha de hoy.</p>
             <div className="grid gap-3">
-              <button className="btn-primario" onClick={otraTanda} autoFocus>
+              <button className="btn-primario" onClick={firme(otraTanda)} autoFocus>
                 Otra tanda
               </button>
-              <button className="btn-secundario" onClick={salir}>
+              <button className="btn-secundario" onClick={firme(salir)}>
                 Salir
               </button>
             </div>
@@ -366,7 +369,7 @@ export default function Reel() {
                 key={i}
                 disabled={respondida}
                 className={`opcion !bg-black/90 !py-3 font-semibold duration-500 ${letraOpcion} ${cls}`}
-                onClick={() => responder(o)}
+                onClick={firme(() => responder(o))}
               >
                 <span className="opcion-tecla" aria-hidden="true">
                   {respondida && o.correcta ? '✓' : respondida && o === elegida ? '✕' : 'ABC'[i]}
@@ -376,7 +379,7 @@ export default function Reel() {
             )
           })}
           {!respondida && (
-            <button className="opcion opcion-nose !bg-black/90 !py-2.5" onClick={() => responder({ noSe: true })}>
+            <button className="opcion opcion-nose !bg-black/90 !py-2.5" onClick={firme(() => responder({ noSe: true }))}>
               <span className="opcion-tecla" aria-hidden="true">
                 ?
               </span>
@@ -419,7 +422,7 @@ export default function Reel() {
         {/* "Siguiente" siempre a la vista: pegado abajo aunque el porqué sea largo. */}
         {respondida && (
           <div className="reel-sigue">
-            <button className="btn-primario" onClick={avanzar}>
+            <button className="btn-primario" onClick={firme(avanzar)}>
               {tanda.n >= TANDA ? 'Ver resultado' : 'Siguiente'}
             </button>
             {autoMs != null && (

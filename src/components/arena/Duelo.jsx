@@ -10,6 +10,7 @@ import { sonido } from '../../lib/sonido.js'
 import { ambiente } from '../../lib/ambiente.js'
 import { sinRotulo } from '../../lib/texto.js'
 import { traerALaVista } from '../../lib/desplazar.js'
+import { usarGracia } from '../../lib/gracia.js'
 import {
   abandonar,
   cerrarDuelo,
@@ -126,6 +127,8 @@ export default function Duelo({ partida, niveles, rating, alTerminar, alSalir })
 
   // Sin barras de navegación: un toque de más no te saca del duelo.
   useFoco(true)
+  // Ni un doble toque responde la pregunta que llega, se salta el porqué o te rinde.
+  const firme = usarGracia(`${fase}|${duelo.indice}|${!!revelado}|${saliendo}`)
 
   const despues = (ms, fn) => {
     esperas.current.push(setTimeout(fn, ms))
@@ -328,7 +331,7 @@ export default function Duelo({ partida, niveles, rating, alTerminar, alSalir })
         {barra}
         <button
           className="tarjeta visor encender block w-full text-center"
-          onClick={() => setFase('combate')}
+          onClick={firme(() => setFase('combate'))}
           aria-label={`Tú contra ${partida.rival.nombre}. Toca para empezar ya`}
         >
           <span className="etiqueta mb-5 block">{partida.titulo}</span>
@@ -416,7 +419,7 @@ export default function Duelo({ partida, niveles, rating, alTerminar, alSalir })
               <button className="btn-primario" onClick={() => setSaliendo(false)}>
                 Seguir peleando
               </button>
-              <button className="btn-secundario" onClick={salir}>
+              <button className="btn-secundario" onClick={firme(salir)}>
                 {esEntreno ? 'Salir del entreno' : 'Salir y perder'}
               </button>
             </div>
@@ -450,14 +453,14 @@ export default function Duelo({ partida, niveles, rating, alTerminar, alSalir })
               {!revelado ? (
                 <div className="grid gap-2.5" role="group" aria-label="Opciones de respuesta">
                   {pregunta.opciones.map((opcion, i) => (
-                    <button key={i} className="opcion" onClick={() => contestar(opcion)}>
+                    <button key={i} className="opcion" onClick={firme(() => contestar(opcion))}>
                       <span className="opcion-tecla" aria-hidden="true">
                         {LETRAS[i]}
                       </span>
                       <span>{opcion.texto}</span>
                     </button>
                   ))}
-                  <button className="opcion opcion-nose" onClick={() => contestar(null, { noSe: true })}>
+                  <button className="opcion opcion-nose" onClick={firme(() => contestar(null, { noSe: true }))}>
                     <span className="opcion-tecla" aria-hidden="true">
                       ?
                     </span>
@@ -505,7 +508,7 @@ export default function Duelo({ partida, niveles, rating, alTerminar, alSalir })
                     <span className="caja-rotulo text-fosforo-500">La correcta:</span> {sinRotulo(correcta?.explicacion)}
                   </p>
                   <div className="accion-fija">
-                    <button className="btn-primario" onClick={avanzar}>
+                    <button className="btn-primario" onClick={firme(avanzar)}>
                       {duelo.terminado ? 'Ver el resultado' : 'Seguir'}
                     </button>
                   </div>

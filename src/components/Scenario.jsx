@@ -2,10 +2,12 @@
 // → revelar respuesta esperada y razonamiento → autoevaluación.
 import { useState } from 'react'
 import { BotonesAutoevaluacion } from './Flashcard.jsx'
+import { usarGracia } from '../lib/gracia.js'
 
 export default function Scenario({ data, onResuelto }) {
   const [revelado, setRevelado] = useState(false)
   const [apunte, setApunte] = useState('')
+  const firme = usarGracia(data.id)
 
   return (
     <div>
@@ -25,7 +27,7 @@ export default function Scenario({ data, onResuelto }) {
             onChange={(e) => setApunte(e.target.value)}
           />
           <div className="accion-fija">
-            <button className="btn-primario" onClick={() => setRevelado(true)}>
+            <button className="btn-primario" onClick={firme(() => setRevelado(true))}>
               Mostrar respuesta esperada
             </button>
           </div>
