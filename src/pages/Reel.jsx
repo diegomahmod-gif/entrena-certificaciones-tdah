@@ -11,7 +11,8 @@ import { actualizarRacha, xpPorRespuesta } from '../lib/xp.js'
 import { sonido } from '../lib/sonido.js'
 import { reunirPreguntas } from '../lib/rafaga.js'
 import { ambiente, useAmbiente } from '../lib/ambiente.js'
-import { FRASES, voz } from '../lib/voz.js'
+import { voz } from '../lib/voz.js'
+import { LETRAS, guionDeReel } from '../lib/textosVoz.js'
 import { sinRotulo } from '../lib/texto.js'
 import { abrirEn, traerALaVista } from '../lib/desplazar.js'
 import { useInfoVoz } from '../lib/usarVoz.js'
@@ -55,6 +56,11 @@ export default function Reel() {
   const conVoz = estado.reel?.voz ?? true
   const auto = estado.reel?.auto ?? true
   const infoVoz = useInfoVoz()
+  // Sin voz posible en este aparato. Mientras las voces aún se buscan no se
+  // sabe, y no se avisa (antes salía un aviso falso al abrir).
+  // Los clips cifrados no cuentan hasta que se escribe la frase en este aparato.
+  const vozCerrada = infoVoz.nClips > 0 && infoVoz.cifrado && !infoVoz.abierta
+  const sinVoz = conVoz && infoVoz.cargada && (infoVoz.nClips === 0 || vozCerrada) && !infoVoz.hayVozEs
 
   const [actual, setActual] = useState(null)
   const [opciones, setOpciones] = useState([])
@@ -80,14 +86,17 @@ export default function Reel() {
     ultima.current = p.id
     const buena = p.opciones.find((o) => o.correcta)
     const malas = barajar(p.opciones.filter((o) => !o.correcta)).slice(0, 2)
-    const ops = barajar([buena, ...malas])
+    // Cuando la voz va a sonar, cada pregunta sale siempre con las mismas tres
+    // opciones y en el mismo orden: así está grabada, cada opción con su letra.
+    // Si este aparato va a leer en silencio, se barajan.
+    const ops = conVoz && !sinVoz ? guionDeReel(p).opciones : barajar([buena, ...malas])
     setActual(p)
     setOpciones(ops)
     setElegida(null)
     setAutoMs(null)
     setAutoParado(false)
     setT(SEGUNDOS)
-    if (conVoz) voz.decir([p.pregunta, ...ops.map((o) => o.texto)], { alCambiar: setLeyendo })
+    if (conVoz) voz.decir([p.pregunta, ...ops.map((o, i) => `${LETRAS[i]}, ${o.texto}`)], { alCambiar: setLeyendo })
     else setLeyendo(-1)
   }
 
@@ -162,20 +171,14 @@ export default function Reel() {
     if (elegida || !actual) return
     const acierto = !!op?.correcta
     setElegida(op)
-    const buena = actual.opciones.find((o) => o.correcta)
     if (acierto) sonido.acierto(racha)
     else sonido.fallo()
     if (acierto) ambiente.pulso('exito')
     else if (!op?.noSe) ambiente.pulso('error')
     if (conVoz) {
-      const frase = acierto
-        ? FRASES.correcto[tanda.n % FRASES.correcto.length]
-        : op?.tiempo
-          ? FRASES.tiempo
-          : op?.noSe
-            ? FRASES.noSe
-            : FRASES.eraEsta
-      voz.decir([frase, buena.texto], { alCambiar: () => setLeyendo(-1) })
+      // El veredicto y la respuesta suenan en una sola frase (ver textosVoz.js).
+      const guion = guionDeReel(actual)
+      voz.decir(acierto ? guion.acierto : guion.fallo, { alCambiar: () => setLeyendo(-1) })
     }
     const nuevaRacha = acierto ? racha + 1 : 0
     setRacha(nuevaRacha)
@@ -264,11 +267,6 @@ export default function Reel() {
   const respondida = elegida !== null
   const tiempoAgotado = respondida && elegida.tiempo
   const offset = CIRC * (1 - t / SEGUNDOS)
-  // Sin voz posible en este aparato. Mientras las voces aún se buscan no se
-  // sabe, y no se avisa (antes salía un aviso falso al abrir).
-  // Los clips cifrados no cuentan hasta que se escribe la frase en este aparato.
-  const vozCerrada = infoVoz.nClips > 0 && infoVoz.cifrado && !infoVoz.abierta
-  const sinVoz = conVoz && infoVoz.cargada && (infoVoz.nClips === 0 || vozCerrada) && !infoVoz.hayVozEs
   const numero = Math.min(tanda.n + (respondida ? 0 : 1), TANDA)
   // Que pregunta y opciones quepan en una pantalla: letra según el largo.
   const largo = actual.pregunta.length

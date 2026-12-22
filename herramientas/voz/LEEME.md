@@ -1,7 +1,7 @@
 # Voz clonada: de los textos de la app a los clips de audio
 
-La app lee en voz alta las preguntas y las opciones del modo Reel. Si existe un
-clip grabado para un texto, lo reproduce; si no, calla (o usa la voz latina del
+La app lee en voz alta el modo Reel y los versos de la Arena. Si existe un clip
+grabado para un texto, lo reproduce; si no, calla (o usa la voz latina del
 aparato que se haya elegido a mano en Ajustes). Aquí está lo necesario para
 grabar esos clips con el motor de voz, que corre fuera de este repositorio, y
 para publicarlos cifrados.
@@ -20,6 +20,28 @@ para publicarlos cifrados.
 | `cifrar_voz.py` | Cifra los clips con una frase para poder publicarlos. Solo biblioteca estándar. |
 | `pruebas_cifrar.py` | Pruebas del cifrador, con los vectores oficiales de AES-GCM: `python pruebas_cifrar.py` |
 | `muestra_cifrada.py` | Regenera `tests/fixtures/voz-cifrada`, la muestra con la que `tests/voz-cifrada.test.js` comprueba que la app abre lo que cifra `cifrar_voz.py`. |
+
+## Qué se graba de cada pregunta
+
+Seis clips, que salen de `guionDeReel()` en `src/lib/textosVoz.js`:
+
+| Clip | Ejemplo |
+| --- | --- |
+| La pregunta | `¿Qué servicio activa un rol solo cuando hace falta?` |
+| Cada una de las tres opciones, con su letra | `B, Privileged Identity Management` |
+| La respuesta al acertar | `¡Correcto! Privileged Identity Management` |
+| La respuesta al fallar, al acabarse el tiempo o con "No sé" | `La respuesta es: Privileged Identity Management` |
+
+- **Ningún clip es una palabra suelta.** Con una letra o un "¡Correcto!" a
+  solas, la voz clonada sale con otro timbre y se nota el corte con el clip
+  siguiente. Por eso la letra va en la frase de su opción y el veredicto en la
+  frase de la respuesta.
+- Como cada opción se graba con su letra, el Reel con voz enseña siempre las
+  mismas tres opciones y en el mismo orden para una pregunta dada (el reparto
+  sale del id de la pregunta). Sin voz, las baraja. Cambiar ese reparto deja sin
+  clip a las opciones ya grabadas: hay que volver a exportar y grabar.
+- Entre un clip y el siguiente la app no añade pausa: la que haya es el silencio
+  del propio clip. Conviene recortarlos al grabar y dejar una cola corta.
 
 ## Reglas
 

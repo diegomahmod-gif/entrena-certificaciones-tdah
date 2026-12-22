@@ -1,7 +1,5 @@
 {
-  "correcto": ["¡Correcto!", "¡Eso es!", "¡Bien visto!"],
-  "eraEsta": "La respuesta era:",
-  "tiempo": "Se acabó el tiempo. La respuesta era:",
-  "noSe": "Ahora ya lo sabes:",
+  "acierto": ["¡Correcto!", "¡Eso es!", "¡Bien visto!"],
+  "fallo": "La respuesta es:",
   "prueba": "Hola, Diego. Así sueno yo en español."
 }

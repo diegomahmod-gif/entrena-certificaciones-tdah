@@ -34,8 +34,11 @@ def pitido(hz, segundos=0.25, frecuencia=8000):
 
 
 def main():
+    # Los textos de la muestra son ejemplos: sus huellas salen de la lista de
+    # grabación o, si ya no están en ella, de los vectores de ejemplo.
     lista = json.loads((AQUI / 'textos.json').read_text(encoding='utf-8'))
-    huellas = {t['t']: t['h'] for g in lista['grupos'] for t in g['textos']}
+    huellas = {v['texto']: v['huella'] for v in json.loads((AQUI / 'vectores-huella.json').read_text(encoding='utf-8'))}
+    huellas.update({t['t']: t['h'] for g in lista['grupos'] for t in g['textos']})
     if DESTINO.exists():
         shutil.rmtree(DESTINO)
     claro = DESTINO / 'claro'

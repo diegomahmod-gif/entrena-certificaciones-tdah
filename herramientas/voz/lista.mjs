@@ -12,11 +12,15 @@ const contenido = join(aqui, '../../src/content')
 
 export const RUTA_TEXTOS = join(aqui, 'textos.json')
 
-export function construirLista() {
+/** Los cursos con su contenido, en el orden de grabación. */
+export function leerCursos() {
   const indice = JSON.parse(readFileSync(join(contenido, 'index.json'), 'utf8'))
   const puesto = (codigo) => (ORDEN_DE_GRABACION.includes(codigo) ? ORDEN_DE_GRABACION.indexOf(codigo) : 999)
-  const cursos = indice.examenes
+  return indice.examenes
     .map((e) => ({ codigo: e.codigo, datos: JSON.parse(readFileSync(join(contenido, e.archivo), 'utf8')) }))
     .sort((a, b) => puesto(a.codigo) - puesto(b.codigo))
-  return listaDeGrabacion(cursos)
+}
+
+export function construirLista() {
+  return listaDeGrabacion(leerCursos())
 }
