@@ -459,6 +459,7 @@ def _simbolos(t: str) -> str:
     # Puntos dentro de nombres: contoso.com, User.Read.All, .NET
     t = re.sub(rf"(?<=[{_LETRA}\d_])\.(?=[{_LETRA}_])", " punto ", t)
     t = re.sub(rf"(?<![\w.])\.(?=[{_LETRA}])", " punto ", t)
+    t = re.sub(rf"(?<=[{_LETRA}])\.(?=\d)", " punto ", t)  # X.509
     t = re.sub(rf":(?=[{_LETRA}])", ": ", t)
     t = t.replace("_", " ")
     return t

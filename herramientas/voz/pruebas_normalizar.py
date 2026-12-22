@@ -110,6 +110,7 @@ class Siglas(unittest.TestCase):
         self.assertEqual(n("IPs, APIs y GPOs"), "I pes, apis y ge pe os.")
         self.assertEqual(n("GPv2, NFSv3 y WAF_v2"), "Ge pe ve dos, ene efe ese ve tres y uaf ve dos.")
         self.assertEqual(n("Sev4"), "Sev cuatro.")
+        self.assertEqual(n("certificados X.509"), "Certificados equis punto quinientos nueve.")
 
     def test_mayusculas_de_enfasis(self):
         self.assertEqual(n("¿Qué nivel NO existe?"), "¿Qué nivel no existe?")
