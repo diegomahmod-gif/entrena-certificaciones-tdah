@@ -9,9 +9,17 @@ export function frasesFijas() {
   return [...FRASES.correcto, FRASES.eraEsta, FRASES.tiempo, FRASES.noSe, FRASES.prueba]
 }
 
-/** Todo lo que el Reel puede leer de un curso: cada pregunta y cada una de sus opciones. */
+/** Los versos de los niveles de la Arena: se oyen antes de pelear con el jefe. */
+export function versosDeCurso(examen) {
+  return (examen?.arena?.niveles ?? []).map((n) => n.briefing?.verso).filter(Boolean)
+}
+
+/**
+ * Todo lo que la app puede leer de un curso: los versos de la Arena y, para el
+ * Reel, cada pregunta y cada una de sus opciones.
+ */
 export function textosDeCurso(examen) {
-  const salida = []
+  const salida = [...versosDeCurso(examen)]
   for (const p of reunirPreguntas(examen)) {
     salida.push(p.pregunta)
     for (const o of p.opciones ?? []) salida.push(o.texto)

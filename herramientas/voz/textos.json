@@ -38,6 +38,74 @@
    "nombre": "SC-300",
    "textos": [
     {
+     "h": "1e1914b1f871db65",
+     "t": "El rol dice el qué, la unidad dice a quién; mínimo privilegio y todo va bien. Si el dominio es tuyo, demuéstralo así: un TXT en el DNS, y a seguir."
+    },
+    {
+     "h": "8771092e353a23ea",
+     "t": "Celular personal: registered, sin más. Portátil de empresa: joined y ya está. ¿Sigue en el dominio? Hybrid joined será. Y el usuario borrado, treinta días vivirá."
+    },
+    {
+     "h": "d6ead12d45440de1",
+     "t": "Inbound: entran a mi casa; outbound: salgo yo. Si confío en su MFA, nadie la repitió. Collaboration deja un guest, direct connect no; y el sync entre tenants, el origen lo empujó."
+    },
+    {
+     "h": "cf9c2f21cee77cf5",
+     "t": "PHS: el hash sube y la nube valida; PTA: pregunta a casa en cada partida. Si cae tu servidor, PHS sigue en pie; y con agentes ligeros, Cloud Sync, ya lo ves."
+    },
+    {
+     "h": "4a755f0a87de4b86",
+     "t": "Para empezar sin nada, un TAP temporal; passkey, Hello o certificado: al phishing le va mal. El SMS se pesca, no confíes en él; y si roban la cuenta, revoca la sesión también."
+    },
+    {
+     "h": "dcc38d1ba9fb49af",
+     "t": "Si pasa esto, entonces aquello: así piensa el guardián; las políticas se suman y los bloqueos ganarán. Pruébala en report-only antes de activar, y deja fuera la de emergencia, por si hay que entrar."
+    },
+    {
+     "h": "6ebd80aa9fb5354e",
+     "t": "Riesgo de usuario: la cuenta está tocada; riesgo de sign-in: esa entrada es rara. A la cuenta, contraseña nueva y ya; a la entrada, MFA; y P2 hay que pagar."
+    },
+    {
+     "h": "161b1375725d6061",
+     "t": "Private para lo de dentro, Internet para salir; tres perfiles de tráfico tienes que elegir. Cliente en el portátil, túnel para la sede; y el connector junto a la app, que si no, no se puede."
+    },
+    {
+     "h": "0eea401f672428fb",
+     "t": "Si corre en Azure, identidad gestionada: ni secreto ni clave, no guardas nada. La system muere con su recurso al caer; la user se comparte y se queda después."
+    },
+    {
+     "h": "70a208dd09aab661",
+     "t": "Assignment required: sin asignar no pasas; consentir es dar llaves de toda la casa. Si el permiso es fuerte, que consienta el admin; y el Proxy saca tu web sin abrir el jardín."
+    },
+    {
+     "h": "576009d5ffab7aa1",
+     "t": "Delegado va con usuario, y no pasa de él; application va solo, y el admin firma el papel. El redirect, letra a letra, o no vas a entrar; scopes para lo que ofreces, roles para mandar."
+    },
+    {
+     "h": "a5da707933275f7d",
+     "t": "Descubre lo que usan, conecta lo que es tuyo, y controla la sesión antes de que haya barullo. Access decide la puerta, session lo de dentro; y Conditional Access es quien te mete en el centro."
+    },
+    {
+     "h": "d4ccdbbf1dba429b",
+     "t": "Un paquete, un pedido: grupo, app y sitio van; el catálogo es la estantería donde todos están. La policy dice quién pide y cuándo va a caducar; y el externo sin paquete, treinta días y a volar."
+    },
+    {
+     "h": "f38a037733cb8cdb",
+     "t": "Lo que se da y no se mira, se queda para siempre; revisa cada trimestre, que el permiso no duerme. Si el revisor no contesta, ya está decidido; y treinta días sin entrar: acceso perdido."
+    },
+    {
+     "h": "e193f69b89576657",
+     "t": "Eligible es la llave guardada en el cajón; la activas unas horas, con motivo y aprobación. Nadie admin para siempre, salvo dos de emergencia, con passkey y vigiladas: esa es la diferencia."
+    },
+    {
+     "h": "8cbb726e4a5d8b8a",
+     "t": "Sign-in: quién entró; audit: quién cambió; treinta días guarda Entra, y luego se borró. Para preguntarle al log, Analytics es tu sitio; storage si es archivo, y Event Hubs para el SIEM, clarito."
+    },
+    {
+     "h": "23b02597bb46b973",
+     "t": "OAuth autoriza y OIDC autentica; el token se lee, la firma lo certifica. Setecientos de mil y el examen se aprueba; y nada de dumps: se estudia y se prueba."
+    },
+    {
      "h": "cecb8d71fbdc828d",
      "t": "En un tenant de Microsoft 365 intentas asignar una licencia de Windows 10/11 Enterprise E3 a un usuario y la asignación no se completa. El usuario no tiene ninguna licencia. ¿Qué es lo primero que debes revisar?"
     },
@@ -304,6 +372,714 @@
     {
      "h": "1d4b0bb5c5515021",
      "t": "Pedir a Microsoft que lo restaure desde una copia de seguridad."
+    },
+    {
+     "h": "a42ef3b362434fc7",
+     "t": "María debe crear usuarios y grupos y restablecer contraseñas de usuarios normales, sin poder tocar roles. ¿Qué rol le das con el mínimo privilegio?"
+    },
+    {
+     "h": "34e31ea7b86084cb",
+     "t": "Global Administrator"
+    },
+    {
+     "h": "7253730b37ae12a7",
+     "t": "User Administrator"
+    },
+    {
+     "h": "f471d2c541e35861",
+     "t": "Privileged Role Administrator"
+    },
+    {
+     "h": "c526ea0cb0bf6268",
+     "t": "Groups Administrator"
+    },
+    {
+     "h": "0f44d0b4e07b1140",
+     "t": "Un Global Administrator perdió su celular y hay que restablecer sus métodos de MFA. ¿Qué rol, sin ser Global Administrator, puede hacerlo?"
+    },
+    {
+     "h": "a5595264959a1d60",
+     "t": "Authentication Policy Administrator"
+    },
+    {
+     "h": "b36442b099984484",
+     "t": "Authentication Administrator"
+    },
+    {
+     "h": "3ec9ed59193a592d",
+     "t": "Privileged Authentication Administrator"
+    },
+    {
+     "h": "3f42d67665ff4312",
+     "t": "Helpdesk Administrator"
+    },
+    {
+     "h": "11258b4ced328120",
+     "t": "Los técnicos de la sede de Zúrich solo deben gestionar a los usuarios de esa sede. ¿Qué diseñas?"
+    },
+    {
+     "h": "adf2176230aecb5e",
+     "t": "Una administrative unit y el rol asignado con ese ámbito"
+    },
+    {
+     "h": "4396ede207a6f09e",
+     "t": "Un tenant nuevo solo para la sede de Zúrich"
+    },
+    {
+     "h": "c5e0837e0fc71d9a",
+     "t": "Un custom role con los permisos de soporte"
+    },
+    {
+     "h": "e3077538c5dbcb0c",
+     "t": "Un grupo de seguridad con el rol asignado al grupo"
+    },
+    {
+     "h": "380ca6c2459f5e66",
+     "t": "Quieres que ni siquiera los User Administrator del tenant puedan modificar las cuentas de los directivos. ¿Qué usas?"
+    },
+    {
+     "h": "7ab95941cbe0d3b5",
+     "t": "Un grupo dinámico de directivos"
+    },
+    {
+     "h": "1161a58602c3c49a",
+     "t": "Una política de Conditional Access"
+    },
+    {
+     "h": "1d6c3ed9046d6c8d",
+     "t": "Una restricted management administrative unit"
+    },
+    {
+     "h": "d551a4d877f7a134",
+     "t": "PIM con asignaciones eligible"
+    },
+    {
+     "h": "5a06ba9f54bd3553",
+     "t": "Agregas contoso.ch como dominio personalizado en Entra ID. ¿Cómo demuestras que es tuyo?"
+    },
+    {
+     "h": "2348361c43c0d530",
+     "t": "Creando un registro TXT en el DNS del dominio"
+    },
+    {
+     "h": "1a0babf511250b91",
+     "t": "Con un CNAME hacia login.microsoftonline.com"
+    },
+    {
+     "h": "605d8f0477ec6b00",
+     "t": "Esperando 72 horas tras agregarlo"
+    },
+    {
+     "h": "19d5a1e7ac02b653",
+     "t": "Subiendo un certificado TLS del dominio"
+    },
+    {
+     "h": "52c1b5002aaea3fc",
+     "t": "Configuras Company branding con tu logo, pero al abrir login.microsoftonline.com sigue saliendo la página genérica. ¿Por qué?"
+    },
+    {
+     "h": "5c5fe44566e30651",
+     "t": "El cambio tarda 30 días en propagarse"
+    },
+    {
+     "h": "6ef3146106d73575",
+     "t": "Falta una licencia Entra ID P2 para cada usuario"
+    },
+    {
+     "h": "340c83e07ae0a3d4",
+     "t": "La marca solo se muestra a los invitados"
+    },
+    {
+     "h": "c762111e9e6b7fd2",
+     "t": "La marca aparece después de escribir el nombre de usuario"
+    },
+    {
+     "h": "7ea0356885c09734",
+     "t": "No quieres que los usuarios normales puedan registrar aplicaciones en el tenant. ¿Qué cambias?"
+    },
+    {
+     "h": "f0881535626ed061",
+     "t": "User consent settings"
+    },
+    {
+     "h": "5a249ea48cd90a10",
+     "t": "Quitarles la licencia Entra ID P1"
+    },
+    {
+     "h": "9db1d272c0041d4e",
+     "t": "Una política de Conditional Access sobre el portal"
+    },
+    {
+     "h": "8fd9a5e929e66765",
+     "t": "User settings: Users can register applications = No"
+    },
+    {
+     "h": "5e206754ee564fb0",
+     "t": "Quieres asignar el rol Helpdesk Administrator a un grupo. ¿Qué debe cumplir ese grupo?"
+    },
+    {
+     "h": "18ed86c4e5dfd388",
+     "t": "Estar sincronizado desde Active Directory local"
+    },
+    {
+     "h": "686d0378adb0233c",
+     "t": "Tener membresía dinámica"
+    },
+    {
+     "h": "5da86bcf0df329f3",
+     "t": "Ser cualquier grupo de seguridad ya existente"
+    },
+    {
+     "h": "bfbb6f3d76c7c411",
+     "t": "Haberse creado como role-assignable, con membresía asignada"
+    },
+    {
+     "h": "25786ef9639a7c85",
+     "t": "Un usuario tiene Groups Administrator asignado directamente y User Administrator a través de un grupo. ¿Qué permisos tiene?"
+    },
+    {
+     "h": "0c7176f04d3d28cc",
+     "t": "Solo los del rol más restrictivo"
+    },
+    {
+     "h": "3698702aa8ca5856",
+     "t": "Ninguno hasta que un administrador resuelva el conflicto"
+    },
+    {
+     "h": "46e0c02afee4d29e",
+     "t": "La suma de los dos roles"
+    },
+    {
+     "h": "670a331b09cbd2cf",
+     "t": "Solo los del rol asignado directamente"
+    },
+    {
+     "h": "56c68497ce6019db",
+     "t": "Solo el equipo de IT debe poder unir equipos Windows a Microsoft Entra. ¿Dónde lo limitas?"
+    },
+    {
+     "h": "03251ce6286c87e2",
+     "t": "Device settings: Users may join devices = Selected"
+    },
+    {
+     "h": "5c5de44baffadfe7",
+     "t": "En la expiration policy de grupos"
+    },
+    {
+     "h": "22ecb4048204a8d8",
+     "t": "En la configuración de Company branding"
+    },
+    {
+     "h": "b8eaac6b4a0d0d8f",
+     "t": "Dando a IT el rol Cloud Device Administrator"
+    },
+    {
+     "h": "a053a76277c3529e",
+     "t": "Quieres que los Microsoft 365 groups que nadie renueva se eliminen solos. ¿Qué configuras?"
+    },
+    {
+     "h": "749ee35fa441e8eb",
+     "t": "Un access review anual"
+    },
+    {
+     "h": "6445d6c8293c1924",
+     "t": "Una regla de membresía dinámica"
+    },
+    {
+     "h": "00b613431bdd866f",
+     "t": "Una naming policy"
+    },
+    {
+     "h": "0832877f3d44d2b3",
+     "t": "Una expiration policy de grupos"
+    },
+    {
+     "h": "8dd29db79599bc3b",
+     "t": "Todos los usuarios con department = Ventas deben entrar solos en un grupo y salir al cambiar de departamento. ¿Qué creas?"
+    },
+    {
+     "h": "6b877eabff63de07",
+     "t": "Un grupo con membresía Assigned"
+    },
+    {
+     "h": "b25aa3ab29e4a44f",
+     "t": "Un grupo con membresía Dynamic user"
+    },
+    {
+     "h": "1d538be289541596",
+     "t": "Un grupo con membresía Dynamic device"
+    },
+    {
+     "h": "cde3046d80b3f1d1",
+     "t": "Una administrative unit"
+    },
+    {
+     "h": "bbd48c10bef6179c",
+     "t": "En un grupo dinámico, ¿puedes agregar a mano a una persona como excepción?"
+    },
+    {
+     "h": "87370e5523d499a1",
+     "t": "Sí, desde Members > Add members, como en cualquier grupo"
+    },
+    {
+     "h": "90ffc5d970f75fed",
+     "t": "Sí, pero solo los owners del grupo"
+    },
+    {
+     "h": "29a85685264181d9",
+     "t": "Sí, con licencia Entra ID P2"
+    },
+    {
+     "h": "83b40a8b4b433ce7",
+     "t": "No: hay que cambiar la regla o el atributo del usuario"
+    },
+    {
+     "h": "987a93cd3a167dc9",
+     "t": "Portátiles corporativos nuevos, sin Active Directory local. Los usuarios entran en Windows con su cuenta de trabajo. ¿Qué estado de dispositivo corresponde?"
+    },
+    {
+     "h": "d257b98c79f03de0",
+     "t": "Microsoft Entra joined"
+    },
+    {
+     "h": "876bbbf00545e6c4",
+     "t": "Microsoft Entra hybrid joined"
+    },
+    {
+     "h": "c924b74010d12fb4",
+     "t": "Unión clásica al dominio"
+    },
+    {
+     "h": "926d55bd083a1899",
+     "t": "Microsoft Entra registered"
+    },
+    {
+     "h": "8d79d978682b1724",
+     "t": "Un empleado usa su celular personal para el correo de la empresa. ¿Qué estado de dispositivo corresponde?"
+    },
+    {
+     "h": "6f70f2bd4d722761",
+     "t": "Ninguno: los celulares no tienen identidad de dispositivo"
+    },
+    {
+     "h": "3564dddf65a923bb",
+     "t": "Los equipos están unidos al dominio local y siguen recibiendo GPO, pero deben aparecer en Entra ID para Conditional Access. ¿Qué estado necesitan?"
+    },
+    {
+     "h": "e0c1e5cbeaa236a7",
+     "t": "Basta con inscribirlos en Intune"
+    },
+    {
+     "h": "79c9bf5a711ffbee",
+     "t": "Un Global Administrator no consigue crear un attribute set de custom security attributes. ¿Por qué?"
+    },
+    {
+     "h": "996d5d0bbb180ac7",
+     "t": "Solo se puede hacer con Microsoft Graph, no en el portal"
+    },
+    {
+     "h": "927b138aa28931a6",
+     "t": "Le falta el rol Attribute Definition Administrator"
+    },
+    {
+     "h": "8dd4d3f180f1a3bd",
+     "t": "Hay que activarla antes con Azure Policy"
+    },
+    {
+     "h": "23514b57e20cd17b",
+     "t": "Falta una licencia Entra ID P2 en su cuenta"
+    },
+    {
+     "h": "cdc0c0ed93284931",
+     "t": "Quieres que cada persona que entre en el grupo Comerciales reciba su licencia de Microsoft 365 automáticamente. ¿Qué usas?"
+    },
+    {
+     "h": "a835a39c284d2ae0",
+     "t": "Importar un CSV cada semana"
+    },
+    {
+     "h": "9ef79e8ed4510a52",
+     "t": "Group-based licensing"
+    },
+    {
+     "h": "42f284b5948c2171",
+     "t": "Un access review mensual"
+    },
+    {
+     "h": "d03e7e96b21d6dca",
+     "t": "Un grupo dinámico, sin más"
+    },
+    {
+     "h": "c85d5caee185093a",
+     "t": "Con group-based licensing, a un usuario le falla la asignación con el error Usage location isn't allowed. ¿Qué revisas?"
+    },
+    {
+     "h": "f50b6cab4d9ca15f",
+     "t": "El atributo usage location del usuario"
+    },
+    {
+     "h": "bfce65bd5e907529",
+     "t": "Que su dispositivo sea compliant"
+    },
+    {
+     "h": "56a23d93455e98ff",
+     "t": "El dominio de su UPN"
+    },
+    {
+     "h": "be2472117e376bc5",
+     "t": "Que tenga MFA registrada"
+    },
+    {
+     "h": "7e1b7cec38da95b8",
+     "t": "Hace 10 días borraste por error a un usuario. ¿Se puede recuperar?"
+    },
+    {
+     "h": "958d20d4b6264d78",
+     "t": "Sí: en Deleted users, durante 30 días"
+    },
+    {
+     "h": "61f1130872afdefc",
+     "t": "Solo abriendo un caso de soporte con Microsoft"
+    },
+    {
+     "h": "752412ee871c8982",
+     "t": "Sí, durante 90 días"
+    },
+    {
+     "h": "f10e5e1d4109c059",
+     "t": "No: el borrado es definitivo"
+    },
+    {
+     "h": "40ce1a03247fb2e7",
+     "t": "Tienes que crear 200 usuarios de golpe desde el portal de Entra. ¿Qué usas?"
+    },
+    {
+     "h": "4b6074ba0c31b726",
+     "t": "Cross-tenant synchronization"
+    },
+    {
+     "h": "37e58f70d3e5ed64",
+     "t": "Un grupo dinámico"
+    },
+    {
+     "h": "df6e9c22a8a685de",
+     "t": "Bulk invite"
+    },
+    {
+     "h": "4fcab5e46a3091d8",
+     "t": "Bulk create, con un CSV"
+    },
+    {
+     "h": "af5f56029861a5ee",
+     "t": "Solo unas pocas personas sin rol de administrador deben poder invitar a externos. ¿Qué configuras?"
+    },
+    {
+     "h": "1d1ed6e606325f42",
+     "t": "Guest invite settings: Anyone in the organization"
+    },
+    {
+     "h": "1a05ffbff84525db",
+     "t": "Guest invite settings: No one in the organization"
+    },
+    {
+     "h": "7e3b38ce2279c582",
+     "t": "Guest invite settings: solo roles concretos, más Guest Inviter"
+    },
+    {
+     "h": "3eaf163d59ca84a1",
+     "t": "Collaboration restrictions con una lista de permitidos"
+    },
+    {
+     "h": "e2c402add8a3cf41",
+     "t": "Solo quieres permitir invitaciones a partner.ch y proveedor.de. ¿Qué configuras?"
+    },
+    {
+     "h": "724d725e8d0135c2",
+     "t": "Collaboration restrictions: deny invitations to the specified domains"
+    },
+    {
+     "h": "0ab3e797897adef3",
+     "t": "Collaboration restrictions: allow invitations only to the specified domains"
+    },
+    {
+     "h": "b3d91738bf0c110c",
+     "t": "Una named location en Conditional Access"
+    },
+    {
+     "h": "46442fe4d28e9da0",
+     "t": "Outbound access en cross-tenant access settings"
+    },
+    {
+     "h": "20136df317890037",
+     "t": "Los invitados no deben poder listar usuarios ni grupos de tu directorio. ¿Qué ajustas?"
+    },
+    {
+     "h": "545d202c5f59fca8",
+     "t": "Guest invite settings: No one"
+    },
+    {
+     "h": "ee7ef7c1969d3bfd",
+     "t": "Guest user access: el nivel más restrictivo"
+    },
+    {
+     "h": "dfafa03b27e2fde7",
+     "t": "Quitarles todas las licencias"
+    },
+    {
+     "h": "5a3896fad8353c16",
+     "t": "Los invitados de Contoso ya hacen MFA en su tenant y no quieres que la registren otra vez en el tuyo. ¿Qué configuras?"
+    },
+    {
+     "h": "f4cc517d4987d4d9",
+     "t": "Inbound trust settings para Contoso: confiar en su MFA"
+    },
+    {
+     "h": "20a2071899c15024",
+     "t": "Excluir a los invitados de la política que exige MFA"
+    },
+    {
+     "h": "5f7490afa6ed7353",
+     "t": "Outbound access settings para Contoso"
+    },
+    {
+     "h": "7bd5dd15b4b72381",
+     "t": "Email one-time passcode"
+    },
+    {
+     "h": "ce01bfa0be5db5dc",
+     "t": "Dos empresas quieren usar shared channels de Teams sin crear cuentas de invitado. ¿Qué se habilita?"
+    },
+    {
+     "h": "f73a986000ba019c",
+     "t": "B2B collaboration"
+    },
+    {
+     "h": "befc63909c25039c",
+     "t": "B2B direct connect"
+    },
+    {
+     "h": "e37c71d065306294",
+     "t": "Federación SAML/WS-Fed"
+    },
+    {
+     "h": "4601665d5f332019",
+     "t": "Tras una fusión tu empresa tiene dos tenants. Los usuarios del tenant A deben aparecer y mantenerse al día automáticamente en el B. ¿Qué usas?"
+    },
+    {
+     "h": "41ce1868a12a74c4",
+     "t": "Microsoft Entra Connect Sync"
+    },
+    {
+     "h": "eec087c15a61cefd",
+     "t": "Bulk invite con un CSV"
+    },
+    {
+     "h": "b71de19df444c951",
+     "t": "En cross-tenant synchronization, ¿qué hay que activar en el tenant de destino?"
+    },
+    {
+     "h": "da64e8069a504e72",
+     "t": "Un agente de aprovisionamiento en un servidor"
+    },
+    {
+     "h": "e208c80946eb4c05",
+     "t": "Allow user synchronization into this tenant"
+    },
+    {
+     "h": "1d47746b5771f8df",
+     "t": "Outbound access para sus propios usuarios"
+    },
+    {
+     "h": "6d2dfdb249f375a6",
+     "t": "El job de sincronización con sus attribute mappings"
+    },
+    {
+     "h": "46e6d1cf556da9e3",
+     "t": "Bloqueas por defecto B2B collaboration entrante, pero Fabrikam debe poder entrar. ¿Cómo lo resuelves?"
+    },
+    {
+     "h": "5e261c00494d103c",
+     "t": "Marcando sus IP como trusted location"
+    },
+    {
+     "h": "3b087668cb1c5134",
+     "t": "Excluyendo a Fabrikam de las políticas de Conditional Access"
+    },
+    {
+     "h": "4a7ab7fd0ac932d1",
+     "t": "No se puede: el valor predeterminado manda siempre"
+    },
+    {
+     "h": "870ba1b8651e5f2c",
+     "t": "Agregando Fabrikam en Organizational settings con inbound permitido"
+    },
+    {
+     "h": "4cd3016931f19665",
+     "t": "Los empleados de un partner usan su propio proveedor de identidad SAML 2.0, que no es Entra ID. Quieres que entren como invitados con esas credenciales. ¿Qué configuras?"
+    },
+    {
+     "h": "bffeaea78a6ae83b",
+     "t": "SAML/WS-Fed identity provider federation"
+    },
+    {
+     "h": "44644aafbabf8403",
+     "t": "Google federation"
+    },
+    {
+     "h": "6753a327c438f963",
+     "t": "Un invitado cuyo correo no pertenece a Entra ID, ni a una cuenta Microsoft, ni a un proveedor federado acepta tu invitación. ¿Cómo se autentica por defecto?"
+    },
+    {
+     "h": "e53a858ffc9aa643",
+     "t": "Con la contraseña del usuario que lo invitó"
+    },
+    {
+     "h": "3d2bc7ae97954562",
+     "t": "No puede entrar hasta tener una cuenta Microsoft"
+    },
+    {
+     "h": "6133308ff17ad423",
+     "t": "Con una contraseña que crea en tu tenant"
+    },
+    {
+     "h": "f0df740c1af56260",
+     "t": "Con un email one-time passcode"
+    },
+    {
+     "h": "3ec0d0effa7250cb",
+     "t": "El inicio de sesión en la nube debe seguir funcionando aunque caigan todos tus servidores locales. ¿Qué método eliges?"
+    },
+    {
+     "h": "d4115616b82a8da2",
+     "t": "Federación con AD FS"
+    },
+    {
+     "h": "c826923d77cd9321",
+     "t": "Seamless SSO"
+    },
+    {
+     "h": "8648e370ca35c3c4",
+     "t": "Pass-through authentication"
+    },
+    {
+     "h": "c3eed8dc72fdba90",
+     "t": "Password hash synchronization"
+    },
+    {
+     "h": "9433d5c6e2235efa",
+     "t": "La política de la empresa exige validar las contraseñas solo contra Active Directory local y respetar las logon hours, sin montar AD FS. ¿Qué eliges?"
+    },
+    {
+     "h": "fc37c192bf391166",
+     "t": "Certificate-based authentication"
+    },
+    {
+     "h": "0f7407c6f006a1da",
+     "t": "¿Cuántos agentes de pass-through authentication recomienda Microsoft para alta disponibilidad?"
+    },
+    {
+     "h": "037d4ac2c1be5cc6",
+     "t": "Tres o más"
+    },
+    {
+     "h": "b45f390f8d006ba3",
+     "t": "Uno"
+    },
+    {
+     "h": "6397b8952fa5c5a9",
+     "t": "Uno por cada domain controller"
+    },
+    {
+     "h": "e3911a28f22d1544",
+     "t": "Ninguno: el servicio vive en la nube"
+    },
+    {
+     "h": "da2f7e0960169345",
+     "t": "Usas PHS. En equipos unidos al dominio y dentro de la red corporativa, los usuarios no deben escribir la contraseña al abrir Microsoft 365. ¿Qué activas?"
+    },
+    {
+     "h": "48487460374d9a2c",
+     "t": "Password writeback"
+    },
+    {
+     "h": "55e253950ea10079",
+     "t": "Self-service password reset"
+    },
+    {
+     "h": "5ab9a1b23201765e",
+     "t": "Necesitas reglas de sincronización avanzadas y device writeback. ¿Qué herramienta lo permite?"
+    },
+    {
+     "h": "f74b66296ead86ed",
+     "t": "Microsoft Entra Connect Health"
+    },
+    {
+     "h": "68f90955f1477091",
+     "t": "Microsoft Entra Cloud Sync"
+    },
+    {
+     "h": "f57b0ab3e4b3715f",
+     "t": "El aprovisionamiento SCIM"
+    },
+    {
+     "h": "543e66798b03b0ed",
+     "t": "Quieres un segundo servidor de Connect Sync preparado para tomar el relevo, sin exportar cambios mientras tanto. ¿Cómo lo configuras?"
+    },
+    {
+     "h": "c9d669f972e1a735",
+     "t": "Con Connect Health"
+    },
+    {
+     "h": "c482164b0ab30ef7",
+     "t": "Con un agente adicional de Cloud Sync"
+    },
+    {
+     "h": "f8eecfb4477e3438",
+     "t": "Como segundo servidor activo"
+    },
+    {
+     "h": "ff13f4167b6b50a2",
+     "t": "En staging mode"
+    },
+    {
+     "h": "ea36a58279040226",
+     "t": "Con self-service password reset, la contraseña nueva de los usuarios sincronizados debe llegar a Active Directory local. ¿Qué necesitas?"
+    },
+    {
+     "h": "0ea14a866e7bdb82",
+     "t": "Staged Rollout"
+    },
+    {
+     "h": "8eb9a1e3a758c42f",
+     "t": "Vas a migrar de AD FS a PHS y quieres probar antes con un grupo piloto, sin tocar el dominio federado. ¿Qué usas?"
+    },
+    {
+     "h": "a8e0ec19476155fd",
+     "t": "Convertir ya el dominio a managed"
+    },
+    {
+     "h": "3381e194f56a80b8",
+     "t": "Report-only"
+    },
+    {
+     "h": "5f80efb94cb3400d",
+     "t": "Staging mode"
+    },
+    {
+     "h": "d16420517e96fd35",
+     "t": "¿Qué servicio te avisa por correo si falla la sincronización o AD FS y muestra paneles de salud?"
+    },
+    {
+     "h": "c517e366bd9a5792",
+     "t": "Identity Secure Score"
+    },
+    {
+     "h": "5da03d31ce6f454d",
+     "t": "Los sign-in logs"
+    },
+    {
+     "h": "887ee6cb11803a9f",
+     "t": "Azure Service Health"
     },
     {
      "h": "8b1ac0f43688e368",
@@ -590,6 +1366,806 @@
      "t": "Password Protection."
     },
     {
+     "h": "e2dcd5e8b1bbbb34",
+     "t": "Una empleada nueva no tiene contraseña ni celular configurado y debe registrar su passkey el primer día. ¿Qué le emites?"
+    },
+    {
+     "h": "d2fed5c44c855e58",
+     "t": "Un código por SMS"
+    },
+    {
+     "h": "3d673f9fd2f7d24b",
+     "t": "Un enlace de self-service password reset"
+    },
+    {
+     "h": "463cb12276d27a0e",
+     "t": "Un Temporary Access Pass"
+    },
+    {
+     "h": "b789040899a905c4",
+     "t": "Una contraseña enviada por correo"
+    },
+    {
+     "h": "0def05cd36f6a5c9",
+     "t": "¿Cuál de estos métodos es resistente al phishing?"
+    },
+    {
+     "h": "ba26d12e9afd5dba",
+     "t": "Passkey (FIDO2)"
+    },
+    {
+     "h": "c1617e1182e7e8b5",
+     "t": "Código por SMS"
+    },
+    {
+     "h": "2de23bf07d24358c",
+     "t": "Notificación push con number matching"
+    },
+    {
+     "h": "853f9e000307df6c",
+     "t": "Código TOTP de una app"
+    },
+    {
+     "h": "6529918faf07c573",
+     "t": "Los administradores solo deben poder registrar llaves FIDO2 de un modelo concreto; el resto de usuarios, cualquier passkey. ¿Qué configuras?"
+    },
+    {
+     "h": "0f09b0f82e8b2064",
+     "t": "Una registration campaign"
+    },
+    {
+     "h": "6a4dbaef7f7024cb",
+     "t": "Passkey profiles con restricción por AAGUID"
+    },
+    {
+     "h": "af422dcb7a97f957",
+     "t": "Una authentication strength en Conditional Access"
+    },
+    {
+     "h": "cfe912a2e364923e",
+     "t": "Los usuarios tienen smart cards con certificados X.509 y deben iniciar sesión en Entra ID sin AD FS. ¿Qué activas?"
+    },
+    {
+     "h": "fd8efce5f2cf2011",
+     "t": "Certificate-based authentication (CBA)"
+    },
+    {
+     "h": "f1c53b795e4ed415",
+     "t": "En certificate-based authentication, ¿qué decide si un certificado cuenta como un solo factor o como MFA?"
+    },
+    {
+     "h": "59e9973c92258b18",
+     "t": "La lista de revocación (CRL)"
+    },
+    {
+     "h": "de57884bfd6f8217",
+     "t": "Las authentication binding rules"
+    },
+    {
+     "h": "fb8c515d4371c6b1",
+     "t": "El username binding"
+    },
+    {
+     "h": "aee45c23fd58e48f",
+     "t": "La named location del usuario"
+    },
+    {
+     "h": "596770729e09dede",
+     "t": "Tu tenant no tiene licencias Entra ID P1 y quieres MFA para todos sin costo. ¿Qué activas?"
+    },
+    {
+     "h": "4cf1a73e91340be2",
+     "t": "Per-user MFA"
+    },
+    {
+     "h": "8224e915751878a1",
+     "t": "Políticas de riesgo de ID Protection"
+    },
+    {
+     "h": "a9debb37ebd28fa3",
+     "t": "Conditional Access"
+    },
+    {
+     "h": "0ee713537eca9ecf",
+     "t": "Security defaults"
+    },
+    {
+     "h": "94475925b013e0c9",
+     "t": "Un usuario recibe una notificación de MFA que no pidió. ¿Qué función le permite avisar y lo marca como riesgo alto?"
+    },
+    {
+     "h": "252e327b51ae9e0f",
+     "t": "Smart lockout"
+    },
+    {
+     "h": "8ea4e24ddecb2641",
+     "t": "Number matching en Microsoft Authenticator"
+    },
+    {
+     "h": "2c367c9f8b04cdbb",
+     "t": "Report suspicious activity"
+    },
+    {
+     "h": "cb03b5374a4c229b",
+     "t": "Fraud alert"
+    },
+    {
+     "h": "b16fceece15b07a0",
+     "t": "En self-service password reset quieres exigir dos métodos para restablecer la contraseña. ¿Dónde lo ajustas?"
+    },
+    {
+     "h": "35c8eab190df0d55",
+     "t": "En una política de Conditional Access que exija MFA"
+    },
+    {
+     "h": "a451b38edabb7cd2",
+     "t": "En Password protection"
+    },
+    {
+     "h": "0439bbfcf4624750",
+     "t": "En SSPR: Number of methods required to reset = 2"
+    },
+    {
+     "h": "286bf2faa6a4bd66",
+     "t": "En security defaults"
+    },
+    {
+     "h": "0f6f2cfbac5c0197",
+     "t": "Quieres impedir contraseñas que contengan el nombre de la empresa o de sus productos. ¿Qué usas?"
+    },
+    {
+     "h": "bccd7304f0cf2fc0",
+     "t": "La complejidad de contraseñas de Active Directory"
+    },
+    {
+     "h": "50affdc4888a3d30",
+     "t": "La custom banned password list"
+    },
+    {
+     "h": "047f9d680cc80c94",
+     "t": "La global banned password list"
+    },
+    {
+     "h": "0f37952731f136b3",
+     "t": "Una cuenta fue comprometida y ya restableciste su contraseña. ¿Qué más haces para cortar las sesiones que el atacante tiene abiertas?"
+    },
+    {
+     "h": "09811528ac3b2d74",
+     "t": "Revoke sessions"
+    },
+    {
+     "h": "2b542fab47e51657",
+     "t": "Eliminar el usuario"
+    },
+    {
+     "h": "31c95007c6690433",
+     "t": "Esperar a que caduquen los tokens"
+    },
+    {
+     "h": "639a44e5a9734d51",
+     "t": "Quitarle las licencias"
+    },
+    {
+     "h": "a51651926350a536",
+     "t": "Entorno híbrido: quieres Windows Hello for Business sin desplegar una PKI. ¿Qué modelo de confianza eliges?"
+    },
+    {
+     "h": "e2036abadb87bf36",
+     "t": "Certificate trust"
+    },
+    {
+     "h": "a2991dce4914be22",
+     "t": "Key trust"
+    },
+    {
+     "h": "8c4a3b010343efad",
+     "t": "Cloud Kerberos trust"
+    },
+    {
+     "h": "00243b675768ba63",
+     "t": "¿Por qué el PIN de Windows Hello for Business es más seguro que una contraseña?"
+    },
+    {
+     "h": "94cf35b03e64cd4c",
+     "t": "Está ligado al dispositivo y no viaja a ningún servidor"
+    },
+    {
+     "h": "f71e115ca4c29d48",
+     "t": "Se cambia solo cada día y por eso no se puede robar"
+    },
+    {
+     "h": "7029aa3d03e15f61",
+     "t": "Es más largo que una contraseña"
+    },
+    {
+     "h": "36a9f3cca2385f90",
+     "t": "Microsoft lo guarda cifrado en la nube"
+    },
+    {
+     "h": "a612294a52d37806",
+     "t": "Quieres empujar a los usuarios a configurar un método más seguro al iniciar sesión, dejándolos posponerlo un máximo de tres veces. ¿Qué usas?"
+    },
+    {
+     "h": "10eb99d073c9f9f4",
+     "t": "Antes de activar una política nueva quieres ver a quién afectaría de verdad, sin bloquear a nadie. ¿Qué haces?"
+    },
+    {
+     "h": "40e46fd2de761356",
+     "t": "Ponerla en report-only"
+    },
+    {
+     "h": "2e5132c27d1e469e",
+     "t": "Activarla excluyendo a los administradores"
+    },
+    {
+     "h": "9950a40d379a0421",
+     "t": "Usar Staged Rollout"
+    },
+    {
+     "h": "956a25e1e4bcf875",
+     "t": "Usar solo la herramienta What If"
+    },
+    {
+     "h": "181a6985f19de001",
+     "t": "Un usuario dice que lo bloquean. ¿Dónde ves qué política se aplicó exactamente en ese inicio de sesión?"
+    },
+    {
+     "h": "7c230b93d004940f",
+     "t": "En la herramienta What If de Conditional Access"
+    },
+    {
+     "h": "5b5ddac63849dbe2",
+     "t": "En los sign-in logs, pestaña Conditional Access"
+    },
+    {
+     "h": "950d362335881b3f",
+     "t": "En las acciones de Identity Secure Score"
+    },
+    {
+     "h": "9ab32f16ddce4b62",
+     "t": "En los audit logs, filtrando por Policy"
+    },
+    {
+     "h": "9e5f03150809b859",
+     "t": "A un mismo inicio de sesión se le aplican dos políticas: una exige MFA y otra un dispositivo compliant. ¿Qué debe cumplir el usuario?"
+    },
+    {
+     "h": "01eb1962dfe5d396",
+     "t": "Las dos cosas"
+    },
+    {
+     "h": "6af5c496cec1fba2",
+     "t": "Solo la de la política más reciente"
+    },
+    {
+     "h": "4f0f3d94518dd998",
+     "t": "Una de las dos, a su elección"
+    },
+    {
+     "h": "5939e170f98a439c",
+     "t": "Ninguna: las políticas se anulan entre sí"
+    },
+    {
+     "h": "164369e152b3789d",
+     "t": "A un inicio de sesión se le aplica una política que concede con MFA y otra que bloquea. ¿Qué ocurre?"
+    },
+    {
+     "h": "9e49c6e170fd7115",
+     "t": "Entra si completa la MFA"
+    },
+    {
+     "h": "2fa31af2db9aeb76",
+     "t": "El usuario elige qué política aplicar"
+    },
+    {
+     "h": "3d9d430919a88b55",
+     "t": "Gana la política creada primero"
+    },
+    {
+     "h": "a498441e63dc0912",
+     "t": "Se bloquea"
+    },
+    {
+     "h": "d842686577fa4af1",
+     "t": "Quieres exigir MFA cuando alguien registre sus métodos de seguridad desde fuera de la oficina. ¿A qué apunta la política?"
+    },
+    {
+     "h": "0460e20ad0bcd9ae",
+     "t": "A un authentication context"
+    },
+    {
+     "h": "254f5c936ff46767",
+     "t": "A la user action Register security information"
+    },
+    {
+     "h": "9167d5965e94b762",
+     "t": "A All cloud apps, con una condición de ubicación"
+    },
+    {
+     "h": "fda9754ee909815a",
+     "t": "A la registration campaign"
+    },
+    {
+     "h": "8eb7a4fc822d0a68",
+     "t": "Los administradores deben entrar con passkey o Windows Hello, no con cualquier MFA. ¿Qué control de concesión usas?"
+    },
+    {
+     "h": "388cb197c4b29753",
+     "t": "Require authentication strength: Phishing-resistant MFA"
+    },
+    {
+     "h": "84d81fbfd57bec3b",
+     "t": "Sign-in frequency con el valor Every time"
+    },
+    {
+     "h": "d3492bb97b1c2a65",
+     "t": "Require device to be marked as compliant"
+    },
+    {
+     "h": "28b37a9a1ba03dfe",
+     "t": "Require multifactor authentication"
+    },
+    {
+     "h": "b2b4a7ce14b461ea",
+     "t": "En equipos no gestionados, los usuarios deben poder ver SharePoint en el navegador pero no descargar. ¿Qué session control eliges?"
+    },
+    {
+     "h": "65503d8732f2a5d3",
+     "t": "Customize continuous access evaluation"
+    },
+    {
+     "h": "1ca3b24a0cd1d3e6",
+     "t": "Use app enforced restrictions"
+    },
+    {
+     "h": "26d7620443bbd620",
+     "t": "Persistent browser session"
+    },
+    {
+     "h": "a4b18a566edb269a",
+     "t": "Sign-in frequency"
+    },
+    {
+     "h": "9bccfeec5bd51c48",
+     "t": "En los portales de administración quieres pedir autenticación de nuevo cada 4 horas. ¿Qué session control usas?"
+    },
+    {
+     "h": "e909b4a913acbb2d",
+     "t": "Conditional Access App Control"
+    },
+    {
+     "h": "c04a74017b0468ad",
+     "t": "App enforced restrictions"
+    },
+    {
+     "h": "0ac8bd42772fdc06",
+     "t": "Al deshabilitar una cuenta quieres que pierda el acceso a Exchange y Teams casi al instante, sin esperar a que caduque su access token. ¿Qué lo hace posible?"
+    },
+    {
+     "h": "15fde529afb2a4d5",
+     "t": "Sign-in frequency de una hora"
+    },
+    {
+     "h": "8c1d0482337d3ef6",
+     "t": "Continuous access evaluation"
+    },
+    {
+     "h": "285920a162e77d35",
+     "t": "Solo al abrir un sitio de SharePoint marcado como confidencial se debe exigir un método fuerte, no en el resto. ¿Qué usas?"
+    },
+    {
+     "h": "902e49e27df7d36e",
+     "t": "Una named location con la red de la oficina"
+    },
+    {
+     "h": "cdd14bd529036c71",
+     "t": "Un authentication context ligado a ese sitio"
+    },
+    {
+     "h": "e82e3ef21feeb9a6",
+     "t": "Una política sobre toda la aplicación SharePoint"
+    },
+    {
+     "h": "d69e3f5746a15fe3",
+     "t": "Borrar o modificar una política de Conditional Access debe exigir autenticación fuerte reciente, incluso a quien ya es administrador. ¿Qué configuras?"
+    },
+    {
+     "h": "12f7df2f63ada92b",
+     "t": "Aprobación en PIM"
+    },
+    {
+     "h": "a4cf80aa9abf8456",
+     "t": "Protected actions"
+    },
+    {
+     "h": "315c9496cd478cea",
+     "t": "Vas a activar la política que exige MFA a todos los usuarios. ¿A quién excluyes para no dejar el tenant bloqueado si algo falla?"
+    },
+    {
+     "h": "c60f29a0cd6aef04",
+     "t": "A todos los Global Administrators"
+    },
+    {
+     "h": "83e11d0f819fa713",
+     "t": "A los invitados"
+    },
+    {
+     "h": "5fbf68f9b5ce972d",
+     "t": "A nadie"
+    },
+    {
+     "h": "9ff47f5d4d634371",
+     "t": "A las cuentas de emergency access"
+    },
+    {
+     "h": "f7a96b12363b744e",
+     "t": "Quieres bloquear los inicios de sesión desde países donde la empresa no opera. ¿Qué usas?"
+    },
+    {
+     "h": "e49050c564056341",
+     "t": "Collaboration restrictions"
+    },
+    {
+     "h": "a38f26da26d3e0c6",
+     "t": "Una named location por países y una política Block"
+    },
+    {
+     "h": "56ab22d7c3f53403",
+     "t": "Las trusted IPs de la configuración heredada de MFA"
+    },
+    {
+     "h": "5acdf4a5cf973321",
+     "t": "Las credenciales de un usuario aparecen filtradas en internet. ¿Qué tipo de riesgo sube?"
+    },
+    {
+     "h": "dc2c3058f402e3dc",
+     "t": "Insider risk"
+    },
+    {
+     "h": "4b96c6ee31854502",
+     "t": "Device risk"
+    },
+    {
+     "h": "652a996b6eff1247",
+     "t": "Sign-in risk"
+    },
+    {
+     "h": "5101831d9f9ea1b9",
+     "t": "User risk"
+    },
+    {
+     "h": "0024baa7bb247c1b",
+     "t": "Alguien inicia sesión desde una dirección IP anónima. ¿Qué riesgo es y qué recomienda Microsoft?"
+    },
+    {
+     "h": "8fe1061697d94842",
+     "t": "User risk: obligar a cambiar la contraseña"
+    },
+    {
+     "h": "2aa18dc69a63ae2a",
+     "t": "Sign-in risk: exigir MFA si es medio o alto"
+    },
+    {
+     "h": "6a852f3449040f28",
+     "t": "Ninguno: una IP anónima no se considera riesgo"
+    },
+    {
+     "h": "50fa1fc1870d263d",
+     "t": "Sign-in risk: bloquear siempre"
+    },
+    {
+     "h": "90c71321e00d25dd",
+     "t": "¿Qué recomienda Microsoft cuando el user risk es alto?"
+    },
+    {
+     "h": "6ba8d12a5cac4f86",
+     "t": "Conditional Access con Require risk remediation"
+    },
+    {
+     "h": "ae6aafe25efd49be",
+     "t": "Bloquear la cuenta de forma indefinida"
+    },
+    {
+     "h": "0ca0db192faa99b5",
+     "t": "No hacer nada mientras no haya quejas"
+    },
+    {
+     "h": "da9836a0db08a694",
+     "t": "Exigir solo MFA en cada inicio de sesión"
+    },
+    {
+     "h": "5332593651aea712",
+     "t": "¿Dónde se configuran hoy las políticas basadas en riesgo?"
+    },
+    {
+     "h": "6c38ad03123bf8ff",
+     "t": "En ID Protection, en User risk policy"
+    },
+    {
+     "h": "cf7317fc9b2efec8",
+     "t": "En PIM"
+    },
+    {
+     "h": "1890c524c57412d8",
+     "t": "En Conditional Access"
+    },
+    {
+     "h": "b03cdd0a83855666",
+     "t": "En la política de Authentication methods"
+    },
+    {
+     "h": "9a07668bbc560b57",
+     "t": "¿Qué licencia necesitan las políticas basadas en riesgo?"
+    },
+    {
+     "h": "b0e319a29ae7031e",
+     "t": "Microsoft Entra ID P2"
+    },
+    {
+     "h": "afe3180f14fb38b3",
+     "t": "Microsoft Entra ID P1"
+    },
+    {
+     "h": "17c7aab218e18f1e",
+     "t": "Microsoft Entra ID Free"
+    },
+    {
+     "h": "73aa0f2540b68631",
+     "t": "Microsoft 365 Business Basic"
+    },
+    {
+     "h": "34926e80c6a0374c",
+     "t": "Tras investigar concluyes que un usuario marcado en riesgo era un falso positivo. ¿Qué haces?"
+    },
+    {
+     "h": "11d60dc60ced16a2",
+     "t": "Borrar la detección del informe"
+    },
+    {
+     "h": "e2b08ad8d8801aa4",
+     "t": "Confirm user compromised"
+    },
+    {
+     "h": "b7bc44a9d070a95d",
+     "t": "Dismiss user risk"
+    },
+    {
+     "h": "9f9bec61d591f2dd",
+     "t": "Restablecer su contraseña"
+    },
+    {
+     "h": "9754b917f9e4adfb",
+     "t": "Confirmas que un atacante sí entró en la cuenta. ¿Qué marcas en el informe de riesgo?"
+    },
+    {
+     "h": "e1506e3a9dea85c6",
+     "t": "Nada: basta con cambiar la contraseña"
+    },
+    {
+     "h": "4e098d7d5e8a0b41",
+     "t": "Confirm sign-in safe"
+    },
+    {
+     "h": "151fdf30a502eecc",
+     "t": "Los usuarios sincronizados desde Active Directory deben poder remediar ellos mismos su user risk cambiando la contraseña. ¿Qué hace falta?"
+    },
+    {
+     "h": "85f07683bbb01baf",
+     "t": "Password writeback y MFA ya registrada"
+    },
+    {
+     "h": "dcad2cfc631cb630",
+     "t": "Convertirlos antes en usuarios cloud-only"
+    },
+    {
+     "h": "5c979703cf2389cf",
+     "t": "Usas pass-through authentication y quieres que Microsoft detecte credenciales filtradas de tus usuarios. ¿Qué activas además?"
+    },
+    {
+     "h": "f0d658b82d194bc4",
+     "t": "Más agentes de pass-through authentication"
+    },
+    {
+     "h": "8e3b11ddff05dff1",
+     "t": "Connect Health"
+    },
+    {
+     "h": "69e6c9e22b46f816",
+     "t": "Un service principal muestra actividad anómala. ¿Dónde lo investigas?"
+    },
+    {
+     "h": "e0aedceba8272267",
+     "t": "En los sign-ins interactivos de usuarios"
+    },
+    {
+     "h": "1cb45ae40013f4f8",
+     "t": "En Risky users"
+    },
+    {
+     "h": "1381660d1ae0b339",
+     "t": "En Risky workload identities"
+    },
+    {
+     "h": "b9fdd66050676544",
+     "t": "En los provisioning logs"
+    },
+    {
+     "h": "35a290a7ac99ec03",
+     "t": "¿Qué rol de mínimo privilegio permite ver los informes de riesgo sin modificar nada?"
+    },
+    {
+     "h": "9712d0beb2361c1a",
+     "t": "Security Administrator"
+    },
+    {
+     "h": "218d6b3ac923786e",
+     "t": "Security Reader"
+    },
+    {
+     "h": "24d57be9a467f87d",
+     "t": "Security Operator"
+    },
+    {
+     "h": "0e2b604284643786",
+     "t": "Quieres sustituir la VPN para llegar a las aplicaciones internas, con Conditional Access por aplicación. ¿Qué usas?"
+    },
+    {
+     "h": "89bd08cae2292d1e",
+     "t": "Microsoft Entra Private Access"
+    },
+    {
+     "h": "0ea9f1ccbae2c890",
+     "t": "El Microsoft traffic profile"
+    },
+    {
+     "h": "a8d5d0d5a033ca71",
+     "t": "Cross-tenant access settings"
+    },
+    {
+     "h": "f4748f6ad9d42236",
+     "t": "Microsoft Entra Internet Access"
+    },
+    {
+     "h": "10fedda4c4efd5d0",
+     "t": "Quieres filtrar por categorías las webs que visitan los usuarios. ¿Qué usas?"
+    },
+    {
+     "h": "5ef0516905c0dbbd",
+     "t": "Application Proxy"
+    },
+    {
+     "h": "e105571e919d98b2",
+     "t": "¿Qué traffic forwarding profiles tiene Global Secure Access?"
+    },
+    {
+     "h": "90c3b3d2de04b726",
+     "t": "Microsoft, Private access e Internet access"
+    },
+    {
+     "h": "e0a1f66fb74bede3",
+     "t": "Free, P1 y P2"
+    },
+    {
+     "h": "53dd7e3cc41a5c58",
+     "t": "Microsoft Entra registered, joined y hybrid joined"
+    },
+    {
+     "h": "161f5beb3c100fff",
+     "t": "Inbound y outbound"
+    },
+    {
+     "h": "58c9090dd3277711",
+     "t": "Tu tenant solo tiene Entra ID P1. ¿Qué perfil de tráfico puedes usar sin comprar nada más?"
+    },
+    {
+     "h": "23ae329ce1214ec0",
+     "t": "El perfil de Internet access"
+    },
+    {
+     "h": "29edeeec084c8f28",
+     "t": "El perfil de Private access"
+    },
+    {
+     "h": "b5b6089d37998349",
+     "t": "Ninguno"
+    },
+    {
+     "h": "8340eac8ca7b7d9c",
+     "t": "¿Qué necesita un portátil para enviar su tráfico a Global Secure Access desde cualquier red?"
+    },
+    {
+     "h": "9588dddc67c873f0",
+     "t": "El agente de pass-through authentication"
+    },
+    {
+     "h": "f64d32c3ba896617",
+     "t": "Una remote network"
+    },
+    {
+     "h": "558871d9fdcbe365",
+     "t": "El Global Secure Access client"
+    },
+    {
+     "h": "0e424b180d92ab1c",
+     "t": "Un private network connector"
+    },
+    {
+     "h": "8b5dbc4cf84dfbf0",
+     "t": "Una sede entera, impresoras incluidas, debe salir por Global Secure Access sin instalar nada en cada equipo. ¿Qué configuras?"
+    },
+    {
+     "h": "e00d855d147b67e9",
+     "t": "El cliente en cada dispositivo"
+    },
+    {
+     "h": "298c7f6e87021302",
+     "t": "Quick Access"
+    },
+    {
+     "h": "c62a661a4f3821de",
+     "t": "En Private Access, ¿qué componente se instala en tu red, cerca de las aplicaciones?"
+    },
+    {
+     "h": "127198cc6d93a068",
+     "t": "El servidor de Connect Sync"
+    },
+    {
+     "h": "dfb94e5244a35d9e",
+     "t": "Un domain controller adicional"
+    },
+    {
+     "h": "a51dd5a24391e0c6",
+     "t": "El private network connector"
+    },
+    {
+     "h": "599f06d2874dc85e",
+     "t": "Solo quieres permitir el acceso a Microsoft 365 desde dispositivos que pasan por Global Secure Access. ¿Qué condición de Conditional Access usas?"
+    },
+    {
+     "h": "792540d300c7fc67",
+     "t": "Una named location con direcciones IP fijas"
+    },
+    {
+     "h": "80d5136d876a9f19",
+     "t": "La red All Compliant Network locations"
+    },
+    {
+     "h": "c5f5ba6792b06ae3",
+     "t": "La plataforma del dispositivo"
+    },
+    {
+     "h": "5f5f1a978cbb7603",
+     "t": "Empiezas con Private Access y quieres reemplazar rápido la VPN antes de definir aplicación por aplicación. ¿Qué usas primero?"
+    },
+    {
+     "h": "56bee8748bf6cb40",
+     "t": "Acceso por aplicación"
+    },
+    {
+     "h": "3d3a556306415f47",
+     "t": "El perfil Internet access"
+    },
+    {
+     "h": "9c606bbdb82097c9",
+     "t": "Activas solo el perfil Internet access. ¿Pasa por él el tráfico hacia Exchange Online?"
+    },
+    {
+     "h": "83fa8fd7e766ae9b",
+     "t": "Sí: el perfil de internet lo cubre todo"
+    },
+    {
+     "h": "b3348eea1c86ed6e",
+     "t": "Sí, pero sin Conditional Access"
+    },
+    {
+     "h": "5236d118e96efdbc",
+     "t": "No: va por el Microsoft traffic profile; activa los dos"
+    },
+    {
+     "h": "92d4cdb731ba9603",
+     "t": "Depende del navegador y del sistema operativo"
+    },
+    {
      "h": "23b4086777ffcc0b",
      "t": "Una VM de Azure debe leer un secreto de Key Vault. El jefe de seguridad prohíbe guardar credenciales en la VM o en el código y quiere que la identidad desaparezca si se borra la VM. ¿Qué usas?"
     },
@@ -864,6 +2440,686 @@
     {
      "h": "09dc63efd37eb563",
      "t": "Control de apps de acceso condicional con una directiva de sesión."
+    },
+    {
+     "h": "a24c88c06e241794",
+     "t": "Una Azure Function debe leer secretos de Key Vault sin guardar ninguna credencial. ¿Qué identidad usas?"
+    },
+    {
+     "h": "396551c2a70495d6",
+     "t": "Una managed identity"
+    },
+    {
+     "h": "a791d3c251ba8a36",
+     "t": "Un service principal con client secret"
+    },
+    {
+     "h": "68331d090ccd8295",
+     "t": "La clave de acceso en los app settings"
+    },
+    {
+     "h": "f5bc556967f60fc5",
+     "t": "Una cuenta de usuario dedicada"
+    },
+    {
+     "h": "880683e1f5015a45",
+     "t": "Eliminas una máquina virtual que tenía una system-assigned managed identity. ¿Qué pasa con la identidad?"
+    },
+    {
+     "h": "60f9d58a49fa2046",
+     "t": "Se elimina automáticamente con la máquina"
+    },
+    {
+     "h": "0994778e4bf90ee2",
+     "t": "Queda huérfana en el tenant"
+    },
+    {
+     "h": "d43805c1ce125aad",
+     "t": "Hay que borrarla a mano en Entra ID"
+    },
+    {
+     "h": "3a8ba8d5379a9251",
+     "t": "Se convierte en user-assigned"
+    },
+    {
+     "h": "af074ca62fa15b22",
+     "t": "Un workflow de GitHub Actions debe desplegar en Azure sin almacenar secretos. ¿Qué configuras?"
+    },
+    {
+     "h": "7c8dd22fb85a3b2b",
+     "t": "Un client secret guardado en GitHub Secrets"
+    },
+    {
+     "h": "e1dd0897f57d4a43",
+     "t": "Workload identity federation"
+    },
+    {
+     "h": "e44b3c361eb30caa",
+     "t": "Una system-assigned managed identity"
+    },
+    {
+     "h": "7f8bf64657ce05da",
+     "t": "Una cuenta de usuario sin MFA"
+    },
+    {
+     "h": "c440e2b7fd7b6333",
+     "t": "Un servicio de Windows que corre en varios servidores locales unidos al dominio necesita una cuenta cuya contraseña gestione Active Directory. ¿Qué usas?"
+    },
+    {
+     "h": "03102add8b5ac961",
+     "t": "Una cuenta de usuario con contraseña que no caduca"
+    },
+    {
+     "h": "e1a46591494c730d",
+     "t": "Una standalone managed service account"
+    },
+    {
+     "h": "7dcf050269dc29fe",
+     "t": "Una group managed service account (gMSA)"
+    },
+    {
+     "h": "c6fdc0a4f36a8de0",
+     "t": "¿Cuál es la diferencia entre el application object y el service principal de una aplicación?"
+    },
+    {
+     "h": "412753f067698f44",
+     "t": "Definición global, e instancia en cada tenant"
+    },
+    {
+     "h": "aa6257078f36097b",
+     "t": "Son dos nombres para lo mismo"
+    },
+    {
+     "h": "dc1090e7269cfa7b",
+     "t": "El service principal es la copia de seguridad del registro"
+    },
+    {
+     "h": "babb94de5c76cb82",
+     "t": "El application object solo existe en apps multitenant"
+    },
+    {
+     "h": "e96ca424bcc76b18",
+     "t": "Una aplicación fuera de Azure no puede usar managed identity ni federación. ¿Qué credencial recomienda Microsoft para su service principal?"
+    },
+    {
+     "h": "62efd2bf9bd5bbb3",
+     "t": "Un client secret de larga duración"
+    },
+    {
+     "h": "34f18b459b021d39",
+     "t": "La contraseña de un administrador"
+    },
+    {
+     "h": "b743a637ddace8cb",
+     "t": "Una API key escrita en el código"
+    },
+    {
+     "h": "b7ffdd2be44ed857",
+     "t": "Un certificado"
+    },
+    {
+     "h": "f6b82744f82b1520",
+     "t": "Activaste la managed identity de una web app, pero sigue sin poder leer el Storage. ¿Qué falta?"
+    },
+    {
+     "h": "bcf534977fa6df6b",
+     "t": "Conceder admin consent"
+    },
+    {
+     "h": "e171e97f7d8bc4f3",
+     "t": "Agregarla a una política de Conditional Access"
+    },
+    {
+     "h": "b0d57c993c576435",
+     "t": "Asignarle un rol de Azure RBAC"
+    },
+    {
+     "h": "6db01446f6fe4e52",
+     "t": "Crear un client secret"
+    },
+    {
+     "h": "4307e549191d5e95",
+     "t": "¿Por qué no conviene usar una cuenta de usuario como identidad de una aplicación?"
+    },
+    {
+     "h": "3d1ef81f9dee316b",
+     "t": "Porque no pueden iniciar sesión desde servidores"
+    },
+    {
+     "h": "47de7fdcf17367d8",
+     "t": "Porque consumen más licencias que nadie"
+    },
+    {
+     "h": "99411ed680cc5252",
+     "t": "Su contraseña la conoce alguien y choca con la MFA"
+    },
+    {
+     "h": "4e4610f4d55eaec8",
+     "t": "Porque las cuentas de usuario no pueden tener roles"
+    },
+    {
+     "h": "f94de38f35f524fb",
+     "t": "Quieres aplicar Conditional Access a un service principal de tu tenant. ¿Qué necesitas?"
+    },
+    {
+     "h": "1ad13e322dba2ede",
+     "t": "Conditional Access para workload identities"
+    },
+    {
+     "h": "14590be1c26b22ed",
+     "t": "Security defaults activados en el tenant"
+    },
+    {
+     "h": "c1798389ff316c55",
+     "t": "Una política normal dirigida a All users"
+    },
+    {
+     "h": "5ab3ca39a3e4d765",
+     "t": "Agregarlo a un grupo dinámico de usuarios"
+    },
+    {
+     "h": "e5003e3886f81a74",
+     "t": "Solo los usuarios asignados deben poder iniciar sesión en una enterprise app. ¿Qué propiedad cambias?"
+    },
+    {
+     "h": "bb1918a0904b91bc",
+     "t": "Visible to users = No"
+    },
+    {
+     "h": "91fdbf8db19af399",
+     "t": "Enabled for users to sign-in = No"
+    },
+    {
+     "h": "7d1d91412a7555d5",
+     "t": "Assignment required = Yes"
+    },
+    {
+     "h": "e6048384532e8ff8",
+     "t": "Quieres que los usuarios solo puedan consentir permisos de bajo impacto y en aplicaciones de publishers verificados. ¿Qué eliges en User consent settings?"
+    },
+    {
+     "h": "5917f80f68dd1a93",
+     "t": "Activar solo el admin consent workflow"
+    },
+    {
+     "h": "b6272971ca9438e5",
+     "t": "Allow user consent for apps from verified publishers"
+    },
+    {
+     "h": "82d4fea65ca1c572",
+     "t": "Allow user consent for apps, sin ninguna restricción"
+    },
+    {
+     "h": "758045fb384a2fb7",
+     "t": "Do not allow user consent, y que decida un administrador"
+    },
+    {
+     "h": "c1a8daedc8412d51",
+     "t": "Desactivaste el consentimiento de los usuarios. ¿Cómo evitas que se queden bloqueados sin saber a quién pedir una aplicación?"
+    },
+    {
+     "h": "eea97170373450ac",
+     "t": "Creando una colección en My Apps"
+    },
+    {
+     "h": "52237e9b6920c657",
+     "t": "Activando el admin consent workflow"
+    },
+    {
+     "h": "8e6e7bc9978d7515",
+     "t": "Volviendo a permitir user consent para todo"
+    },
+    {
+     "h": "7e586945efa373f1",
+     "t": "Dando Cloud Application Administrator a todos"
+    },
+    {
+     "h": "ba1d2c79424dc53d",
+     "t": "En el admin consent workflow, ¿basta con ser revisor para aprobar una solicitud?"
+    },
+    {
+     "h": "5f58e1f437af0e48",
+     "t": "Sí, cualquier revisor puede aprobarlo todo"
+    },
+    {
+     "h": "1a2da391c453c415",
+     "t": "No: solo puede aprobar Microsoft"
+    },
+    {
+     "h": "0ee3b5b0178a0b44",
+     "t": "Sí, si tiene licencia Entra ID P2"
+    },
+    {
+     "h": "75c1a05e7d1540d2",
+     "t": "No: además necesita un rol que pueda concederlo"
+    },
+    {
+     "h": "8f7dee9c7fc92720",
+     "t": "Quieres publicar la intranet hacia internet sin abrir puertos entrantes ni usar VPN, exigiendo MFA antes de llegar a ella. ¿Qué usas?"
+    },
+    {
+     "h": "f7bf6a17c5dc9efb",
+     "t": "Application Proxy con pre-authentication"
+    },
+    {
+     "h": "4753808213ec454e",
+     "t": "Abrir el puerto 443 del firewall hacia el servidor"
+    },
+    {
+     "h": "745bb2075f6d3633",
+     "t": "Application Proxy con passthrough"
+    },
+    {
+     "h": "257e174968caa24d",
+     "t": "¿Qué conexiones de red necesita un private network connector?"
+    },
+    {
+     "h": "e2e47c0a27d84f5e",
+     "t": "Solo salientes: 80 y 443"
+    },
+    {
+     "h": "a2a361d77ee32973",
+     "t": "Entrantes por el puerto 443"
+    },
+    {
+     "h": "a836b5ad668fa7e1",
+     "t": "Una VPN site-to-site con Azure"
+    },
+    {
+     "h": "36f73274d2ed0428",
+     "t": "ExpressRoute"
+    },
+    {
+     "h": "d16a43b1cdf4fe95",
+     "t": "¿Qué rol de mínimo privilegio gestiona enterprise apps y app registrations, incluida Application Proxy?"
+    },
+    {
+     "h": "b281379518eb5899",
+     "t": "Cloud Application Administrator"
+    },
+    {
+     "h": "d136c86fcc6a6aa3",
+     "t": "Application Developer"
+    },
+    {
+     "h": "cc272f346bb225f8",
+     "t": "Application Administrator"
+    },
+    {
+     "h": "377731633dfa315f",
+     "t": "Integras una aplicación SaaS de la galería y quieres que las cuentas se creen y se desactiven solas en ella. ¿Qué configuras?"
+    },
+    {
+     "h": "463bcbb81f1cb34c",
+     "t": "Una colección de aplicaciones en My Apps"
+    },
+    {
+     "h": "ba84ae64d80e57a0",
+     "t": "Aprovisionamiento automático (SCIM)"
+    },
+    {
+     "h": "36dee0691fa164a5",
+     "t": "Single sign-on con SAML"
+    },
+    {
+     "h": "7a6918055b68c3e1",
+     "t": "Una aplicación web solo admite un formulario de usuario y contraseña: ni SAML ni OpenID Connect. ¿Qué modo de single sign-on eliges?"
+    },
+    {
+     "h": "ec54ed62ffc0062e",
+     "t": "Password-based"
+    },
+    {
+     "h": "af1156a0831910cc",
+     "t": "Linked"
+    },
+    {
+     "h": "015e71106df0fe44",
+     "t": "SAML"
+    },
+    {
+     "h": "07e2b0fa5803254e",
+     "t": "OpenID Connect"
+    },
+    {
+     "h": "56eea33f6ef3e18b",
+     "t": "Quieres agrupar las aplicaciones del equipo de Ventas en una pestaña propia de My Apps. ¿Qué creas?"
+    },
+    {
+     "h": "7754262827308f84",
+     "t": "Un access package"
+    },
+    {
+     "h": "fc2f690b641a6197",
+     "t": "Un app role"
+    },
+    {
+     "h": "1a6cc120d6bd98e4",
+     "t": "Una colección (collection)"
+    },
+    {
+     "h": "20c524c2f073b41e",
+     "t": "Una aplicación define los roles Lector y Editor. ¿Dónde asignas a cada usuario su rol?"
+    },
+    {
+     "h": "b69412923cd3fb3e",
+     "t": "En el app registration, en API permissions"
+    },
+    {
+     "h": "44597d3f90e3af1b",
+     "t": "En la enterprise app, en Users and groups"
+    },
+    {
+     "h": "c6fa145adb3710ae",
+     "t": "En Access control (IAM) de la suscripción"
+    },
+    {
+     "h": "c5ce6ac38aa1979f",
+     "t": "En Roles and administrators de Entra"
+    },
+    {
+     "h": "fa24fd9d702be299",
+     "t": "Registras una aplicación interna que solo usarán empleados de tu organización. ¿Qué supported account types eliges?"
+    },
+    {
+     "h": "58f0360b00f4d2ff",
+     "t": "Cualquier directorio y cuentas personales de Microsoft"
+    },
+    {
+     "h": "dd05afd375ff428f",
+     "t": "Personal Microsoft accounts only"
+    },
+    {
+     "h": "985c9ff94dcb3e85",
+     "t": "Accounts in this organizational directory only"
+    },
+    {
+     "h": "132d93eb6e65b557",
+     "t": "Accounts in any organizational directory"
+    },
+    {
+     "h": "2280e6a886613274",
+     "t": "Un servicio nocturno, sin usuario delante, debe leer todos los buzones con Microsoft Graph. ¿Qué permisos necesita?"
+    },
+    {
+     "h": "eadc2fbc16695670",
+     "t": "App roles definidos en la propia app"
+    },
+    {
+     "h": "1d3708c6333eb09a",
+     "t": "Delegated permissions"
+    },
+    {
+     "h": "7c691f88a1dd6f0c",
+     "t": "Application permissions con admin consent"
+    },
+    {
+     "h": "539c070f88cb79c3",
+     "t": "Delegated permissions con user consent"
+    },
+    {
+     "h": "7007032f1c867e63",
+     "t": "Una app con el delegated permission Mail.Read la usa Ana. ¿Qué correo puede leer la app?"
+    },
+    {
+     "h": "e3e93ca73f4d710b",
+     "t": "Solo el que Ana puede leer"
+    },
+    {
+     "h": "92be08fd85533649",
+     "t": "El de los miembros de los grupos de Ana"
+    },
+    {
+     "h": "9bf25029e2643f3d",
+     "t": "El de toda la organización"
+    },
+    {
+     "h": "c188c65e1c482a82",
+     "t": "Ninguno hasta que un administrador lo apruebe"
+    },
+    {
+     "h": "4867dac37c4072ef",
+     "t": "Registras una single-page application en JavaScript, sin backend. ¿Qué plataforma y qué flujo corresponden?"
+    },
+    {
+     "h": "b8aa691e1c59da52",
+     "t": "Web, con un client secret guardado en el código"
+    },
+    {
+     "h": "1e53fd872f049583",
+     "t": "Web, con client credentials y un certificado"
+    },
+    {
+     "h": "15a85485cf3417b9",
+     "t": "Single-page application, con authorization code y PKCE"
+    },
+    {
+     "h": "67637656ac41f662",
+     "t": "Web, con implicit flow y tokens en la URL"
+    },
+    {
+     "h": "99afcac6886f4e62",
+     "t": "Tu API debe ofrecer el permiso Pedidos.Leer para que otras apps lo pidan en nombre del usuario. ¿Dónde lo defines?"
+    },
+    {
+     "h": "ad39998d8d5cbc39",
+     "t": "En Token configuration"
+    },
+    {
+     "h": "470ee5a99ee82175",
+     "t": "En Expose an API"
+    },
+    {
+     "h": "c5e4826965e8a09d",
+     "t": "En Certificates & secrets"
+    },
+    {
+     "h": "a461e9664efcc712",
+     "t": "En API permissions"
+    },
+    {
+     "h": "979e7904ffbe2388",
+     "t": "Quieres que el token indique si la persona es Aprobador o Lector dentro de tu aplicación. ¿Qué usas?"
+    },
+    {
+     "h": "024e059287986fde",
+     "t": "Roles de directorio de Entra"
+    },
+    {
+     "h": "3bb2856817366994",
+     "t": "Scopes"
+    },
+    {
+     "h": "ce896ff105b15345",
+     "t": "Un custom security attribute"
+    },
+    {
+     "h": "4a77832d47f9eab1",
+     "t": "App roles"
+    },
+    {
+     "h": "3261a62a26876a1e",
+     "t": "El ajuste Users can register applications está en No. Una desarrolladora necesita registrar sus propias apps. ¿Qué rol de mínimo privilegio le das?"
+    },
+    {
+     "h": "384352055c5a89e9",
+     "t": "Global Reader"
+    },
+    {
+     "h": "730f690aa80b0d0e",
+     "t": "Tras iniciar sesión, Entra devuelve el error AADSTS50011: la redirect URI no coincide. ¿Qué corriges?"
+    },
+    {
+     "h": "14e39958b73da654",
+     "t": "Cambiar los supported account types"
+    },
+    {
+     "h": "9985a8030b51bf87",
+     "t": "Agregar la URL exacta en Authentication"
+    },
+    {
+     "h": "1086e2421ea41a5e",
+     "t": "Renovar el client secret caducado"
+    },
+    {
+     "h": "11ae7d9f1c21f1fb",
+     "t": "Conceder admin consent a los permisos de la app"
+    },
+    {
+     "h": "4a245da6e987c23a",
+     "t": "Un cliente empieza a usar tu aplicación multitenant. ¿Qué se crea en su tenant cuando da el consentimiento?"
+    },
+    {
+     "h": "e2a77f70b0644e34",
+     "t": "Una copia del app registration"
+    },
+    {
+     "h": "5a6996225ac61216",
+     "t": "Un usuario invitado"
+    },
+    {
+     "h": "4d4f3d0bfd614fa7",
+     "t": "Un service principal"
+    },
+    {
+     "h": "6c63508f87887523",
+     "t": "Quieres saber qué aplicaciones de nube no autorizadas usan los empleados. ¿Qué función te lo muestra?"
+    },
+    {
+     "h": "bebf2b4c64311ea8",
+     "t": "Los sign-in logs de Entra"
+    },
+    {
+     "h": "8f3b1cdc1fc94dd8",
+     "t": "Cloud Discovery"
+    },
+    {
+     "h": "c008f89c78e80ba8",
+     "t": "App connectors"
+    },
+    {
+     "h": "585b7d6027e2d024",
+     "t": "Quieres Cloud Discovery continuo en los equipos Windows sin desplegar log collectors. ¿Qué usas?"
+    },
+    {
+     "h": "71d21f172e6fc613",
+     "t": "La integración con Defender for Endpoint"
+    },
+    {
+     "h": "2cf6dad5bbec91c1",
+     "t": "Un app connector para cada aplicación"
+    },
+    {
+     "h": "5dc37e16849a9d6a",
+     "t": "Un snapshot report subido cada semana"
+    },
+    {
+     "h": "0fc64d9db2f1cfd9",
+     "t": "Descubriste una aplicación arriesgada y quieres bloquearla en los equipos gestionados. ¿Qué haces?"
+    },
+    {
+     "h": "544dd02ec50ae492",
+     "t": "Marcarla como sanctioned"
+    },
+    {
+     "h": "03a1bcdce9ad2c20",
+     "t": "Crear una session policy"
+    },
+    {
+     "h": "0d9f0d5856a8f73c",
+     "t": "Eliminarla del informe"
+    },
+    {
+     "h": "25623fdd3426eeb1",
+     "t": "Marcarla como unsanctioned"
+    },
+    {
+     "h": "16ff63df8e3d6073",
+     "t": "¿Qué te aporta el cloud app catalog?"
+    },
+    {
+     "h": "407a7395049245c1",
+     "t": "Las licencias que consume cada app"
+    },
+    {
+     "h": "ecede21f87388dfb",
+     "t": "El inventario de tus app registrations"
+    },
+    {
+     "h": "7b3b0ca50f0cb669",
+     "t": "Una puntuación de riesgo por aplicación"
+    },
+    {
+     "h": "f25fedc55cc750a9",
+     "t": "La lista de apps con single sign-on en tu tenant"
+    },
+    {
+     "h": "9f764d3edef5a3ca",
+     "t": "Quieres ver actividades y archivos dentro de Salesforce o Box y aplicar acciones de gobierno. ¿Qué configuras?"
+    },
+    {
+     "h": "dec367a2349838b6",
+     "t": "Un app connector"
+    },
+    {
+     "h": "8a2a910846a985ec",
+     "t": "Quieres impedir en tiempo real que se descarguen archivos sensibles desde dispositivos no gestionados en una app SaaS. ¿Qué tipo de política creas?"
+    },
+    {
+     "h": "2fd2c92d7af6bcb1",
+     "t": "Una access policy"
+    },
+    {
+     "h": "cd80fa20d9f631e4",
+     "t": "Una activity policy"
+    },
+    {
+     "h": "528c13b9395d3ded",
+     "t": "Una session policy"
+    },
+    {
+     "h": "da0348a98eac2b05",
+     "t": "Una file policy"
+    },
+    {
+     "h": "0294e938bc2198a4",
+     "t": "Necesitas controlar las descargas en Salesforce. ¿Qué session control de Conditional Access envía la sesión a Defender for Cloud Apps?"
+    },
+    {
+     "h": "00844d4cc73f6af8",
+     "t": "Use Conditional Access App Control"
+    },
+    {
+     "h": "80231884fa2c8570",
+     "t": "Quieres impedir por completo el acceso a una app desde equipos no gestionados, no solo las descargas. ¿Qué tipo de política usas?"
+    },
+    {
+     "h": "4d9299f672ba746a",
+     "t": "Una app discovery policy"
+    },
+    {
+     "h": "8cf099eae548f72e",
+     "t": "Quieres detectar y revocar aplicaciones OAuth con permisos excesivos que consintieron los usuarios. ¿Qué usas?"
+    },
+    {
+     "h": "bc2ef81a78f107be",
+     "t": "El admin consent workflow"
+    },
+    {
+     "h": "e0f8202c9e8e8e70",
+     "t": "Una access review de grupos"
+    },
+    {
+     "h": "f3c0fb9fe3a31aa3",
+     "t": "OAuth app policies"
+    },
+    {
+     "h": "c042815e12ba3cd2",
+     "t": "Quieres una alerta cuando se descubra una aplicación nueva de riesgo alto y con mucho uso. ¿Qué política creas?"
+    },
+    {
+     "h": "7c8d66803c3fe9e4",
+     "t": "Una expiration policy"
     },
     {
      "h": "1b6b55a3431dd10f",
@@ -1156,6 +3412,682 @@
     {
      "h": "88b890bc233cd458",
      "t": "Una unidad administrativa restringida."
+    },
+    {
+     "h": "224fa11b00d059b7",
+     "t": "Quien entra en el proyecto Alfa necesita a la vez un grupo, un sitio de SharePoint y una aplicación, con aprobación y fecha de caducidad. ¿Qué creas?"
+    },
+    {
+     "h": "ce88224aabeff23e",
+     "t": "Una colección en My Apps"
+    },
+    {
+     "h": "79b7851e6c2f76ca",
+     "t": "¿Dónde tienen que estar los recursos antes de poder agregarlos a un access package?"
+    },
+    {
+     "h": "02531a8d4b214711",
+     "t": "En ningún lado: se agregan directamente"
+    },
+    {
+     "h": "deca3fb6411cdb8a",
+     "t": "En el catalog de ese access package"
+    },
+    {
+     "h": "4c4d2a688525147c",
+     "t": "En una administrative unit"
+    },
+    {
+     "h": "40a72d456373f191",
+     "t": "En la misma suscripción de Azure"
+    },
+    {
+     "h": "6dbcb2f999f3497d",
+     "t": "Los empleados de un partner, que tiene su propio tenant de Entra, deben poder solicitar un access package. ¿Qué necesitas?"
+    },
+    {
+     "h": "2660aebd3e8dae99",
+     "t": "B2B direct connect habilitado en ambos tenants"
+    },
+    {
+     "h": "b3c7096ba6dfdd97",
+     "t": "Cross-tenant synchronization entre los dos tenants"
+    },
+    {
+     "h": "4d2c4b09516f4f65",
+     "t": "Invitarlos uno a uno y después asignarles el paquete a mano"
+    },
+    {
+     "h": "a55f9ee3e06ed147",
+     "t": "Una connected organization y una policy para usuarios externos"
+    },
+    {
+     "h": "9906c6f1e70e872d",
+     "t": "Un invitado creado por entitlement management pierde su último access package. ¿Qué ocurre por defecto?"
+    },
+    {
+     "h": "fe8e7a85c7da1479",
+     "t": "Nada: la cuenta se queda como estaba, pero sin accesos"
+    },
+    {
+     "h": "22a096b4962520d0",
+     "t": "Pasa a ser usuario Member con acceso al directorio"
+    },
+    {
+     "h": "65649684dcfaf448",
+     "t": "Se bloquea su inicio de sesión y a los 30 días se elimina"
+    },
+    {
+     "h": "f4bb6fb816c48b9c",
+     "t": "La cuenta se elimina en el acto y no se puede restaurar"
+    },
+    {
+     "h": "725c2ed766a91333",
+     "t": "Quieres que la jefa de Marketing cree sus propios catalogs sin hacerla administradora del tenant. ¿Qué rol le das?"
+    },
+    {
+     "h": "7745947c0a5901d8",
+     "t": "Identity Governance Administrator"
+    },
+    {
+     "h": "f68bcb4846e7bb6c",
+     "t": "Catalog creator"
+    },
+    {
+     "h": "5c62a2d4615aa1d8",
+     "t": "Access package manager"
+    },
+    {
+     "h": "0416026832353e7c",
+     "t": "Nadie debe tener a la vez los access packages Crear pagos y Aprobar pagos. ¿Qué configuras?"
+    },
+    {
+     "h": "804970587da49d94",
+     "t": "Un access review trimestral de ambos paquetes"
+    },
+    {
+     "h": "409e9ce622bec8e2",
+     "t": "Dos catalogs distintos, uno para cada paquete"
+    },
+    {
+     "h": "937bfe307a0cad54",
+     "t": "Separation of duties: marcarlos como incompatibles"
+    },
+    {
+     "h": "cacedcf1ceb45495",
+     "t": "El acceso de un access package debe caducar a los 90 días salvo que se renueve. ¿Dónde lo defines?"
+    },
+    {
+     "h": "3b0002c45604a9d8",
+     "t": "En sign-in frequency de Conditional Access"
+    },
+    {
+     "h": "bbf68376f0039392",
+     "t": "En el ciclo de vida de la policy del paquete"
+    },
+    {
+     "h": "3154666de33251c1",
+     "t": "En la duración de activación de PIM"
+    },
+    {
+     "h": "bc43ef1bc17842df",
+     "t": "Antes de entrar en una aplicación, todos deben aceptar un documento legal y volver a aceptarlo cada año. ¿Qué usas?"
+    },
+    {
+     "h": "aa264e93bfea353f",
+     "t": "El texto de la página de inicio de sesión de Company branding"
+    },
+    {
+     "h": "809c2532ba9d911e",
+     "t": "Terms of use, exigido desde Conditional Access"
+    },
+    {
+     "h": "788ddffe0354575a",
+     "t": "Una pregunta en la solicitud del access package"
+    },
+    {
+     "h": "7e16ae0c970bc9a8",
+     "t": "Todos los usuarios con department = Finanzas deben recibir un access package automáticamente y perderlo al cambiar de departamento. ¿Qué creas?"
+    },
+    {
+     "h": "8872c2b76debd82b",
+     "t": "Una policy de solicitud con aprobación"
+    },
+    {
+     "h": "df0f2aa687ea3b12",
+     "t": "Asignaciones directas hechas a mano"
+    },
+    {
+     "h": "e98e2f2f5e3d68f3",
+     "t": "Una automatic assignment policy"
+    },
+    {
+     "h": "5b3c94685e404cd4",
+     "t": "¿Desde qué portal solicitan los usuarios un access package?"
+    },
+    {
+     "h": "b27a62f9145b722d",
+     "t": "Microsoft Entra admin center"
+    },
+    {
+     "h": "0109fc915c20b4a5",
+     "t": "My Apps"
+    },
+    {
+     "h": "d110d1579893a363",
+     "t": "My Access"
+    },
+    {
+     "h": "3bc388e5128a7ba9",
+     "t": "My Sign-ins"
+    },
+    {
+     "h": "9e882dbe5ae58eb2",
+     "t": "Cada trimestre los owners deben confirmar quién sigue en sus grupos, y lo que nadie confirme debe quitarse solo. ¿Qué creas?"
+    },
+    {
+     "h": "3978d6c0e8f41cb4",
+     "t": "Un grupo dinámico con una regla por departamento"
+    },
+    {
+     "h": "edc5ed305babd37c",
+     "t": "Una expiration policy para los Microsoft 365 groups"
+    },
+    {
+     "h": "7d020ee7385c0c93",
+     "t": "Un access review recurrente revisado por los owners"
+    },
+    {
+     "h": "8456812d84122f29",
+     "t": "Asignaciones eligible en PIM for Groups, con aprobación"
+    },
+    {
+     "h": "313c2aec109f4990",
+     "t": "Si el revisor no responde, quieres que decida el sistema según la actividad de inicio de sesión de cada usuario. ¿Qué valor eliges en If reviewers don't respond?"
+    },
+    {
+     "h": "180a2fa87dca00bc",
+     "t": "Approve access"
+    },
+    {
+     "h": "1130e135c3878791",
+     "t": "Remove access"
+    },
+    {
+     "h": "b6784bd24f0c1d56",
+     "t": "Take recommendations"
+    },
+    {
+     "h": "a3b7709a89ef50d6",
+     "t": "No change"
+    },
+    {
+     "h": "27941df0f67d026c",
+     "t": "¿En qué se basa el asistente de un access review para recomendar denegar a un usuario?"
+    },
+    {
+     "h": "a5842f7d0442d5a1",
+     "t": "En que no tiene licencia asignada"
+    },
+    {
+     "h": "f957bf32c4b32a9e",
+     "t": "En que su user risk es alto en ID Protection"
+    },
+    {
+     "h": "06a9ad3416d547f8",
+     "t": "En que lleva más de 7 días sin iniciar sesión"
+    },
+    {
+     "h": "5403f298bfd978d4",
+     "t": "En que no ha iniciado sesión en los últimos 30 días"
+    },
+    {
+     "h": "c376e6d9450bdefd",
+     "t": "Quieres limpiar invitados: cada uno debe confirmar su propio acceso y, si no lo hace, hay que bloquearlo y después eliminarlo. ¿Qué usas?"
+    },
+    {
+     "h": "1569b4a2899fb996",
+     "t": "Un access review solo de invitados, con autorrevisión"
+    },
+    {
+     "h": "e21d12d54e86d3f1",
+     "t": "El ciclo de vida de externos de entitlement management"
+    },
+    {
+     "h": "98277ef8a10bf53c",
+     "t": "Collaboration restrictions con sus dominios denegados"
+    },
+    {
+     "h": "ac25513a049350c6",
+     "t": "Un revisor deniega a un usuario el segundo día de una revisión de 14 días. ¿Cuándo pierde el acceso?"
+    },
+    {
+     "h": "76072ceab92a025e",
+     "t": "En el mismo momento de la decisión"
+    },
+    {
+     "h": "786e241f104e5853",
+     "t": "Al terminar la revisión, cuando se aplican los resultados"
+    },
+    {
+     "h": "686048b745d87173",
+     "t": "Nunca, salvo que un administrador lo quite a mano"
+    },
+    {
+     "h": "6d72d6eafe27d26e",
+     "t": "A los 30 días de la decisión"
+    },
+    {
+     "h": "c26595dbdb170aef",
+     "t": "Quieres revisar periódicamente quién conserva el rol Global Administrator. ¿Dónde creas esa revisión?"
+    },
+    {
+     "h": "5ab9b87373087f8f",
+     "t": "En Identity Secure Score"
+    },
+    {
+     "h": "b6854be22bed88e6",
+     "t": "En un access review de grupos y aplicaciones"
+    },
+    {
+     "h": "adcfbe2a35c6e35e",
+     "t": "En PIM, como access review de roles"
+    },
+    {
+     "h": "d9ca83324e57ea06",
+     "t": "En los sign-in logs"
+    },
+    {
+     "h": "96be3ae59610ccb1",
+     "t": "Primero debe revisar el acceso el propio usuario y, después, su manager. ¿Qué tipo de revisión creas?"
+    },
+    {
+     "h": "6027666d8f09e029",
+     "t": "Una revisión con Approve access automático"
+    },
+    {
+     "h": "803001cc8ba3f920",
+     "t": "Un multi-stage review"
+    },
+    {
+     "h": "0d91e0f31a8a0fe7",
+     "t": "Dos revisiones independientes"
+    },
+    {
+     "h": "249f15005d81f66c",
+     "t": "Una revisión con fallback reviewer"
+    },
+    {
+     "h": "367be57b5c5257d7",
+     "t": "La revisión termina, pero el sistema no puede retirar a los miembros denegados de un grupo. ¿Cuál es la causa más probable?"
+    },
+    {
+     "h": "0d1e8607bb288b23",
+     "t": "Falta una licencia Entra ID P1 para los revisores"
+    },
+    {
+     "h": "447c999b2262f987",
+     "t": "El grupo tiene más de un owner y no se ponen de acuerdo"
+    },
+    {
+     "h": "a500565915b95675",
+     "t": "El grupo está sincronizado desde Active Directory local"
+    },
+    {
+     "h": "dbf3346c700d82c8",
+     "t": "El grupo tiene demasiados miembros para aplicar cambios"
+    },
+    {
+     "h": "3761e92cae245860",
+     "t": "¿Qué licencia necesitas para usar access reviews?"
+    },
+    {
+     "h": "11d082cc5d68a620",
+     "t": "Microsoft Entra ID Governance o Entra ID P2"
+    },
+    {
+     "h": "1864744dcf206999",
+     "t": "Solo una suscripción de Azure de pago por uso"
+    },
+    {
+     "h": "206b7b46810baca2",
+     "t": "Los administradores no deben tener privilegios permanentes: deben pedirlos cuando hagan falta y solo por unas horas. ¿Qué usas?"
+    },
+    {
+     "h": "99e0527aacdfb7b6",
+     "t": "Access reviews"
+    },
+    {
+     "h": "947177cf038e9c3b",
+     "t": "Asignaciones active permanentes"
+    },
+    {
+     "h": "12cafaa889f1d7d4",
+     "t": "¿Qué diferencia hay entre una asignación eligible y una active?"
+    },
+    {
+     "h": "7c0eaf886d07a274",
+     "t": "No hay diferencia práctica: son dos nombres para lo mismo"
+    },
+    {
+     "h": "e43d0ed7676f5753",
+     "t": "Eligible hay que activarla antes de usar el rol; active no"
+    },
+    {
+     "h": "613aef34ea955678",
+     "t": "Eligible caduca siempre a las 8 horas y active nunca"
+    },
+    {
+     "h": "ecc020e6f4dbb2ea",
+     "t": "Eligible es para usuarios y active para grupos"
+    },
+    {
+     "h": "6288339caecdf920",
+     "t": "Exiges aprobación para activar Global Administrator, pero no eliges aprobadores. ¿Quién aprueba?"
+    },
+    {
+     "h": "f94aadac362ec648",
+     "t": "El manager del solicitante, según su perfil de Entra"
+    },
+    {
+     "h": "97117c3d73587fa1",
+     "t": "El propio solicitante, tras escribir una justificación"
+    },
+    {
+     "h": "0049d78ea0402102",
+     "t": "Nadie: la activación queda bloqueada hasta elegir a alguien"
+    },
+    {
+     "h": "82b84fb2242bc5ee",
+     "t": "Los Privileged Role Administrators y los Global Administrators"
+    },
+    {
+     "h": "da54711ba681c917",
+     "t": "¿Qué rol de mínimo privilegio configura los role settings de PIM para los roles de Microsoft Entra?"
+    },
+    {
+     "h": "6e54ed561e0eb162",
+     "t": "¿Quién puede configurar los role settings de PIM de un rol de Azure en una suscripción?"
+    },
+    {
+     "h": "815ff66585e1cf89",
+     "t": "Un Owner o un User Access Administrator"
+    },
+    {
+     "h": "1f1aab00c12bc2dc",
+     "t": "Un Contributor de la suscripción"
+    },
+    {
+     "h": "c316ec166b6d0992",
+     "t": "Un Reader de la suscripción"
+    },
+    {
+     "h": "e980bf5fa543c113",
+     "t": "Un Billing Administrator del tenant"
+    },
+    {
+     "h": "d80b43caaf2026a6",
+     "t": "Un equipo necesita tres roles de Entra a la vez, solo de vez en cuando y con una sola activación. ¿Qué usas?"
+    },
+    {
+     "h": "61e0f2187ade55fc",
+     "t": "Un grupo dinámico que reciba los tres roles por regla"
+    },
+    {
+     "h": "55191802fd0d1e16",
+     "t": "Los tres roles como active permanentes"
+    },
+    {
+     "h": "7af0efc0d5181acc",
+     "t": "Una administrative unit con los tres roles dentro"
+    },
+    {
+     "h": "a04c646a72a71c4e",
+     "t": "PIM for Groups, con los tres roles asignados al grupo"
+    },
+    {
+     "h": "73026f6baabf7c67",
+     "t": "¿Qué características debe tener una cuenta de emergency access?"
+    },
+    {
+     "h": "510bcfe7e650362b",
+     "t": "Con MFA por SMS al celular personal del director"
+    },
+    {
+     "h": "6469b1b62bcd0962",
+     "t": "Eligible en PIM, con aprobación de otro administrador"
+    },
+    {
+     "h": "caa0d1cd2024eb61",
+     "t": "Sincronizada desde Active Directory local"
+    },
+    {
+     "h": "eb5e986274bec506",
+     "t": "Solo de nube, con rol activo permanente y passkey"
+    },
+    {
+     "h": "779ed025f7031d49",
+     "t": "Quieres saber quién activó Global Administrator el mes pasado y con qué justificación. ¿Dónde lo ves?"
+    },
+    {
+     "h": "efefb522ab8a3e8e",
+     "t": "En PIM, en Resource audit"
+    },
+    {
+     "h": "fae44b54a9df9bc8",
+     "t": "Al activar un rol crítico quieres exigir passkey, aunque el usuario ya haya hecho MFA con SMS al iniciar sesión. ¿Qué eliges en los role settings?"
+    },
+    {
+     "h": "dfc5b189617043ed",
+     "t": "Exigir justificación"
+    },
+    {
+     "h": "6aec0991fd48a555",
+     "t": "Exigir un authentication context"
+    },
+    {
+     "h": "dd66778d9b283bf9",
+     "t": "Exigir un número de ticket"
+    },
+    {
+     "h": "af10aba60b93f0c2",
+     "t": "Exigir Azure MFA"
+    },
+    {
+     "h": "fa62c872ec2b751e",
+     "t": "¿Cada cuánto recomienda Microsoft comprobar que las cuentas de emergency access funcionan?"
+    },
+    {
+     "h": "0ab1ee46995a7842",
+     "t": "Una vez, al crearlas"
+    },
+    {
+     "h": "77518582a3767cde",
+     "t": "Solo cuando ocurra una emergencia"
+    },
+    {
+     "h": "1ac4970a4fcfdf0e",
+     "t": "Al menos cada 90 días"
+    },
+    {
+     "h": "21a27c9596035281",
+     "t": "Cada día"
+    },
+    {
+     "h": "3ebb607c3627c9d0",
+     "t": "¿Dónde ves quién modificó ayer una política de Conditional Access?"
+    },
+    {
+     "h": "6353574640c4a5f2",
+     "t": "En los audit logs"
+    },
+    {
+     "h": "813b60116b7b4a4d",
+     "t": "Sospechas que un service principal inicia sesión desde una IP extraña. ¿Qué log consultas?"
+    },
+    {
+     "h": "adbfdf450df81b79",
+     "t": "Los provisioning logs"
+    },
+    {
+     "h": "eaed25201007eff4",
+     "t": "Los Service principal sign-ins"
+    },
+    {
+     "h": "0d5500d920ef77ad",
+     "t": "Los audit logs"
+    },
+    {
+     "h": "13a0c646cb8150e2",
+     "t": "Los sign-ins interactivos de usuarios"
+    },
+    {
+     "h": "3726e61c8d3c1968",
+     "t": "Una aplicación SaaS con aprovisionamiento automático no recibió a un usuario nuevo. ¿Dónde miras qué ocurrió?"
+    },
+    {
+     "h": "873174412ac098a5",
+     "t": "En el informe Risky users"
+    },
+    {
+     "h": "a495a63c7ef3f240",
+     "t": "En un workbook de Conditional Access"
+    },
+    {
+     "h": "7efcc99e5b62f9b2",
+     "t": "Con Entra ID P1, ¿cuántos días conserva Entra los sign-in y audit logs?"
+    },
+    {
+     "h": "73362a2621182132",
+     "t": "30 días"
+    },
+    {
+     "h": "5b5022a669c50f12",
+     "t": "7 días"
+    },
+    {
+     "h": "1b114db779e862f3",
+     "t": "365 días"
+    },
+    {
+     "h": "3308bbdc3524f758",
+     "t": "90 días"
+    },
+    {
+     "h": "4fbc8ca4f341eb58",
+     "t": "La auditoría exige conservar los logs de Entra dos años con el menor costo posible. ¿A dónde los envías con diagnostic settings?"
+    },
+    {
+     "h": "85f39df00045b50c",
+     "t": "A Event Hubs"
+    },
+    {
+     "h": "6143e6d5f50761f9",
+     "t": "A ningún lado: basta con subir a Entra ID P2"
+    },
+    {
+     "h": "fa626738885549e4",
+     "t": "A una storage account"
+    },
+    {
+     "h": "0d11e995c618e971",
+     "t": "A un workbook"
+    },
+    {
+     "h": "0d6643f1e83dae75",
+     "t": "Quieres enviar los logs de Entra a un SIEM de terceros como Splunk. ¿Qué destino eliges en diagnostic settings?"
+    },
+    {
+     "h": "4ecabd8e0554b172",
+     "t": "Un workbook"
+    },
+    {
+     "h": "bdfb1ec5e66754f1",
+     "t": "Event Hubs"
+    },
+    {
+     "h": "b10e85bf50cf8633",
+     "t": "Una storage account"
+    },
+    {
+     "h": "90b28ba83cf390f4",
+     "t": "Quieres consultar los sign-in logs con KQL, crear alertas y usar workbooks. ¿A dónde envías los logs?"
+    },
+    {
+     "h": "9437a7ec9137cd38",
+     "t": "A Microsoft 365 admin center"
+    },
+    {
+     "h": "3774fea86c1bf81c",
+     "t": "A un Log Analytics workspace"
+    },
+    {
+     "h": "ea6b60423fdd4c2e",
+     "t": "¿Qué consulta KQL cuenta los inicios de sesión fallidos por usuario?"
+    },
+    {
+     "h": "71bf752470b35e68",
+     "t": "SigninLogs | where ResultType == 0 | summarize count() by UserPrincipalName"
+    },
+    {
+     "h": "07c3cfa1233f6c5d",
+     "t": "SigninLogs | project UserPrincipalName"
+    },
+    {
+     "h": "a0fc6dc8a342d644",
+     "t": "AuditLogs | where Result == \"failure\" | count"
+    },
+    {
+     "h": "20c966804bde872c",
+     "t": "SigninLogs | where ResultType != 0 | summarize count() by UserPrincipalName"
+    },
+    {
+     "h": "920dba2c6ea7ea48",
+     "t": "Quieres recibir una alerta cada vez que una cuenta de emergency access inicie sesión. ¿Cómo lo montas?"
+    },
+    {
+     "h": "59a26a909d5d96b4",
+     "t": "Una regla de alerta de Azure Monitor sobre SigninLogs"
+    },
+    {
+     "h": "f328b30408d58770",
+     "t": "Con un access review semanal de las cuentas de emergencia"
+    },
+    {
+     "h": "ecf8f3c8ff7197a4",
+     "t": "Con un workbook de inicios de sesión"
+    },
+    {
+     "h": "b018e4e6899b9b8a",
+     "t": "Con una acción de mejora de Identity Secure Score"
+    },
+    {
+     "h": "55924d2186f990dd",
+     "t": "¿Qué mide Identity Secure Score?"
+    },
+    {
+     "h": "8ea3bbbf80d3410b",
+     "t": "Cuánto sigues las recomendaciones de identidad de Microsoft"
+    },
+    {
+     "h": "75b0642c4f96de50",
+     "t": "El cumplimiento de normas legales como el GDPR"
+    },
+    {
+     "h": "d0f962631708096f",
+     "t": "El nivel de riesgo de cada usuario y de cada inicio de sesión"
+    },
+    {
+     "h": "7643e12b3922cd37",
+     "t": "Cuántos ataques de identidad se han bloqueado este mes"
+    },
+    {
+     "h": "e680f99a7df8fcbe",
+     "t": "¿Qué rol de mínimo privilegio permite leer los sign-in logs y los audit logs?"
+    },
+    {
+     "h": "b14f25fbec7b015f",
+     "t": "Reports Reader"
     },
     {
      "h": "0dcbd9b3edf15e47",
@@ -4025,10 +6957,6 @@
     {
      "h": "3f10dec93c14906d",
      "t": "Un runbook programado cada hora"
-    },
-    {
-     "h": "887ee6cb11803a9f",
-     "t": "Azure Service Health"
     },
     {
      "h": "619ba78b9a5ef887",
@@ -8051,6 +10979,22 @@
    "nombre": "AZ-900",
    "textos": [
     {
+     "h": "b6f97d0b28e858f7",
+     "t": "CapEx es comprar, OpEx es alquilar; en la nube pagas solo lo que vas a usar. IaaS, tú el sistema; PaaS, tu código y ya; SaaS, solo lo usas, y el dato tuyo será."
+    },
+    {
+     "h": "d8319c27e6240603",
+     "t": "Zona: misma región, otro edificio al lado; par: otra región, más lejos y emparejado. Si cae un datacenter, la zona aguantará; si cae la región, failover: al par saltará."
+    },
+    {
+     "h": "164704b1acd9000d",
+     "t": "Management, subscription, resource group y recurso: lo que pones arriba baja por su curso. VPN por internet, ExpressRoute privado; LRS, ZRS y GRS: cada vez más alejado."
+    },
+    {
+     "h": "8fa8e3d34d5d61e7",
+     "t": "Pricing antes de gastar, Cost Management después; Policy pone reglas, el lock te frena los pies. Advisor te aconseja, Service Health te avisa, y Monitor lo mide todo sin prisa."
+    },
+    {
      "h": "495c6c8733583e73",
      "t": "En una VM IaaS de Azure, ¿de qué es SIEMPRE responsable el cliente según el shared responsibility model?"
     },
@@ -8327,10 +11271,6 @@
      "t": "Tu sede necesita una conexión con Azure de alta capacidad, fiable y que NO pase por internet público. ¿Qué eliges?"
     },
     {
-     "h": "36f73274d2ed0428",
-     "t": "ExpressRoute"
-    },
-    {
      "h": "3dec585c17b39370",
      "t": "VPN site-to-site"
     },
@@ -8373,10 +11313,6 @@
     {
      "h": "784f8b065a916e32",
      "t": "Quieres que los inicios de sesión desde fuera de Suiza exijan MFA y los de la oficina no. ¿Qué capacidad de Entra ID usas?"
-    },
-    {
-     "h": "a9debb37ebd28fa3",
-     "t": "Conditional Access"
     },
     {
      "h": "ae48592c67ad60e0",
@@ -8461,6 +11397,206 @@
     {
      "h": "51f72370d2ecbd2c",
      "t": "Azure Advisor"
+    },
+    {
+     "h": "5662c7d30156bc8f",
+     "t": "Cae la región Switzerland North entera, con sus tres zonas. ¿Qué te habría protegido?"
+    },
+    {
+     "h": "58b7bb5dccd81a51",
+     "t": "Una copia en otra región, como su region pair"
+    },
+    {
+     "h": "35c4cdf1bb5407ad",
+     "t": "Repartir las VMs en tres availability zones"
+    },
+    {
+     "h": "522282085d795dfc",
+     "t": "Poner las VMs en un availability set"
+    },
+    {
+     "h": "a1e8c580832dbffc",
+     "t": "Usar discos con redundancia LRS"
+    },
+    {
+     "h": "cae8d2d6f2b0ae52",
+     "t": "¿Dónde están las availability zones de una región de Azure?"
+    },
+    {
+     "h": "6f4a44261209a522",
+     "t": "En la misma región, en datacenters separados"
+    },
+    {
+     "h": "1f1aa4ab51c874af",
+     "t": "En la región emparejada, a cientos de kilómetros"
+    },
+    {
+     "h": "22ed94a54172a901",
+     "t": "En el mismo datacenter, en racks distintos"
+    },
+    {
+     "h": "21c88b668dae8192",
+     "t": "En otra geografía, por residencia de datos"
+    },
+    {
+     "h": "52ac0f776606c033",
+     "t": "Una región de Azure soporta availability zones. ¿Cuántas tiene como mínimo?"
+    },
+    {
+     "h": "d7b75e5317555e17",
+     "t": "Tres"
+    },
+    {
+     "h": "ba5f42818128d6cd",
+     "t": "Una"
+    },
+    {
+     "h": "3f6daac53f86f569",
+     "t": "Dos"
+    },
+    {
+     "h": "f84eeb0f4dbcc34b",
+     "t": "Cinco"
+    },
+    {
+     "h": "ff0dfbe85667acbc",
+     "t": "¿Qué es un failover?"
+    },
+    {
+     "h": "175ec9863cc646b2",
+     "t": "Pasar el servicio a la copia de reserva si cae la principal"
+    },
+    {
+     "h": "ce7ceac75c0867bb",
+     "t": "Devolver el servicio a la principal cuando ya está reparada"
+    },
+    {
+     "h": "9cffbcb37c736477",
+     "t": "Añadir más instancias cuando sube la carga"
+    },
+    {
+     "h": "f9f2b09130f24cad",
+     "t": "Hacer una copia de seguridad cada noche"
+    },
+    {
+     "h": "87bda06065440cdc",
+     "t": "¿Cómo despliega Azure las actualizaciones planificadas en las dos regiones de un region pair?"
+    },
+    {
+     "h": "e437194046acdc3c",
+     "t": "Escalonadas: primero una región y después la otra"
+    },
+    {
+     "h": "40266b9242fd7406",
+     "t": "A la vez en las dos, para que sean idénticas"
+    },
+    {
+     "h": "7697846b8418fc97",
+     "t": "Solo en la región principal del par"
+    },
+    {
+     "h": "55017fde801d9702",
+     "t": "Cuando el cliente aprueba cada parche"
+    },
+    {
+     "h": "3f58a95fe145b5c3",
+     "t": "¿Quién decide cuál es la región emparejada de Switzerland North?"
+    },
+    {
+     "h": "fcd1184c75733ef8",
+     "t": "Microsoft: el par viene definido"
+    },
+    {
+     "h": "a1259c6623e97192",
+     "t": "Tú, al crear la suscripción"
+    },
+    {
+     "h": "97df2c4b0360fd57",
+     "t": "Tú, en cada resource group"
+    },
+    {
+     "h": "0053e2e6c6c14d8a",
+     "t": "El servicio, que elige la región más cercana"
+    },
+    {
+     "h": "3b568da0756f49ac",
+     "t": "Una storage account con GRS en Switzerland North guarda una segunda copia en otra región. ¿En cuál?"
+    },
+    {
+     "h": "556a7f1922eafc35",
+     "t": "En Switzerland West, su región emparejada"
+    },
+    {
+     "h": "af5c6cf9aa3c91c5",
+     "t": "En la región que tú elijas al crearla"
+    },
+    {
+     "h": "fd55999f3801eb63",
+     "t": "En otra availability zone de Zúrich"
+    },
+    {
+     "h": "38cdec4e8c60c402",
+     "t": "En West Europe, por ser la más cercana"
+    },
+    {
+     "h": "49c530f5c6bf6b01",
+     "t": "Creas una VM en una región que tiene region pair. ¿Queda protegida en la otra región sin hacer nada más?"
+    },
+    {
+     "h": "e0cea25ed780904a",
+     "t": "No: la réplica y el failover los diseñas tú"
+    },
+    {
+     "h": "ce208fea08795316",
+     "t": "Sí: Azure copia cada VM a la región emparejada"
+    },
+    {
+     "h": "57d99a1242184fd6",
+     "t": "Sí, siempre que esté en una availability zone"
+    },
+    {
+     "h": "f585f0f168af9215",
+     "t": "Sí, si el resource group está en el par"
+    },
+    {
+     "h": "fd32880b114808b7",
+     "t": "Regiones nuevas como Spain Central o Italy North no tienen region pair. ¿Cuál es su principal medio de redundancia?"
+    },
+    {
+     "h": "6832c1961e60cb6a",
+     "t": "Sus availability zones"
+    },
+    {
+     "h": "7c9b884d1deac331",
+     "t": "Un par que elige cada cliente"
+    },
+    {
+     "h": "136089e1ce076705",
+     "t": "Los availability sets"
+    },
+    {
+     "h": "598f23f4544c7728",
+     "t": "Ninguno: no ofrecen redundancia"
+    },
+    {
+     "h": "27ebc21b30ab4f0f",
+     "t": "¿Qué es una sovereign region de Azure?"
+    },
+    {
+     "h": "9acf778a606162ce",
+     "t": "Una región aislada del resto de Azure, por exigencia legal"
+    },
+    {
+     "h": "d98c0bfd07906b09",
+     "t": "La región principal de un region pair"
+    },
+    {
+     "h": "daa07c3b5bc88bc7",
+     "t": "Una región con más de tres availability zones"
+    },
+    {
+     "h": "754dfffb9cae955f",
+     "t": "Una región de Azure donde no se cobra el tráfico de salida"
     },
     {
      "h": "af7cc9c4b4f6ab80",
@@ -12216,10 +15352,6 @@
     {
      "h": "7ef590f2da7d13d6",
      "t": "Pass-through Authentication (PTA)"
-    },
-    {
-     "h": "d4115616b82a8da2",
-     "t": "Federación con AD FS"
     },
     {
      "h": "5f6acc7b903bccdf",

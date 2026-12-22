@@ -11,6 +11,87 @@
   },
   "cobertura": "completa",
   "notaLegal": "Contenido original creado para práctica. Basado únicamente en el esqueleto temático público de la guía oficial. No contiene preguntas reales de examen ni texto de Microsoft.",
+  "arena": {
+    "niveles": [
+      {
+        "id": "nube",
+        "nombre": "Conceptos de nube",
+        "dominio": "az900-d1",
+        "jefe": {
+          "nombre": "El Vendedor de Servidores",
+          "emoji": "🖥️",
+          "frase": "¿Nube? Mejor cómprame cuarenta servidores. Te hago descuento."
+        },
+        "briefing": {
+          "puntos": [
+            "CapEx es comprar (inversión inicial). OpEx es pagar por lo que usas. La nube mueve el gasto hacia OpEx.",
+            "IaaS: tú llevas el sistema operativo. PaaS: solo tu código y tus datos. SaaS: solo usas la aplicación.",
+            "En cualquier modelo, tus datos, tus identidades y tus accesos son responsabilidad tuya."
+          ],
+          "verso": "CapEx es comprar, OpEx es alquilar;\nen la nube pagas solo lo que vas a usar.\nIaaS, tú el sistema; PaaS, tu código y ya;\nSaaS, solo lo usas, y el dato tuyo será."
+        }
+      },
+      {
+        "id": "regiones",
+        "nombre": "Regiones, zonas y pares",
+        "dominio": "az900-d2",
+        "jefe": {
+          "nombre": "El Apagón",
+          "emoji": "⚡",
+          "frase": "Apago un datacenter de Zúrich. ¿Zona o par? Decide rápido."
+        },
+        "briefing": {
+          "puntos": [
+            "Availability zones: datacenters separados dentro de la MISMA región. Zúrich (Switzerland North) tiene tres. Aguantan la caída de un datacenter.",
+            "Region pair: OTRA región, casi siempre de la misma geografía. El par de Zúrich es Ginebra (Switzerland West). Aguanta la caída de la región entera.",
+            "Failover: la principal cae y el servicio salta a la copia de reserva. Tener par no lo hace solo: lo diseñas tú."
+          ],
+          "verso": "Zona: misma región, otro edificio al lado;\npar: otra región, más lejos y emparejado.\nSi cae un datacenter, la zona aguantará;\nsi cae la región, failover: al par saltará."
+        }
+      },
+      {
+        "id": "servicios",
+        "nombre": "Servicios de Azure",
+        "dominio": "az900-d2",
+        "jefe": {
+          "nombre": "El Arquitecto Caótico",
+          "emoji": "🧱",
+          "frase": "Lo metí todo en un solo resource group. Y sin red."
+        },
+        "briefing": {
+          "puntos": [
+            "Jerarquía: management groups, subscriptions, resource groups y recursos. Lo que asignas arriba se hereda hacia abajo.",
+            "VPN Gateway es un túnel cifrado por internet. ExpressRoute es una conexión privada que no pasa por internet.",
+            "Storage: LRS es un datacenter, ZRS son varias zonas y GRS añade la región emparejada. Archive es lo más barato de guardar y lo más lento de leer."
+          ],
+          "verso": "Management, subscription, resource group y recurso:\nlo que pones arriba baja por su curso.\nVPN por internet, ExpressRoute privado;\nLRS, ZRS y GRS: cada vez más alejado."
+        }
+      },
+      {
+        "id": "gobierno",
+        "nombre": "Costos y gobernanza",
+        "dominio": "az900-d3",
+        "jefe": {
+          "nombre": "La Factura Sorpresa",
+          "emoji": "💸",
+          "frase": "Dejaste treinta VMs encendidas en agosto. Yo no olvido."
+        },
+        "briefing": {
+          "puntos": [
+            "Pricing calculator: estima cuánto costará lo que vas a desplegar. Cost Management: analiza lo que ya gastas y te avisa con budgets.",
+            "Azure Policy obliga a cumplir reglas. Un resource lock impide borrar o modificar. Las tags sirven para repartir costos.",
+            "Advisor recomienda. Service Health avisa de incidencias y mantenimientos de Azure. Monitor mide tus recursos."
+          ],
+          "verso": "Pricing antes de gastar, Cost Management después;\nPolicy pone reglas, el lock te frena los pies.\nAdvisor te aconseja, Service Health te avisa,\ny Monitor lo mide todo sin prisa."
+        }
+      }
+    ],
+    "jefeFinal": {
+      "nombre": "El Examinador AZ-900",
+      "emoji": "🎓",
+      "frase": "Diez preguntas de los tres dominios. Tres errores y vuelves a empezar."
+    }
+  },
   "dominios": [
     {
       "id": "az900-d1",
@@ -324,6 +405,116 @@
             { "texto": "Azure Monitor", "correcta": false, "explicacion": "Recoge métricas y logs de rendimiento; no es la herramienta de postura de seguridad." },
             { "texto": "Azure Advisor", "correcta": false, "explicacion": "Da recomendaciones generales (costo, rendimiento, fiabilidad y también seguridad básica), pero el servicio de postura y protección es Defender for Cloud." },
             { "texto": "Azure Service Health", "correcta": false, "explicacion": "Informa de incidencias de la plataforma Azure, no de tu configuración." }
+          ]
+        },
+        {
+          "id": "az900-d2-q13",
+          "nivel": "regiones",
+          "pregunta": "Cae la región Switzerland North entera, con sus tres zonas. ¿Qué te habría protegido?",
+          "opciones": [
+            { "texto": "Una copia en otra región, como su region pair", "correcta": true, "explicacion": "El par (Switzerland West, en Ginebra) es otra región: sigue en pie aunque caiga Zúrich entera." },
+            { "texto": "Repartir las VMs en tres availability zones", "correcta": false, "explicacion": "Las tres zonas están dentro de la región que cayó: caen con ella." },
+            { "texto": "Poner las VMs en un availability set", "correcta": false, "explicacion": "Un availability set reparte las VMs entre racks de un mismo datacenter." },
+            { "texto": "Usar discos con redundancia LRS", "correcta": false, "explicacion": "LRS guarda las tres copias en un solo datacenter." }
+          ]
+        },
+        {
+          "id": "az900-d2-q14",
+          "nivel": "regiones",
+          "pregunta": "¿Dónde están las availability zones de una región de Azure?",
+          "opciones": [
+            { "texto": "En la misma región, en datacenters separados", "correcta": true, "explicacion": "Cada zona tiene su propia energía, red y refrigeración, pero todas pertenecen a la misma región." },
+            { "texto": "En la región emparejada, a cientos de kilómetros", "correcta": false, "explicacion": "Eso describe el region pair, que es otra región." },
+            { "texto": "En el mismo datacenter, en racks distintos", "correcta": false, "explicacion": "Eso describe un availability set." },
+            { "texto": "En otra geografía, por residencia de datos", "correcta": false, "explicacion": "Una región y sus zonas pertenecen a una sola geografía." }
+          ]
+        },
+        {
+          "id": "az900-d2-q15",
+          "nivel": "regiones",
+          "pregunta": "Una región de Azure soporta availability zones. ¿Cuántas tiene como mínimo?",
+          "opciones": [
+            { "texto": "Tres", "correcta": true, "explicacion": "Toda región con availability zones tiene al menos tres. Switzerland North tiene tres." },
+            { "texto": "Una", "correcta": false, "explicacion": "Con una sola zona no habría a dónde pasar el servicio si falla." },
+            { "texto": "Dos", "correcta": false, "explicacion": "El mínimo en una región con zonas es tres, no dos." },
+            { "texto": "Cinco", "correcta": false, "explicacion": "Alguna región tiene más de tres, pero el mínimo es tres." }
+          ]
+        },
+        {
+          "id": "az900-d2-q16",
+          "nivel": "regiones",
+          "pregunta": "¿Qué es un failover?",
+          "opciones": [
+            { "texto": "Pasar el servicio a la copia de reserva si cae la principal", "correcta": true, "explicacion": "Failover es el salto: la principal cae y la secundaria (otra zona u otra región) toma el relevo." },
+            { "texto": "Devolver el servicio a la principal cuando ya está reparada", "correcta": false, "explicacion": "Ese camino de vuelta se llama failback." },
+            { "texto": "Añadir más instancias cuando sube la carga", "correcta": false, "explicacion": "Eso es escalar hacia fuera (scale out), no recuperarse de una falla." },
+            { "texto": "Hacer una copia de seguridad cada noche", "correcta": false, "explicacion": "Eso es un backup: guarda los datos, pero no pone el servicio en marcha en otro sitio." }
+          ]
+        },
+        {
+          "id": "az900-d2-q17",
+          "nivel": "regiones",
+          "pregunta": "¿Cómo despliega Azure las actualizaciones planificadas en las dos regiones de un region pair?",
+          "opciones": [
+            { "texto": "Escalonadas: primero una región y después la otra", "correcta": true, "explicacion": "Así una actualización defectuosa no tumba las dos regiones del par a la vez." },
+            { "texto": "A la vez en las dos, para que sean idénticas", "correcta": false, "explicacion": "Justo lo contrario: se evita tocar las dos al mismo tiempo." },
+            { "texto": "Solo en la región principal del par", "correcta": false, "explicacion": "Las dos regiones se actualizan, pero no a la vez." },
+            { "texto": "Cuando el cliente aprueba cada parche", "correcta": false, "explicacion": "Las actualizaciones de la plataforma las planifica Microsoft, no el cliente." }
+          ]
+        },
+        {
+          "id": "az900-d2-q18",
+          "nivel": "regiones",
+          "pregunta": "¿Quién decide cuál es la región emparejada de Switzerland North?",
+          "opciones": [
+            { "texto": "Microsoft: el par viene definido", "correcta": true, "explicacion": "Los pares los fija Microsoft. El de Switzerland North es Switzerland West." },
+            { "texto": "Tú, al crear la suscripción", "correcta": false, "explicacion": "La suscripción no define pares de regiones." },
+            { "texto": "Tú, en cada resource group", "correcta": false, "explicacion": "La ubicación de un resource group dice dónde se guardan sus metadatos; no define pares." },
+            { "texto": "El servicio, que elige la región más cercana", "correcta": false, "explicacion": "El par es fijo: no se calcula por cercanía en cada despliegue." }
+          ]
+        },
+        {
+          "id": "az900-d2-q19",
+          "nivel": "regiones",
+          "pregunta": "Una storage account con GRS en Switzerland North guarda una segunda copia en otra región. ¿En cuál?",
+          "opciones": [
+            { "texto": "En Switzerland West, su región emparejada", "correcta": true, "explicacion": "GRS replica a la región emparejada, la que Microsoft tiene definida." },
+            { "texto": "En la región que tú elijas al crearla", "correcta": false, "explicacion": "Con GRS no eliges la secundaria: es la emparejada." },
+            { "texto": "En otra availability zone de Zúrich", "correcta": false, "explicacion": "Repartir entre zonas de la misma región es ZRS." },
+            { "texto": "En West Europe, por ser la más cercana", "correcta": false, "explicacion": "La secundaria no se decide por cercanía, sino por el par." }
+          ]
+        },
+        {
+          "id": "az900-d2-q20",
+          "nivel": "regiones",
+          "pregunta": "Creas una VM en una región que tiene region pair. ¿Queda protegida en la otra región sin hacer nada más?",
+          "opciones": [
+            { "texto": "No: la réplica y el failover los diseñas tú", "correcta": true, "explicacion": "Estar en una región con par no da alta disponibilidad ni recuperación automáticas." },
+            { "texto": "Sí: Azure copia cada VM a la región emparejada", "correcta": false, "explicacion": "No hay copia automática de VMs por el hecho de existir un par." },
+            { "texto": "Sí, siempre que esté en una availability zone", "correcta": false, "explicacion": "La zona protege dentro de la región, no en la emparejada." },
+            { "texto": "Sí, si el resource group está en el par", "correcta": false, "explicacion": "La ubicación del resource group no replica sus recursos." }
+          ]
+        },
+        {
+          "id": "az900-d2-q21",
+          "nivel": "regiones",
+          "pregunta": "Regiones nuevas como Spain Central o Italy North no tienen region pair. ¿Cuál es su principal medio de redundancia?",
+          "opciones": [
+            { "texto": "Sus availability zones", "correcta": true, "explicacion": "Muchas regiones nuevas no tienen par y se apoyan en sus zonas; si quieres otra región, la secundaria la eliges tú." },
+            { "texto": "Un par que elige cada cliente", "correcta": false, "explicacion": "Los pares los define Microsoft, y estas regiones no tienen." },
+            { "texto": "Los availability sets", "correcta": false, "explicacion": "Protegen dentro de un datacenter: menos que una zona." },
+            { "texto": "Ninguno: no ofrecen redundancia", "correcta": false, "explicacion": "Cada una tiene tres availability zones." }
+          ]
+        },
+        {
+          "id": "az900-d2-q22",
+          "nivel": "regiones",
+          "pregunta": "¿Qué es una sovereign region de Azure?",
+          "opciones": [
+            { "texto": "Una región aislada del resto de Azure, por exigencia legal", "correcta": true, "explicacion": "Como Azure Government en Estados Unidos o Azure en China, operado por 21Vianet." },
+            { "texto": "La región principal de un region pair", "correcta": false, "explicacion": "En un par no hay una región soberana: son dos regiones normales." },
+            { "texto": "Una región con más de tres availability zones", "correcta": false, "explicacion": "El número de zonas no tiene que ver con la soberanía." },
+            { "texto": "Una región de Azure donde no se cobra el tráfico de salida", "correcta": false, "explicacion": "La soberanía trata de aislamiento y cumplimiento, no de precios." }
           ]
         }
       ],

@@ -36,6 +36,8 @@ export function estadoInicial() {
     aprendizaje: {},
     // Modo Reel: { mejorRacha, jugadas, voz, auto }. auto = pasa solo a la siguiente.
     reel: { mejorRacha: 0, jugadas: 0, voz: true, auto: true },
+    // Modo Arena: { [codigo]: { rating, nivel, etapa, superados, q, hoy... } } (lib/arena.js).
+    arena: {},
   }
 }
 
@@ -98,6 +100,7 @@ export function migrar(crudo) {
     racha,
     aprendizaje: soloObjetos(crudo.aprendizaje),
     reel,
+    arena: soloObjetos(crudo.arena),
   }
 }
 
