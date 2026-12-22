@@ -14,6 +14,7 @@ import tempfile
 import unicodedata
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import cifrar_voz as C
 
@@ -29,6 +30,32 @@ except Exception:                                   # pragma: no cover
 
 def h(x):
     return bytes.fromhex(x)
+
+
+class Teclado:
+    """Lo que alguien escribiría en la consola, línea por línea. Al acabarse, se cierra."""
+
+    def __init__(self, *lineas):
+        self.lineas = list(lineas)
+        self.preguntas = []
+        self.borrados = 0
+
+    def leer(self, pregunta=''):
+        self.preguntas.append(pregunta)
+        if not self.lineas:
+            raise EOFError
+        return self.lineas.pop(0)
+
+    def borrar(self):
+        self.borrados += 1
+
+
+def callado(fn, *a, **kw):
+    """Ejecuta fn y devuelve (resultado, lo que escribió en pantalla)."""
+    salida = io.StringIO()
+    with contextlib.redirect_stdout(salida):
+        r = fn(*a, **kw)
+    return r, salida.getvalue()
 
 
 class AESPuro(unittest.TestCase):
@@ -111,6 +138,52 @@ class Frase(unittest.TestCase):
     def test_la_frase_no_se_puede_pasar_por_parametro(self):
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
             C.main(['origen', 'destino', '--frase', FRASE])
+
+
+class PedirFrase(unittest.TestCase):
+    """La frase se escribe a la vista, se confirma con una S y no queda en pantalla."""
+
+    def pedir(self, teclado, confirmar=True):
+        return callado(C.pedir_frase, confirmar, leer=teclado.leer, borrar=teclado.borrar)
+
+    def test_a_la_vista_se_confirma_y_se_borra(self):
+        t = Teclado(FRASE, 's')
+        frase, salida = self.pedir(t)
+        self.assertEqual(frase, FRASE)
+        self.assertEqual((t.lineas, t.borrados), ([], 1))
+        self.assertNotIn(FRASE, salida)                 # el programa no la repite: solo se ve lo tecleado
+
+    def test_se_puede_corregir_y_la_mal_escrita_tambien_se_borra(self):
+        t = Teclado('frase de prueva para las pruebas automáticas', 'N', FRASE, 'S')
+        frase, _ = self.pedir(t)
+        self.assertEqual(frase, FRASE)
+        self.assertEqual((t.lineas, t.borrados), ([], 2))
+
+    def test_un_enter_de_mas_no_cuenta_como_si(self):
+        t = Teclado(FRASE, '', 'quizás', 'sí')
+        frase, _ = self.pedir(t)
+        self.assertEqual(frase, FRASE)
+        self.assertEqual(len(t.preguntas), 4)
+
+    def test_la_frase_floja_se_vuelve_a_pedir(self):
+        t = Teclado('corta', 'hola hola hola hola hola hola', FRASE, 's')
+        frase, salida = self.pedir(t)
+        self.assertEqual(frase, FRASE)
+        self.assertIn('al menos 4 palabras', salida)
+
+    def test_con_clips_ya_cifrados_se_pide_una_sola_vez(self):
+        t = Teclado(FRASE)
+        frase, _ = self.pedir(t, confirmar=False)
+        self.assertEqual(frase, FRASE)
+        self.assertEqual((len(t.preguntas), t.borrados), (1, 1))
+
+    def test_oculta_se_escribe_dos_veces_y_no_usa_la_entrada_a_la_vista(self):
+        t = Teclado()
+        ocultas = [FRASE, 'no es la misma frase de antes', FRASE, FRASE]
+        with mock.patch.object(C.getpass, 'getpass', side_effect=ocultas) as oculto:
+            frase, _ = callado(C.pedir_frase, True, oculta=True, leer=t.leer, borrar=t.borrar)
+        self.assertEqual(frase, FRASE)
+        self.assertEqual((oculto.call_count, t.preguntas, t.borrados), (4, [], 0))
 
 
 class Carpeta(unittest.TestCase):
@@ -218,6 +291,45 @@ class Carpeta(unittest.TestCase):
     def test_motor_puro_y_el_instalado_se_entienden(self):
         self.cifrar(forzar_puro=True)
         self.assertEqual(self.abrir('0123456789abcdef'), self.clips['0123456789abcdef'])
+
+    def programa(self, *lineas, extra=()):
+        """El programa entero, con lo que se teclearía: devuelve (código de salida, pantalla, teclado)."""
+        t = Teclado(*lineas)
+        with mock.patch('builtins.input', t.leer):
+            codigo, salida = callado(C.main, [self.origen, self.destino, *extra])
+        return codigo, salida, t
+
+    def test_el_programa_cifra_con_la_frase_tecleada(self):
+        codigo, salida, t = self.programa(FRASE, 's')
+        self.assertEqual((codigo, t.lineas), (0, []))
+        self.assertNotIn(FRASE, salida)
+        self.assertIn('Listo: 2 clips', salida)
+        for nombre, datos in self.clips.items():
+            self.assertEqual(self.abrir(nombre), datos)
+
+    def test_sin_frase_no_se_crea_nada(self):
+        for lineas in ((), ('corta',), (FRASE,), (FRASE, 'n')):
+            codigo, salida, _ = self.programa(*lineas)
+            self.assertEqual(codigo, 1, lineas)
+            self.assertIn('no se cifró nada', salida)
+            self.assertFalse(os.path.exists(self.destino), lineas)
+
+    def test_segunda_pasada_insiste_hasta_la_frase_de_antes(self):
+        self.cifrar()
+        antes = self.manifiesto()['cifrado']
+        Path(self.origen, 'aaaaaaaaaaaaaaaa.mp3').write_bytes(b'clip nuevo')
+        codigo, salida, t = self.programa(OTRA, FRASE)
+        self.assertEqual((codigo, t.lineas), (0, []))
+        self.assertEqual(salida.count('Esa no es la frase'), 1)
+        self.assertEqual(self.manifiesto()['cifrado'], antes)
+        self.assertEqual(self.abrir('aaaaaaaaaaaaaaaa'), b'clip nuevo')
+        self.assertIn('1 cifrados ahora, 2 sin cambios', salida)
+
+    def test_frase_de_antes(self):
+        self.assertTrue(C.frase_de_antes(self.destino, OTRA))          # aún no hay nada cifrado
+        self.cifrar()
+        self.assertTrue(C.frase_de_antes(self.destino, '  ' + FRASE))
+        self.assertFalse(C.frase_de_antes(self.destino, OTRA))
 
 
 class Muestra(unittest.TestCase):

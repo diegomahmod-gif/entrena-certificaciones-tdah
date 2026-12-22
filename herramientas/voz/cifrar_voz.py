@@ -8,7 +8,9 @@ frase una vez en cada aparato y descifra los clips en memoria.
 
     python cifrar_voz.py <carpeta con los .mp3> <carpeta de salida>
 
-La frase se pide por teclado, sin mostrarla, y no se guarda en ningún sitio.
+La frase se pide por teclado y no se guarda en ningún sitio. Se ve mientras se
+escribe, para que lo que se cifra sea justo lo que se lee, y se borra de la
+pantalla al confirmarla; con --oculta no se muestra y se pide dos veces.
 No hay forma de pasarla por la línea de comandos a propósito: quedaría escrita
 en el historial de la consola.
 
@@ -268,6 +270,24 @@ def _leer_json(ruta):
         return {}
 
 
+def _cifrado_previo(destino):
+    """El bloque `cifrado` del manifiesto que ya hay en destino, o None si allí no hay nada cifrado."""
+    previo = _leer_json(os.path.join(destino, 'manifest.json')).get('cifrado')
+    return previo if isinstance(previo, dict) and previo.get('sal') and previo.get('prueba') else None
+
+
+def frase_de_antes(destino, frase, forzar_puro=False):
+    """True si `frase` abre lo que ya está cifrado en destino (o si allí no hay nada cifrado)."""
+    previo = _cifrado_previo(destino)
+    if not previo:
+        return True
+    try:
+        llave = derivar_llave(frase, base64.b64decode(previo['sal']), int(previo.get('iteraciones') or ITERACIONES))
+    except Exception:
+        return False
+    return llave_abre(llave, previo, forzar_puro)
+
+
 def cifrar_carpeta(origen, destino, frase, formato=None, voz=None, motor=None, todo=False,
                    limpiar=False, nueva_frase=False, azar=os.urandom, forzar_puro=False, avisar=None):
     """Cifra origen/<huella>.<formato> en destino/<huella>.bin y escribe destino/manifest.json.
@@ -289,9 +309,7 @@ def cifrar_carpeta(origen, destino, frase, formato=None, voz=None, motor=None, t
     motor = motor or fuente.get('motor')
     os.makedirs(destino, exist_ok=True)
     ruta_manifiesto = os.path.join(destino, 'manifest.json')
-    previo = _leer_json(ruta_manifiesto).get('cifrado')
-    if not (isinstance(previo, dict) and previo.get('sal') and previo.get('prueba')):
-        previo = None
+    previo = _cifrado_previo(destino)
     if previo and not nueva_frase:
         sal = base64.b64decode(previo['sal'])
         llave = derivar_llave(frase, sal, int(previo.get('iteraciones') or ITERACIONES))
@@ -345,16 +363,54 @@ def cifrar_carpeta(origen, destino, frase, formato=None, voz=None, motor=None, t
             'motor': type(aes).__name__}
 
 
-def pedir_frase(confirmar):
+def _borrar_pantalla():
+    """Quita de la consola lo escrito hasta ahora (la frase, cuando se pidió a la vista)."""
+    if sys.stdout.isatty():
+        os.system('cls' if os.name == 'nt' else 'clear')
+
+
+def _si_o_no(pregunta, leer):
+    """Solo vale una S o una N: un Enter de más no cuenta como sí."""
     while True:
-        frase = getpass.getpass('Tu frase (no se ve al escribir): ')
+        r = leer(pregunta).strip().lower()[:1]
+        if r in ('s', 'n'):
+            return r == 's'
+
+
+def pedir_frase(confirmar, oculta=False, leer=None, borrar=None):
+    """Pide la frase por teclado hasta tener una que sirva.
+
+    A la vista (lo normal): lo que se lee en pantalla es lo que se cifra, así que una
+    tecla de más o un teclado en otro idioma no pasan sin aviso, y la pantalla se
+    borra en cuanto se confirma. Oculta: no se muestra y la primera vez se escribe
+    dos veces. `confirmar` es False cuando ya hay clips cifrados: ahí la que vale
+    es la frase de antes y eso lo comprueba quien llama.
+    """
+    leer = leer or input
+    borrar = borrar or _borrar_pantalla
+    while True:
+        if oculta:
+            frase = getpass.getpass('Tu frase (no se ve al escribir): ')
+        else:
+            frase = leer('Escribe aquí tu frase y presiona Enter: ')
         floja = frase_floja(frase)
         if floja:
             print(floja)
             continue
-        if not confirmar or getpass.getpass('Otra vez, para confirmar: ') == frase:
+        if oculta:
+            if not confirmar or getpass.getpass('Otra vez, para confirmar: ') == frase:
+                return frase
+            print('No coinciden. Empecemos de nuevo.')
+            continue
+        bien = True
+        if confirmar:
+            print()
+            print('Léela arriba y guárdala ahora en tu gestor de contraseñas: así mismo te la pedirá la app.')
+            bien = _si_o_no('¿Quedó bien escrita? Escribe S y Enter para cifrar, o N y Enter para corregirla: ', leer)
+        borrar()
+        if bien:
             return frase
-        print('No coinciden. Empecemos de nuevo.')
+        print('Vamos de nuevo.')
 
 
 def main(argv=None):
@@ -367,15 +423,34 @@ def main(argv=None):
     p.add_argument('--todo', action='store_true', help='vuelve a cifrar también lo que no cambió')
     p.add_argument('--limpiar', action='store_true', help='borra de la salida los clips que ya no existen')
     p.add_argument('--nueva-frase', action='store_true', help='empieza de cero con otra frase')
+    p.add_argument('--oculta', action='store_true',
+                   help='no muestra la frase mientras se escribe (la primera vez se pide dos veces)')
     a = p.parse_args(argv)
     if not os.path.isdir(a.origen):
         print(f'No encuentro la carpeta {a.origen}')
         return 2
-    ya = os.path.exists(os.path.join(a.destino, 'manifest.json')) and not a.nueva_frase
+    ya = _cifrado_previo(a.destino) is not None and not a.nueva_frase
     print('Los audios se cifran con una frase que solo tú conoces. La app te la pedirá una vez en cada aparato.')
-    print('Guárdala en tu gestor de contraseñas: si se pierde, hay que volver a cifrar.' if not ya
-          else 'Escribe la misma frase de la otra vez.')
-    frase = pedir_frase(confirmar=not ya)
+    if ya:
+        print('Escribe la misma frase de la otra vez.')
+    else:
+        print(f'Mínimo {MIN_PALABRAS} palabras distintas y {MIN_LETRAS} letras; las mayúsculas y las tildes cuentan.')
+        print('Guárdala en tu gestor de contraseñas: si se pierde, hay que volver a cifrar.')
+    if not a.oculta:
+        print('Se ve mientras la escribes y se borra de la pantalla en cuanto queda lista.')
+    print()
+    try:
+        while True:
+            frase = pedir_frase(confirmar=not ya, oculta=a.oculta)
+            if not ya or frase_de_antes(a.destino, frase):
+                break
+            print('Esa no es la frase con la que se cifró la otra vez (mayúsculas y tildes cuentan). Prueba de nuevo.')
+            print('Si se perdió, hay que volver a cifrar todo con --nueva-frase.')
+    except (EOFError, KeyboardInterrupt):
+        print()
+        print('No se escribió ninguna frase: no se cifró nada.')
+        return 1
+    print('Frase recibida. Cifrando: el avance sale de 100 en 100 clips...')
     try:
         r = cifrar_carpeta(a.origen, a.destino, frase, formato=a.formato, voz=a.voz, motor=a.motor, todo=a.todo,
                            limpiar=a.limpiar, nueva_frase=a.nueva_frase,

@@ -74,9 +74,15 @@ el dueño de la voz, y cada aparato los abre con esa frase.
 python cifrar_voz.py <carpeta con los .mp3> <carpeta de salida>
 ```
 
-- Pide la frase por teclado, sin mostrarla (dos veces la primera vez). No se
-  guarda en ningún sitio y, a propósito, no se puede pasar por parámetro.
-  Mínimo 4 palabras y 20 letras; conviene guardarla en un gestor de contraseñas.
+- Pide la frase por teclado. Se ve mientras se escribe, para que lo que se
+  cifra sea justo lo que se lee (a ciegas, una tecla de más o un teclado en
+  otro idioma pasan sin aviso), se confirma con una S y la pantalla se borra
+  en ese momento. Con `--oculta` no se muestra y la primera vez se pide dos
+  veces. No se guarda en ningún sitio y, a propósito, no se puede pasar por
+  parámetro. Mínimo 4 palabras distintas y 20 letras; conviene guardarla en
+  un gestor de contraseñas.
+- Si quien la va a usar no trabaja con la consola, que el lanzador no abra
+  nada más: una ventana que se pone encima tapa la consola donde se escribe.
 - Escribe un `<huella>.bin` por clip y un `manifest.json` con el bloque
   `cifrado`. El contenido de la carpeta de salida es lo que se publica.
   La carpeta con los `.mp3` no sale del computador donde se grabaron.
