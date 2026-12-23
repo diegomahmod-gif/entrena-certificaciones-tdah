@@ -5,11 +5,12 @@ import ab410 from '../src/content/ab-410.json'
 import aif from '../src/content/ai-fluency.json'
 import aprender from '../src/content/aprender.json'
 import dockerK8s from '../src/content/docker-k8s.json'
+import claude from '../src/content/claude.json'
 import { validarExamen } from '../src/lib/contenido.js'
 import { evaluarExplicacion, leccionDe, misionDelDia, siguienteDominio, normalizar } from '../src/lib/aprendizaje.js'
 import { estadoInicial } from '../src/lib/storage.js'
 
-const cursos = { 'sc-300.json': sc300, 'ab-410.json': ab410, 'ai-fluency.json': aif, 'aprender.json': aprender, 'docker-k8s.json': dockerK8s }
+const cursos = { 'sc-300.json': sc300, 'ab-410.json': ab410, 'ai-fluency.json': aif, 'aprender.json': aprender, 'docker-k8s.json': dockerK8s, 'claude.json': claude }
 
 describe('cursos nuevos', () => {
   for (const [archivo, curso] of Object.entries(cursos)) {

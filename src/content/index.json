@@ -7,6 +7,7 @@
     { "codigo": "AI-FLUENCY", "archivo": "ai-fluency.json", "area": "IA", "prioridad": 1, "cobertura": "completa", "titulo": "AI Fluency (Anthropic Academy)" },
     { "codigo": "APRENDER", "archivo": "aprender.json", "area": "Aprender", "prioridad": 1, "cobertura": "completa", "titulo": "Aprender a aprender" },
     { "codigo": "AB-410", "archivo": "ab-410.json", "area": "Microsoft", "prioridad": 1, "cobertura": "completa", "titulo": "Power Platform: apps inteligentes" },
+    { "codigo": "CLAUDE", "archivo": "claude.json", "area": "IA", "prioridad": 1, "cobertura": "completa", "titulo": "Dominar Claude, de cero a experto" },
     { "codigo": "DOCKER-K8S", "archivo": "docker-k8s.json", "area": "Contenedores", "prioridad": 2, "cobertura": "completa", "titulo": "Docker y Kubernetes desde cero" },
     { "codigo": "AZ-305", "archivo": "az-305.json", "area": "Microsoft", "prioridad": 1, "cobertura": "completa", "titulo": "Azure Solutions Architect" },
     { "codigo": "AZ-104", "archivo": "az-104.json", "area": "Microsoft", "prioridad": 2, "cobertura": "completa", "titulo": "Azure Administrator" },
