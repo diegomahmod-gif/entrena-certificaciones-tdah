@@ -75,6 +75,10 @@ export default function Reel() {
   const [autoMs, setAutoMs] = useState(null)
   const [autoParado, setAutoParado] = useState(false)
   const [ayudaVoz, setAyudaVoz] = useState(false)
+  // La voz suena en este aparato, pero esta pregunta aún no está grabada (un
+  // curso recién añadido, un texto que cambió): se lee en silencio y el botón
+  // lo dice, para que no parezca que la voz dejó de funcionar.
+  const sinClip = conVoz && !sinVoz && infoVoz.cargada && !!actual && !voz.puedeDecir(actual.pregunta)
   const ultima = useRef(null)
   const resultado = useRef(null)
 
@@ -444,6 +448,11 @@ export default function Reel() {
         )}
         <div className={`grid gap-2 ${respondida ? 'pt-2' : 'mt-auto pt-4'}`}>
           {/* Solo si se pide (tocando "Sin voz"): un aviso fijo distraía en plena cuenta atrás. */}
+          {sinClip && ayudaVoz && (
+            <p className="rounded-sm bg-black/90 px-3 py-2 text-center text-xs leading-relaxed text-fosforo-100" role="status">
+              Esta pregunta todavía no está grabada con tu voz: la leo en silencio.
+            </p>
+          )}
           {sinVoz && ayudaVoz && (
             <p className="rounded-sm bg-black/90 px-3 py-2 text-center text-xs leading-relaxed text-fosforo-100" role="status">
               {vozCerrada
@@ -466,7 +475,7 @@ export default function Reel() {
               {pausa ? <IcoPlay className="h-4 w-4" /> : <IcoPausa className="h-4 w-4" />}
               {pausa ? 'Seguir' : 'Pausa'}
             </button>
-            {sinVoz ? (
+            {sinVoz || sinClip ? (
               <button
                 className={control}
                 aria-expanded={ayudaVoz}
