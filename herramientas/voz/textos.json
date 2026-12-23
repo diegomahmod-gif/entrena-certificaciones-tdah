@@ -20307,6 +20307,1403 @@
      "t": "La respuesta es: Conectar AWS a Defender for Cloud"
     }
    ]
+  },
+  {
+   "nombre": "DOCKER-K8S",
+   "textos": [
+    {
+     "h": "d64945ce18293cfa",
+     "t": "La VM trae su kernel, pesada al arrancar; el contenedor lo comparte y empieza a volar. Si en mi equipo funciona y en el tuyo también, es que viajó con su entorno, y viajó bien."
+    },
+    {
+     "h": "bea860af73b2f023",
+     "t": "Dockerfile es la receta, build la va a cocinar; la imagen queda quieta, lista para guardar. Le doy run y se levanta: contenedor es; si lo borro no me importa, sale otra vez."
+    },
+    {
+     "h": "88778c09119a562d",
+     "t": "Primero va mi puerto, después el de allá; ochenta ochenta afuera y el ochenta detrás. Los datos en volumen, que nadie los borró; y si son varios juntos, Compose los levantó."
+    },
+    {
+     "h": "90ffc265d479fbd9",
+     "t": "Clúster es el barrio, y el nodo, la casa; el pod vive adentro, y si cae, no pasa. Yo le pido tres, y tres va a mantener; se me muere uno y lo vuelve a poner."
+    },
+    {
+     "h": "8da42cefbb2a92eb",
+     "t": "Deployment pone cuántos, Service pone el lugar; los pods cambian de cara, la dirección va a quedar. Si la nueva sale mala, rollout undo y atrás; y el Secret en base64 no es secreto jamás."
+    },
+    {
+     "h": "b8a54193377698e7",
+     "t": "Un viaje suelto en ACI, una web en App Service; Container Apps escala y a cero también se pone. Si quieres la API entera, AKS has de elegir; pero quien compra la flota la tiene que conducir."
+    },
+    {
+     "h": "c7cd404ff97694cb",
+     "t": "¿Está corriendo? Contenedor. ¿Está quieta? Imagen, pues. ¿Es la máquina? Es el nodo. ¿Vive adentro? Pod es. Deployment dice cuántos, Service cómo llegar; hago la pregunta corta y no me vuelvo a enredar."
+    },
+    {
+     "h": "f5cd5abef3d66c82",
+     "t": "¿Qué NO trae un contenedor que una máquina virtual sí trae?"
+    },
+    {
+     "h": "d7f8376af31b96ae",
+     "t": "A, Su propio kernel"
+    },
+    {
+     "h": "3786bafdad1567e1",
+     "t": "B, Las librerías de la aplicación"
+    },
+    {
+     "h": "dff1e08786712693",
+     "t": "C, Sus propios archivos de configuración"
+    },
+    {
+     "h": "a01c6d5cc247b890",
+     "t": "¡Eso es! Su propio kernel"
+    },
+    {
+     "h": "d9698cb8f308ca54",
+     "t": "La respuesta es: Su propio kernel"
+    },
+    {
+     "h": "65404d372971736b",
+     "t": "Una aplicación funciona en el portátil del desarrollador y falla en el servidor. ¿Cómo ayuda Docker?"
+    },
+    {
+     "h": "64a5f9c5f9cef4a1",
+     "t": "A, Empaqueta la aplicación con su entorno"
+    },
+    {
+     "h": "8eaa0d499f151b75",
+     "t": "B, Le da más memoria al servidor de destino"
+    },
+    {
+     "h": "684edb0e5d16401a",
+     "t": "C, Copia el sistema operativo entero del portátil"
+    },
+    {
+     "h": "6d6af0a9b274d6ad",
+     "t": "¡Bien visto! Empaqueta la aplicación con su entorno"
+    },
+    {
+     "h": "3993928b30e2f28f",
+     "t": "La respuesta es: Empaqueta la aplicación con su entorno"
+    },
+    {
+     "h": "968e95ab12f80b87",
+     "t": "¿Por qué un contenedor suele arrancar mucho antes que una VM?"
+    },
+    {
+     "h": "5853a6dcce94f798",
+     "t": "A, Docker deja la aplicación precargada en memoria"
+    },
+    {
+     "h": "6feca19b092a440f",
+     "t": "B, No tiene que iniciar un sistema operativo"
+    },
+    {
+     "h": "21e7e2ec0c2abe90",
+     "t": "C, La aplicación que lleva dentro es más simple"
+    },
+    {
+     "h": "756ec402f3d39906",
+     "t": "¡Eso es! No tiene que iniciar un sistema operativo"
+    },
+    {
+     "h": "5b2af0f6aa05f252",
+     "t": "La respuesta es: No tiene que iniciar un sistema operativo"
+    },
+    {
+     "h": "2330900ccd75b248",
+     "t": "Un cliente exige el aislamiento más fuerte posible entre dos aplicaciones. ¿Qué encaja mejor?"
+    },
+    {
+     "h": "a06006b7eaa1f323",
+     "t": "A, Dos contenedores en la misma VM"
+    },
+    {
+     "h": "79a8908d8b876bd1",
+     "t": "B, Un solo contenedor con las dos aplicaciones"
+    },
+    {
+     "h": "ec42abea11e21bc6",
+     "t": "C, Una VM para cada aplicación"
+    },
+    {
+     "h": "10463b3a1a27c1d6",
+     "t": "¡Correcto! Una VM para cada aplicación"
+    },
+    {
+     "h": "03a49d2ef6b0ff52",
+     "t": "La respuesta es: Una VM para cada aplicación"
+    },
+    {
+     "h": "f393e55eec10f0b2",
+     "t": "¿Cuál de estas frases es verdadera?"
+    },
+    {
+     "h": "bcc479a16099635d",
+     "t": "A, Un contenedor es una VM con menos memoria"
+    },
+    {
+     "h": "3c65b5b031f6a104",
+     "t": "B, Es normal correr contenedores dentro de una VM"
+    },
+    {
+     "h": "10cc42745408d778",
+     "t": "C, Cada contenedor necesita su licencia de sistema operativo"
+    },
+    {
+     "h": "3bf304457a88fb39",
+     "t": "¡Bien visto! Es normal correr contenedores dentro de una VM"
+    },
+    {
+     "h": "d57c5c0726fea1fb",
+     "t": "La respuesta es: Es normal correr contenedores dentro de una VM"
+    },
+    {
+     "h": "4979e214ffef0bc0",
+     "t": "Diez servicios pequeños ocupan diez VMs casi vacías. ¿Qué ganas al pasarlos a contenedores?"
+    },
+    {
+     "h": "60e9642b7b74e077",
+     "t": "A, Que cada servicio quede más aislado que antes"
+    },
+    {
+     "h": "98b54dbf1aba2833",
+     "t": "B, Usar menos servidores y parchar menos sistemas"
+    },
+    {
+     "h": "ef4aa7406c4b61d4",
+     "t": "C, Que los servicios ya no necesiten actualizaciones"
+    },
+    {
+     "h": "2f133f8082b32eec",
+     "t": "¡Eso es! Usar menos servidores y parchar menos sistemas"
+    },
+    {
+     "h": "e808b79ccdaa2670",
+     "t": "La respuesta es: Usar menos servidores y parchar menos sistemas"
+    },
+    {
+     "h": "735177b6ed4f073a",
+     "t": "En Windows, Docker Desktop suele apoyarse en WSL 2. ¿Para qué?"
+    },
+    {
+     "h": "f26166f022459a4c",
+     "t": "A, Para tener un kernel de Linux disponible"
+    },
+    {
+     "h": "d6812e4fb93351cb",
+     "t": "B, Para conectarse a los servidores de Azure"
+    },
+    {
+     "h": "b6074afec08a34ba",
+     "t": "C, Para guardar las contraseñas de Docker"
+    },
+    {
+     "h": "af9a045601a489c2",
+     "t": "¡Correcto! Para tener un kernel de Linux disponible"
+    },
+    {
+     "h": "e2c980428c2756e6",
+     "t": "La respuesta es: Para tener un kernel de Linux disponible"
+    },
+    {
+     "h": "351a54fd558a9891",
+     "t": "¿Qué es Docker?"
+    },
+    {
+     "h": "876120ecfe93eef0",
+     "t": "A, Una herramienta para crear y ejecutar contenedores"
+    },
+    {
+     "h": "2a367fa38115afc7",
+     "t": "B, Un sistema operativo para servidores en la nube"
+    },
+    {
+     "h": "ec4a3b197532d4dd",
+     "t": "C, Otro nombre para una máquina virtual ligera"
+    },
+    {
+     "h": "cd763ceafddd7cee",
+     "t": "¡Eso es! Una herramienta para crear y ejecutar contenedores"
+    },
+    {
+     "h": "c815e5e6bae20472",
+     "t": "La respuesta es: Una herramienta para crear y ejecutar contenedores"
+    },
+    {
+     "h": "8c8b23dd35aa16a9",
+     "t": "Descargas nginx y todavía no lo ejecutas. ¿Qué tienes en tu equipo?"
+    },
+    {
+     "h": "30a0538b7d4c4517",
+     "t": "A, Una imagen"
+    },
+    {
+     "h": "65b55099f650001d",
+     "t": "B, Un contenedor"
+    },
+    {
+     "h": "70cb397176506a3d",
+     "t": "C, Un Dockerfile"
+    },
+    {
+     "h": "b14fa40fc12b5b83",
+     "t": "¡Bien visto! Una imagen"
+    },
+    {
+     "h": "f1ec7cd1803f4475",
+     "t": "La respuesta es: Una imagen"
+    },
+    {
+     "h": "f8eab137a3da9213",
+     "t": "¿Qué produce el comando docker build?"
+    },
+    {
+     "h": "374a7ec2258143fe",
+     "t": "A, Una copia de tu imagen en el registro"
+    },
+    {
+     "h": "4bb4e9af4f21b8a3",
+     "t": "B, Un Dockerfile a partir de tu código"
+    },
+    {
+     "h": "eda79698969e653c",
+     "t": "C, Una imagen a partir de un Dockerfile"
+    },
+    {
+     "h": "4a2edae089f6a284",
+     "t": "¡Eso es! Una imagen a partir de un Dockerfile"
+    },
+    {
+     "h": "9c9519fc5f4133c8",
+     "t": "La respuesta es: Una imagen a partir de un Dockerfile"
+    },
+    {
+     "h": "fb7c00b3e294633f",
+     "t": "Entras a un contenedor, corriges un archivo y luego borras y recreas el contenedor. ¿Qué pasa?"
+    },
+    {
+     "h": "6b492e05b36789f1",
+     "t": "A, El cambio desaparece"
+    },
+    {
+     "h": "d2e2ea5f7895c60b",
+     "t": "B, Docker te pide confirmar el cambio"
+    },
+    {
+     "h": "e124ee1ab24eade6",
+     "t": "C, El cambio queda en el Dockerfile"
+    },
+    {
+     "h": "041c5e8b587c4817",
+     "t": "¡Eso es! El cambio desaparece"
+    },
+    {
+     "h": "ad9c2ecfb591f113",
+     "t": "La respuesta es: El cambio desaparece"
+    },
+    {
+     "h": "353ac04c5e841498",
+     "t": "¿Qué guarda Azure Container Registry?"
+    },
+    {
+     "h": "7c2f802854bad58c",
+     "t": "A, Contenedores en ejecución"
+    },
+    {
+     "h": "669f9dbb63de9a1f",
+     "t": "B, Los registros de actividad de tus contenedores"
+    },
+    {
+     "h": "d3c162f063110c64",
+     "t": "C, Imágenes de contenedor"
+    },
+    {
+     "h": "9034e040563ddc74",
+     "t": "¡Correcto! Imágenes de contenedor"
+    },
+    {
+     "h": "ea91b44c8a31b7f8",
+     "t": "La respuesta es: Imágenes de contenedor"
+    },
+    {
+     "h": "7287cc2d38088059",
+     "t": "Necesitas cinco copias iguales de una API. ¿Cuántas imágenes hacen falta?"
+    },
+    {
+     "h": "b3ea371c650e1de0",
+     "t": "A, Ninguna, basta con el Dockerfile"
+    },
+    {
+     "h": "43a2af4520ec45b9",
+     "t": "B, Una"
+    },
+    {
+     "h": "22cfe588c1a72054",
+     "t": "C, Dos, la principal y su respaldo"
+    },
+    {
+     "h": "79afb63c9d1ba6a0",
+     "t": "¡Eso es! Una"
+    },
+    {
+     "h": "320c2e4863c20374",
+     "t": "La respuesta es: Una"
+    },
+    {
+     "h": "000c48be34a77062",
+     "t": "Tu equipo despliega siempre miapp:latest. ¿Cuál es el riesgo?"
+    },
+    {
+     "h": "8cba79c63a8573ea",
+     "t": "A, Que solo funcione en un servidor a la vez"
+    },
+    {
+     "h": "882b35c5ee5d7809",
+     "t": "B, No saber qué versión está corriendo"
+    },
+    {
+     "h": "736b3e33d7b83a2f",
+     "t": "C, Que la imagen ocupe el doble de espacio"
+    },
+    {
+     "h": "eadf4250562609c4",
+     "t": "¡Bien visto! No saber qué versión está corriendo"
+    },
+    {
+     "h": "0e910cfef7b00512",
+     "t": "La respuesta es: No saber qué versión está corriendo"
+    },
+    {
+     "h": "dd50788736ad7403",
+     "t": "¿Cuál es el orden correcto?"
+    },
+    {
+     "h": "24241174f6dc13e8",
+     "t": "A, Contenedor, imagen, Dockerfile"
+    },
+    {
+     "h": "1dc2784145a0261d",
+     "t": "B, Imagen, Dockerfile, contenedor"
+    },
+    {
+     "h": "58152dba7c8cb41e",
+     "t": "C, Dockerfile, imagen, contenedor"
+    },
+    {
+     "h": "a11af02a4ebebcce",
+     "t": "¡Correcto! Dockerfile, imagen, contenedor"
+    },
+    {
+     "h": "67d02966d0b307c2",
+     "t": "La respuesta es: Dockerfile, imagen, contenedor"
+    },
+    {
+     "h": "df0b60392be98a6d",
+     "t": "Hay que actualizar la librería de una aplicación en contenedor. ¿Cómo se hace bien?"
+    },
+    {
+     "h": "0fdaf0f357549307",
+     "t": "A, Editar la imagen directamente en el registro"
+    },
+    {
+     "h": "fb654e76aceb50b2",
+     "t": "B, Entrar a cada contenedor y actualizarla a mano"
+    },
+    {
+     "h": "532024f69e370552",
+     "t": "C, Cambiar el Dockerfile, construir y volver a desplegar"
+    },
+    {
+     "h": "5dbed45ee7b8367a",
+     "t": "¡Eso es! Cambiar el Dockerfile, construir y volver a desplegar"
+    },
+    {
+     "h": "f8b69d8a2927dece",
+     "t": "La respuesta es: Cambiar el Dockerfile, construir y volver a desplegar"
+    },
+    {
+     "h": "740c2e0080df9d4c",
+     "t": "Ejecutas docker run -p 8080:80 nginx. ¿Qué dirección abres en el navegador?"
+    },
+    {
+     "h": "e3e48b4dda946a99",
+     "t": "A, localhost:80"
+    },
+    {
+     "h": "152e83844551b7f8",
+     "t": "B, localhost:8080"
+    },
+    {
+     "h": "825da5136904c29f",
+     "t": "C, Cualquiera de los dos puertos"
+    },
+    {
+     "h": "d0b78e4ffbbb0acb",
+     "t": "¡Correcto! localhost:8080"
+    },
+    {
+     "h": "d3c40f73eff06ef7",
+     "t": "La respuesta es: localhost:8080"
+    },
+    {
+     "h": "28ef092d1ce18fd9",
+     "t": "¿Qué hace que los datos de una base de datos sobrevivan al borrar su contenedor?"
+    },
+    {
+     "h": "74936ca103614875",
+     "t": "A, Ponerle un nombre fijo al contenedor"
+    },
+    {
+     "h": "85ca30a3cbf4e67f",
+     "t": "B, Guardarlos en un volumen"
+    },
+    {
+     "h": "c38e60e3aa57108f",
+     "t": "C, Detenerlo antes de borrarlo"
+    },
+    {
+     "h": "5a87156ee0b48d9a",
+     "t": "¡Bien visto! Guardarlos en un volumen"
+    },
+    {
+     "h": "0d47008c7f4c2de8",
+     "t": "La respuesta es: Guardarlos en un volumen"
+    },
+    {
+     "h": "2c4348b6c1b5f74a",
+     "t": "Una aplicación necesita web, API y base de datos. ¿Qué usas para levantarlas juntas en tu equipo?"
+    },
+    {
+     "h": "6663dd23bf77ad37",
+     "t": "A, Un Dockerfile con las tres dentro"
+    },
+    {
+     "h": "2f47c872fbc803c6",
+     "t": "B, Un registro privado"
+    },
+    {
+     "h": "34e3cbfe832edae2",
+     "t": "C, Docker Compose"
+    },
+    {
+     "h": "d28b319ca32b6738",
+     "t": "¡Bien visto! Docker Compose"
+    },
+    {
+     "h": "019133a232f3c92e",
+     "t": "La respuesta es: Docker Compose"
+    },
+    {
+     "h": "ca0c0cef9cdfff5b",
+     "t": "Un contenedor arranca y se detiene enseguida. ¿Qué miras primero?"
+    },
+    {
+     "h": "8c6bbb4438642e00",
+     "t": "A, docker exec para entrar a revisar"
+    },
+    {
+     "h": "66c28d0d5abb8d89",
+     "t": "B, docker build para reconstruir todo desde cero"
+    },
+    {
+     "h": "7558d9c54888d0e1",
+     "t": "C, docker logs con el nombre del contenedor"
+    },
+    {
+     "h": "85cb3dbd657475d9",
+     "t": "¡Eso es! docker logs con el nombre del contenedor"
+    },
+    {
+     "h": "80b08be990be882d",
+     "t": "La respuesta es: docker logs con el nombre del contenedor"
+    },
+    {
+     "h": "32e5b88ce8d21158",
+     "t": "¿Dónde pones la contraseña de la base de datos de una aplicación en contenedor?"
+    },
+    {
+     "h": "c8e772e8940f7754",
+     "t": "A, Fuera de la imagen: se la pasas al arrancar"
+    },
+    {
+     "h": "df7c9448d0729e24",
+     "t": "B, En una línea ENV del Dockerfile"
+    },
+    {
+     "h": "1b27a99f77825263",
+     "t": "C, En el código fuente, pero comentada"
+    },
+    {
+     "h": "65f8240ece15e1da",
+     "t": "¡Eso es! Fuera de la imagen: se la pasas al arrancar"
+    },
+    {
+     "h": "0981278a98c7dc7e",
+     "t": "La respuesta es: Fuera de la imagen: se la pasas al arrancar"
+    },
+    {
+     "h": "df62300b376e9f1f",
+     "t": "El puerto 8080 de tu equipo ya está ocupado. ¿Qué comando sirve para otro nginx?"
+    },
+    {
+     "h": "1c012303a800acc7",
+     "t": "A, docker run -p 80:8081 nginx"
+    },
+    {
+     "h": "6616d59c6df92a10",
+     "t": "B, docker run -p 8080:81 nginx"
+    },
+    {
+     "h": "bdf120f39a1f69ff",
+     "t": "C, docker run -p 8081:80 nginx"
+    },
+    {
+     "h": "90e6a5abaa231fb7",
+     "t": "¡Eso es! docker run -p 8081:80 nginx"
+    },
+    {
+     "h": "036aaa6f841ab613",
+     "t": "La respuesta es: docker run -p 8081:80 nginx"
+    },
+    {
+     "h": "16d4dfcef3a3ba02",
+     "t": "¿Qué comando muestra los contenedores que están corriendo?"
+    },
+    {
+     "h": "e6de0dbe98ac694a",
+     "t": "A, docker images"
+    },
+    {
+     "h": "8638d41e32b5e0e2",
+     "t": "B, docker ps"
+    },
+    {
+     "h": "d96f26e509fc6e49",
+     "t": "C, docker logs"
+    },
+    {
+     "h": "828fec4b3c16b96f",
+     "t": "¡Correcto! docker ps"
+    },
+    {
+     "h": "618af2179034e1d3",
+     "t": "La respuesta es: docker ps"
+    },
+    {
+     "h": "083b4ac61c5c2cf2",
+     "t": "Con docker compose down quitaste tu entorno de pruebas. ¿Qué pasa con los volúmenes con nombre?"
+    },
+    {
+     "h": "d3666d6072908104",
+     "t": "A, Se conservan, salvo que añadas -v"
+    },
+    {
+     "h": "d28e8a39b7c5385d",
+     "t": "B, Se convierten en una imagen nueva"
+    },
+    {
+     "h": "9fc024aab6c02f46",
+     "t": "C, Se borran siempre junto con los contenedores"
+    },
+    {
+     "h": "fe069b4e52671472",
+     "t": "¡Correcto! Se conservan, salvo que añadas -v"
+    },
+    {
+     "h": "81ad6a72db81dc1e",
+     "t": "La respuesta es: Se conservan, salvo que añadas -v"
+    },
+    {
+     "h": "d8abeb7bf0885447",
+     "t": "¿Qué es un nodo en Kubernetes?"
+    },
+    {
+     "h": "fdb4f55a1e73e1ee",
+     "t": "A, Una copia de tu aplicación"
+    },
+    {
+     "h": "79564613da99636f",
+     "t": "B, El archivo que describe tu aplicación"
+    },
+    {
+     "h": "134dd6821ac6755e",
+     "t": "C, Una máquina del clúster"
+    },
+    {
+     "h": "0b932a8afb152ae6",
+     "t": "¡Eso es! Una máquina del clúster"
+    },
+    {
+     "h": "30c01c7ef47c6512",
+     "t": "La respuesta es: Una máquina del clúster"
+    },
+    {
+     "h": "2a65b9e3fbdfe957",
+     "t": "¿Qué significa «estado deseado»?"
+    },
+    {
+     "h": "afafe726127017e2",
+     "t": "A, Declaras el resultado y Kubernetes lo mantiene"
+    },
+    {
+     "h": "7f29bd79340699d5",
+     "t": "B, El último estado que funcionó sin errores"
+    },
+    {
+     "h": "9197fb2d8aa21e99",
+     "t": "C, La configuración recomendada por el fabricante"
+    },
+    {
+     "h": "b3fe6b9ca8178678",
+     "t": "¡Eso es! Declaras el resultado y Kubernetes lo mantiene"
+    },
+    {
+     "h": "66c13b9871fd3efc",
+     "t": "La respuesta es: Declaras el resultado y Kubernetes lo mantiene"
+    },
+    {
+     "h": "2b47e4f57ca72691",
+     "t": "Pediste 3 copias de una web y borras un pod a mano. ¿Qué pasa?"
+    },
+    {
+     "h": "b4d397ee0e70f012",
+     "t": "A, Se detienen los otros dos por seguridad"
+    },
+    {
+     "h": "b46d837101c36ae5",
+     "t": "B, Se queda en 2 hasta que tú lo arregles"
+    },
+    {
+     "h": "ce8d24117893b9dd",
+     "t": "C, Kubernetes crea otro para volver a 3"
+    },
+    {
+     "h": "25c38e27ff0aa00b",
+     "t": "¡Bien visto! Kubernetes crea otro para volver a 3"
+    },
+    {
+     "h": "fc73e395207a2e89",
+     "t": "La respuesta es: Kubernetes crea otro para volver a 3"
+    },
+    {
+     "h": "eb24d4ceca11612a",
+     "t": "¿Cuál es la relación correcta entre Docker y Kubernetes?"
+    },
+    {
+     "h": "d8f79d7e0f27ef42",
+     "t": "A, Son competidores: hay que elegir uno de los dos"
+    },
+    {
+     "h": "c93f61bd0bd216e9",
+     "t": "B, Kubernetes es la versión nueva de Docker"
+    },
+    {
+     "h": "6aa6ac2f4756ef03",
+     "t": "C, Docker construye la imagen y Kubernetes la corre a escala"
+    },
+    {
+     "h": "a5bd87d10c3a4fdd",
+     "t": "¡Bien visto! Docker construye la imagen y Kubernetes la corre a escala"
+    },
+    {
+     "h": "a454ba23fc6d23df",
+     "t": "La respuesta es: Docker construye la imagen y Kubernetes la corre a escala"
+    },
+    {
+     "h": "f62eec578b1f9ba3",
+     "t": "¿Cuál es el orden correcto, de grande a pequeño?"
+    },
+    {
+     "h": "db5fcd9ead1f7852",
+     "t": "A, Nodo, clúster, contenedor, pod"
+    },
+    {
+     "h": "2adc5b87461263a3",
+     "t": "B, Clúster, nodo, pod, contenedor"
+    },
+    {
+     "h": "8de979a6755f6a52",
+     "t": "C, Pod, clúster, nodo, contenedor"
+    },
+    {
+     "h": "c0d60494e5a38ab8",
+     "t": "¡Bien visto! Clúster, nodo, pod, contenedor"
+    },
+    {
+     "h": "8405269244c84c06",
+     "t": "La respuesta es: Clúster, nodo, pod, contenedor"
+    },
+    {
+     "h": "9e2d57aa8ad91966",
+     "t": "Un nodo se apaga de golpe. ¿Qué hace Kubernetes con los pods que corrían ahí?"
+    },
+    {
+     "h": "deb73fcc6ac43108",
+     "t": "A, Los mueve en marcha sin interrumpirlos"
+    },
+    {
+     "h": "7ac07d319998bf25",
+     "t": "B, Crea otros nuevos en los nodos sanos"
+    },
+    {
+     "h": "a13181ea8135bfee",
+     "t": "C, Los pasa al plano de control"
+    },
+    {
+     "h": "0fb1d98a54c9ee06",
+     "t": "¡Correcto! Crea otros nuevos en los nodos sanos"
+    },
+    {
+     "h": "9fda96de8054cb22",
+     "t": "La respuesta es: Crea otros nuevos en los nodos sanos"
+    },
+    {
+     "h": "e8254ce77e2626bb",
+     "t": "¿Qué hace el plano de control?"
+    },
+    {
+     "h": "75b71c9d1f22b501",
+     "t": "A, Decide qué pod va en qué nodo y vigila el estado"
+    },
+    {
+     "h": "569ed6e539477d59",
+     "t": "B, Ejecuta los contenedores de tus aplicaciones"
+    },
+    {
+     "h": "41c9aa9d55822861",
+     "t": "C, Guarda las imágenes que usa el clúster"
+    },
+    {
+     "h": "481a00d7d85ba79b",
+     "t": "¡Correcto! Decide qué pod va en qué nodo y vigila el estado"
+    },
+    {
+     "h": "f82f46f3c764cbcf",
+     "t": "La respuesta es: Decide qué pod va en qué nodo y vigila el estado"
+    },
+    {
+     "h": "592d1acfc3198603",
+     "t": "¿Qué lleva dentro un pod, normalmente?"
+    },
+    {
+     "h": "c9d0ba9f63b7e813",
+     "t": "A, Una máquina virtual completa"
+    },
+    {
+     "h": "73a1de5a6c527cce",
+     "t": "B, Solo la configuración, sin contenedores"
+    },
+    {
+     "h": "b49476b8ec642524",
+     "t": "C, Un contenedor de tu aplicación"
+    },
+    {
+     "h": "522d8ba0de67670c",
+     "t": "¡Eso es! Un contenedor de tu aplicación"
+    },
+    {
+     "h": "6160100c219101c0",
+     "t": "La respuesta es: Un contenedor de tu aplicación"
+    },
+    {
+     "h": "14bfd1b0f6e795a4",
+     "t": "¿Qué pieza garantiza que siempre haya 3 copias de tu web?"
+    },
+    {
+     "h": "6122368f57498b93",
+     "t": "A, Namespace"
+    },
+    {
+     "h": "419684eaf2c98cd6",
+     "t": "B, Deployment"
+    },
+    {
+     "h": "5f1a97e5fb0d9c79",
+     "t": "C, Service"
+    },
+    {
+     "h": "ece96ddd05b7f3c1",
+     "t": "¡Eso es! Deployment"
+    },
+    {
+     "h": "12dac4b1302a134d",
+     "t": "La respuesta es: Deployment"
+    },
+    {
+     "h": "762a505048e3366c",
+     "t": "Los pods cambian de IP cada vez que se recrean. ¿Qué te da una dirección fija?"
+    },
+    {
+     "h": "f7365ba703e6da7b",
+     "t": "A, Deployment"
+    },
+    {
+     "h": "3a72ee40dd2212f4",
+     "t": "B, Service"
+    },
+    {
+     "h": "d92e7efa3d03fc66",
+     "t": "C, Node"
+    },
+    {
+     "h": "ba85e4752663aa09",
+     "t": "¡Correcto! Service"
+    },
+    {
+     "h": "414d19d14a6a51bd",
+     "t": "La respuesta es: Service"
+    },
+    {
+     "h": "323ef19a71ce2ace",
+     "t": "Publicas la versión 2 y los usuarios ven errores. ¿Cuál es la salida más rápida?"
+    },
+    {
+     "h": "2a6545862256fa5a",
+     "t": "A, kubectl rollout undo sobre el Deployment"
+    },
+    {
+     "h": "1dc2fe13e3179fff",
+     "t": "B, Borrar el Service y crearlo otra vez"
+    },
+    {
+     "h": "e88deae9260dbc55",
+     "t": "C, kubectl delete sobre los pods que fallan"
+    },
+    {
+     "h": "18f46c8aa3e05c46",
+     "t": "¡Bien visto! kubectl rollout undo sobre el Deployment"
+    },
+    {
+     "h": "ded4fb8831707cd4",
+     "t": "La respuesta es: kubectl rollout undo sobre el Deployment"
+    },
+    {
+     "h": "7c4fec1ffc4137d3",
+     "t": "Un auditor pregunta si los Secret de Kubernetes están cifrados. ¿Qué respondes?"
+    },
+    {
+     "h": "fe0ea268324bd954",
+     "t": "A, Por defecto solo van en base64, sin cifrar"
+    },
+    {
+     "h": "331cbe8c869ce438",
+     "t": "B, No importa, nadie puede leerlos"
+    },
+    {
+     "h": "e65654ecd714f820",
+     "t": "C, Sí, porque se llaman Secret"
+    },
+    {
+     "h": "0ce705964f22a492",
+     "t": "¡Correcto! Por defecto solo van en base64, sin cifrar"
+    },
+    {
+     "h": "d00a74622c67c196",
+     "t": "La respuesta es: Por defecto solo van en base64, sin cifrar"
+    },
+    {
+     "h": "483031749d098fb0",
+     "t": "Una API tarda 40 segundos en cargar datos y durante ese rato da errores. ¿Qué configuras?"
+    },
+    {
+     "h": "201cb144f2267a78",
+     "t": "A, Una readiness probe"
+    },
+    {
+     "h": "a1c07e6daae9e1d1",
+     "t": "B, Una liveness probe más estricta"
+    },
+    {
+     "h": "cacf1e125b3044b6",
+     "t": "C, Un namespace solo para esa API"
+    },
+    {
+     "h": "dce51dd6cf5d9fba",
+     "t": "¡Correcto! Una readiness probe"
+    },
+    {
+     "h": "6f7b990a96304736",
+     "t": "La respuesta es: Una readiness probe"
+    },
+    {
+     "h": "d440628b596b1f07",
+     "t": "¿Qué hace un Deployment, por defecto, al cambiar de versión?"
+    },
+    {
+     "h": "bbff067cfb10d128",
+     "t": "A, Reemplaza los pods poco a poco"
+    },
+    {
+     "h": "755913f838057274",
+     "t": "B, Crea un clúster nuevo con la versión"
+    },
+    {
+     "h": "c3eae7b79e3ef973",
+     "t": "C, Apaga todos y enciende los nuevos"
+    },
+    {
+     "h": "be5a7492c2638f1e",
+     "t": "¡Eso es! Reemplaza los pods poco a poco"
+    },
+    {
+     "h": "8e5dc8a67387f0ca",
+     "t": "La respuesta es: Reemplaza los pods poco a poco"
+    },
+    {
+     "h": "948e626610f8ef72",
+     "t": "La misma imagen debe usar una URL en pruebas y otra en producción. ¿Dónde pones la URL?"
+    },
+    {
+     "h": "5b2de2a39f4eb777",
+     "t": "A, En un Secret, porque es un dato de la aplicación"
+    },
+    {
+     "h": "ff2056e7e1c948b3",
+     "t": "B, En dos imágenes distintas, una por entorno"
+    },
+    {
+     "h": "48685a653bcb7c19",
+     "t": "C, En un ConfigMap de cada entorno"
+    },
+    {
+     "h": "e457131592cb8009",
+     "t": "¡Correcto! En un ConfigMap de cada entorno"
+    },
+    {
+     "h": "aa7ff9b97c9fb915",
+     "t": "La respuesta es: En un ConfigMap de cada entorno"
+    },
+    {
+     "h": "7b23b54d9ce1daf1",
+     "t": "Dos equipos comparten clúster y no deben tocar lo del otro. ¿Qué combinas?"
+    },
+    {
+     "h": "a12c540ad2f9d25e",
+     "t": "A, Un Service para cada equipo"
+    },
+    {
+     "h": "85e398d8804f3cb4",
+     "t": "B, Un Deployment compartido por los dos"
+    },
+    {
+     "h": "28bffea6dd16d51a",
+     "t": "C, Namespaces con RBAC"
+    },
+    {
+     "h": "5427b0fe9d59a352",
+     "t": "¡Eso es! Namespaces con RBAC"
+    },
+    {
+     "h": "53586dda4edadd96",
+     "t": "La respuesta es: Namespaces con RBAC"
+    },
+    {
+     "h": "78c318076186ba1b",
+     "t": "Un cliente tiene una sola web en contenedor, tráfico estable y nadie que sepa Kubernetes. ¿Qué propones?"
+    },
+    {
+     "h": "072fd880fbc698cc",
+     "t": "A, App Service"
+    },
+    {
+     "h": "cda828c7d1031a0b",
+     "t": "B, AKS con tres nodos"
+    },
+    {
+     "h": "aa1c05fea77f9f32",
+     "t": "C, Una VM con Docker instalado a mano"
+    },
+    {
+     "h": "8e8635aa22dbe106",
+     "t": "¡Eso es! App Service"
+    },
+    {
+     "h": "c05788be214ef532",
+     "t": "La respuesta es: App Service"
+    },
+    {
+     "h": "8ed9a353cce3e77f",
+     "t": "Doce microservicios, picos de tráfico y ninguna necesidad de la API de Kubernetes. ¿Qué encaja?"
+    },
+    {
+     "h": "b7008150b9a97024",
+     "t": "A, Azure Container Apps"
+    },
+    {
+     "h": "8a81643368fa6f8f",
+     "t": "B, Azure Kubernetes Service"
+    },
+    {
+     "h": "d3a0c34a4be48006",
+     "t": "C, Azure Container Instances"
+    },
+    {
+     "h": "618fd4ac308e8098",
+     "t": "¡Bien visto! Azure Container Apps"
+    },
+    {
+     "h": "5271b11a538fa616",
+     "t": "La respuesta es: Azure Container Apps"
+    },
+    {
+     "h": "5b7aedf153798115",
+     "t": "¿Qué requisito te lleva claramente a AKS?"
+    },
+    {
+     "h": "36941a3507bc4911",
+     "t": "A, Que haya que escalar cuando sube el tráfico"
+    },
+    {
+     "h": "16994001c10c0045",
+     "t": "B, Instalar operadores y usar la API de Kubernetes"
+    },
+    {
+     "h": "3dbc253bf0389c7f",
+     "t": "C, Que las imágenes estén en un registro privado"
+    },
+    {
+     "h": "ab65243835388d2c",
+     "t": "¡Correcto! Instalar operadores y usar la API de Kubernetes"
+    },
+    {
+     "h": "79396afc5f294358",
+     "t": "La respuesta es: Instalar operadores y usar la API de Kubernetes"
+    },
+    {
+     "h": "cce04dcb130c26af",
+     "t": "Una tarea en contenedor corre 10 minutos cada noche y termina. ¿Qué es lo más simple?"
+    },
+    {
+     "h": "60a3bfefa984280b",
+     "t": "A, Una VM con el programador de tareas"
+    },
+    {
+     "h": "91a9a506b54cf882",
+     "t": "B, Un contenedor en ACI o un job de Container Apps"
+    },
+    {
+     "h": "76b7384d0dcb9189",
+     "t": "C, Un App Service con la web siempre activa"
+    },
+    {
+     "h": "e8c75c73f7e22eaf",
+     "t": "¡Eso es! Un contenedor en ACI o un job de Container Apps"
+    },
+    {
+     "h": "64671337b8d663ab",
+     "t": "La respuesta es: Un contenedor en ACI o un job de Container Apps"
+    },
+    {
+     "h": "5b6a56bafe9ba74e",
+     "t": "Un pod en AKS necesita leer un secreto de Key Vault. ¿Cuál es la forma sin contraseñas?"
+    },
+    {
+     "h": "57fa69bd856f9689",
+     "t": "A, Un client secret escrito en un ConfigMap"
+    },
+    {
+     "h": "c6b013018f0a48c5",
+     "t": "B, Una cuenta de usuario con MFA desactivada"
+    },
+    {
+     "h": "04e5899cd6d44e70",
+     "t": "C, Microsoft Entra Workload ID"
+    },
+    {
+     "h": "0140e41a25198276",
+     "t": "¡Bien visto! Microsoft Entra Workload ID"
+    },
+    {
+     "h": "ea6acd0018c6555c",
+     "t": "La respuesta es: Microsoft Entra Workload ID"
+    },
+    {
+     "h": "31693ddf605bc16b",
+     "t": "¿Qué aporta Docker en una entrega automática (CI/CD)?"
+    },
+    {
+     "h": "b851fd47b5c4ae33",
+     "t": "A, Que el código se escriba más rápido"
+    },
+    {
+     "h": "88a29799676a07cd",
+     "t": "B, Que producción nunca tenga errores"
+    },
+    {
+     "h": "d5a3d93bc571e8a7",
+     "t": "C, Se prueba y se publica la misma imagen"
+    },
+    {
+     "h": "473f130303462e0f",
+     "t": "¡Eso es! Se prueba y se publica la misma imagen"
+    },
+    {
+     "h": "f1b2c6df46279e73",
+     "t": "La respuesta es: Se prueba y se publica la misma imagen"
+    },
+    {
+     "h": "e388b349839fab6d",
+     "t": "¿Cuál es el costo oculto más típico de adoptar Kubernetes?"
+    },
+    {
+     "h": "0a472250899f62ac",
+     "t": "A, Comprar servidores de una marca concreta"
+    },
+    {
+     "h": "249b03e274bf14ce",
+     "t": "B, Reescribir todas las aplicaciones en Go"
+    },
+    {
+     "h": "8956502f78da85a3",
+     "t": "C, El tiempo de gente que lo opere y lo actualice"
+    },
+    {
+     "h": "800347e7e43fb49b",
+     "t": "¡Eso es! El tiempo de gente que lo opere y lo actualice"
+    },
+    {
+     "h": "5f8ac72b902377f7",
+     "t": "La respuesta es: El tiempo de gente que lo opere y lo actualice"
+    },
+    {
+     "h": "5f73fb95f808a619",
+     "t": "¿Qué diferencia a Container Apps de AKS?"
+    },
+    {
+     "h": "3969cb0e03d92e2a",
+     "t": "A, Container Apps no usa contenedores"
+    },
+    {
+     "h": "407554029ef44706",
+     "t": "B, AKS no puede escalar aplicaciones"
+    },
+    {
+     "h": "4bac4586b782e272",
+     "t": "C, Container Apps no te da la API de Kubernetes"
+    },
+    {
+     "h": "617225b6816102e2",
+     "t": "¡Correcto! Container Apps no te da la API de Kubernetes"
+    },
+    {
+     "h": "cd2a0b2aa15a545e",
+     "t": "La respuesta es: Container Apps no te da la API de Kubernetes"
+    },
+    {
+     "h": "fa9451268ddf0982",
+     "t": "«Está guardada en ACR, pesa 200 MB y nadie la ha ejecutado». ¿De qué se habla?"
+    },
+    {
+     "h": "b1ed8d9eca580a92",
+     "t": "A, De una imagen"
+    },
+    {
+     "h": "af28cf6af5f2252e",
+     "t": "B, De un pod"
+    },
+    {
+     "h": "cf2248fb110e746f",
+     "t": "C, De un contenedor"
+    },
+    {
+     "h": "615fd59ced646980",
+     "t": "¡Eso es! De una imagen"
+    },
+    {
+     "h": "ac354bd8d95aa504",
+     "t": "La respuesta es: De una imagen"
+    },
+    {
+     "h": "4948a34077163b4c",
+     "t": "«Se quedó sin memoria y se cayeron los 12 pods que tenía encima». ¿Qué falló?"
+    },
+    {
+     "h": "c8716b584dc137c4",
+     "t": "A, Un Service"
+    },
+    {
+     "h": "b5604f9dece128d1",
+     "t": "B, Un pod"
+    },
+    {
+     "h": "1a1efdd50f06e541",
+     "t": "C, Un nodo"
+    },
+    {
+     "h": "d96f976de4b83759",
+     "t": "¡Eso es! Un nodo"
+    },
+    {
+     "h": "02a6d7f9272a0aad",
+     "t": "La respuesta es: Un nodo"
+    },
+    {
+     "h": "21a9db813cbf4a45",
+     "t": "Hay 3 pods sanos, pero nadie puede abrir la web por una dirección estable. ¿Qué falta?"
+    },
+    {
+     "h": "5ba51e12fc275d06",
+     "t": "A, Un Deployment"
+    },
+    {
+     "h": "70b70099dc32166d",
+     "t": "B, Un Service"
+    },
+    {
+     "h": "2d77c1da439274b6",
+     "t": "¡Correcto! Un Service"
+    },
+    {
+     "h": "93bee35ec3a63302",
+     "t": "La respuesta es: Un Service"
+    },
+    {
+     "h": "9a3d6407c145e1e3",
+     "t": "«Describe la web, la API y la base de datos que corren juntas en mi portátil». ¿Qué archivo es?"
+    },
+    {
+     "h": "5ff9e1c5a5fa4cc1",
+     "t": "A, compose.yaml"
+    },
+    {
+     "h": "2747b932472d0e46",
+     "t": "B, kubeconfig"
+    },
+    {
+     "h": "04481ecc74e0f968",
+     "t": "C, Dockerfile"
+    },
+    {
+     "h": "c5c81edf760a2c0b",
+     "t": "¡Correcto! compose.yaml"
+    },
+    {
+     "h": "20f38123fabd8737",
+     "t": "La respuesta es: compose.yaml"
+    },
+    {
+     "h": "4deb756198c204cd",
+     "t": "Un pod sano está ocupado y no debe recibir más visitas, pero tampoco reiniciarse. ¿Qué debe fallar?"
+    },
+    {
+     "h": "b37d69d367058e9f",
+     "t": "A, Su Deployment"
+    },
+    {
+     "h": "1a1fc2efd81b67c3",
+     "t": "B, Su readiness probe"
+    },
+    {
+     "h": "fc45719e6f6da84a",
+     "t": "C, Su volumen"
+    },
+    {
+     "h": "0299f21446663cf0",
+     "t": "¡Correcto! Su readiness probe"
+    },
+    {
+     "h": "36eb3fa83e0baaac",
+     "t": "La respuesta es: Su readiness probe"
+    },
+    {
+     "h": "f23ad6a8daa7b6d4",
+     "t": "¿Cuál de estos servicios de Azure NO ejecuta contenedores?"
+    },
+    {
+     "h": "e5d7a1eac9e2127e",
+     "t": "A, Azure Kubernetes Service"
+    },
+    {
+     "h": "475d313a83b0f68e",
+     "t": "B, Azure Container Registry"
+    },
+    {
+     "h": "d7a1921616eabdaa",
+     "t": "C, Azure Container Apps"
+    },
+    {
+     "h": "385a7233f39771d7",
+     "t": "¡Bien visto! Azure Container Registry"
+    },
+    {
+     "h": "587ea9e5dad38939",
+     "t": "La respuesta es: Azure Container Registry"
+    },
+    {
+     "h": "bc8ebe46b2405b2a",
+     "t": "Borras un pod y vuelve a aparecer otro. ¿Qué tienes que borrar para que no vuelva?"
+    },
+    {
+     "h": "fc43b24ee8f9637a",
+     "t": "A, El Service"
+    },
+    {
+     "h": "8bbb554d049da3f9",
+     "t": "B, El nodo donde corre"
+    },
+    {
+     "h": "04d5095e07845312",
+     "t": "C, El Deployment"
+    },
+    {
+     "h": "337366d06aaeeb4c",
+     "t": "¡Bien visto! El Deployment"
+    },
+    {
+     "h": "00b7f4a2fb2dea1e",
+     "t": "La respuesta es: El Deployment"
+    },
+    {
+     "h": "124df19b618e68c7",
+     "t": "Subiste los datos de clientes dentro de la imagen para no perderlos. ¿Dónde debían ir?"
+    },
+    {
+     "h": "8094ee9cc824adc8",
+     "t": "A, En una etiqueta de la imagen"
+    },
+    {
+     "h": "c5290647a1cebed3",
+     "t": "B, En el Dockerfile"
+    },
+    {
+     "h": "b264216c7f93e4e8",
+     "t": "C, En un volumen"
+    },
+    {
+     "h": "e5f9d9ca88968bde",
+     "t": "¡Bien visto! En un volumen"
+    },
+    {
+     "h": "e1ecde986da5dd0c",
+     "t": "La respuesta es: En un volumen"
+    },
+    {
+     "h": "46a7abefd85b044b",
+     "t": "¿Qué frase usa bien las palabras?"
+    },
+    {
+     "h": "6fb59bc755294253",
+     "t": "A, Hice build de la imagen y la corrí en un pod"
+    },
+    {
+     "h": "fe2a47d4798a38e0",
+     "t": "B, Puse el nodo dentro del pod y le di un Service"
+    },
+    {
+     "h": "edfa2bd4e9d7e4d8",
+     "t": "C, Subí el contenedor a ACR y lo escalé ahí"
+    },
+    {
+     "h": "4f9434e9087573c5",
+     "t": "¡Eso es! Hice build de la imagen y la corrí en un pod"
+    },
+    {
+     "h": "384b31750db6a859",
+     "t": "La respuesta es: Hice build de la imagen y la corrí en un pod"
+    }
+   ]
   }
  ]
 }

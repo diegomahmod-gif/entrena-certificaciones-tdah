@@ -1,0 +1,2321 @@
+{
+ "examen": "DOCKER-K8S",
+ "nombre": "Docker y Kubernetes desde cero",
+ "certificacion": "Curso propio, sin examen oficial",
+ "area": "Contenedores",
+ "estado": "activo",
+ "cobertura": "completa",
+ "notaLegal": "Curso propio de estudio personal. Datos contrastados el 2026-12-23 con la documentación de Docker, Kubernetes y Microsoft Learn.",
+ "arena": {
+  "niveles": [
+   {
+    "id": "dk-contenedores",
+    "nombre": "Contenedores y VMs",
+    "dominio": "dk-d1",
+    "jefe": {
+     "nombre": "El Coleccionista de VMs",
+     "emoji": "🖥️",
+     "frase": "Una máquina virtual para cada cosita. Pago yo... digo, pagas tú."
+    },
+    "briefing": {
+     "puntos": [
+      "VM: trae su kernel. Contenedor: usa el del anfitrión.",
+      "Empaqueta la aplicación con todo su entorno: funciona igual en todas partes.",
+      "La VM aísla más; el contenedor pesa menos."
+     ],
+     "verso": "La VM trae su kernel, pesada al arrancar;\nel contenedor lo comparte y empieza a volar.\nSi en mi equipo funciona y en el tuyo también,\nes que viajó con su entorno, y viajó bien."
+    }
+   },
+   {
+    "id": "dk-imagenes",
+    "nombre": "Imagen y contenedor",
+    "dominio": "dk-d2",
+    "jefe": {
+     "nombre": "El Falsificador de Etiquetas",
+     "emoji": "🏷️",
+     "frase": "Todo lo mío se llama latest. Adivina cuál es."
+    },
+    "briefing": {
+     "puntos": [
+      "Dockerfile → build → imagen → run → contenedor.",
+      "¿Está corriendo? Sí: contenedor. No: imagen.",
+      "Al registro solo suben imágenes."
+     ],
+     "verso": "Dockerfile es la receta, build la va a cocinar;\nla imagen queda quieta, lista para guardar.\nLe doy run y se levanta: contenedor es;\nsi lo borro no me importa, sale otra vez."
+    }
+   },
+   {
+    "id": "dk-practica",
+    "nombre": "Puertos, volúmenes y Compose",
+    "dominio": "dk-d3",
+    "jefe": {
+     "nombre": "La Borradora de Datos",
+     "emoji": "🧽",
+     "frase": "¿Base de datos sin volumen? Gracias por el regalo."
+    },
+    "briefing": {
+     "puntos": [
+      "-p afuera:adentro. En 8080:80 el navegador va al 8080.",
+      "Los datos que importan van en un volumen.",
+      "Varios contenedores en una máquina: Compose."
+     ],
+     "verso": "Primero va mi puerto, después el de allá;\nochenta ochenta afuera y el ochenta detrás.\nLos datos en volumen, que nadie los borró;\ny si son varios juntos, Compose los levantó."
+    }
+   },
+   {
+    "id": "dk-orquestar",
+    "nombre": "Qué hace Kubernetes",
+    "dominio": "dk-d4",
+    "jefe": {
+     "nombre": "El Apagador de Nodos",
+     "emoji": "🔌",
+     "frase": "Son las 3 de la mañana. Clic. ¿Quién levanta tu web?"
+    },
+    "briefing": {
+     "puntos": [
+      "Tú declaras el resultado; Kubernetes lo mantiene.",
+      "Clúster > nodo > pod > contenedor.",
+      "Nodo: la máquina. Pod: lo que vive dentro."
+     ],
+     "verso": "Clúster es el barrio, y el nodo, la casa;\nel pod vive adentro, y si cae, no pasa.\nYo le pido tres, y tres va a mantener;\nse me muere uno y lo vuelve a poner."
+    }
+   },
+   {
+    "id": "dk-piezas",
+    "nombre": "Deployment, Service y compañía",
+    "dominio": "dk-d5",
+    "jefe": {
+     "nombre": "El Desplegador de los Viernes",
+     "emoji": "🚀",
+     "frase": "Viernes, 5 de la tarde, versión nueva. ¿Qué puede salir mal?"
+    },
+    "briefing": {
+     "puntos": [
+      "¿Cuántas copias y qué versión? Deployment.",
+      "¿Cómo llego? Service.",
+      "Un Secret va en base64: eso no es cifrado."
+     ],
+     "verso": "Deployment pone cuántos, Service pone el lugar;\nlos pods cambian de cara, la dirección va a quedar.\nSi la nueva sale mala, rollout undo y atrás;\ny el Secret en base64 no es secreto jamás."
+    }
+   },
+   {
+    "id": "dk-elegir",
+    "nombre": "Elegir bien en Azure",
+    "dominio": "dk-d6",
+    "jefe": {
+     "nombre": "El Vendedor de Clústeres",
+     "emoji": "💼",
+     "frase": "¿Una web con 50 usuarios? Te recomiendo 12 nodos."
+    },
+    "briefing": {
+     "puntos": [
+      "Contenedor suelto: ACI. Una web: App Service.",
+      "Muchos servicios sin tocar Kubernetes: Container Apps.",
+      "¿Necesitas la API de Kubernetes? AKS."
+     ],
+     "verso": "Un viaje suelto en ACI, una web en App Service;\nContainer Apps escala y a cero también se pone.\nSi quieres la API entera, AKS has de elegir;\npero quien compra la flota la tiene que conducir."
+    }
+   },
+   {
+    "id": "dk-pares",
+    "nombre": "Pares que se confunden",
+    "dominio": "dk-d7",
+    "jefe": {
+     "nombre": "Los Gemelos",
+     "emoji": "👯",
+     "frase": "Somos idénticos. O eso crees tú."
+    },
+    "briefing": {
+     "puntos": [
+      "No busques la definición: haz la pregunta del par.",
+      "¿Está corriendo? ¿Es la máquina? ¿Cuántas, o cómo llego?",
+      "Desconfía de los nombres que suenan a otra cosa."
+     ],
+     "verso": "¿Está corriendo? Contenedor. ¿Está quieta? Imagen, pues.\n¿Es la máquina? Es el nodo. ¿Vive adentro? Pod es.\nDeployment dice cuántos, Service cómo llegar;\nhago la pregunta corta y no me vuelvo a enredar."
+    }
+   }
+  ],
+  "jefeFinal": {
+   "nombre": "El Capitán del Puerto",
+   "emoji": "🚢",
+   "frase": "Diez contenedores de todo el curso. Tres errores y tu barco no sale."
+  }
+ },
+ "dominios": [
+  {
+   "id": "dk-d1",
+   "dominio": "Por qué existen los contenedores",
+   "ponderacion": "",
+   "subtemas": [
+    "El problema «en mi equipo funciona»",
+    "Contenedor frente a máquina virtual",
+    "El kernel compartido",
+    "Aislamiento"
+   ],
+   "leccion": {
+    "gancho": "Una aplicación funciona en el equipo del desarrollador y falla en el servidor del cliente. ¿Qué viajó mal: la aplicación o todo lo que la rodea?",
+    "resumen": "Casi siempre falla lo que la rodea: otra versión de Python, una librería que falta, una configuración distinta. Un contenedor resuelve eso metiendo en un mismo paquete la aplicación y todo lo que necesita para funcionar. Docker es la herramienta que crea y ejecuta esos paquetes. Ya conoces otra forma de aislar aplicaciones: la máquina virtual. La diferencia es qué lleva cada una. Una VM lleva un sistema operativo entero, con su propio kernel (el núcleo que habla con el hardware). Un contenedor no lleva kernel: usa el del equipo donde corre. Por eso pesa menos y arranca en segundos.",
+    "puntos": [
+     "Contenedor = la aplicación más sus dependencias, aislada del resto.",
+     "VM = un sistema operativo completo sobre hardware virtual.",
+     "El contenedor comparte el kernel del equipo anfitrión; la VM trae el suyo.",
+     "Consecuencia: el contenedor pesa menos, arranca antes y caben más por servidor.",
+     "El precio: la VM aísla más, porque no comparte kernel.",
+     "No compiten: lo normal es correr contenedores dentro de VMs."
+    ],
+    "analogia": "Las VMs son casas: cada una con sus cimientos, su agua y su luz. Los contenedores son apartamentos de un edificio: cada uno con su puerta y su llave, pero todos comparten los cimientos. Los cimientos son el kernel.",
+    "ejemplo": "En Azure, para aislar tres aplicaciones pequeñas podrías crear tres VMs y parchar tres sistemas operativos. Con contenedores basta una VM con tres contenedores: un solo sistema que parchar.",
+    "trampas": [
+     "Decir que un contenedor es «una VM pequeña»: no tiene kernel propio.",
+     "Creer que los contenedores reemplazan a las VMs: casi siempre corren encima de ellas.",
+     "Pensar que aíslan igual: compartir el kernel es un aislamiento más débil."
+    ],
+    "explicaloTu": "Explícale a un cliente que solo conoce máquinas virtuales qué es un contenedor y por qué arranca más rápido.",
+    "claves": [
+     "kernel",
+     "dependencias",
+     "aislar",
+     "arranca",
+     "virtual"
+    ]
+   },
+   "flashcards": [
+    {
+     "id": "dk-d1-f01",
+     "concepto": "Contenedor",
+     "explicacion": "Una aplicación en marcha con todo lo que necesita, aislada del resto y usando el kernel del anfitrión."
+    },
+    {
+     "id": "dk-d1-f02",
+     "concepto": "¿Qué comparte un contenedor que una VM no comparte?",
+     "explicacion": "El kernel del equipo anfitrión. La VM trae el suyo."
+    },
+    {
+     "id": "dk-d1-f03",
+     "concepto": "¿Qué problema resuelve Docker?",
+     "explicacion": "«En mi equipo funciona»: la aplicación viaja junto con su entorno, igual en todas partes."
+    },
+    {
+     "id": "dk-d1-f04",
+     "concepto": "¿Cuándo prefieres una VM a un contenedor?",
+     "explicacion": "Cuando necesitas otro sistema operativo, un kernel propio o un aislamiento más fuerte."
+    },
+    {
+     "id": "dk-d1-f05",
+     "concepto": "¿Por qué un contenedor arranca en segundos?",
+     "explicacion": "Porque no inicia un sistema operativo: solo inicia el proceso de la aplicación."
+    }
+   ],
+   "preguntas": [
+    {
+     "id": "dk-d1-q01",
+     "pregunta": "¿Qué NO trae un contenedor que una máquina virtual sí trae?",
+     "opciones": [
+      {
+       "texto": "Un aislamiento del resto de aplicaciones",
+       "correcta": false,
+       "explicacion": "Sí está aislado, aunque menos que una VM."
+      },
+      {
+       "texto": "Sus propios archivos de configuración",
+       "correcta": false,
+       "explicacion": "Sí puede traerlos dentro del paquete."
+      },
+      {
+       "texto": "Su propio kernel",
+       "correcta": true,
+       "explicacion": "El contenedor usa el kernel del anfitrión. Es la diferencia de la que salen todas las demás."
+      },
+      {
+       "texto": "Las librerías de la aplicación",
+       "correcta": false,
+       "explicacion": "Sí las trae: es justo lo que empaqueta."
+      }
+     ],
+     "ejemplo": "Una VM de Azure tiene un sistema operativo que hay que parchar por separado. El contenedor no inicia uno.",
+     "trampa": false
+    },
+    {
+     "id": "dk-d1-q02",
+     "pregunta": "Una aplicación funciona en el portátil del desarrollador y falla en el servidor. ¿Cómo ayuda Docker?",
+     "opciones": [
+      {
+       "texto": "Corrige los errores del código al desplegar",
+       "correcta": false,
+       "explicacion": "Docker no toca tu código. Un error del código viaja con él."
+      },
+      {
+       "texto": "Le da más memoria al servidor de destino",
+       "correcta": false,
+       "explicacion": "No añade recursos: usa los que hay."
+      },
+      {
+       "texto": "Copia el sistema operativo entero del portátil",
+       "correcta": false,
+       "explicacion": "Eso se parece más a clonar una VM. El contenedor no lleva kernel."
+      },
+      {
+       "texto": "Empaqueta la aplicación con su entorno",
+       "correcta": true,
+       "explicacion": "El mismo paquete corre igual en los dos sitios, porque las versiones y librerías viajan dentro."
+      }
+     ],
+     "trampa": false
+    },
+    {
+     "id": "dk-d1-q03",
+     "pregunta": "¿Por qué un contenedor suele arrancar mucho antes que una VM?",
+     "opciones": [
+      {
+       "texto": "La aplicación que lleva dentro es más simple",
+       "correcta": false,
+       "explicacion": "Puede ser exactamente la misma aplicación."
+      },
+      {
+       "texto": "Docker deja la aplicación precargada en memoria",
+       "correcta": false,
+       "explicacion": "No la precarga: arranca un proceso nuevo cada vez."
+      },
+      {
+       "texto": "Siempre corre en discos más rápidos",
+       "correcta": false,
+       "explicacion": "Puede correr en el mismo disco que la VM. No es el disco."
+      },
+      {
+       "texto": "No tiene que iniciar un sistema operativo",
+       "correcta": true,
+       "explicacion": "Solo arranca el proceso de la aplicación sobre un kernel que ya está en marcha."
+      }
+     ],
+     "trampa": false
+    },
+    {
+     "id": "dk-d1-q04",
+     "pregunta": "Un cliente exige el aislamiento más fuerte posible entre dos aplicaciones. ¿Qué encaja mejor?",
+     "opciones": [
+      {
+       "texto": "Dos contenedores en la misma VM",
+       "correcta": false,
+       "explicacion": "Comparten kernel: es un aislamiento más débil."
+      },
+      {
+       "texto": "Un solo contenedor con las dos aplicaciones",
+       "correcta": false,
+       "explicacion": "Es lo contrario de aislarlas."
+      },
+      {
+       "texto": "Dos carpetas con permisos distintos",
+       "correcta": false,
+       "explicacion": "Separa archivos, no procesos ni kernel."
+      },
+      {
+       "texto": "Una VM para cada aplicación",
+       "correcta": true,
+       "explicacion": "Cada VM tiene su kernel, así que un fallo del kernel en una no alcanza a la otra."
+      }
+     ],
+     "ejemplo": "Es la misma lógica que separar cargas sensibles en máquinas distintas.",
+     "trampa": true
+    },
+    {
+     "id": "dk-d1-q05",
+     "pregunta": "¿Cuál de estas frases es verdadera?",
+     "opciones": [
+      {
+       "texto": "Un contenedor es una VM con menos memoria",
+       "correcta": false,
+       "explicacion": "Cambia la arquitectura, no el tamaño: no tiene kernel propio."
+      },
+      {
+       "texto": "Es normal correr contenedores dentro de una VM",
+       "correcta": true,
+       "explicacion": "En la nube es lo habitual: los nodos de AKS son VMs de Azure con contenedores dentro."
+      },
+      {
+       "texto": "Si usas contenedores ya no necesitas servidores",
+       "correcta": false,
+       "explicacion": "Algún servidor los ejecuta, aunque lo administre otro."
+      },
+      {
+       "texto": "Cada contenedor necesita su licencia de sistema operativo",
+       "correcta": false,
+       "explicacion": "No inicia un sistema operativo propio como una VM."
+      }
+     ],
+     "trampa": true
+    },
+    {
+     "id": "dk-d1-q06",
+     "pregunta": "Diez servicios pequeños ocupan diez VMs casi vacías. ¿Qué ganas al pasarlos a contenedores?",
+     "opciones": [
+      {
+       "texto": "Usar menos servidores y parchar menos sistemas",
+       "correcta": true,
+       "explicacion": "Varios contenedores comparten una máquina, así que dejas de pagar diez sistemas operativos ociosos."
+      },
+      {
+       "texto": "Que los servicios ya no necesiten actualizaciones",
+       "correcta": false,
+       "explicacion": "Las imágenes también se actualizan. Cambia cómo, no si hace falta."
+      },
+      {
+       "texto": "Que los datos queden respaldados automáticamente",
+       "correcta": false,
+       "explicacion": "Un contenedor no hace copias de seguridad."
+      },
+      {
+       "texto": "Que cada servicio quede más aislado que antes",
+       "correcta": false,
+       "explicacion": "Al revés: pierden algo de aislamiento al compartir kernel."
+      }
+     ],
+     "ejemplo": "Es el mismo argumento con el que se pasó de servidores físicos a VMs, un escalón más arriba.",
+     "trampa": false
+    },
+    {
+     "id": "dk-d1-q07",
+     "pregunta": "En Windows, Docker Desktop suele apoyarse en WSL 2. ¿Para qué?",
+     "opciones": [
+      {
+       "texto": "Para traducir la aplicación a Windows",
+       "correcta": false,
+       "explicacion": "No traduce nada: la aplicación sigue corriendo sobre Linux."
+      },
+      {
+       "texto": "Para guardar las contraseñas de Docker",
+       "correcta": false,
+       "explicacion": "No es un almacén de credenciales."
+      },
+      {
+       "texto": "Para conectarse a los servidores de Azure",
+       "correcta": false,
+       "explicacion": "WSL 2 corre en tu propio equipo."
+      },
+      {
+       "texto": "Para tener un kernel de Linux disponible",
+       "correcta": true,
+       "explicacion": "Los contenedores Linux necesitan un kernel Linux, y WSL 2 se lo da a tu Windows."
+      }
+     ],
+     "trampa": false
+    },
+    {
+     "id": "dk-d1-q08",
+     "pregunta": "¿Qué es Docker?",
+     "opciones": [
+      {
+       "texto": "Una herramienta para crear y ejecutar contenedores",
+       "correcta": true,
+       "explicacion": "Docker construye el paquete y lo pone en marcha. El contenedor es el resultado."
+      },
+      {
+       "texto": "Un sistema operativo para servidores en la nube",
+       "correcta": false,
+       "explicacion": "Corre sobre un sistema operativo, no lo reemplaza."
+      },
+      {
+       "texto": "Otro nombre para una máquina virtual ligera",
+       "correcta": false,
+       "explicacion": "Son tecnologías distintas."
+      },
+      {
+       "texto": "Un servicio de Microsoft para alojar aplicaciones",
+       "correcta": false,
+       "explicacion": "Docker es de otra empresa y corre en cualquier lado."
+      }
+     ],
+     "trampa": false
+    }
+   ],
+   "escenarios": [
+    {
+     "id": "dk-d1-e01",
+     "situacion": "Un cliente tiene una aplicación vieja que solo corre en Windows Server 2016 con un controlador propio, y además tres APIs web modernas en Linux.",
+     "pregunta": "¿Qué pones en VM y qué en contenedores? Justifícalo.",
+     "respuestaEsperada": "La aplicación vieja, en una VM. Las tres APIs, en contenedores que pueden compartir una misma máquina.",
+     "razonamiento": "El controlador necesita su propio kernel y su versión exacta de Windows: eso es una VM. Las APIs solo necesitan su entorno empaquetado."
+    }
+   ]
+  },
+  {
+   "id": "dk-d2",
+   "dominio": "Imagen, contenedor y registro",
+   "ponderacion": "",
+   "subtemas": [
+    "Dockerfile",
+    "Imagen y capas",
+    "Contenedor",
+    "Registro y etiquetas"
+   ],
+   "leccion": {
+    "gancho": "Si borras un contenedor, ¿pierdes la aplicación?",
+    "resumen": "No, porque el contenedor sale de una imagen, y la imagen sigue ahí. Hay cuatro piezas en fila. El Dockerfile es un archivo de texto con las instrucciones. Con docker build, esas instrucciones producen una imagen: un paquete de solo lectura. Con docker run, la imagen se pone en marcha y eso es un contenedor. Y para compartir la imagen se sube con docker push a un registro, como Docker Hub o Azure Container Registry. Para no confundirlas pregúntate siempre lo mismo: ¿está corriendo? Si está quieta, es la imagen. Si corre, es el contenedor.",
+    "puntos": [
+     "Dockerfile → build → imagen → run → contenedor.",
+     "La imagen es de solo lectura: no se edita, se construye otra.",
+     "De una imagen salen todos los contenedores que quieras.",
+     "El registro guarda y reparte imágenes, no contenedores.",
+     "La etiqueta (tag) identifica la versión: web:1.4.",
+     "Lo que escribes dentro de un contenedor se pierde al borrarlo."
+    ],
+    "analogia": "El Dockerfile es la receta escrita. La imagen es el plato congelado, listo y siempre igual. El contenedor es el plato servido en la mesa. El registro es el congelador del que cualquiera saca uno.",
+    "ejemplo": "En Azure ya haces algo parecido: capturas una imagen de VM y de ella creas veinte máquinas iguales. Imagen e instancia: la relación es la misma.",
+    "trampas": [
+     "Llamar «contenedor» a lo que está en el registro: ahí solo hay imágenes.",
+     "Arreglar algo dentro de un contenedor y esperar que quede: al recrearlo vuelve a estar como la imagen.",
+     "Confiar en la etiqueta latest: no significa «la más nueva», es solo el nombre que se usa si no pones otro."
+    ],
+    "explicaloTu": "Cuenta el recorrido de una aplicación desde el Dockerfile hasta que corre en otro servidor, y di qué es cada pieza.",
+    "claves": [
+     "dockerfile",
+     "imagen",
+     "contenedor",
+     "registro",
+     "build"
+    ]
+   },
+   "flashcards": [
+    {
+     "id": "dk-d2-f01",
+     "concepto": "Imagen",
+     "explicacion": "Paquete de solo lectura con la aplicación y su entorno. Está quieta: no corre."
+    },
+    {
+     "id": "dk-d2-f02",
+     "concepto": "Contenedor frente a imagen",
+     "explicacion": "El contenedor es la imagen en marcha. De una imagen salen muchos contenedores."
+    },
+    {
+     "id": "dk-d2-f03",
+     "concepto": "Dockerfile",
+     "explicacion": "Archivo de texto con las instrucciones para construir una imagen."
+    },
+    {
+     "id": "dk-d2-f04",
+     "concepto": "Registro",
+     "explicacion": "Almacén de imágenes. Ejemplos: Docker Hub y Azure Container Registry (ACR)."
+    },
+    {
+     "id": "dk-d2-f05",
+     "concepto": "docker build / docker run / docker push",
+     "explicacion": "Construir la imagen / ponerla en marcha / subirla al registro."
+    },
+    {
+     "id": "dk-d2-f06",
+     "concepto": "¿Qué significa la etiqueta latest?",
+     "explicacion": "Es el nombre por defecto cuando no pones etiqueta. No garantiza que sea la más nueva."
+    }
+   ],
+   "preguntas": [
+    {
+     "id": "dk-d2-q01",
+     "pregunta": "Descargas nginx y todavía no lo ejecutas. ¿Qué tienes en tu equipo?",
+     "opciones": [
+      {
+       "texto": "Un registro",
+       "correcta": false,
+       "explicacion": "El registro es el sitio de donde la bajaste."
+      },
+      {
+       "texto": "Un contenedor",
+       "correcta": false,
+       "explicacion": "Todavía no: solo hay contenedor después de crear uno con docker run."
+      },
+      {
+       "texto": "Un Dockerfile",
+       "correcta": false,
+       "explicacion": "Es la receta con la que alguien construyó esto, y no se descarga con docker pull."
+      },
+      {
+       "texto": "Una imagen",
+       "correcta": true,
+       "explicacion": "Está quieta, sin correr. Al ejecutarla nace el contenedor."
+      }
+     ],
+     "ejemplo": "Pregunta ancla: ¿está corriendo? No, entonces es la imagen.",
+     "trampa": true
+    },
+    {
+     "id": "dk-d2-q02",
+     "pregunta": "¿Qué produce el comando docker build?",
+     "opciones": [
+      {
+       "texto": "Un contenedor en marcha a partir de una imagen",
+       "correcta": false,
+       "explicacion": "Eso lo hace docker run."
+      },
+      {
+       "texto": "Una imagen a partir de un Dockerfile",
+       "correcta": true,
+       "explicacion": "Lee las instrucciones y construye el paquete de solo lectura."
+      },
+      {
+       "texto": "Un Dockerfile a partir de tu código",
+       "correcta": false,
+       "explicacion": "El Dockerfile lo escribes tú antes."
+      },
+      {
+       "texto": "Una copia de tu imagen en el registro",
+       "correcta": false,
+       "explicacion": "Eso lo hace docker push."
+      }
+     ],
+     "trampa": false
+    },
+    {
+     "id": "dk-d2-q03",
+     "pregunta": "Entras a un contenedor, corriges un archivo y luego borras y recreas el contenedor. ¿Qué pasa?",
+     "opciones": [
+      {
+       "texto": "El cambio desaparece",
+       "correcta": true,
+       "explicacion": "El nuevo contenedor nace otra vez de la imagen, que nunca cambió."
+      },
+      {
+       "texto": "El cambio queda en el Dockerfile",
+       "correcta": false,
+       "explicacion": "El Dockerfile no se entera de lo que haces dentro."
+      },
+      {
+       "texto": "El cambio se guarda solo en la imagen",
+       "correcta": false,
+       "explicacion": "La imagen es de solo lectura. Nada se guarda en ella solo."
+      },
+      {
+       "texto": "Docker te pide confirmar el cambio",
+       "correcta": false,
+       "explicacion": "No pregunta: el contenedor se va con sus cambios."
+      }
+     ],
+     "ejemplo": "Como corregir a mano una VM que mañana se vuelve a crear desde la plantilla.",
+     "trampa": true
+    },
+    {
+     "id": "dk-d2-q04",
+     "pregunta": "¿Qué guarda Azure Container Registry?",
+     "opciones": [
+      {
+       "texto": "Copias de seguridad de máquinas virtuales",
+       "correcta": false,
+       "explicacion": "De eso se encarga Azure Backup."
+      },
+      {
+       "texto": "Los registros de actividad de tus contenedores",
+       "correcta": false,
+       "explicacion": "Es un falso amigo: aquí «registro» es almacén, no log."
+      },
+      {
+       "texto": "Contenedores en ejecución",
+       "correcta": false,
+       "explicacion": "Un registro no ejecuta nada. Eso lo hacen AKS, Container Apps o ACI."
+      },
+      {
+       "texto": "Imágenes de contenedor",
+       "correcta": true,
+       "explicacion": "Es un registro privado: tus servidores bajan de ahí las imágenes."
+      }
+     ],
+     "ejemplo": "Microsoft Entra ID controla quién puede subir y bajar imágenes de tu ACR.",
+     "trampa": true
+    },
+    {
+     "id": "dk-d2-q05",
+     "pregunta": "Necesitas cinco copias iguales de una API. ¿Cuántas imágenes hacen falta?",
+     "opciones": [
+      {
+       "texto": "Dos, la principal y su respaldo",
+       "correcta": false,
+       "explicacion": "El respaldo de la imagen está en el registro."
+      },
+      {
+       "texto": "Cinco, una por cada copia",
+       "correcta": false,
+       "explicacion": "Serían cinco paquetes idénticos: no hace falta."
+      },
+      {
+       "texto": "Ninguna, basta con el Dockerfile",
+       "correcta": false,
+       "explicacion": "Sin construir la imagen no hay nada que ejecutar."
+      },
+      {
+       "texto": "Una",
+       "correcta": true,
+       "explicacion": "De una sola imagen arrancan los cinco contenedores."
+      }
+     ],
+     "trampa": false
+    },
+    {
+     "id": "dk-d2-q06",
+     "pregunta": "Tu equipo despliega siempre miapp:latest. ¿Cuál es el riesgo?",
+     "opciones": [
+      {
+       "texto": "Que solo funcione en un servidor a la vez",
+       "correcta": false,
+       "explicacion": "Se puede bajar en todos los que quieras."
+      },
+      {
+       "texto": "Que Docker borre la imagen a los 30 días",
+       "correcta": false,
+       "explicacion": "Docker no borra imágenes por llamarse latest."
+      },
+      {
+       "texto": "No saber qué versión está corriendo",
+       "correcta": true,
+       "explicacion": "latest es un nombre que se mueve. Dos servidores pueden tener «latest» distintos."
+      },
+      {
+       "texto": "Que la imagen ocupe el doble de espacio",
+       "correcta": false,
+       "explicacion": "La etiqueta es un nombre, no pesa."
+      }
+     ],
+     "ejemplo": "Con miapp:1.4.2 sabes qué hay y puedes volver a miapp:1.4.1.",
+     "trampa": true
+    },
+    {
+     "id": "dk-d2-q07",
+     "pregunta": "¿Cuál es el orden correcto?",
+     "opciones": [
+      {
+       "texto": "Contenedor, imagen, Dockerfile",
+       "correcta": false,
+       "explicacion": "Es justo el orden inverso."
+      },
+      {
+       "texto": "Dockerfile, imagen, contenedor",
+       "correcta": true,
+       "explicacion": "Escribes la receta, construyes la imagen y la pones a correr."
+      },
+      {
+       "texto": "Imagen, Dockerfile, contenedor",
+       "correcta": false,
+       "explicacion": "La imagen sale del Dockerfile, no al revés."
+      },
+      {
+       "texto": "Dockerfile, contenedor, imagen",
+       "correcta": false,
+       "explicacion": "Primero existe la imagen y de ella nace el contenedor."
+      }
+     ],
+     "trampa": false
+    },
+    {
+     "id": "dk-d2-q08",
+     "pregunta": "Hay que actualizar la librería de una aplicación en contenedor. ¿Cómo se hace bien?",
+     "opciones": [
+      {
+       "texto": "Reiniciar los contenedores para que la descarguen",
+       "correcta": false,
+       "explicacion": "Reiniciar usa la misma imagen de antes."
+      },
+      {
+       "texto": "Entrar a cada contenedor y actualizarla a mano",
+       "correcta": false,
+       "explicacion": "Se pierde al recrearlos y nadie sabe qué cambió."
+      },
+      {
+       "texto": "Editar la imagen directamente en el registro",
+       "correcta": false,
+       "explicacion": "Las imágenes no se editan: se publica otra."
+      },
+      {
+       "texto": "Cambiar el Dockerfile, construir y volver a desplegar",
+       "correcta": true,
+       "explicacion": "Así el cambio queda escrito y todos los contenedores nuevos lo traen."
+      }
+     ],
+     "ejemplo": "Se reemplaza, no se repara.",
+     "trampa": false
+    }
+   ],
+   "escenarios": [
+    {
+     "id": "dk-d2-e01",
+     "situacion": "Práctica de 5 minutos con Docker Desktop abierto. En la terminal: docker pull nginx, luego docker images, luego docker ps.",
+     "pregunta": "Antes de ejecutarlos: ¿en cuál de las dos listas aparece nginx y por qué?",
+     "respuestaEsperada": "Aparece en docker images y no en docker ps. Solo sale en docker ps después de docker run -d --name web nginx.",
+     "razonamiento": "docker images enseña lo quieto (imágenes). docker ps enseña lo que corre (contenedores). Al terminar, limpia con docker rm -f web."
+    },
+    {
+     "id": "dk-d2-e02",
+     "situacion": "Un compañero dice: «subí el contenedor al registro y el cliente lo descargó».",
+     "pregunta": "¿Qué palabra le corriges y cómo quedaría la frase?",
+     "respuestaEsperada": "«Contenedor»: lo que subió es una imagen. El cliente descargó la imagen y con docker run creó su propio contenedor.",
+     "razonamiento": "Al registro solo viajan imágenes. El contenedor existe únicamente en la máquina donde corre."
+    }
+   ]
+  },
+  {
+   "id": "dk-d3",
+   "dominio": "Docker en la práctica: puertos, volúmenes y Compose",
+   "ponderacion": "",
+   "subtemas": [
+    "Los comandos del día a día",
+    "Publicar puertos",
+    "Volúmenes",
+    "Docker Compose"
+   ],
+   "leccion": {
+    "gancho": "Arrancas una base de datos en un contenedor, trabajas una semana y alguien lo borra. ¿Dónde están los datos?",
+    "resumen": "Si no hiciste nada especial, se fueron con él. Un contenedor es desechable por diseño, y de ahí salen las tres cosas que siempre le configuras. Puerto: el contenedor está aislado, así que abres una puerta con -p 8080:80, donde el primer número es tu equipo y el segundo es el contenedor. Volumen: los datos que deben sobrevivir se guardan fuera, con -v datos:/ruta. Variables de entorno: la configuración entra con -e, para no meterla en la imagen. Cuando una aplicación necesita varios contenedores, en vez de memorizar comandos los describes en un archivo compose.yaml y los levantas todos con docker compose up.",
+    "puntos": [
+     "-p 8080:80 → primero tu equipo, después el contenedor.",
+     "-v datos:/ruta → los datos viven fuera del contenedor.",
+     "-e CLAVE=valor → configuración que entra al arrancar.",
+     "docker ps (qué corre), docker logs (qué dice), docker exec (entrar).",
+     "Compose = varios contenedores descritos en un solo archivo.",
+     "docker compose up los levanta; docker compose down los quita."
+    ],
+    "analogia": "El contenedor es una habitación de hotel. El puerto es el número de la puerta por el que te encuentran. El volumen es la caja fuerte de la recepción: tú te vas, limpian la habitación, y lo de la caja sigue ahí.",
+    "ejemplo": "El volumen es como el disco de datos separado de una VM de Azure: borras la máquina, conservas el disco y lo conectas a otra. Y -p se parece a una regla NAT: lo que llega a un puerto de afuera se envía a otro de adentro.",
+    "trampas": [
+     "Leer los puertos al revés: en 8080:80 el navegador va al 8080.",
+     "Guardar una base de datos sin volumen.",
+     "Meter contraseñas en el Dockerfile: quedan dentro de la imagen y las ve quien la descargue."
+    ],
+    "explicaloTu": "Explica cómo levantarías una web con su base de datos sin perder los datos al recrear los contenedores.",
+    "claves": [
+     "puerto",
+     "volumen",
+     "compose",
+     "datos",
+     "variable"
+    ]
+   },
+   "flashcards": [
+    {
+     "id": "dk-d3-f01",
+     "concepto": "-p 8080:80",
+     "explicacion": "Puerto 8080 de tu equipo hacia el puerto 80 del contenedor. Primero afuera, después adentro."
+    },
+    {
+     "id": "dk-d3-f02",
+     "concepto": "Volumen",
+     "explicacion": "Almacenamiento fuera del contenedor. Sobrevive cuando el contenedor se borra."
+    },
+    {
+     "id": "dk-d3-f03",
+     "concepto": "Docker Compose",
+     "explicacion": "Un archivo (compose.yaml) que describe varios contenedores y los levanta juntos."
+    },
+    {
+     "id": "dk-d3-f04",
+     "concepto": "docker ps / docker logs / docker exec",
+     "explicacion": "Qué está corriendo / qué escribió la aplicación / ejecutar algo dentro."
+    },
+    {
+     "id": "dk-d3-f05",
+     "concepto": "¿Dónde NO se guarda una contraseña?",
+     "explicacion": "En el Dockerfile ni en la imagen: la vería cualquiera que la descargue."
+    }
+   ],
+   "preguntas": [
+    {
+     "id": "dk-d3-q01",
+     "pregunta": "Ejecutas docker run -p 8080:80 nginx. ¿Qué dirección abres en el navegador?",
+     "opciones": [
+      {
+       "texto": "Cualquiera de los dos puertos",
+       "correcta": false,
+       "explicacion": "Solo se publicó el 8080 hacia afuera."
+      },
+      {
+       "texto": "localhost:80",
+       "correcta": false,
+       "explicacion": "El 80 es el puerto dentro del contenedor, no el de tu equipo."
+      },
+      {
+       "texto": "localhost:8080:80",
+       "correcta": false,
+       "explicacion": "Esa es la sintaxis de Docker, no una dirección válida."
+      },
+      {
+       "texto": "localhost:8080",
+       "correcta": true,
+       "explicacion": "El primer número es el de tu equipo. Docker lo lleva al 80 de adentro."
+      }
+     ],
+     "ejemplo": "Afuera primero, adentro después: como una regla NAT.",
+     "trampa": true
+    },
+    {
+     "id": "dk-d3-q02",
+     "pregunta": "¿Qué hace que los datos de una base de datos sobrevivan al borrar su contenedor?",
+     "opciones": [
+      {
+       "texto": "Detenerlo antes de borrarlo",
+       "correcta": false,
+       "explicacion": "Detenido conserva datos, pero al borrarlo se van."
+      },
+      {
+       "texto": "Publicar el puerto de la base de datos",
+       "correcta": false,
+       "explicacion": "El puerto da acceso, no guarda nada."
+      },
+      {
+       "texto": "Ponerle un nombre fijo al contenedor",
+       "correcta": false,
+       "explicacion": "El nombre ayuda a encontrarlo, no guarda datos."
+      },
+      {
+       "texto": "Guardarlos en un volumen",
+       "correcta": true,
+       "explicacion": "El volumen vive fuera del contenedor y se conecta al siguiente."
+      }
+     ],
+     "ejemplo": "Como el disco de datos de una VM, separado de la máquina.",
+     "trampa": false
+    },
+    {
+     "id": "dk-d3-q03",
+     "pregunta": "Una aplicación necesita web, API y base de datos. ¿Qué usas para levantarlas juntas en tu equipo?",
+     "opciones": [
+      {
+       "texto": "Tres terminales con docker run",
+       "correcta": false,
+       "explicacion": "Funciona, pero hay que repetirlo de memoria cada vez."
+      },
+      {
+       "texto": "Un registro privado",
+       "correcta": false,
+       "explicacion": "Guarda imágenes, no levanta aplicaciones."
+      },
+      {
+       "texto": "Un Dockerfile con las tres dentro",
+       "correcta": false,
+       "explicacion": "Mezcla tres procesos en un contenedor: no podrías actualizar uno solo."
+      },
+      {
+       "texto": "Docker Compose",
+       "correcta": true,
+       "explicacion": "Describes los tres servicios en un archivo y los levantas con un comando."
+      }
+     ],
+     "trampa": false
+    },
+    {
+     "id": "dk-d3-q04",
+     "pregunta": "Un contenedor arranca y se detiene enseguida. ¿Qué miras primero?",
+     "opciones": [
+      {
+       "texto": "docker exec para entrar a revisar",
+       "correcta": false,
+       "explicacion": "No puedes entrar: el contenedor ya no corre."
+      },
+      {
+       "texto": "docker build para reconstruir todo desde cero",
+       "correcta": false,
+       "explicacion": "Repetirías el mismo error sin saber la causa."
+      },
+      {
+       "texto": "docker push para volver a subir la imagen",
+       "correcta": false,
+       "explicacion": "Subirla no explica el fallo."
+      },
+      {
+       "texto": "docker logs con el nombre del contenedor",
+       "correcta": true,
+       "explicacion": "La aplicación suele decir ahí por qué terminó, aunque el contenedor ya esté detenido."
+      }
+     ],
+     "ejemplo": "Mismo reflejo que abrir primero el Visor de eventos.",
+     "trampa": true
+    },
+    {
+     "id": "dk-d3-q05",
+     "pregunta": "¿Dónde pones la contraseña de la base de datos de una aplicación en contenedor?",
+     "opciones": [
+      {
+       "texto": "En una línea ENV del Dockerfile",
+       "correcta": false,
+       "explicacion": "Queda dentro de la imagen y la lee quien la descargue."
+      },
+      {
+       "texto": "En el nombre de la etiqueta de la imagen",
+       "correcta": false,
+       "explicacion": "La etiqueta es pública para quien vea el registro."
+      },
+      {
+       "texto": "Fuera de la imagen: se la pasas al arrancar",
+       "correcta": true,
+       "explicacion": "Así la misma imagen sirve para pruebas y producción, y el secreto no viaja en ella."
+      },
+      {
+       "texto": "En el código fuente, pero comentada",
+       "correcta": false,
+       "explicacion": "Sigue estando ahí a la vista de todos."
+      }
+     ],
+     "ejemplo": "En Azure lo natural es Key Vault con una identidad administrada.",
+     "trampa": false
+    },
+    {
+     "id": "dk-d3-q06",
+     "pregunta": "El puerto 8080 de tu equipo ya está ocupado. ¿Qué comando sirve para otro nginx?",
+     "opciones": [
+      {
+       "texto": "docker run nginx -p 8080",
+       "correcta": false,
+       "explicacion": "Las opciones van antes del nombre de la imagen."
+      },
+      {
+       "texto": "docker run -p 8081:80 nginx",
+       "correcta": true,
+       "explicacion": "Cambias el puerto de afuera. Adentro nginx sigue escuchando en el 80."
+      },
+      {
+       "texto": "docker run -p 80:8081 nginx",
+       "correcta": false,
+       "explicacion": "Está al revés: adentro nadie escucha en el 8081."
+      },
+      {
+       "texto": "docker run -p 8080:81 nginx",
+       "correcta": false,
+       "explicacion": "El 8080 sigue ocupado, y nginx no escucha en el 81."
+      }
+     ],
+     "trampa": true
+    },
+    {
+     "id": "dk-d3-q07",
+     "pregunta": "¿Qué comando muestra los contenedores que están corriendo?",
+     "opciones": [
+      {
+       "texto": "docker ps",
+       "correcta": true,
+       "explicacion": "Lista los que corren. Con -a también muestra los detenidos."
+      },
+      {
+       "texto": "docker logs",
+       "correcta": false,
+       "explicacion": "Muestra lo que escribió un contenedor concreto."
+      },
+      {
+       "texto": "docker images",
+       "correcta": false,
+       "explicacion": "Lista las imágenes, que están quietas."
+      },
+      {
+       "texto": "docker build",
+       "correcta": false,
+       "explicacion": "Construye una imagen."
+      }
+     ],
+     "trampa": false
+    },
+    {
+     "id": "dk-d3-q08",
+     "pregunta": "Con docker compose down quitaste tu entorno de pruebas. ¿Qué pasa con los volúmenes con nombre?",
+     "opciones": [
+      {
+       "texto": "Se borran siempre junto con los contenedores",
+       "correcta": false,
+       "explicacion": "Solo si usas docker compose down -v."
+      },
+      {
+       "texto": "Se conservan, salvo que añadas -v",
+       "correcta": true,
+       "explicacion": "Por seguridad, borrar los datos hay que pedirlo aparte."
+      },
+      {
+       "texto": "Se suben solos al registro de imágenes",
+       "correcta": false,
+       "explicacion": "Los volúmenes no viajan al registro."
+      },
+      {
+       "texto": "Se convierten en una imagen nueva",
+       "correcta": false,
+       "explicacion": "Datos e imágenes son cosas separadas."
+      }
+     ],
+     "trampa": true
+    }
+   ],
+   "escenarios": [
+    {
+     "id": "dk-d3-e01",
+     "situacion": "Práctica de 5 minutos: ejecuta docker run -d --name web -p 8080:80 nginx y abre localhost:8080 en el navegador.",
+     "pregunta": "¿Cómo lo dejas corriendo en el puerto 9090 en vez del 8080?",
+     "respuestaEsperada": "docker rm -f web, y después docker run -d --name web -p 9090:80 nginx. Se borra y se crea otro.",
+     "razonamiento": "Los puertos se fijan al crear el contenedor. No se repara: se reemplaza. Esa idea es la base de Kubernetes."
+    },
+    {
+     "id": "dk-d3-e02",
+     "situacion": "Un cliente pequeño tiene una web interna con base de datos en un solo servidor. La usan 15 personas.",
+     "pregunta": "¿Le montas Docker Compose o Kubernetes?",
+     "respuestaEsperada": "Docker Compose en ese servidor, con un volumen para la base de datos y copia de seguridad del volumen.",
+     "razonamiento": "Con un servidor y 15 usuarios no hay nada que orquestar. Kubernetes añadiría trabajo de operación sin beneficio."
+    }
+   ]
+  },
+  {
+   "id": "dk-d4",
+   "dominio": "Qué problema resuelve Kubernetes",
+   "ponderacion": "",
+   "subtemas": [
+    "Orquestar contenedores",
+    "Clúster, nodo y pod",
+    "Estado deseado",
+    "Plano de control"
+   ],
+   "leccion": {
+    "gancho": "Tienes 200 contenedores en 10 servidores y a las 3 de la mañana se apaga uno. ¿Quién levanta lo que corría ahí?",
+    "resumen": "Docker sabe correr contenedores en una máquina. Kubernetes decide qué corre, dónde y cuántas copias en muchas máquinas. A eso se le llama orquestar. Su idea central es el estado deseado: tú no le dices «arranca este contenedor», le dices «quiero siempre 3 copias de esta web». Kubernetes compara sin parar lo que hay con lo que pediste, y corrige la diferencia. Si se cae una copia, crea otra. Las piezas, de grande a pequeña: el clúster es el conjunto. Cada nodo es una máquina. Dentro de los nodos corren los pods, y dentro de cada pod va tu contenedor.",
+    "puntos": [
+     "Docker: un contenedor en una máquina. Kubernetes: muchos en muchas.",
+     "Estado deseado: declaras el resultado, no los pasos.",
+     "De grande a pequeño: clúster > nodo > pod > contenedor.",
+     "Nodo = máquina. Pod = la unidad mínima que Kubernetes despliega.",
+     "El plano de control decide; los nodos de trabajo ejecutan.",
+     "Se le habla con kubectl y con archivos YAML."
+    ],
+    "analogia": "Kubernetes es el termostato de tus aplicaciones. No le dices «prende la calefacción 10 minutos»: le dices «21 grados», y él mide y corrige todo el día. Los 21 grados son el estado deseado.",
+    "ejemplo": "Ya conoces la idea: un Virtual Machine Scale Set mantiene el número de VMs que pediste y repone las que fallan. Kubernetes hace eso mismo, pero con contenedores.",
+    "trampas": [
+     "Confundir pod con nodo: el nodo es la máquina, el pod vive dentro.",
+     "Creer que Kubernetes reemplaza a Docker: con Docker construyes la imagen y Kubernetes la corre.",
+     "Decir que «Kubernetes dejó de aceptar Docker»: dejó de usarlo como motor interno, y tus imágenes de Docker siguen funcionando."
+    ],
+    "explicaloTu": "Explica qué hace Kubernetes cuando se apaga un servidor, usando las palabras clúster, nodo, pod y estado deseado.",
+    "claves": [
+     "cluster",
+     "nodo",
+     "pod",
+     "deseado",
+     "copias"
+    ]
+   },
+   "flashcards": [
+    {
+     "id": "dk-d4-f01",
+     "concepto": "Kubernetes en una frase",
+     "explicacion": "Mantiene corriendo los contenedores que pediste, repartidos entre muchas máquinas."
+    },
+    {
+     "id": "dk-d4-f02",
+     "concepto": "Estado deseado",
+     "explicacion": "Declaras el resultado («3 copias») y Kubernetes corrige cualquier diferencia, sin parar."
+    },
+    {
+     "id": "dk-d4-f03",
+     "concepto": "Nodo frente a pod",
+     "explicacion": "Nodo: una máquina del clúster. Pod: la unidad mínima, corre dentro de un nodo."
+    },
+    {
+     "id": "dk-d4-f04",
+     "concepto": "De grande a pequeño",
+     "explicacion": "Clúster > nodo > pod > contenedor."
+    },
+    {
+     "id": "dk-d4-f05",
+     "concepto": "Plano de control",
+     "explicacion": "La parte que decide: recibe tus órdenes, guarda el estado y reparte los pods."
+    },
+    {
+     "id": "dk-d4-f06",
+     "concepto": "kubectl",
+     "explicacion": "La herramienta de línea de comandos para hablar con el clúster."
+    },
+    {
+     "id": "dk-d4-f07",
+     "concepto": "¿Por qué se escribe K8s?",
+     "explicacion": "Es una abreviatura: K, ocho letras en medio y s."
+    }
+   ],
+   "preguntas": [
+    {
+     "id": "dk-d4-q01",
+     "pregunta": "¿Qué es un nodo en Kubernetes?",
+     "opciones": [
+      {
+       "texto": "Una copia de tu aplicación",
+       "correcta": false,
+       "explicacion": "Eso es una réplica, es decir, un pod."
+      },
+      {
+       "texto": "El archivo que describe tu aplicación",
+       "correcta": false,
+       "explicacion": "Eso es el manifiesto YAML."
+      },
+      {
+       "texto": "La unidad mínima que se despliega",
+       "correcta": false,
+       "explicacion": "Eso es el pod, que vive dentro del nodo."
+      },
+      {
+       "texto": "Una máquina del clúster",
+       "correcta": true,
+       "explicacion": "Física o virtual. En AKS, los nodos son VMs de Azure."
+      }
+     ],
+     "ejemplo": "Ancla: el nodo es la casa; el pod vive adentro.",
+     "trampa": true
+    },
+    {
+     "id": "dk-d4-q02",
+     "pregunta": "¿Qué significa «estado deseado»?",
+     "opciones": [
+      {
+       "texto": "Los pasos que ejecuta al arrancar",
+       "correcta": false,
+       "explicacion": "Eso sería un script: pasos en lugar de resultado."
+      },
+      {
+       "texto": "La configuración recomendada por el fabricante",
+       "correcta": false,
+       "explicacion": "Lo decides tú, no el fabricante."
+      },
+      {
+       "texto": "Declaras el resultado y Kubernetes lo mantiene",
+       "correcta": true,
+       "explicacion": "Compara lo que hay con lo que pediste y corrige la diferencia, una y otra vez."
+      },
+      {
+       "texto": "El último estado que funcionó sin errores",
+       "correcta": false,
+       "explicacion": "Eso se parece a un punto de restauración."
+      }
+     ],
+     "ejemplo": "Un Scale Set con 3 instancias: si borras una, crea otra. Tú solo pediste «3».",
+     "trampa": false
+    },
+    {
+     "id": "dk-d4-q03",
+     "pregunta": "Pediste 3 copias de una web y borras un pod a mano. ¿Qué pasa?",
+     "opciones": [
+      {
+       "texto": "Se queda en 2 hasta que tú lo arregles",
+       "correcta": false,
+       "explicacion": "Eso pasaría con docker run, sin orquestador."
+      },
+      {
+       "texto": "Kubernetes crea otro para volver a 3",
+       "correcta": true,
+       "explicacion": "Lo que hay (2) no coincide con lo que pediste (3), así que lo corrige."
+      },
+      {
+       "texto": "Vuelve el mismo pod con sus datos",
+       "correcta": false,
+       "explicacion": "Es uno nuevo, con otro nombre. No es el mismo."
+      },
+      {
+       "texto": "Se detienen los otros dos por seguridad",
+       "correcta": false,
+       "explicacion": "Siguen atendiendo mientras llega el nuevo."
+      }
+     ],
+     "trampa": false
+    },
+    {
+     "id": "dk-d4-q04",
+     "pregunta": "¿Cuál es la relación correcta entre Docker y Kubernetes?",
+     "opciones": [
+      {
+       "texto": "Kubernetes es la versión nueva de Docker",
+       "correcta": false,
+       "explicacion": "Resuelven problemas distintos."
+      },
+      {
+       "texto": "Son competidores: hay que elegir uno de los dos",
+       "correcta": false,
+       "explicacion": "Lo habitual es usar los dos en la misma cadena."
+      },
+      {
+       "texto": "Docker construye la imagen y Kubernetes la corre a escala",
+       "correcta": true,
+       "explicacion": "Se complementan: uno empaqueta, el otro orquesta."
+      },
+      {
+       "texto": "Docker es para Linux y Kubernetes para Windows",
+       "correcta": false,
+       "explicacion": "Los dos nacieron alrededor de Linux y funcionan con ambos."
+      }
+     ],
+     "trampa": true
+    },
+    {
+     "id": "dk-d4-q05",
+     "pregunta": "¿Cuál es el orden correcto, de grande a pequeño?",
+     "opciones": [
+      {
+       "texto": "Clúster, pod, nodo, contenedor",
+       "correcta": false,
+       "explicacion": "El pod corre dentro del nodo, no al revés."
+      },
+      {
+       "texto": "Clúster, nodo, pod, contenedor",
+       "correcta": true,
+       "explicacion": "El clúster tiene máquinas, cada máquina tiene pods y cada pod tiene contenedores."
+      },
+      {
+       "texto": "Nodo, clúster, contenedor, pod",
+       "correcta": false,
+       "explicacion": "El clúster es el conjunto: va primero."
+      },
+      {
+       "texto": "Pod, clúster, nodo, contenedor",
+       "correcta": false,
+       "explicacion": "El pod es de lo más pequeño."
+      }
+     ],
+     "trampa": false
+    },
+    {
+     "id": "dk-d4-q06",
+     "pregunta": "Un nodo se apaga de golpe. ¿Qué hace Kubernetes con los pods que corrían ahí?",
+     "opciones": [
+      {
+       "texto": "Los mueve en marcha sin interrumpirlos",
+       "correcta": false,
+       "explicacion": "No los mueve: los crea de nuevo. Eso sería una migración en vivo de VMs."
+      },
+      {
+       "texto": "Espera a que el nodo vuelva a encender",
+       "correcta": false,
+       "explicacion": "No depende de que vuelva."
+      },
+      {
+       "texto": "Los pasa al plano de control",
+       "correcta": false,
+       "explicacion": "Ese decide, normalmente no corre tus aplicaciones."
+      },
+      {
+       "texto": "Crea otros nuevos en los nodos sanos",
+       "correcta": true,
+       "explicacion": "Tras unos minutos sin respuesta los da por perdidos y repone las copias donde haya sitio."
+      }
+     ],
+     "ejemplo": "Por eso se piden 2 o más copias: las demás atienden mientras tanto.",
+     "trampa": true
+    },
+    {
+     "id": "dk-d4-q07",
+     "pregunta": "¿Qué hace el plano de control?",
+     "opciones": [
+      {
+       "texto": "Decide qué pod va en qué nodo y vigila el estado",
+       "correcta": true,
+       "explicacion": "Es el cerebro: guarda lo que pediste y ordena las correcciones."
+      },
+      {
+       "texto": "Ejecuta los contenedores de tus aplicaciones",
+       "correcta": false,
+       "explicacion": "Eso lo hacen los nodos de trabajo."
+      },
+      {
+       "texto": "Guarda las imágenes que usa el clúster",
+       "correcta": false,
+       "explicacion": "Eso es el registro."
+      },
+      {
+       "texto": "Construye las imágenes a partir del código",
+       "correcta": false,
+       "explicacion": "Eso pasa antes, con Docker u otra herramienta."
+      }
+     ],
+     "ejemplo": "En AKS, el plano de control lo administra Azure por ti.",
+     "trampa": false
+    },
+    {
+     "id": "dk-d4-q08",
+     "pregunta": "¿Qué lleva dentro un pod, normalmente?",
+     "opciones": [
+      {
+       "texto": "Todos los contenedores del clúster",
+       "correcta": false,
+       "explicacion": "Entonces no podrías escalar cada uno por separado."
+      },
+      {
+       "texto": "Solo la configuración, sin contenedores",
+       "correcta": false,
+       "explicacion": "Un pod siempre lleva al menos uno."
+      },
+      {
+       "texto": "Un contenedor de tu aplicación",
+       "correcta": true,
+       "explicacion": "Es lo habitual. Puede llevar alguno auxiliar que lo acompañe siempre."
+      },
+      {
+       "texto": "Una máquina virtual completa",
+       "correcta": false,
+       "explicacion": "El pod corre sobre la máquina, no la contiene."
+      }
+     ],
+     "ejemplo": "Web y base de datos van en pods distintos: así escalas la web sin duplicar la base.",
+     "trampa": true
+    }
+   ],
+   "escenarios": [
+    {
+     "id": "dk-d4-e01",
+     "situacion": "Un cliente dice: «con Docker ya tenemos contenedores, ¿para qué Kubernetes?». Tiene 40 servicios en 6 servidores y los reinicia a mano cuando fallan.",
+     "pregunta": "¿Qué le respondes en dos frases?",
+     "respuestaEsperada": "Docker pone en marcha cada contenedor en su servidor, pero nadie vigila el conjunto. Kubernetes mantiene los 40 servicios con las copias que pidas y los repone solo cuando algo falla.",
+     "razonamiento": "El dolor real es el reinicio a mano en varios servidores. Ahí un orquestador sí se justifica."
+    },
+    {
+     "id": "dk-d4-e02",
+     "situacion": "Práctica de 10 minutos. En Docker Desktop: Settings > Kubernetes > Enable Kubernetes > Apply. Cuando termine, ejecuta kubectl get nodes.",
+     "pregunta": "¿Qué esperas ver y qué es cada línea?",
+     "respuestaEsperada": "Una línea por nodo, en estado Ready. Cada nodo es una máquina del clúster; aquí son simuladas dentro de tu PC.",
+     "razonamiento": "Si kubectl responde por otro clúster, cámbialo con kubectl config use-context docker-desktop."
+    }
+   ]
+  },
+  {
+   "id": "dk-d5",
+   "dominio": "Las piezas que vas a usar en Kubernetes",
+   "ponderacion": "",
+   "subtemas": [
+    "Deployment",
+    "Service",
+    "ConfigMap y Secret",
+    "Escalar, actualizar y volver atrás"
+   ],
+   "leccion": {
+    "gancho": "Los pods nacen y mueren todo el tiempo, y cada uno trae una IP nueva. ¿Cómo los encuentra un usuario?",
+    "resumen": "Con piezas que no cambian aunque los pods sí. El Deployment dice qué imagen corre y cuántas copias quieres; si un pod muere, repone otro, y si cambias la versión, los reemplaza poco a poco. El Service es una dirección fija delante de los pods: el tráfico entra por ahí y se reparte entre los que estén sanos. ConfigMap guarda configuración normal y Secret guarda datos sensibles, los dos fuera de la imagen. Para que entre tráfico web desde internet con dominios y HTTPS se añade Ingress o Gateway API. Pregunta para no confundirlos: ¿cuántos y qué versión? Deployment. ¿Cómo llego? Service.",
+    "puntos": [
+     "Deployment = cuántas copias y qué versión.",
+     "Service = una dirección fija que reparte el tráfico.",
+     "ConfigMap = configuración normal. Secret = datos sensibles.",
+     "Escalar: kubectl scale. Volver atrás: kubectl rollout undo.",
+     "Liveness: ¿está vivo? Si no, reinicia. Readiness: ¿está listo? Si no, no recibe tráfico.",
+     "Namespace = separar equipos o entornos dentro de un clúster."
+    ],
+    "analogia": "Un restaurante. El Deployment es el jefe de turno: siempre 3 meseros, y si uno se enferma llama a otro. El Service es el número de teléfono del local: los meseros cambian y el número sigue igual.",
+    "ejemplo": "Traducción a Azure: Deployment ≈ Virtual Machine Scale Set. Service ≈ Load Balancer. Secret ≈ lo que guardarías en Key Vault. Los permisos dentro del clúster también son RBAC: quién puede hacer qué y en qué namespace.",
+    "trampas": [
+     "Pensar que el Service crea pods: solo les lleva tráfico.",
+     "Creer que un Secret va cifrado: por defecto solo está codificado en base64, y eso se lee sin clave.",
+     "Confundir las dos comprobaciones: liveness reinicia, readiness solo quita del reparto."
+    ],
+    "explicaloTu": "Explica qué pasa, pieza por pieza, cuando publicas la versión 2 de una web que tiene 3 copias y sale mal.",
+    "claves": [
+     "deployment",
+     "service",
+     "copias",
+     "version",
+     "atras"
+    ]
+   },
+   "flashcards": [
+    {
+     "id": "dk-d5-f01",
+     "concepto": "Deployment",
+     "explicacion": "Mantiene N copias de un pod y las actualiza de versión poco a poco."
+    },
+    {
+     "id": "dk-d5-f02",
+     "concepto": "Service",
+     "explicacion": "Dirección fija que reparte el tráfico entre los pods, aunque cambien."
+    },
+    {
+     "id": "dk-d5-f03",
+     "concepto": "ConfigMap frente a Secret",
+     "explicacion": "Configuración normal frente a datos sensibles. Los dos viven fuera de la imagen."
+    },
+    {
+     "id": "dk-d5-f04",
+     "concepto": "¿Un Secret de Kubernetes está cifrado?",
+     "explicacion": "Por defecto no: va en base64, que cualquiera decodifica. Hay que cifrarlo y limitar quién lo lee."
+    },
+    {
+     "id": "dk-d5-f05",
+     "concepto": "Liveness frente a readiness",
+     "explicacion": "Liveness falla: se reinicia el contenedor. Readiness falla: deja de recibir tráfico."
+    },
+    {
+     "id": "dk-d5-f06",
+     "concepto": "Ingress y Gateway API",
+     "explicacion": "Reglas para que entre tráfico web por dominio y ruta. Gateway API es la opción más nueva."
+    },
+    {
+     "id": "dk-d5-f07",
+     "concepto": "Namespace",
+     "explicacion": "Separación lógica dentro de un clúster: por equipo, cliente o entorno."
+    }
+   ],
+   "preguntas": [
+    {
+     "id": "dk-d5-q01",
+     "pregunta": "¿Qué pieza garantiza que siempre haya 3 copias de tu web?",
+     "opciones": [
+      {
+       "texto": "Service",
+       "correcta": false,
+       "explicacion": "Reparte el tráfico entre las copias que existan. No crea ninguna."
+      },
+      {
+       "texto": "Namespace",
+       "correcta": false,
+       "explicacion": "Separa recursos por equipo o entorno."
+      },
+      {
+       "texto": "ConfigMap",
+       "correcta": false,
+       "explicacion": "Guarda configuración, no copias."
+      },
+      {
+       "texto": "Deployment",
+       "correcta": true,
+       "explicacion": "Lleva el número de copias y repone las que falten."
+      }
+     ],
+     "ejemplo": "Piensa en el Scale Set: él mantiene el número.",
+     "trampa": false
+    },
+    {
+     "id": "dk-d5-q02",
+     "pregunta": "Los pods cambian de IP cada vez que se recrean. ¿Qué te da una dirección fija?",
+     "opciones": [
+      {
+       "texto": "Deployment",
+       "correcta": false,
+       "explicacion": "Mantiene las copias, pero no da dirección."
+      },
+      {
+       "texto": "Node",
+       "correcta": false,
+       "explicacion": "Es la máquina donde corren los pods."
+      },
+      {
+       "texto": "Service",
+       "correcta": true,
+       "explicacion": "Se queda quieto delante de los pods y reparte el tráfico."
+      },
+      {
+       "texto": "Secret",
+       "correcta": false,
+       "explicacion": "Guarda datos sensibles."
+      }
+     ],
+     "ejemplo": "Como la IP del Load Balancer: las VMs de atrás cambian, ella no.",
+     "trampa": false
+    },
+    {
+     "id": "dk-d5-q03",
+     "pregunta": "Publicas la versión 2 y los usuarios ven errores. ¿Cuál es la salida más rápida?",
+     "opciones": [
+      {
+       "texto": "Borrar el Service y crearlo otra vez",
+       "correcta": false,
+       "explicacion": "El problema es la versión, no la dirección."
+      },
+      {
+       "texto": "kubectl rollout undo sobre el Deployment",
+       "correcta": true,
+       "explicacion": "Vuelve a la revisión anterior, que ya funcionaba."
+      },
+      {
+       "texto": "kubectl scale para tener más copias",
+       "correcta": false,
+       "explicacion": "Tendrías más copias con el error."
+      },
+      {
+       "texto": "kubectl delete sobre los pods que fallan",
+       "correcta": false,
+       "explicacion": "El Deployment los recrea con la misma versión mala."
+      }
+     ],
+     "ejemplo": "Primero recuperas el servicio, después investigas.",
+     "trampa": true
+    },
+    {
+     "id": "dk-d5-q04",
+     "pregunta": "Un auditor pregunta si los Secret de Kubernetes están cifrados. ¿Qué respondes?",
+     "opciones": [
+      {
+       "texto": "No importa, nadie puede leerlos",
+       "correcta": false,
+       "explicacion": "Los lee quien tenga permiso RBAC sobre ellos."
+      },
+      {
+       "texto": "Sí, porque se llaman Secret",
+       "correcta": false,
+       "explicacion": "El nombre engaña: es la trampa de esta pregunta."
+      },
+      {
+       "texto": "Por defecto solo van en base64, sin cifrar",
+       "correcta": true,
+       "explicacion": "base64 es una forma de escribir datos, no de protegerlos. El cifrado se configura aparte."
+      },
+      {
+       "texto": "Sí, siempre, con una clave de cada usuario",
+       "correcta": false,
+       "explicacion": "No existe esa clave por usuario."
+      }
+     ],
+     "ejemplo": "En AKS puedes traerlos de Key Vault y evitar guardarlos en el clúster.",
+     "trampa": true
+    },
+    {
+     "id": "dk-d5-q05",
+     "pregunta": "Una API tarda 40 segundos en cargar datos y durante ese rato da errores. ¿Qué configuras?",
+     "opciones": [
+      {
+       "texto": "Una liveness probe más estricta",
+       "correcta": false,
+       "explicacion": "La reiniciaría mientras carga, una y otra vez."
+      },
+      {
+       "texto": "Una readiness probe",
+       "correcta": true,
+       "explicacion": "Hasta que no diga «lista», no le llega tráfico."
+      },
+      {
+       "texto": "Un segundo Service con otro nombre",
+       "correcta": false,
+       "explicacion": "Seguiría enviando tráfico antes de tiempo."
+      },
+      {
+       "texto": "Un namespace solo para esa API",
+       "correcta": false,
+       "explicacion": "Separa, no controla cuándo recibe tráfico."
+      }
+     ],
+     "ejemplo": "Liveness pregunta «¿vives?». Readiness pregunta «¿ya atiendes?».",
+     "trampa": true
+    },
+    {
+     "id": "dk-d5-q06",
+     "pregunta": "¿Qué hace un Deployment, por defecto, al cambiar de versión?",
+     "opciones": [
+      {
+       "texto": "Reemplaza los pods poco a poco",
+       "correcta": true,
+       "explicacion": "Es la actualización gradual: siempre quedan copias atendiendo."
+      },
+      {
+       "texto": "Apaga todos y enciende los nuevos",
+       "correcta": false,
+       "explicacion": "Esa es la estrategia Recreate, que hay que pedir."
+      },
+      {
+       "texto": "Actualiza la aplicación dentro de cada pod",
+       "correcta": false,
+       "explicacion": "Los pods no se reparan: se reemplazan."
+      },
+      {
+       "texto": "Crea un clúster nuevo con la versión",
+       "correcta": false,
+       "explicacion": "Cambia pods, no clústeres."
+      }
+     ],
+     "trampa": false
+    },
+    {
+     "id": "dk-d5-q07",
+     "pregunta": "La misma imagen debe usar una URL en pruebas y otra en producción. ¿Dónde pones la URL?",
+     "opciones": [
+      {
+       "texto": "En el código, con una condición para cada entorno",
+       "correcta": false,
+       "explicacion": "Obliga a construir otra imagen por cada cambio."
+      },
+      {
+       "texto": "En un ConfigMap de cada entorno",
+       "correcta": true,
+       "explicacion": "La imagen queda igual y la configuración cambia por fuera."
+      },
+      {
+       "texto": "En dos imágenes distintas, una por entorno",
+       "correcta": false,
+       "explicacion": "Entonces no pruebas lo mismo que publicas."
+      },
+      {
+       "texto": "En un Secret, porque es un dato de la aplicación",
+       "correcta": false,
+       "explicacion": "Funcionaría, pero una URL normal no es sensible."
+      }
+     ],
+     "trampa": false
+    },
+    {
+     "id": "dk-d5-q08",
+     "pregunta": "Dos equipos comparten clúster y no deben tocar lo del otro. ¿Qué combinas?",
+     "opciones": [
+      {
+       "texto": "Un Deployment compartido por los dos",
+       "correcta": false,
+       "explicacion": "Justo los obligaría a tocar lo mismo."
+      },
+      {
+       "texto": "Un ConfigMap con la lista de equipos",
+       "correcta": false,
+       "explicacion": "Una lista no impide nada."
+      },
+      {
+       "texto": "Un Service para cada equipo",
+       "correcta": false,
+       "explicacion": "Eso reparte tráfico, no permisos."
+      },
+      {
+       "texto": "Namespaces con RBAC",
+       "correcta": true,
+       "explicacion": "El namespace separa y el RBAC decide quién puede hacer qué en cada uno."
+      }
+     ],
+     "ejemplo": "Igual que un grupo de recursos con su asignación de roles en Azure.",
+     "trampa": false
+    }
+   ],
+   "escenarios": [
+    {
+     "id": "dk-d5-e01",
+     "situacion": "Práctica de 10 minutos con el Kubernetes de Docker Desktop: kubectl create deployment web --image=nginx --replicas=3, y después kubectl get pods. Copia el nombre de un pod y bórralo con kubectl delete pod NOMBRE.",
+     "pregunta": "¿Qué verás al repetir kubectl get pods?",
+     "respuestaEsperada": "Otra vez 3 pods. Uno tiene nombre nuevo y pocos segundos de vida.",
+     "razonamiento": "Es el estado deseado en vivo: pediste 3. Para limpiar: kubectl delete deployment web. Si borras los pods en vez del Deployment, vuelven siempre."
+    },
+    {
+     "id": "dk-d5-e02",
+     "situacion": "Sigue la práctica: kubectl expose deployment web --port=80 y luego kubectl port-forward service/web 8081:80.",
+     "pregunta": "¿Qué abres en el navegador y qué papel tuvo cada pieza?",
+     "respuestaEsperada": "localhost:8081. El Deployment mantiene los 3 pods, el Service les da una dirección fija y port-forward te abre un túnel de prueba desde tu PC.",
+     "razonamiento": "port-forward es para probar. En producción entrarías por un Service de tipo LoadBalancer, por Ingress o por Gateway API. Para limpiar: kubectl delete service,deployment web."
+    }
+   ]
+  },
+  {
+   "id": "dk-d6",
+   "dominio": "Casos de uso y cómo elegir en Azure",
+   "ponderacion": "",
+   "subtemas": [
+    "Cuándo sí y cuándo no",
+    "App Service, ACI, Container Apps y AKS",
+    "Automatizar entregas",
+    "El costo de operar"
+   ],
+   "leccion": {
+    "gancho": "Un cliente con una web y 50 usuarios te pide Kubernetes porque «es lo moderno». ¿Se lo montas?",
+    "resumen": "Casi seguro que no. Kubernetes se justifica cuando tienes muchos servicios, varios equipos o necesitas controlar cada detalle, y hay alguien que lo opere. Para lo demás hay opciones más simples, y en Azure van de menos a más control. Azure Container Instances: un contenedor suelto y rápido. App Service: una web, en código o en contenedor. Container Apps: varios servicios que escalan solos, incluso a cero, sin que toques Kubernetes aunque por debajo lo use. AKS: Kubernetes de verdad, con acceso a todo. La pregunta que decide es: ¿necesitas la API de Kubernetes? Si la respuesta es no, empieza por algo más simple.",
+    "puntos": [
+     "Docker brilla en: entornos iguales, pruebas desechables y entregas automáticas.",
+     "Kubernetes brilla en: muchos servicios, alta disponibilidad y escalado.",
+     "ACI: una tarea o contenedor suelto.",
+     "App Service: una web o una API clásica.",
+     "Container Apps: microservicios o eventos, sin administrar Kubernetes.",
+     "AKS: cuando necesitas la API de Kubernetes y control total."
+    ],
+    "analogia": "Transporte. ACI es un taxi: un viaje y ya. App Service es un carro alquilado: sencillo y siempre el mismo. Container Apps es una empresa de reparto: pides y ellos ponen los camiones. AKS es tener tu propia flota: puedes todo, pero necesitas mecánicos.",
+    "ejemplo": "Un script nocturno que procesa facturas durante 10 minutos: ACI o un job de Container Apps. La web de un cliente: App Service. Una plataforma con 30 servicios y su equipo de operaciones: AKS.",
+    "trampas": [
+     "Elegir AKS «por si acaso»: pagas y mantienes nodos que no necesitas.",
+     "Creer que Container Apps no tiene que ver con Kubernetes: corre encima, pero no te da su API.",
+     "Esperar que ACI escale o reparta carga solo: no lo hace."
+    ],
+    "explicaloTu": "Un cliente quiere pasar su web a contenedores. Explica qué le preguntas y cómo decides entre App Service, Container Apps y AKS.",
+    "claves": [
+     "app service",
+     "container apps",
+     "aks",
+     "api",
+     "control"
+    ]
+   },
+   "flashcards": [
+    {
+     "id": "dk-d6-f01",
+     "concepto": "ACI",
+     "explicacion": "Azure Container Instances: un contenedor suelto y rápido, sin escalado ni balanceo propios."
+    },
+    {
+     "id": "dk-d6-f02",
+     "concepto": "Container Apps",
+     "explicacion": "Servicios en contenedores que escalan solos, incluso a cero, sin acceso a la API de Kubernetes."
+    },
+    {
+     "id": "dk-d6-f03",
+     "concepto": "AKS",
+     "explicacion": "Kubernetes administrado en Azure: control total de la API, con más trabajo de operación."
+    },
+    {
+     "id": "dk-d6-f04",
+     "concepto": "La pregunta que decide AKS",
+     "explicacion": "¿Necesito la API de Kubernetes o controlar el clúster? Si no, algo más simple."
+    },
+    {
+     "id": "dk-d6-f05",
+     "concepto": "¿Cuándo NO usar Kubernetes?",
+     "explicacion": "Pocas aplicaciones, un servidor, o nadie que lo opere."
+    },
+    {
+     "id": "dk-d6-f06",
+     "concepto": "Tres usos clásicos de Docker",
+     "explicacion": "Entornos de desarrollo iguales, pruebas desechables y entregas automáticas (CI/CD)."
+    }
+   ],
+   "preguntas": [
+    {
+     "id": "dk-d6-q01",
+     "pregunta": "Un cliente tiene una sola web en contenedor, tráfico estable y nadie que sepa Kubernetes. ¿Qué propones?",
+     "opciones": [
+      {
+       "texto": "Una VM con Docker instalado a mano",
+       "correcta": false,
+       "explicacion": "Funciona, pero él parcha el sistema y vigila el servicio."
+      },
+      {
+       "texto": "Kubernetes instalado en sus propias VMs",
+       "correcta": false,
+       "explicacion": "Más trabajo todavía: también administraría el plano de control."
+      },
+      {
+       "texto": "AKS con tres nodos",
+       "correcta": false,
+       "explicacion": "Pagaría y mantendría un clúster para una sola web."
+      },
+      {
+       "texto": "App Service",
+       "correcta": true,
+       "explicacion": "Hospeda la web en contenedor y Azure administra lo de abajo."
+      }
+     ],
+     "trampa": false
+    },
+    {
+     "id": "dk-d6-q02",
+     "pregunta": "Doce microservicios, picos de tráfico y ninguna necesidad de la API de Kubernetes. ¿Qué encaja?",
+     "opciones": [
+      {
+       "texto": "Azure Kubernetes Service",
+       "correcta": false,
+       "explicacion": "Serviría, pero cargas con una operación que no necesitas."
+      },
+      {
+       "texto": "Azure Container Registry",
+       "correcta": false,
+       "explicacion": "Guarda las imágenes. No las ejecuta."
+      },
+      {
+       "texto": "Azure Container Apps",
+       "correcta": true,
+       "explicacion": "Escala por tráfico o eventos, incluso a cero, sin administrar el clúster."
+      },
+      {
+       "texto": "Azure Container Instances",
+       "correcta": false,
+       "explicacion": "No trae escalado ni balanceo: los harías tú."
+      }
+     ],
+     "trampa": false
+    },
+    {
+     "id": "dk-d6-q03",
+     "pregunta": "¿Qué requisito te lleva claramente a AKS?",
+     "opciones": [
+      {
+       "texto": "Que haya que escalar cuando sube el tráfico",
+       "correcta": false,
+       "explicacion": "Container Apps y App Service también escalan."
+      },
+      {
+       "texto": "Que las imágenes estén en un registro privado",
+       "correcta": false,
+       "explicacion": "Todos pueden bajar de ACR."
+      },
+      {
+       "texto": "Instalar operadores y usar la API de Kubernetes",
+       "correcta": true,
+       "explicacion": "Solo AKS te da acceso directo a esa API."
+      },
+      {
+       "texto": "Que la aplicación esté en un contenedor",
+       "correcta": false,
+       "explicacion": "Lo aceptan App Service, ACI y Container Apps."
+      }
+     ],
+     "trampa": true
+    },
+    {
+     "id": "dk-d6-q04",
+     "pregunta": "Una tarea en contenedor corre 10 minutos cada noche y termina. ¿Qué es lo más simple?",
+     "opciones": [
+      {
+       "texto": "Un App Service con la web siempre activa",
+       "correcta": false,
+       "explicacion": "Está pensado para webs, no para una tarea que termina."
+      },
+      {
+       "texto": "Una VM con el programador de tareas",
+       "correcta": false,
+       "explicacion": "Funciona, pero hay un sistema más que parchar."
+      },
+      {
+       "texto": "Un contenedor en ACI o un job de Container Apps",
+       "correcta": true,
+       "explicacion": "Pagas por el rato que corre y no dejas nada encendido."
+      },
+      {
+       "texto": "Un clúster de AKS encendido todo el día",
+       "correcta": false,
+       "explicacion": "Pagas nodos 24 horas para 10 minutos de trabajo."
+      }
+     ],
+     "trampa": false
+    },
+    {
+     "id": "dk-d6-q05",
+     "pregunta": "Un pod en AKS necesita leer un secreto de Key Vault. ¿Cuál es la forma sin contraseñas?",
+     "opciones": [
+      {
+       "texto": "La clave de Key Vault dentro de la imagen",
+       "correcta": false,
+       "explicacion": "La lee cualquiera que descargue la imagen."
+      },
+      {
+       "texto": "Un client secret escrito en un ConfigMap",
+       "correcta": false,
+       "explicacion": "ConfigMap es para datos no sensibles, y el secreto caduca."
+      },
+      {
+       "texto": "Una cuenta de usuario con MFA desactivada",
+       "correcta": false,
+       "explicacion": "Una persona no es una carga de trabajo, y bajas la seguridad."
+      },
+      {
+       "texto": "Microsoft Entra Workload ID",
+       "correcta": true,
+       "explicacion": "El pod obtiene un token de Entra con una identidad, sin guardar credenciales."
+      }
+     ],
+     "ejemplo": "Es la misma idea que una identidad administrada en una VM, aplicada al pod.",
+     "trampa": true
+    },
+    {
+     "id": "dk-d6-q06",
+     "pregunta": "¿Qué aporta Docker en una entrega automática (CI/CD)?",
+     "opciones": [
+      {
+       "texto": "Que ya no haga falta hacer pruebas",
+       "correcta": false,
+       "explicacion": "Las pruebas siguen: ahora valen para lo que publicas."
+      },
+      {
+       "texto": "Que producción nunca tenga errores",
+       "correcta": false,
+       "explicacion": "Reduce las diferencias de entorno, no todos los errores."
+      },
+      {
+       "texto": "Se prueba y se publica la misma imagen",
+       "correcta": true,
+       "explicacion": "Lo que pasó las pruebas es exactamente lo que llega a producción."
+      },
+      {
+       "texto": "Que el código se escriba más rápido",
+       "correcta": false,
+       "explicacion": "Docker no escribe código."
+      }
+     ],
+     "trampa": false
+    },
+    {
+     "id": "dk-d6-q07",
+     "pregunta": "¿Cuál es el costo oculto más típico de adoptar Kubernetes?",
+     "opciones": [
+      {
+       "texto": "El tiempo de gente que lo opere y lo actualice",
+       "correcta": true,
+       "explicacion": "Hay actualizaciones frecuentes, red, permisos y monitoreo que alguien debe atender."
+      },
+      {
+       "texto": "Reescribir todas las aplicaciones en Go",
+       "correcta": false,
+       "explicacion": "Las aplicaciones siguen en su lenguaje."
+      },
+      {
+       "texto": "La licencia por cada contenedor",
+       "correcta": false,
+       "explicacion": "Kubernetes es de código abierto: no se paga por contenedor."
+      },
+      {
+       "texto": "Comprar servidores de una marca concreta",
+       "correcta": false,
+       "explicacion": "Corre en casi cualquier servidor o nube."
+      }
+     ],
+     "ejemplo": "Kubernetes saca varias versiones al año, y hay que seguir el ritmo.",
+     "trampa": true
+    },
+    {
+     "id": "dk-d6-q08",
+     "pregunta": "¿Qué diferencia a Container Apps de AKS?",
+     "opciones": [
+      {
+       "texto": "Container Apps no te da la API de Kubernetes",
+       "correcta": true,
+       "explicacion": "Lo usa por debajo y te lo esconde. AKS te lo abre completo."
+      },
+      {
+       "texto": "Container Apps no usa contenedores",
+       "correcta": false,
+       "explicacion": "Los usa: está en el nombre."
+      },
+      {
+       "texto": "Container Apps solo acepta aplicaciones .NET",
+       "correcta": false,
+       "explicacion": "Acepta cualquier lenguaje que vaya en un contenedor."
+      },
+      {
+       "texto": "AKS no puede escalar aplicaciones",
+       "correcta": false,
+       "explicacion": "Escala pods y nodos."
+      }
+     ],
+     "trampa": true
+    }
+   ],
+   "escenarios": [
+    {
+     "id": "dk-d6-e01",
+     "situacion": "Una fiduciaria quiere modernizar tres cosas: la web pública, un proceso nocturno de facturas y una plataforma nueva con 25 servicios y equipo de operaciones propio.",
+     "pregunta": "¿Qué servicio de Azure propones para cada una?",
+     "respuestaEsperada": "Web pública: App Service. Proceso nocturno: ACI o un job de Container Apps. Plataforma: AKS si necesitan la API de Kubernetes; si no, Container Apps.",
+     "razonamiento": "Se elige por lo que cada carga necesita, no una plataforma única para todo. El equipo de operaciones es lo que hace viable AKS."
+    },
+    {
+     "id": "dk-d6-e02",
+     "situacion": "Tu jefe pide «algo con Kubernetes» para una web de 50 usuarios.",
+     "pregunta": "¿Cómo le dices que no en dos frases, con una alternativa?",
+     "respuestaEsperada": "«Para una web de 50 usuarios, Kubernetes nos deja un clúster que mantener sin ganar nada. Propongo App Service con la misma imagen: si un día crece, la movemos sin rehacerla».",
+     "razonamiento": "Lo valioso es la imagen: es portable. Empezar simple no cierra la puerta."
+    }
+   ]
+  },
+  {
+   "id": "dk-d7",
+   "dominio": "Pares que se confunden",
+   "ponderacion": "",
+   "subtemas": [
+    "Imagen y contenedor",
+    "Pod y nodo",
+    "Deployment y Service",
+    "Docker y Kubernetes"
+   ],
+   "leccion": {
+    "gancho": "Ya conoces las piezas. Ahora viene lo difícil: ¿podrías distinguirlas con prisa cuando dos se parecen?",
+    "resumen": "Casi todos los errores con contenedores son etiquetas cambiadas entre vecinos. Se arreglan con una pregunta corta para cada par. Imagen o contenedor: ¿está corriendo? Pod o nodo: ¿es la máquina o vive dentro de ella? Deployment o Service: ¿cuántas copias, o cómo llego? Volumen o imagen: ¿son datos que cambian, o el programa que no cambia? Compose o Kubernetes: ¿una máquina, o varias? Liveness o readiness: ¿lo reinicio, o solo dejo de enviarle tráfico? Cuando dudes, no busques la definición: haz la pregunta.",
+    "puntos": [
+     "Imagen / contenedor → ¿está corriendo?",
+     "Pod / nodo → ¿es la máquina o vive dentro?",
+     "Deployment / Service → ¿cuántas copias o cómo llego?",
+     "Volumen / imagen → ¿datos que cambian o programa fijo?",
+     "Compose / Kubernetes → ¿una máquina o varias?",
+     "ConfigMap / Secret → ¿me importa que alguien lo lea?",
+     "Liveness / readiness → ¿reinicio o quito del reparto?"
+    ],
+    "analogia": "Son como gemelos que se visten igual: no los distingues mirándolos más rato, sino sabiendo cuál tiene el lunar. Cada pregunta de la lista es el lunar.",
+    "ejemplo": "Es lo mismo que pasa entre Conditional Access y PIM: los dos «condicionan» algo. Se separan con una pregunta: ¿habla de entrar, o de cuánto poder tienes una vez dentro?",
+    "trampas": [
+     "Leer la opción que «suena bien» sin hacer la pregunta del par.",
+     "Traer el significado de otro mundo: «registro» aquí es un almacén de imágenes, no un log.",
+     "Decidir por el nombre: Secret suena a cifrado, y por defecto no lo está."
+    ],
+    "explicaloTu": "Elige los tres pares que más te cuestan y di, para cada uno, la pregunta que los separa.",
+    "claves": [
+     "corriendo",
+     "maquina",
+     "copias",
+     "llego",
+     "trafico"
+    ]
+   },
+   "flashcards": [
+    {
+     "id": "dk-d7-f01",
+     "concepto": "Imagen / contenedor: la pregunta",
+     "explicacion": "¿Está corriendo? No: imagen. Sí: contenedor."
+    },
+    {
+     "id": "dk-d7-f02",
+     "concepto": "Pod / nodo: la pregunta",
+     "explicacion": "¿Es la máquina? Sí: nodo. ¿Vive dentro de ella? Pod."
+    },
+    {
+     "id": "dk-d7-f03",
+     "concepto": "Deployment / Service: la pregunta",
+     "explicacion": "¿Cuántas copias y qué versión? Deployment. ¿Cómo llego? Service."
+    },
+    {
+     "id": "dk-d7-f04",
+     "concepto": "Compose / Kubernetes: la pregunta",
+     "explicacion": "¿Una sola máquina? Compose. ¿Varias, con reposición automática? Kubernetes."
+    },
+    {
+     "id": "dk-d7-f05",
+     "concepto": "Container Registry / Container Instances",
+     "explicacion": "Registry guarda imágenes. Instances ejecuta contenedores."
+    },
+    {
+     "id": "dk-d7-f06",
+     "concepto": "Dockerfile / compose.yaml",
+     "explicacion": "Dockerfile: cómo se construye una imagen. compose.yaml: qué contenedores corren juntos."
+    }
+   ],
+   "preguntas": [
+    {
+     "id": "dk-d7-q01",
+     "pregunta": "«Está guardada en ACR, pesa 200 MB y nadie la ha ejecutado». ¿De qué se habla?",
+     "opciones": [
+      {
+       "texto": "De un volumen",
+       "correcta": false,
+       "explicacion": "Un volumen guarda datos y no va al registro."
+      },
+      {
+       "texto": "De un contenedor",
+       "correcta": false,
+       "explicacion": "Un contenedor existe donde corre, no en ACR."
+      },
+      {
+       "texto": "De una imagen",
+       "correcta": true,
+       "explicacion": "No corre y está en un registro: solo puede ser una imagen."
+      },
+      {
+       "texto": "De un pod",
+       "correcta": false,
+       "explicacion": "Un pod vive en un nodo del clúster."
+      }
+     ],
+     "ejemplo": "La pregunta: ¿está corriendo?",
+     "trampa": true
+    },
+    {
+     "id": "dk-d7-q02",
+     "pregunta": "«Se quedó sin memoria y se cayeron los 12 pods que tenía encima». ¿Qué falló?",
+     "opciones": [
+      {
+       "texto": "Un nodo",
+       "correcta": true,
+       "explicacion": "Es la máquina: lo que está debajo de los pods."
+      },
+      {
+       "texto": "Un Service",
+       "correcta": false,
+       "explicacion": "Reparte tráfico, no sostiene pods."
+      },
+      {
+       "texto": "Un pod",
+       "correcta": false,
+       "explicacion": "Los pods son los que se cayeron, no lo que estaba debajo."
+      },
+      {
+       "texto": "Un Deployment",
+       "correcta": false,
+       "explicacion": "No tiene memoria propia: es una regla."
+      }
+     ],
+     "ejemplo": "La pregunta: ¿es la máquina, o vive dentro de ella?",
+     "trampa": true
+    },
+    {
+     "id": "dk-d7-q03",
+     "pregunta": "Hay 3 pods sanos, pero nadie puede abrir la web por una dirección estable. ¿Qué falta?",
+     "opciones": [
+      {
+       "texto": "Un Deployment",
+       "correcta": false,
+       "explicacion": "Ya hay 3 pods sanos: las copias no son el problema."
+      },
+      {
+       "texto": "Un ConfigMap",
+       "correcta": false,
+       "explicacion": "Guarda configuración, no da dirección."
+      },
+      {
+       "texto": "Un Dockerfile",
+       "correcta": false,
+       "explicacion": "La imagen ya existe y corre."
+      },
+      {
+       "texto": "Un Service",
+       "correcta": true,
+       "explicacion": "Las copias ya están. Falta la forma de llegar a ellas."
+      }
+     ],
+     "ejemplo": "La pregunta: ¿cuántas copias, o cómo llego?",
+     "trampa": false
+    },
+    {
+     "id": "dk-d7-q04",
+     "pregunta": "«Describe la web, la API y la base de datos que corren juntas en mi portátil». ¿Qué archivo es?",
+     "opciones": [
+      {
+       "texto": "compose.yaml",
+       "correcta": true,
+       "explicacion": "Describe varios contenedores que corren juntos en una máquina."
+      },
+      {
+       "texto": "kubeconfig",
+       "correcta": false,
+       "explicacion": "Guarda cómo conectarse a un clúster."
+      },
+      {
+       "texto": "Dockerfile",
+       "correcta": false,
+       "explicacion": "Describe cómo construir una sola imagen."
+      },
+      {
+       "texto": "Un manifiesto de Deployment",
+       "correcta": false,
+       "explicacion": "Es para Kubernetes y describe una sola pieza."
+      }
+     ],
+     "ejemplo": "La pregunta: ¿construir una, o correr varias?",
+     "trampa": true
+    },
+    {
+     "id": "dk-d7-q05",
+     "pregunta": "Un pod sano está ocupado y no debe recibir más visitas, pero tampoco reiniciarse. ¿Qué debe fallar?",
+     "opciones": [
+      {
+       "texto": "Su readiness probe",
+       "correcta": true,
+       "explicacion": "Lo saca del reparto de tráfico sin reiniciarlo."
+      },
+      {
+       "texto": "Su Deployment",
+       "correcta": false,
+       "explicacion": "Es la regla de copias, no una comprobación."
+      },
+      {
+       "texto": "Su liveness probe",
+       "correcta": false,
+       "explicacion": "Al fallar, el contenedor se reinicia: justo lo que no quieres."
+      },
+      {
+       "texto": "Su volumen",
+       "correcta": false,
+       "explicacion": "No decide nada sobre el tráfico."
+      }
+     ],
+     "ejemplo": "La pregunta: ¿reinicio, o quito del reparto?",
+     "trampa": true
+    },
+    {
+     "id": "dk-d7-q06",
+     "pregunta": "¿Cuál de estos servicios de Azure NO ejecuta contenedores?",
+     "opciones": [
+      {
+       "texto": "Azure Container Registry",
+       "correcta": true,
+       "explicacion": "Solo guarda y reparte imágenes."
+      },
+      {
+       "texto": "Azure Container Instances",
+       "correcta": false,
+       "explicacion": "Ejecuta contenedores sueltos."
+      },
+      {
+       "texto": "Azure Kubernetes Service",
+       "correcta": false,
+       "explicacion": "Ejecuta pods en un clúster."
+      },
+      {
+       "texto": "Azure Container Apps",
+       "correcta": false,
+       "explicacion": "Ejecuta y escala servicios en contenedores."
+      }
+     ],
+     "ejemplo": "Registry guarda. Los otros tres corren.",
+     "trampa": true
+    },
+    {
+     "id": "dk-d7-q07",
+     "pregunta": "Borras un pod y vuelve a aparecer otro. ¿Qué tienes que borrar para que no vuelva?",
+     "opciones": [
+      {
+       "texto": "El nodo donde corre",
+       "correcta": false,
+       "explicacion": "Aparecería en otro nodo."
+      },
+      {
+       "texto": "El Service",
+       "correcta": false,
+       "explicacion": "Solo reparte tráfico: los pods seguirían."
+      },
+      {
+       "texto": "La imagen del registro",
+       "correcta": false,
+       "explicacion": "Lo que ya corre no se detiene por eso."
+      },
+      {
+       "texto": "El Deployment",
+       "correcta": true,
+       "explicacion": "Él pide las copias. Mientras exista, las repone."
+      }
+     ],
+     "ejemplo": "Vas a la causa: quién lo está pidiendo.",
+     "trampa": true
+    },
+    {
+     "id": "dk-d7-q08",
+     "pregunta": "Subiste los datos de clientes dentro de la imagen para no perderlos. ¿Dónde debían ir?",
+     "opciones": [
+      {
+       "texto": "En un ConfigMap",
+       "correcta": false,
+       "explicacion": "Es para configuración pequeña, no para datos de clientes."
+      },
+      {
+       "texto": "En un volumen",
+       "correcta": true,
+       "explicacion": "Los datos cambian y deben vivir fuera. La imagen es el programa, fijo y repartido a todos."
+      },
+      {
+       "texto": "En una etiqueta de la imagen",
+       "correcta": false,
+       "explicacion": "Una etiqueta es un nombre de versión."
+      },
+      {
+       "texto": "En el Dockerfile",
+       "correcta": false,
+       "explicacion": "De ahí pasarían a la imagen: el mismo problema."
+      }
+     ],
+     "ejemplo": "La pregunta: ¿datos que cambian, o programa fijo?",
+     "trampa": false
+    },
+    {
+     "id": "dk-d7-q09",
+     "pregunta": "¿Qué frase usa bien las palabras?",
+     "opciones": [
+      {
+       "texto": "Subí el contenedor a ACR y lo escalé ahí",
+       "correcta": false,
+       "explicacion": "A ACR suben imágenes, y ahí no se escala nada."
+      },
+      {
+       "texto": "Hice build de la imagen y la corrí en un pod",
+       "correcta": true,
+       "explicacion": "La imagen se construye y corre, dentro de un contenedor, en un pod."
+      },
+      {
+       "texto": "Puse el nodo dentro del pod y le di un Service",
+       "correcta": false,
+       "explicacion": "Al revés: el pod corre dentro del nodo."
+      },
+      {
+       "texto": "Hice build del pod y lo subí al nodo",
+       "correcta": false,
+       "explicacion": "Un pod no se construye: se declara."
+      }
+     ],
+     "trampa": true
+    }
+   ],
+   "escenarios": [
+    {
+     "id": "dk-d7-e01",
+     "situacion": "Te toca explicar todo en una reunión, en un minuto, a alguien que no es técnico.",
+     "pregunta": "Cuenta la historia completa usando: Dockerfile, imagen, registro, contenedor, pod, Deployment y Service.",
+     "respuestaEsperada": "«Escribimos la receta (Dockerfile) y con ella preparamos el paquete (imagen), que guardamos en un almacén (registro). Kubernetes lo toma de ahí y lo pone en marcha como contenedor dentro de un pod. El Deployment cuida que siempre haya las copias que pedimos y el Service es la dirección fija por la que entran los usuarios».",
+     "razonamiento": "Si te sale de corrido y en orden, ya tienes el mapa. Donde te trabes está el hueco: vuelve solo a ese tema."
+    }
+   ]
+  }
+ ]
+}
