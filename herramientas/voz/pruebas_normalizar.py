@@ -74,6 +74,17 @@ class Redes(unittest.TestCase):
         self.assertEqual(n("api://DemoAppAPI"), "Api dos puntos barra barra Demo App api.")
         self.assertEqual(n("*.contoso.com"), "Asterisco punto contoso punto com.")
 
+    def test_puertos_y_etiquetas(self):
+        # Los dos puntos pegados se dicen; con espacio después siguen siendo una pausa.
+        self.assertEqual(n("abre localhost:8080"), "Abre localhost dos puntos ocho mil ochenta.")
+        self.assertEqual(n("http://localhost:8080/salud"),
+                         "Hache te te pe localhost dos puntos ocho mil ochenta barra salud.")
+        self.assertEqual(n("escucha en 10.0.0.5:3000"),
+                         "Escucha en diez punto cero punto cero punto cinco dos puntos tres mil.")
+        self.assertEqual(n("la imagen miapp:latest"), "La imagen miapp dos puntos latest.")
+        self.assertEqual(n("kind: Deployment"), "Kind: Deployment.")
+        self.assertEqual(n("de 22:00 a 02:00"), "De veintidós a dos.")
+
 
 class Siglas(unittest.TestCase):
     def test_deletreadas(self):
@@ -135,6 +146,11 @@ class Codigo(unittest.TestCase):
     def test_linea_de_comandos(self):
         self.assertEqual(n("`az deployment group what-if -g rg-web -f main.bicep`"),
                          "Az deployment group what if ge erre ge web efe main punto bicep.")
+        self.assertEqual(n("docker run -p 8080:80 nginx"),
+                         "Docker run pe ocho mil ochenta dos puntos ochenta enyin ex.")
+        self.assertEqual(n("docker run -p 22:22 miapp"), "Docker run pe veintidós dos puntos veintidós miapp.")
+        self.assertEqual(n("kubectl rollout undo"), "Kube control rollout undo.")
+        self.assertEqual(n("una línea ENV del Dockerfile"), "Una línea env del Dockerfile.")
 
     def test_comparaciones_y_rutas(self):
         self.assertEqual(n("+1 si CPU > 75 %, −1 si CPU < 30 %"),

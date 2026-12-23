@@ -378,12 +378,17 @@ def _estructuras(t: str) -> str:
     t = re.sub(r"(?<=\d)\s+→\s+", " hacia ", t)
     t = re.sub(r"\s*→\s*", ", ", t)
     t = re.sub(r"\b([A-Za-z][A-Za-z0-9+.-]*)://([^\s]*)", _leer_url, t)      # https://…
+    # Un puerto detrás de una IP o de -p no es una hora: 10.0.0.5:3000, -p 22:22.
+    t = re.sub(r"(?<![\w.])((?:\d{1,3}\.){3}\d{1,3}):(\d{1,5})(?![\w:.])", r"\1 dos puntos \2", t)
+    t = re.sub(r"(?<![\w-])(-p|--publish)\s+(\d{1,5}):(\d{1,5})(?![\w:.])", r"\1 \2 dos puntos \3", t)
     t = re.sub(r"(?<![\w.])((?:\d{1,3}\.){3}\d{1,3})(?:/(\d{1,2}))?(?![\w.]|/\d)", _leer_ip, t)
     t = re.sub(r"(?<![\w/.])/(\d{1,2})(?![\w/.])", lambda m: " barra " + numero_a_palabras(int(m.group(1))), t)
     t = re.sub(r"(?<![\w./])(\d{1,2})[./](\d{1,2})[./](\d{4})(?![\w./])", _leer_fecha, t)   # 21.12.2026
     t = re.sub(r"(?<![\w.,])(\d{1,4})\s?[x×]\s?(\d{1,4})(?![\w.,])", r"\1 por \2", t)        # 3x12
     t = re.sub(r"(?<![\w.])(CHF|USD|EUR|Fr\.|\$|€)\s?(\d[\d.,]*\d|\d)", _dinero_delante, t)     # CHF 200
     t = re.sub(r"(?<![\w:.])(\d{1,2}):(\d{2})(?![\w:])", _leer_hora, t)      # 02:00
+    # Dos puntos pegados entre letras o cifras se dicen: puertos y etiquetas (8080:80, localhost:8080, app:latest).
+    t = re.sub(rf"(?<=[{_LETRA}\d]):(?=[{_LETRA}\d])", " dos puntos ", t)
     t = re.sub(r"(?<![\w.,])(\d{1,3})([mhds])(?![\w])", _leer_duracion, t)   # ago(15m), bin(…, 1h)
     t = re.sub(r"(?<![\w.,-])(\d{1,4})-(\d{1,4})(?![\w.,-])", _leer_rango, t)  # 2-3 minutos
     t = re.sub(r"(?<![\w.,/])(\d{1,3})/(\d{1,3})(?![\w.,/])", r"\1 \2", t)   # 80/20

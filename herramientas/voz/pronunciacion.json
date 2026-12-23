@@ -103,7 +103,8 @@
     "P2S": "point to site",
     "E2E": "end to end",
     "CAPTCHA": "capcha",
-    "ASP": "a ese pe"
+    "ASP": "a ese pe",
+    "ENV": "env"
   },
   "palabras": {
     "vnet": "vi net",
@@ -148,7 +149,10 @@
     "vs": "versus",
     "id": "ai di",
     "ids": "ai dis",
-    "azure": "Ázur"
+    "azure": "Ázur",
+    "kubectl": "kube control",
+    "kubeconfig": "kube config",
+    "nginx": "enyin ex"
   },
   "unidades": {
     "TB": [
